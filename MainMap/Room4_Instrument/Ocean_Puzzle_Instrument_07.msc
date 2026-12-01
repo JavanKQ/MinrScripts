@@ -21,7 +21,10 @@
 #   - Before Start is clicked, the blocks are free to play.
 #   - Right-click (tuning) shows the new pitch, like Note Tune,
 #     and breaks a performance in progress.
-#   - A block hit out of order breaks the performance.
+#   - Nothing is said about the order until all 10 voices have
+#     been played (so it can't be found by trial and error);
+#     then a wrong order gets one message, never which voice.
+#   - Hitting the same voice twice breaks the performance.
 #   - Too slow: the Start script says the melody faded.
 #   - All 10 in order and in time, but some blocks mistuned: the
 #     Oracle says how many (never which). No hearts are lost.
@@ -87,13 +90,19 @@
 @define Int played = 0
 @if inst_seq != ""
 @var played = inst_seq.split(",").length()
+# The same voice twice ends the performance (this says nothing about the order)
+@define Boolean twice = false
+@for String s in inst_seq.split(",")
+@if s == String(symbol)
+@var twice = true
 @fi
-@define String[] steps = order.split(",")
-@if steps[played] != String(symbol)
+@done
+@if twice
 @var inst_started_at = 0L
 @var inst_seq = ""
-@player &3Oracle: &bThe melody breaks... the voices strayed from their procession.
+@player &3Oracle: &bOne voice sang twice, and the melody breaks... each voice sings but once.
 @return
+@fi
 @fi
 @define String[] notes = answer.split(",")
 @if after != notes[symbol - 1]
@@ -107,9 +116,14 @@
 @if played + 1 < 10
 @return
 @fi
-# --- 10th note, in order and in time: check the tuning ---
+# --- 10th voice, in time: only now judge the order, then the tuning ---
+@define String sung = inst_seq
 @var inst_started_at = 0L
 @var inst_seq = ""
+@if sung != order
+@player &3Oracle: &bThe melody falters... the voices strayed from their procession.
+@return
+@fi
 @if inst_wrong > 0
 @if inst_wrong == 1
 @player &3Oracle: &bThe procession was true... yet one voice sang false.

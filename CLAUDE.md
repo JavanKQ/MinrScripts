@@ -48,7 +48,7 @@ Room 3 altar and doors (designed 2026-11-24):
 - **Room 4 instrument (redesigned 2026-11-24):** each of Room 4's 10 note blocks has its own script, which knows its symbol (there's no NoteTune on Room 4's blocks). As in NoteTune, an unchanged note after `@delay 1` means a hit (playing) and a changed note means tuning. Tuning shows the pitch message and breaks a running performance.
   - **Start object:** a separate Start object (head/button, `Instrument_Start`) begins a performance. Until it's clicked, the blocks are free to play, so players can experiment without confusion. Only players with `solved` and `solved3` can start. Clicking it again restarts.
   - **Timing:** all 10 hits in Room 3 value order within **15s of clicking Start** (`INST_SECONDS` in the generator). Too slow → the Start script says the melody faded.
-  - **Mistakes:** an out-of-order hit breaks the performance (click Start again).
+  - **Mistakes (changed 2026-11-30, anti-cheese):** the order is judged only after all 10 voices are played: a wrong order gets one message ("the voices strayed from their procession"), never which voice, so it can't be found by trial and error (the user found instant out-of-order feedback cheeseable). Hitting the same voice twice breaks the performance at once (that reveals nothing). No cooldown: with whole-melody feedback, guessing the order is hopeless anyway.
   - **Tuning check:** each block's tuning is checked when it's hit. A complete melody with mistuned blocks gets a count only (never which). **No hearts are ever lost in Room 4.**
   - **Success:** a mini parkour course appears for **30s** (`PARKOUR_SECONDS`), shown by `/setblock`-ing each block in `PARKOUR_BLOCKS` to `PARKOUR_MATERIAL` and hidden by setting them back to air (generator settings). The test course is 13 single sea lanterns inside Room 4, from `-1824 75 1571` up to `-1830 87 1558`. If the real course is more detailed, switch to `/clone` from a hidden copy. A new correct melody while it's up extends it. The player and online teammates get `solved4` and a message. Failing the parkour means playing the melody again. The parkour start is only reachable from inside Room 4, so anyone who sneaks onto it is knowingly cheating (accepted).
   - **Finish:** a walk script at the end of the parkour (`Ocean_Puzzle_Finish.msc`). **Anti-cheat (2026-11-25):** anyone without `solved`, `solved3` and `solved4` is killed (`setHealth(0)`), which sends them back to the puzzle area checkpoint. The next checkpoint must be past Finish. Otherwise it sets `finished` and clears all of the player's puzzle progress and disbands their team (online same-ID teammates are told). The next checkpoint saves map progress, so nothing needs to be kept. Teammates who haven't finished keep all their progress (nothing of theirs is reset) and continue solo; the user may also move Finish farther down the line.
@@ -121,11 +121,11 @@ Everything on the test server was imported, and all variables defined, by 2026-1
 
 | Script | Bind to | What changed |
 |---|---|---|
-| (none) | | Test doors re-imported with prismarine walls and tested 2026-11-30 |
+| Room4_Instrument/Ocean_Puzzle_Instrument_01..10.msc (10) | Each Room 4 note block | Order is judged only after all 10 voices (2026-11-30); the same voice twice breaks the performance. The Start script didn't change. Test: wrong order (no message until the 10th), the same voice twice, and a correct run. |
 
 All one-time setup commands are listed in the Submit script header.
 
-**Re-imported 2026-11-27 but not yet tested:** the 10 instrument scripts (per-block parkour material; hide loop uses `@var xyz = c.split(" ")` then `{{xyz[0]}}`). Test: play the melody and check the sea lanterns vanish after 30s. (The 4 door scripts, multi-region `@for` loop, were tested 2026-11-30: both doors open and close, with prismarine walls.)
+**Tested 2026-11-30:** the 10 instrument scripts (per-block parkour material; hide loop uses `@var xyz = c.split(" ")` then `{{xyz[0]}}`). Parkour show/hide tested and working 2026-11-30 (30s may be too long; the user will hand-time the main-map course to pick `PARKOUR_SECONDS`). (The 4 door scripts, multi-region `@for` loop, were tested 2026-11-30: both doors open and close, with prismarine walls.)
 **Test plate** (`Testing/Test_Teleport_Plate.msc`, bound under the plate at `-1841 73 1569`): working, 2026-11-27.
 
 ## Main map (2026-11-25)
