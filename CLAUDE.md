@@ -71,9 +71,10 @@ Room 3 altar and doors (designed 2026-11-24):
 | Room2_Symbols/Ocean_Puzzle_Symbol_01..10.msc | interact | Room 2 symbols (7 of 12). Each plays its slot of `answer` as a chime, heard only by the clicking player. The 10 files are identical except `slot` (0-9). Symbol N pairs with Room 1 note block N. |
 | Instructions/Ocean_Puzzle_Instructions_Room1/3/4.msc | interact | Oracle instructions |
 
-## Where we left off (2026-11-27, before a machine change)
+## Where we left off (2026-11-30, before a machine change)
 
-- **Puzzle:** all 4 rooms are scripted, imported on the test server, and a full solo run works. Co-op works for Rooms 1-2. Co-op for Rooms 3-4, failure paths and edge cases are untested.
+- **Session 2026-11-30:** Exit's anti-trap teleport fixed (selector fallback removed) and tested; test doors switched to prismarine walls and tested (they look normal); Room 4 instrument now judges the order only after all 10 voices (tested); all solo failure paths tested; intro story written (`MainMap/Story/`, 7 scripts, plus player reactions to the Oracle); tunnel chime crescendo approved via `Testing/Test_Tunnel_Chimes.msc` (players will sprint; the 1s chime cooldown still lets every chime play). Next session: random Oracle quotes and chimes through the maze (user will bring spots/coordinates), then the other dialogue.
+- **Puzzle:** all 4 rooms are scripted, imported on the test server, and a full solo run works, including all solo failure paths (2026-11-30). Co-op works for Rooms 1-2. Co-op for Rooms 3-4 and the team edge cases are untested.
 - **Current phase:** preparing the main map for Minr's playtesting phase. The user gives coordinates piece by piece; Claude copies them into the `MainMap/` script headers and code (hand copies, plus `MAIN` in the generator, regenerated with `py tools/gen_room_scripts.py main`), into `MainMap/ADMINS.md`, and into the list below, then commits and pushes each batch. The user talks to the admins directly.
 - **Filled so far (main map):**
   - Room 1: note blocks `11476 162 10968`-`10977`, Submit `11474 163 10978`, instructions head `11459 161 10971`, Team Conduit `11460 161 10979`, Forget block `11444 161 10999` (moved 2026-11-27).
@@ -96,7 +97,7 @@ Room 3 altar and doors (designed 2026-11-24):
   - Finish and Reset: RESOLVED 2026-11-30. The user tested Finish's swimming case; Reset is moving to the floor just before the bubble column (new coordinates still to come), so no bubble-column test is needed.
   - Stairs: confirmed facing north (climbed walking north).
 - **Still to write:** the dialogue scripts listed under "Still to write".
-- **Test server:** `@bypass /tp` is confirmed working (test plate, 2026-11-27). The doors work with prismarine walls (2026-11-30); the instrument (new deferred order check) and parkour show/hide work (2026-11-30). Exit's anti-trap teleport works (2026-11-30, solo: Exit bound to a temporary interact block, clicked while standing at several spots on the open stairway; the player was teleported out, then the stairway refilled). Still unchecked: both branches (solved vs not solved) explicitly, and a real 2-player run. None of the open questions above have been tested yet (user, 2026-11-27).
+- **Test server:** `@bypass /tp` is confirmed working (test plate, 2026-11-27). The doors work with prismarine walls (2026-11-30); the instrument (new deferred order check) and parkour show/hide work (2026-11-30). Exit's anti-trap teleport works (2026-11-30, solo: Exit bound to a temporary interact block, clicked while standing at several spots on the open stairway; the player was teleported out, then the stairway refilled). Still unchecked: both branches (solved vs not solved) explicitly, and a real 2-player run. 
 
 ## Switching machines
 
@@ -144,7 +145,7 @@ The puzzle is ready for Minr's playtesting phase. Submitted maps are played by G
 ## Next up
 
 1. **Main map coordinates:** as the user fills `MainMap/ADMINS.md`, copy each value into the `MainMap/` scripts and headers. Doors and parkour are settled (`/fill` and `/setblock` both fine).
-2. **Still-to-write scripts** (below): for each one, ask for the text or idea, the speaker, how it fires (walk or interact), how often, and its coordinates.
+2. **Still-to-write scripts** (below; next is the random maze Oracle quotes + chimes): for each one, ask for the text or idea, the speaker, how it fires (walk or interact), how often, and its coordinates.
 3. **Room 4 instructions:** line 3 ("Wake it") may need to point at the Start object once its look is decided.
 4. **Later:** co-op tests for Rooms 3-4, plus the team edge cases (see "NOT yet tested"). Solo failure paths (door, altar and instrument mistakes, Forget, conduit cooldown) all tested and working 2026-11-30.
 5. **Waiting on:** the main-map parkour hand-timing (`PARKOUR_SECONDS`), the Room 4 build, and Reset's new coordinates (floor before the bubble column).
