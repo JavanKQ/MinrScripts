@@ -93,7 +93,7 @@ Room 3 altar and doors (designed 2026-11-24):
 - **Open questions for the user:**
   - Doors: RESOLVED 2026-11-30. `/fill` with `minecraft:prismarine_wall` looks normal (walls join up) on the test server after open/close, so the doors stay `/fill`; no `/clone` needed.
   - Doors: the gaps between each door's two regions (Room 3 x=11430, Room 4 x=11455-11456) are assumed to be permanent build.
-  - Finish and Reset: whether a walk trigger fires for a swimming player (Finish) or one in a bubble column (Reset) is unconfirmed; suggest testing on the test server.
+  - Finish and Reset: RESOLVED 2026-11-30. The user tested Finish's swimming case; Reset is moving to the floor just before the bubble column (new coordinates still to come), so no bubble-column test is needed.
   - Stairs: confirmed facing north (climbed walking north).
 - **Still to write:** the dialogue scripts listed under "Still to write".
 - **Test server:** `@bypass /tp` is confirmed working (test plate, 2026-11-27). The doors work with prismarine walls (2026-11-30); the instrument (new deferred order check) and parkour show/hide work (2026-11-30). Exit's anti-trap teleport works (2026-11-30, solo: Exit bound to a temporary interact block, clicked while standing at several spots on the open stairway; the player was teleported out, then the stairway refilled). Still unchecked: both branches (solved vs not solved) explicitly, and a real 2-player run. None of the open questions above have been tested yet (user, 2026-11-27).
@@ -146,7 +146,8 @@ The puzzle is ready for Minr's playtesting phase. Submitted maps are played by G
 1. **Main map coordinates:** as the user fills `MainMap/ADMINS.md`, copy each value into the `MainMap/` scripts and headers. Doors and parkour are settled (`/fill` and `/setblock` both fine).
 2. **Still-to-write scripts** (below): for each one, ask for the text or idea, the speaker, how it fires (walk or interact), how often, and its coordinates.
 3. **Room 4 instructions:** line 3 ("Wake it") may need to point at the Start object once its look is decided.
-4. **Later:** co-op tests for Rooms 3-4, plus the team edge cases (see "NOT yet tested"). Solo failure-path tests: door, altar and instrument mistakes, Forget, and the conduit cooldown.
+4. **Later:** co-op tests for Rooms 3-4, plus the team edge cases (see "NOT yet tested"). Solo failure paths (door, altar and instrument mistakes, Forget, conduit cooldown) all tested and working 2026-11-30.
+5. **Waiting on:** the main-map parkour hand-timing (`PARKOUR_SECONDS`), the Room 4 build, and Reset's new coordinates (floor before the bubble column).
 
 ## Still to write (added 2026-11-25)
 
