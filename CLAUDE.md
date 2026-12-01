@@ -121,7 +121,7 @@ Everything on the test server was imported, and all variables defined, by 2026-1
 
 | Script | Bind to | What changed |
 |---|---|---|
-| (none) | | Exit re-imported and tested 2026-11-30 |
+| Doors/Ocean_Puzzle_Door_Room3/4_Outside/Inside.msc (4) | Each door head | Test doors now use `minecraft:prismarine_wall` instead of sea lanterns (2026-11-30), to see how `/fill` places walls. Before the first click, hand-place walls in the door spaces to compare. |
 
 All one-time setup commands are listed in the Submit script header.
 
