@@ -18,8 +18,6 @@
 #   landing there fires Exit once more, which is harmless),
 #   everyone else back into Room 1 (-1850.5 68 1568.5, in front of the Room 1 note blocks),
 #   so nobody caught by someone else's Exit loses progress.
-#   A plain teleport at the end catches anyone the first pass
-#   missed and sends them into Room 1.
 #
 # Placement note:
 #   Just past the top of the stairway, once the player is back
@@ -58,10 +56,6 @@
 @fi
 @fi
 @done
-# --- Fallback, in case the list above didn't work: anyone still
-# overlapping a refilled block goes back into Room 1 (one line per region) ---
-@bypass /tp @a[x=-1846,y=70,z=1562,dx=5,dy=0,dz=3] -1850.5 68 1568.5
-@bypass /tp @a[x=-1846,y=67,z=1565,dx=5,dy=2,dz=0] -1850.5 68 1568.5
 # --- Refill the stairway ---
 @bypass /fill -1846 70 1562 -1841 70 1565 prismarine_bricks
 @bypass /fill -1846 69 1565 -1841 67 1565 prismarine_bricks

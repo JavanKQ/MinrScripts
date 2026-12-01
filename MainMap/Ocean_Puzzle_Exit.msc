@@ -19,8 +19,6 @@
 #   players who solved Room 1 to the top (standing on 11445 160 10992),
 #   everyone else back into Room 1 (standing on 11448 159 10972, in Room 1),
 #   so nobody caught by someone else's Exit loses progress.
-#   A plain teleport at the end catches anyone the first pass
-#   missed and sends them into Room 1.
 #
 # Placement note:
 #   Just past the top of the stairway, once the player is back
@@ -64,11 +62,6 @@
 @fi
 @fi
 @done
-# --- Fallback, in case the list above didn't work: anyone still
-# overlapping a refilled block goes back into Room 1 (one line per region) ---
-@bypass /tp @a[x=11438,y=163,z=10979,dx=11,dy=0,dz=2] 11448.5 160 10972.5
-@bypass /tp @a[x=11442,y=162,z=10978,dx=3,dy=0,dz=0] 11448.5 160 10972.5
-@bypass /tp @a[x=11442,y=161,z=10977,dx=3,dy=1,dz=0] 11448.5 160 10972.5
 # --- Refill the stairway ---
 @bypass /fill 11438 163 10979 11449 163 10981 prismarine_bricks
 @bypass /fill 11442 162 10978 11445 162 10978 prismarine_bricks
