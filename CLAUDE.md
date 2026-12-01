@@ -91,12 +91,12 @@ Room 3 altar and doors (designed 2026-11-24):
   - Maze teleport plates: plates at `11407 163 10964` and `11405 163 11002`, bound to the blocks under them (y162); players land standing on `11481 162 10970`. Confirmed by the user 2026-11-27.
 - **Still blank in ADMINS.md:** map name, plus everything waiting on room designs: the official Room 4 instrument design isn't done yet (2026-11-27; the Room 3 altar heads are in), so the 10 Room 4 note blocks, Room 4 Start object and Room 4 instructions head come once those rooms are built. Run `grep -o "FILL IN" MainMap/ADMINS.md | wc -l` for the count.
 - **Open questions for the user:**
-  - Doors: `/fill` places prismarine walls in their unconnected default shape, so a door may look different after its first open/close. The user should test `/fill 11429 160 10990 11429 161 10991 minecraft:prismarine_wall` on the main map. If it looks wrong, switch the doors to `/clone` from a hidden copy of each closed door (or explicit block states).
+  - Doors: RESOLVED 2026-11-30. `/fill` with `minecraft:prismarine_wall` looks normal (walls join up) on the test server after open/close, so the doors stay `/fill`; no `/clone` needed.
   - Doors: the gaps between each door's two regions (Room 3 x=11430, Room 4 x=11455-11456) are assumed to be permanent build.
   - Finish and Reset: whether a walk trigger fires for a swimming player (Finish) or one in a bubble column (Reset) is unconfirmed; suggest testing on the test server.
   - Stairs: confirmed facing north (climbed walking north).
 - **Still to write:** the dialogue scripts listed under "Still to write".
-- **Test server:** `@bypass /tp` is confirmed working (test plate, 2026-11-27). The door and instrument scripts are re-imported but their new loops are untested. Exit's anti-trap teleport works (2026-11-30, solo: Exit bound to a temporary interact block, clicked while standing at several spots on the open stairway; the player was teleported out, then the stairway refilled). Still unchecked: both branches (solved vs not solved) explicitly, and a real 2-player run. None of the open questions above have been tested yet (user, 2026-11-27).
+- **Test server:** `@bypass /tp` is confirmed working (test plate, 2026-11-27). The doors work with prismarine walls (2026-11-30); the instrument scripts' new loop is untested. Exit's anti-trap teleport works (2026-11-30, solo: Exit bound to a temporary interact block, clicked while standing at several spots on the open stairway; the player was teleported out, then the stairway refilled). Still unchecked: both branches (solved vs not solved) explicitly, and a real 2-player run. None of the open questions above have been tested yet (user, 2026-11-27).
 
 ## Switching machines
 
@@ -121,11 +121,11 @@ Everything on the test server was imported, and all variables defined, by 2026-1
 
 | Script | Bind to | What changed |
 |---|---|---|
-| Doors/Ocean_Puzzle_Door_Room3/4_Outside/Inside.msc (4) | Each door head | Test doors now use `minecraft:prismarine_wall` instead of sea lanterns (2026-11-30), to see how `/fill` places walls. Before the first click, hand-place walls in the door spaces to compare. |
+| (none) | | Test doors re-imported with prismarine walls and tested 2026-11-30 |
 
 All one-time setup commands are listed in the Submit script header.
 
-**Re-imported 2026-11-27 but not yet tested:** the 4 door scripts (multi-region `@for` loop) and the 10 instrument scripts (per-block parkour material; hide loop uses `@var xyz = c.split(" ")` then `{{xyz[0]}}`). Test: open and close each door, and play the melody and check the sea lanterns vanish after 30s.
+**Re-imported 2026-11-27 but not yet tested:** the 10 instrument scripts (per-block parkour material; hide loop uses `@var xyz = c.split(" ")` then `{{xyz[0]}}`). Test: play the melody and check the sea lanterns vanish after 30s. (The 4 door scripts, multi-region `@for` loop, were tested 2026-11-30: both doors open and close, with prismarine walls.)
 **Test plate** (`Testing/Test_Teleport_Plate.msc`, bound under the plate at `-1841 73 1569`): working, 2026-11-27.
 
 ## Main map (2026-11-25)
@@ -135,16 +135,15 @@ The puzzle is ready for Minr's playtesting phase. Submitted maps are played by G
 - **Coordinates:** the copies still hold test coordinates or blanks. `MainMap/ADMINS.md` is the admins' setup sheet: map name, checkpoints, every setup command, import tables and a symbol table. The user handles skins, packed ice, region flags and post-import checks, and talks to the admins directly, so leave those out (2026-11-25). **The user fills the `[FILL IN]` coordinates in ADMINS.md directly and says when; then copy them into the MainMap scripts** (hand copies, plus the `MAIN` settings in the generator and regenerate with `main`). Some items come from other builders on the map team, so they may arrive in pieces. Keep ADMINS.md's command list and import table in sync with the scripts whenever a script or variable is added. Script headers keep their own binding details too (they travel with each paste).
 - **Coordinates filled so far (2026-11-25):** Room 1 note blocks `11476 162 10968` (Symbol 1) to `11476 162 10977` (Symbol 10), in MainMap Submit (blocks and particles at `11476.5 163.5 <z>.5`), the NoteTune and Symbol headers, and ADMINS.md. The main map's Room 1 is also a straight line, so the particle formula still works.
 - **Room 2 symbol heads (2026-11-25):** 1 `11424 161 10977`, 2 `11420 168 10972`, 3 `11417 161 10976`, 4 `11428 166 10967`, 5 `11411 161 10972`, 6 `11411 168 10972`, 7 `11411 161 10970`, 8 `11423 168 10967`, 9 `11426 161 10970`, 10 `11427 161 10976`. Only the Symbol headers and ADMINS.md hold them; the scripts themselves don't use their own location.
-- **Room 3 door (2026-11-25):** prismarine wall, two regions (`11429 161 10990 11429 160 10991;11431 161 10991 11431 160 10990`), outside head `11432 161 10989`. Door heads are now `MAIN["DOOR_HEADS"]` in the generator. Room 4 door: `11457 162 10990 11457 160 10991;11454 162 10990 11454 160 10991`, outside head `11453 161 10992`, also prismarine wall. Open question: `/fill` places walls unconnected, so the closed door may not match the build (see Next up).
+- **Room 3 door (2026-11-25):** prismarine wall, two regions (`11429 161 10990 11429 160 10991;11431 161 10991 11431 160 10990`), outside head `11432 161 10989`. Door heads are now `MAIN["DOOR_HEADS"]` in the generator. Room 4 door: `11457 162 10990 11457 160 10991;11454 162 10990 11454 160 10991`, outside head `11453 161 10992`, also prismarine wall. `/fill` with prismarine walls looks normal (tested 2026-11-30).
 - **Room 4 parkour (2026-11-25):** 11 single glass panes (light blue, cyan, blue), in `MAIN["PARKOUR_BLOCKS"]` as `"x y z block"`. Each course entry can now carry its own block (entries without one use `PARKOUR_MATERIAL`). Show is `/setblock x y z block`; hide splits off the coordinates and sets air. So `/setblock` stays right for this course and `/clone` isn't needed.
 - **Changes once coordinates arrive:**
-  - Switch doors to `/clone` copy-in/copy-out if they're detailed (the parkour stays `/setblock`).
   - Fill every header.
 - **Keep the copies in step:** changes to the test copies must also be made in `MainMap/` (or regenerated with `main`), and the reverse.
 
 ## Next up
 
-1. **Main map coordinates:** as the user fills `MainMap/ADMINS.md`, copy each value into the `MainMap/` scripts and headers. When the real doors and parkour are known: if they're detailed, switch them to `/clone` copy-in/copy-out (a hidden copy of the closed door or the course, plus where it goes) instead of `/fill` or `/setblock`.
+1. **Main map coordinates:** as the user fills `MainMap/ADMINS.md`, copy each value into the `MainMap/` scripts and headers. Doors and parkour are settled (`/fill` and `/setblock` both fine).
 2. **Still-to-write scripts** (below): for each one, ask for the text or idea, the speaker, how it fires (walk or interact), how often, and its coordinates.
 3. **Room 4 instructions:** line 3 ("Wake it") may need to point at the Start object once its look is decided.
 4. **Later:** co-op tests for Rooms 3-4, plus the team edge cases (see "NOT yet tested"). Solo failure-path tests: door, altar and instrument mistakes, Forget, and the conduit cooldown.
