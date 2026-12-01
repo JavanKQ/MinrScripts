@@ -17,7 +17,7 @@ MSC 2.0 scripts for a puzzle map on zero.minr.org (Minecraft). See [References.m
 
 ## MSC syntax confirmed working on the test server
 
-`Block[...]` list literals, `Block(x, y, z, world)`, `block.getBlockDataValue("note")` (returns the note as a String, 0-24), `list::range(a, b)`, `list[i]`, `String == String`, `@for ... @done`, `@if/@elseif/@else/@fi`, `@using`, relative namespace variables, `player.setHealth(...)` (including `0.0D` to kill), `@bypass /fill ...`, `@bypass /setblock ...`, `@bypass /playsound ...`, `@bypass /particle ... force <player>`, `@prompt`, `String.matches`, `Player(uuid)`, `p.isOnline()`, `p.sendMessage` (with `§` colors), `#` comments. `@bypass /tp {{player.getName()}} x y z yaw pitch` (confirmed 2026-11-27 with the test plate). **Target selectors (`@a[...]`, `@p`) do NOT work in `@bypass` commands** (2026-11-30: "Expected double" / "Invalid name or UUID"); use player names via `{{p.getName()}}`.
+`Block[...]` list literals, `Block(x, y, z, world)`, `block.getBlockDataValue("note")` (returns the note as a String, 0-24), `list::range(a, b)`, `list[i]`, `String == String`, `@for ... @done`, `@if/@elseif/@else/@fi`, `@using`, relative namespace variables, `player.setHealth(...)` (including `0.0D` to kill), `@bypass /fill ...`, `@bypass /setblock ...`, `@bypass /playsound ...`, `@bypass /particle ... force <player>`, `@prompt`, `String.matches`, `Player(uuid)`, `p.isOnline()`, `p.sendMessage` (with `§` colors), `#` comments. `@bypass /tp {{player.getName()}} x y z yaw pitch` (confirmed 2026-11-27 with the test plate). `Region(x1, y1, z1, x2, y2, z2, world).getPlayersInside()` on a temporary box, `@for Player p in ...`, `p.getX/Y/Z()`, `solved[p]` and `@bypass /tp {{p.getName()}} x y z` (Exit, 2026-11-30). **Target selectors (`@a[...]`, `@p`) do NOT work in `@bypass` commands** (2026-11-30: "Expected double" / "Invalid name or UUID"); use player names via `{{p.getName()}}`.
 
 ## Ocean Puzzle (namespace `puzzle1`)
 
@@ -96,7 +96,7 @@ Room 3 altar and doors (designed 2026-11-24):
   - Finish and Reset: whether a walk trigger fires for a swimming player (Finish) or one in a bubble column (Reset) is unconfirmed; suggest testing on the test server.
   - Stairs: confirmed facing north (climbed walking north).
 - **Still to write:** the dialogue scripts listed under "Still to write".
-- **Test server:** `@bypass /tp` is confirmed working (test plate, 2026-11-27). The door and instrument scripts are re-imported but their new loops are untested. Exit (anti-trap teleport) still needs re-importing and a 2-player test. None of the open questions above have been tested yet (user, 2026-11-27).
+- **Test server:** `@bypass /tp` is confirmed working (test plate, 2026-11-27). The door and instrument scripts are re-imported but their new loops are untested. Exit's anti-trap teleport works (2026-11-30, solo: Exit bound to a temporary interact block, clicked while standing at several spots on the open stairway; the player was teleported out, then the stairway refilled). Still unchecked: both branches (solved vs not solved) explicitly, and a real 2-player run. None of the open questions above have been tested yet (user, 2026-11-27).
 
 ## Switching machines
 
@@ -121,7 +121,7 @@ Everything on the test server was imported, and all variables defined, by 2026-1
 
 | Script | Bind to | What changed |
 |---|---|---|
-| Ocean_Puzzle_Exit.msc | The 8 Exit floor blocks | Before refilling, moves anyone overlapping the stairway: solved players to `-1843.5 73 1556.5`, others to `-1850.5 68 1568.5` (a guess at a clear spot in front of the note blocks; check it). Untested: `Region(...)`, `getPlayersInside()`, `@for Player p in ...`, `solved[p]` read, `@bypass /tp {{p.getName()}}`. Re-imported 2026-11-30: the `@a[...]` fallback failed ("Expected double" / "Invalid name or UUID"), so it was removed; re-import again. Test: stand in the open stairway (solved, then unsolved) while someone else walks over Exit. |
+| (none) | | Exit re-imported and tested 2026-11-30 |
 
 All one-time setup commands are listed in the Submit script header.
 
