@@ -1,0 +1,35 @@
+# ==============================================================
+# TEST ONLY - TUNNEL CHIMES (test server, never hand to admins)
+# ==============================================================
+# Script type : interact
+# Bind to     : any spare block on the test server
+# Import      : /s i i <paste URL>, then click the block
+#
+# What it does:
+#   Replays what a player hears walking the main-map tunnel
+#   (Story 3 and Story 4): 8 chimes, 2 seconds apart, each played
+#   from where the tunnel's far end would be at that chime
+#   (56.5 blocks ahead at chime 1, down to 7.5 at chime 8), at
+#   volume 5, a random low note each. Stand still and click once.
+#   The hum line appears after chime 1, like Story 3 (every time
+#   here, no story_seen check).
+#   Tunnel runs north on the main map, so the sound comes from
+#   the north (~ ~ ~-N).
+#
+# Requires: nothing (no variables)
+# ==============================================================
+@define Int[] dist = Int[57, 50, 43, 36, 29, 22, 15, 8]
+@define String[] pitches = String["0.5", "0.561231", "0.629961", "0.749154", "0.840896"]
+@define Int n = 0
+@for Int d in dist
+@var n = n + 1
+@var pitches.shuffle()
+@bypass /playsound minecraft:block.note_block.chime record {{player.getName()}} ~ ~ ~-{{d}} 5 {{pitches[0]}}
+@player &7&o[Test] chime {{n}}/8, {{d}} blocks away
+@if n == 1
+@delay 2s
+@player &e{{player.getName()}}: &f&oDid the water just... hum?
+@else
+@delay 2s
+@fi
+@done
