@@ -1,0 +1,168 @@
+"""Builds the one-click admin import script for the main map.
+
+Staff import a whole map's scripts at once: they import one script on any
+block, click it, and remove it. That script is a list of
+    @command /s i <i|w> x y z Theta <paste URL>
+lines, one per bind. This tool uploads each MainMap script to
+paste.minr.org (once per unique content; links are cached in
+tools/paste_cache.json so unchanged scripts keep their link), writes the
+import script, uploads that too, and prints its link.
+
+    py tools/build_import.py            # everything except Room 4 (+ setup)
+    py tools/build_import.py room4      # Room 4 only (no setup)
+    add --dry-run to write the file without uploading anything
+
+Output: MainMap/Import/IMPORT_<part>.msc (kept in git so the links are
+on record). Edit BINDS below when a bind changes, then re-run.
+"""
+import hashlib, json, os, sys, urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MAIN = os.path.join(ROOT, "MainMap")
+CACHE = os.path.join(ROOT, "tools", "paste_cache.json")
+WORLD = "Theta"
+PASTE = "https://paste.minr.org"
+
+
+def xs(x1, x2, y, z):
+    return [(x, y, z) for x in range(x1, x2 + 1)]
+
+
+def zs(x, y, z1, z2):
+    return [(x, y, z) for z in range(z1, z2 + 1)]
+
+
+def both(y, z):
+    """The 2-wide tunnel/drop lines at x 11443 and 11444."""
+    return [(11443, y, z), (11444, y, z)]
+
+
+# Room 1 note blocks, Symbol 1..10
+NOTE_BLOCKS = [(11476, 162, 10968 + i) for i in range(10)]
+# Room 2 symbol heads, Symbol 1..10
+SYMBOL_HEADS = [(11424, 161, 10977), (11420, 168, 10972), (11417, 161, 10976), (11428, 166, 10967),
+                (11411, 161, 10972), (11411, 168, 10972), (11411, 161, 10970), (11423, 168, 10967),
+                (11426, 161, 10970), (11427, 161, 10976)]
+# Room 3 altar heads, Symbol 1..10
+ALTAR_HEADS = [(11421, 168, 10996), (11420, 169, 10996), (11420, 168, 10996), (11419, 168, 10996),
+               (11417, 168, 10996), (11419, 169, 10996), (11417, 169, 10996), (11418, 169, 10996),
+               (11418, 168, 10996), (11421, 169, 10996)]
+# Room 4 instrument note blocks, Symbol 1..10 (not built yet)
+INSTRUMENT_BLOCKS = []
+INSTRUMENT_START = None
+INSTRUCTIONS_ROOM4 = None
+
+# (section, script path under MainMap, type "i"/"w", [coords])
+BINDS = [
+    ("Story", "Story/Story_1_Start.msc", "w", both(240, 11070)),
+    ("Story", "Story/Story_2_Landing.msc", "w", both(137, 11068) + both(137, 11069)),
+    ("Story", "Story/Story_3_Tunnel_Hum.msc", "w", both(137, 11065)),
+    ("Story", "Story/Story_4_Tunnel_Chime.msc", "w",
+     [c for z in (11058, 11051, 11044, 11037, 11030, 11023, 11016) for c in both(137, z)]),
+    ("Story", "Story/Story_5_Tunnel_End.msc", "w", both(137, 11008)),
+    ("Story", "Story/Story_6_Temple.msc", "w", xs(11441, 11446, 135, 11001)),
+    ("Story", "Story/Story_7_Maze.msc", "w", zs(11455, 135, 10984, 10990)),
+    ("Maze", "Maze/Maze_Teleport.msc", "w", [(11407, 162, 10964), (11405, 162, 11002)]),
+    ("Entry", "Ocean_Puzzle_Reset.msc", "w", [(11443, 147, 10988), (11443, 147, 10989)]),
+    ("Entry", "Ocean_Puzzle_Entrance.msc", "w", xs(11441, 11446, 162, 10975)),
+    ("Room 1", "Ocean_Puzzle_NoteTune.msc", "i", NOTE_BLOCKS),
+    ("Room 1", "Ocean_Puzzle_Noteblocks.msc", "i", [(11474, 163, 10978)]),
+    ("Room 1", "Ocean_Puzzle_Exit.msc", "w",
+     [(11429, 159, 10990), (11429, 159, 10991), (11430, 159, 10990), (11430, 159, 10991)]),
+    ("Room 1", "Instructions/Ocean_Puzzle_Instructions_Room1.msc", "i", [(11459, 161, 10971)]),
+    ("Room 1", "Ocean_Puzzle_TeamConduit.msc", "i", [(11460, 161, 10979)]),
+    ("Room 1", "Ocean_Puzzle_Forget.msc", "i", [(11444, 161, 10999)]),
+] + [
+    ("Room 2", f"Room2_Symbols/Ocean_Puzzle_Symbol_{n:02d}.msc", "i", [SYMBOL_HEADS[n - 1]])
+    for n in range(1, 11)
+] + [
+    ("Room 3", f"Room3_Altar/Ocean_Puzzle_Altar_{n:02d}.msc", "i", [ALTAR_HEADS[n - 1]])
+    for n in range(1, 11)
+] + [
+    ("Room 3", "Instructions/Ocean_Puzzle_Instructions_Room3.msc", "i", [(11423, 161, 10990)]),
+    ("Room 3", "Doors/Ocean_Puzzle_Door_Room3_Outside.msc", "i", [(11432, 161, 10989)]),
+    ("Room 3", "Doors/Ocean_Puzzle_Door_Room3_Inside.msc", "i", [(11428, 161, 10992)]),
+    ("Room 4 doors", "Doors/Ocean_Puzzle_Door_Room4_Outside.msc", "i", [(11453, 161, 10992)]),
+    ("Room 4 doors", "Doors/Ocean_Puzzle_Door_Room4_Inside.msc", "i", [(11458, 161, 10989)]),
+    ("Finish", "Ocean_Puzzle_Finish.msc", "w", [(11443, 167, 10964), (11444, 167, 10964)]),
+]
+
+ROOM4 = [
+    ("Room 4", f"Room4_Instrument/Ocean_Puzzle_Instrument_{n:02d}.msc", "i", [INSTRUMENT_BLOCKS[n - 1]])
+    for n in range(1, 11) if len(INSTRUMENT_BLOCKS) == 10
+] + ([("Room 4", "Room4_Instrument/Ocean_Puzzle_Instrument_Start.msc", "i", [INSTRUMENT_START])]
+     if INSTRUMENT_START else []) + (
+    [("Room 4", "Instructions/Ocean_Puzzle_Instructions_Room4.msc", "i", [INSTRUCTIONS_ROOM4])]
+    if INSTRUCTIONS_ROOM4 else [])
+
+
+def setup_commands():
+    """The /namespace and /variable define lines from ADMINS.md's setup block."""
+    text = open(os.path.join(MAIN, "ADMINS.md"), encoding="utf-8").read()
+    block = text.split("```")[1]
+    return [l.strip() for l in block.splitlines() if l.strip().startswith("/")]
+
+
+def upload(text, cache, dry):
+    key = hashlib.sha256(text.encode("utf-8")).hexdigest()
+    if key in cache:
+        return f"{PASTE}/{cache[key]}"
+    if dry:
+        return f"{PASTE}/<not-uploaded>"
+    req = urllib.request.Request(f"{PASTE}/documents", data=text.encode("utf-8"),
+                                 headers={"Content-Type": "text/plain; charset=utf-8",
+                                          "User-Agent": "msc-import-builder"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        doc = json.load(r)["key"]
+    cache[key] = doc
+    return f"{PASTE}/{doc}"
+
+
+def main():
+    args = sys.argv[1:]
+    dry = "--dry-run" in args
+    part = "room4" if "room4" in args else "all"
+    binds = ROOM4 if part == "room4" else BINDS
+    if not binds:
+        sys.exit("Nothing to import yet (Room 4 coordinates aren't set in this tool).")
+    cache = json.load(open(CACHE)) if os.path.exists(CACHE) else {}
+    n_binds = sum(len(c) for _, _, _, c in binds)
+    lines = [
+        "# ==============================================================",
+        f"# OCEAN PUZZLE - ADMIN IMPORT ({'Room 4 only' if part == 'room4' else 'everything except Room 4'})",
+        "# ==============================================================",
+        "# Import this on any spare block, click it once, then remove it:",
+        "#   /s i i <this paste's URL>, click a block, click it again to run,",
+        "#   then /script remove interact and click the block.",
+        f"# It binds {n_binds} scripts in world {WORLD}" + (" and runs the one-time setup" if part == "all" else "") + ".",
+        "# Generated by tools/build_import.py; see MainMap/ADMINS.md for details.",
+        "# ==============================================================",
+    ]
+    if part == "all":
+        lines.append("# --- One-time setup: namespace and variables ---")
+        lines += [f"@command {c}" for c in setup_commands()]
+    section = None
+    for sec, path, typ, coords in binds:
+        if sec != section:
+            lines.append(f"# --- {sec} ---")
+            section = sec
+        text = open(os.path.join(MAIN, path), encoding="utf-8").read()
+        url = upload(text, cache, dry)
+        lines.append(f"# {path}")
+        for x, y, z in coords:
+            lines.append(f"@command /s i {typ} {x} {y} {z} {WORLD} {url}")
+    out = "\n".join(lines) + "\n"
+    os.makedirs(os.path.join(MAIN, "Import"), exist_ok=True)
+    out_path = os.path.join(MAIN, "Import", f"IMPORT_{part.upper()}.msc")
+    open(out_path, "w", encoding="utf-8", newline="\n").write(out)
+    if not dry:
+        json.dump(cache, open(CACHE, "w"), indent=1, sort_keys=True)
+    url = upload(out, cache, dry)
+    if not dry:
+        json.dump(cache, open(CACHE, "w"), indent=1, sort_keys=True)
+    print(f"{n_binds} binds -> {os.path.relpath(out_path, ROOT)}")
+    print(f"Import script: {url}")
+
+
+if __name__ == "__main__":
+    main()

@@ -142,6 +142,10 @@ The puzzle is ready for Minr's playtesting phase. Submitted maps are played by G
   - Fill every header.
 - **Keep the copies in step:** changes to the test copies must also be made in `MainMap/` (or regenerated with `main`), and the reverse.
 
+## Admin import (2026-11-30)
+
+Staff import a whole map at once: one script of `@command /s i <i|w> x y z Theta <paste URL>` lines (world `Theta`; `i` = interact, `w` = walk), imported on a spare block, clicked once, then removed. `py tools/build_import.py` builds it: it uploads every MainMap script to paste.minr.org (a hastebin; POST `/documents`, user OK'd uploading 2026-11-30), caching links by content hash in `tools/paste_cache.json` (committed), writes `MainMap/Import/IMPORT_ALL.msc` (setup `@command`s first, then 92 binds; everything except Room 4) and uploads that, printing its link. `py tools/build_import.py room4` builds a Room 4-only import once `INSTRUMENT_BLOCKS`/`INSTRUMENT_START`/`INSTRUCTIONS_ROOM4` are filled in the tool. `--dry-run` skips uploads. **Every bind lives in the tool's `BINDS` list: keep it in step with ADMINS.md, and re-run (and give the user the new import link) after any MainMap change.** First import link: `https://paste.minr.org/ulayamiqaf` (2026-11-30). Untested: whether a failing `@command` (e.g. the namespace already existing) stops the rest of the script.
+
 ## Next up
 
 1. **Main map coordinates:** as the user fills `MainMap/ADMINS.md`, copy each value into the `MainMap/` scripts and headers. Doors and parkour are settled (`/fill` and `/setblock` both fine).

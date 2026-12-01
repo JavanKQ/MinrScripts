@@ -10,6 +10,12 @@ A four-room ocean temple puzzle, played solo or in co-op teams:
 
 All scripts are MSC 2.0 in the namespace `puzzle1`. **Only use the files in this `MainMap/` folder.** Every script also has a header with the same binding details as the table below.
 
+## One-click import
+
+Everything except Room 4 (not built yet) is in one import script, `Import/IMPORT_ALL.msc`. It runs the setup commands below, then binds all 92 scripts in Theta. Import it on any spare block (`/s i i <link>`), click the block once, then remove it (`/script remove interact`, click the block). The link is given separately; it changes whenever a script changes. Room 4 will get its own small import (`Import/IMPORT_ROOM4.msc`) once it's built.
+
+The tables below list every bind, for reference or for importing by hand.
+
 ## Checkpoints
 
 - **Puzzle area checkpoint:** `11442 161 10989`. Deaths in the puzzle send players here.
