@@ -96,7 +96,7 @@ Room 3 altar and doors (designed 2026-11-24):
   - Finish and Reset: whether a walk trigger fires for a swimming player (Finish) or one in a bubble column (Reset) is unconfirmed; suggest testing on the test server.
   - Stairs: confirmed facing north (climbed walking north).
 - **Still to write:** the dialogue scripts listed under "Still to write".
-- **Test server:** `@bypass /tp` is confirmed working (test plate, 2026-11-27). The doors work with prismarine walls (2026-11-30); the instrument scripts' new loop is untested. Exit's anti-trap teleport works (2026-11-30, solo: Exit bound to a temporary interact block, clicked while standing at several spots on the open stairway; the player was teleported out, then the stairway refilled). Still unchecked: both branches (solved vs not solved) explicitly, and a real 2-player run. None of the open questions above have been tested yet (user, 2026-11-27).
+- **Test server:** `@bypass /tp` is confirmed working (test plate, 2026-11-27). The doors work with prismarine walls (2026-11-30); the instrument (new deferred order check) and parkour show/hide work (2026-11-30). Exit's anti-trap teleport works (2026-11-30, solo: Exit bound to a temporary interact block, clicked while standing at several spots on the open stairway; the player was teleported out, then the stairway refilled). Still unchecked: both branches (solved vs not solved) explicitly, and a real 2-player run. None of the open questions above have been tested yet (user, 2026-11-27).
 
 ## Switching machines
 
@@ -121,7 +121,7 @@ Everything on the test server was imported, and all variables defined, by 2026-1
 
 | Script | Bind to | What changed |
 |---|---|---|
-| Room4_Instrument/Ocean_Puzzle_Instrument_01..10.msc (10) | Each Room 4 note block | Order is judged only after all 10 voices (2026-11-30); the same voice twice breaks the performance. The Start script didn't change. Test: wrong order (no message until the 10th), the same voice twice, and a correct run. |
+| (none) | | Instrument voices re-imported and tested 2026-11-30 (wrong order told only after the 10th, same voice twice, correct run) |
 
 All one-time setup commands are listed in the Submit script header.
 
