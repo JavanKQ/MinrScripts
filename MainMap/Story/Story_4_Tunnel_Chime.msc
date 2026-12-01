@@ -19,8 +19,7 @@
 # What it does:
 #   Plays one chime (the same sound as the puzzle's note blocks),
 #   a random low note, every time a player passes. The sound comes
-#   from the far end of the tunnel, so it grows louder as players
-#   walk towards the monument. Heard only by that player. At most
+#   at the player, quietly. Heard only by that player. At most
 #   one chime per second per player.
 #
 # Requires: puzzle1 namespace, including:
@@ -28,7 +27,7 @@
 #   (shared with the Room 2 symbols; harmless)
 #
 # Map coordinates used inside this script:
-#   Chime source: 11443.5 138 11008.5 (the far end of the tunnel)
+#   none (the chime plays at the player)
 #
 # Related scripts: Story 3 (chime 1), Story 1-7
 # ==============================================================
@@ -40,4 +39,4 @@
 @var chime_ready_at = now + 1000L
 @define String[] pitches = String["0.5", "0.561231", "0.629961", "0.749154", "0.840896"]
 @var pitches.shuffle()
-@bypass /playsound minecraft:block.note_block.chime record {{player.getName()}} 11443.5 138 11008.5 5 {{pitches[0]}}
+@bypass /playsound minecraft:block.note_block.chime record {{player.getName()}} ~ ~ ~ 0.7 {{pitches[0]}}

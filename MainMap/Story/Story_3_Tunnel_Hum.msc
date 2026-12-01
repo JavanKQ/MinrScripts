@@ -20,8 +20,7 @@
 #   (chime_ready_at is shared with the Room 2 symbols; harmless)
 #
 # Map coordinates used inside this script:
-#   Chime source: 11443.5 138 11008.5 (the far end of the tunnel,
-#   so the chimes grow louder as players walk towards it)
+#   none (the chime plays at the player, quietly)
 #
 # Related scripts: Story 4 (the other 7 chimes), Story 1-7,
 #   Ocean Puzzle Reset (4)
@@ -32,7 +31,7 @@
 @var chime_ready_at = now + 1000L
 @define String[] pitches = String["0.5", "0.561231", "0.629961", "0.749154", "0.840896"]
 @var pitches.shuffle()
-@bypass /playsound minecraft:block.note_block.chime record {{player.getName()}} 11443.5 138 11008.5 5 {{pitches[0]}}
+@bypass /playsound minecraft:block.note_block.chime record {{player.getName()}} ~ ~ ~ 0.7 {{pitches[0]}}
 @fi
 @if story_seen.contains("[hum]")
 @return
