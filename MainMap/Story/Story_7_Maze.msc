@@ -1,0 +1,28 @@
+# ==============================================================
+# STORY - ENTER THE MAZE (7 of 7)
+# ==============================================================
+# Script type : walk
+# Bind to     : 7 blocks, one bind each, at the maze entrance:
+#               11455 135 10984 to 11455 135 10990
+#               (10984, 10985, 10986, 10987, 10988, 10989, 10990)
+#               (fires when the player's feet enter the space above)
+# Map/area    : [FILL IN: map name] - maze entrance
+# Import      : /script import walk <paste URL>, then click the block
+#
+# What it does:
+#   The Oracle's last line before the maze. Plays once per player
+#   (cleared by Reset, like Story 1).
+#
+# Requires: puzzle1 namespace, including:
+#   /variable define puzzle1 relative String story_seen = ""
+#
+# Map coordinates used inside this script: none
+#
+# Related scripts: Story 6 (temple), Story 1-7, Ocean Puzzle Reset (4)
+# ==============================================================
+@using puzzle1
+@if story_seen.contains("[maze]")
+@return
+@fi
+@var story_seen = story_seen + "[maze]"
+@player &3Oracle: &bSeek the heart of the temple. I will be listening.

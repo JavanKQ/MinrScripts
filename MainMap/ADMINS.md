@@ -37,6 +37,7 @@ All scripts are MSC 2.0 in the namespace `puzzle1`. **Only use the files in this
 /variable define puzzle1 relative Boolean finished = false
 /variable define puzzle1 relative Long door_ready_at = 0L
 /variable define puzzle1 relative Long conduit_ready_at = 0L
+/variable define puzzle1 relative String story_seen = ""
 /variable define puzzle1 String team_registry = ""
 /variable define puzzle1 Long door3_close_at = 0L
 /variable define puzzle1 Long door4_close_at = 0L
@@ -47,6 +48,13 @@ All scripts are MSC 2.0 in the namespace `puzzle1`. **Only use the files in this
 
 | Script | Type | Bind to |
 |---|---|---|
+| `Story/Story_1_Start.msc` | walk | Edge of the drop in the starting room, 2 binds: `11443 240 11070` and `11444 240 11070` |
+| `Story/Story_2_Landing.msc` | walk | Bottom of the drop, 4 binds: `11443 137 11068`, `11444 137 11068`, `11443 137 11069`, `11444 137 11069` |
+| `Story/Story_3_Tunnel_Hum.msc` | walk | Tunnel, 2 binds: `11443 137 11065` and `11444 137 11065` |
+| `Story/Story_4_Tunnel_Chime.msc` | walk | Tunnel, 14 binds (same paste): x `11443` and `11444`, y `137`, at z `11058`, `11051`, `11044`, `11037`, `11030`, `11023`, `11016` |
+| `Story/Story_5_Tunnel_End.msc` | walk | End of the tunnel, 2 binds: `11443 137 11008` and `11444 137 11008` |
+| `Story/Story_6_Temple.msc` | walk | Temple entrance, 6 binds: `11441 135 11001` to `11446 135 11001` |
+| `Story/Story_7_Maze.msc` | walk | Maze entrance, 7 binds: `11455 135 10984` to `11455 135 10990` |
 | `Maze/Maze_Teleport.msc` | walk | The block UNDER each pressure plate (2 binds): `11407 162 10964` and `11405 162 11002` |
 | `Ocean_Puzzle_Reset.msc` | walk | On the way up from the maze, 2 binds: `11443 147 10988` and `11443 147 10989` |
 | `Ocean_Puzzle_Entrance.msc` | walk | The one-way drop into the puzzle area: 6 binds, `11441 162 10975` to `11446 162 10975` (fires as players drop through y163; bind to air with a temporary block) |

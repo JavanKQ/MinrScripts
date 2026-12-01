@@ -1,0 +1,42 @@
+# ==============================================================
+# STORY - TUNNEL HUM (3 of 7)
+# ==============================================================
+# Script type : walk
+# Bind to     : 2 blocks, one bind each, across the tunnel floor
+#               (the first of the tunnel's 8 chimes):
+#               11443 137 11065 and 11444 137 11065
+#               (fires when the player's feet enter the space above)
+# Map/area    : [FILL IN: map name] - tunnel to the monument
+# Import      : /script import walk <paste URL>, then click the block
+#
+# What it does:
+#   Plays a faint chime (same as Story 4), every time. The first
+#   time only, the player wonders aloud whether the water just
+#   hummed (cleared by Reset, like Story 1).
+#
+# Requires: puzzle1 namespace, including:
+#   /variable define puzzle1 relative String story_seen = ""
+#   /variable define puzzle1 relative Long chime_ready_at = 0L
+#   (chime_ready_at is shared with the Room 2 symbols; harmless)
+#
+# Map coordinates used inside this script:
+#   Chime source: 11443.5 138 11008.5 (the far end of the tunnel,
+#   so the chimes grow louder as players walk towards it)
+#
+# Related scripts: Story 4 (the other 7 chimes), Story 1-7,
+#   Ocean Puzzle Reset (4)
+# ==============================================================
+@using puzzle1
+@define Long now = system::currentTimeMillis()
+@if chime_ready_at <= now
+@var chime_ready_at = now + 1000L
+@define String[] pitches = String["0.5", "0.561231", "0.629961", "0.749154", "0.840896"]
+@var pitches.shuffle()
+@bypass /playsound minecraft:block.note_block.chime record {{player.getName()}} 11443.5 138 11008.5 5 {{pitches[0]}}
+@fi
+@if story_seen.contains("[hum]")
+@return
+@fi
+@var story_seen = story_seen + "[hum]"
+@delay 2s
+@player &e{{player.getName()}}: &f&oDid the water just... hum?

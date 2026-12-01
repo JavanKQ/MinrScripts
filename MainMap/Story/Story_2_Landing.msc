@@ -1,0 +1,29 @@
+# ==============================================================
+# STORY - LANDING (2 of 7)
+# ==============================================================
+# Script type : walk
+# Bind to     : 4 blocks, one bind each, where players land at the
+#               bottom of the drop:
+#               11443 137 11068, 11444 137 11068,
+#               11443 137 11069, 11444 137 11069
+#               (fires when the player's feet enter the space above)
+# Map/area    : [FILL IN: map name] - bottom of the drop, tunnel start
+# Import      : /script import walk <paste URL>, then click the block
+#
+# What it does:
+#   The player's thought on seeing the monument on the way down.
+#   Plays once per player (cleared by Reset, like Story 1).
+#
+# Requires: puzzle1 namespace, including:
+#   /variable define puzzle1 relative String story_seen = ""
+#
+# Map coordinates used inside this script: none
+#
+# Related scripts: Story 1-7, Ocean Puzzle Reset (4)
+# ==============================================================
+@using puzzle1
+@if story_seen.contains("[landing]")
+@return
+@fi
+@var story_seen = story_seen + "[landing]"
+@player &e{{player.getName()}}: &f&oA temple... how long has this been down here?

@@ -10,7 +10,8 @@
 #   Clears the player's Ocean Puzzle progress (answer, Room 1
 #   and Room 3 solved status, Room 4 melody and "finished"
 #   status, any unfinished altar offering or
-#   melody, and team). Players who leave and re-join the map must
+#   melody, team, and which intro story lines (Story 1-7)
+#   the player has heard). Players who leave and re-join the map must
 #   come through here again, so their puzzle restarts.
 #   If the player was on a team, their online teammates are told
 #   right away and regrouped without them (or made solo if only
@@ -75,3 +76,5 @@
 @var answer = ""
 @var team = ""
 @var team_members = ""
+# Intro story lines (Story 1-7) play again on the next run
+@var story_seen = ""

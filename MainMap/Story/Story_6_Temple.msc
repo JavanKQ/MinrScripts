@@ -1,0 +1,31 @@
+# ==============================================================
+# STORY - ENTER THE TEMPLE (6 of 7)
+# ==============================================================
+# Script type : walk
+# Bind to     : 6 blocks, one bind each, inside the temple entrance:
+#               11441 135 11001 to 11446 135 11001
+#               (11441, 11442, 11443, 11444, 11445, 11446)
+#               (fires when the player's feet enter the space above)
+# Map/area    : [FILL IN: map name] - temple entrance
+# Import      : /script import walk <paste URL>, then click the block
+#
+# What it does:
+#   The Oracle's first words to the player (Story 7 continues at
+#   the maze). Plays once per player (cleared by Reset, like
+#   Story 1).
+#
+# Requires: puzzle1 namespace, including:
+#   /variable define puzzle1 relative String story_seen = ""
+#
+# Map coordinates used inside this script: none
+#
+# Related scripts: Story 7 (maze), Story 1-7, Ocean Puzzle Reset (4)
+# ==============================================================
+@using puzzle1
+@if story_seen.contains("[temple]")
+@return
+@fi
+@var story_seen = story_seen + "[temple]"
+@player &3Oracle: &bAnother seeker, come down from the light...
+@delay 4s
+@player &3Oracle: &bThese halls were raised to keep a song. Few who wander them ever hear it.

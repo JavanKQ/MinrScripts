@@ -1,0 +1,29 @@
+# ==============================================================
+# STORY - TUNNEL END (5 of 7)
+# ==============================================================
+# Script type : walk
+# Bind to     : 2 blocks, one bind each, at the end of the tunnel:
+#               11443 137 11008 and 11444 137 11008
+#               (fires when the player's feet enter the space above)
+# Map/area    : [FILL IN: map name] - end of the tunnel
+# Import      : /script import walk <paste URL>, then click the block
+#
+# What it does:
+#   The player's thoughts before dropping into the temple.
+#   Plays once per player (cleared by Reset, like Story 1).
+#
+# Requires: puzzle1 namespace, including:
+#   /variable define puzzle1 relative String story_seen = ""
+#
+# Map coordinates used inside this script: none
+#
+# Related scripts: Story 1-7, Ocean Puzzle Reset (4)
+# ==============================================================
+@using puzzle1
+@if story_seen.contains("[tunnel_end]")
+@return
+@fi
+@var story_seen = story_seen + "[tunnel_end]"
+@player &e{{player.getName()}}: &f&oIt couldn't have been this easy to get here... what is this tunnel?
+@delay 4s
+@player &e{{player.getName()}}: &f&oI suppose I'll just drop in.

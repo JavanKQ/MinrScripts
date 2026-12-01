@@ -1,0 +1,32 @@
+# ==============================================================
+# STORY - START (1 of 7)
+# ==============================================================
+# Script type : walk
+# Bind to     : 2 blocks, one bind each, at the edge of the drop
+#               in the starting room:
+#               11443 240 11070 and 11444 240 11070
+#               (fires when the player's feet enter the space above)
+# Map/area    : [FILL IN: map name] - starting room, above the ocean
+# Import      : /script import walk <paste URL>, then click the block
+#
+# What it does:
+#   The player's own thoughts (yellow name, white italic text)
+#   before they drop down to the monument. Plays once per player;
+#   the Reset script (Ocean Puzzle 4) clears this, so players who
+#   leave and re-join the map hear it again.
+#
+# Requires: puzzle1 namespace, including:
+#   /variable define puzzle1 relative String story_seen = ""
+#
+# Map coordinates used inside this script: none
+#
+# Related scripts: Story 2-7, Ocean Puzzle Reset (4)
+# ==============================================================
+@using puzzle1
+@if story_seen.contains("[start]")
+@return
+@fi
+@var story_seen = story_seen + "[start]"
+@player &e{{player.getName()}}: &f&oThe charts end here... the locals swear they hear songs rising from this water.
+@delay 4s
+@player &e{{player.getName()}}: &f&oGuess the only way is down. It looks... ominous.
