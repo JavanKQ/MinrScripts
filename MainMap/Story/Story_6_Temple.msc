@@ -10,8 +10,8 @@
 # Import      : /script import walk <paste URL>, then click the block
 #
 # What it does:
-#   The Oracle's first words to the player (Story 7 continues at
-#   the maze). Plays once per player (cleared by Reset, like
+#   The Oracle's first words to the player, with the player's
+#   reactions (Story 7 continues at the maze). Plays once per player (cleared by Reset, like
 #   Story 1).
 #
 # Requires: puzzle1 namespace, including:
@@ -28,4 +28,8 @@
 @var story_seen = story_seen + "[temple]"
 @player &3Oracle: &bAnother seeker, come down from the light...
 @delay 4s
+@player &e{{player.getName()}}: &f&oWho said that?! ...Hello?
+@delay 4s
 @player &3Oracle: &bThese halls were raised to keep a song. Few who wander them ever hear it.
+@delay 4s
+@player &e{{player.getName()}}: &f&oA song... is that what the locals have been hearing?

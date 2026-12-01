@@ -10,7 +10,8 @@
 # Import      : /script import walk <paste URL>, then click the block
 #
 # What it does:
-#   The Oracle's last line before the maze. Plays once per player
+#   The Oracle's last line before the maze, and the player's
+#   reaction. Plays once per player
 #   (cleared by Reset, like Story 1).
 #
 # Requires: puzzle1 namespace, including:
@@ -26,3 +27,5 @@
 @fi
 @var story_seen = story_seen + "[maze]"
 @player &3Oracle: &bSeek the heart of the temple. I will be listening.
+@delay 4s
+@player &e{{player.getName()}}: &f&oListening... for what, exactly?
