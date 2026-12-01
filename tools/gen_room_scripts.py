@@ -231,7 +231,7 @@ MAIN = {
 # A door made of several regions lists each one, separated by ;
 # Test server values; the real, more detailed doors will replace these.
 DOOR_CORNERS = {"3": "-1846 77 1553 -1841 75 1553", "4": "-1839 76 1558 -1839 74 1560"}
-DOOR_MATERIAL = {"3": "minecraft:sea_lantern", "4": "minecraft:sea_lantern"}
+DOOR_MATERIAL = {"3": "minecraft:prismarine_wall", "4": "minecraft:prismarine_wall"}
 DOOR_HEADS = {}
 ALTAR_HEADS = []
 # -------------------------------------------

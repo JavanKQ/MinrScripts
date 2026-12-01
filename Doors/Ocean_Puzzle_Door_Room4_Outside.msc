@@ -45,7 +45,7 @@
 #   regions are separated by ;)
 @define String corners = "-1839 76 1558 -1839 74 1560"
 # material: the block the door is made of
-@define String material = "minecraft:sea_lantern"
+@define String material = "minecraft:prismarine_wall"
 # --- End settings ---
 @if corners == ""
 @player &7&o[Note] This door's coordinates haven't been set yet.
