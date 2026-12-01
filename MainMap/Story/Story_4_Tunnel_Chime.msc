@@ -18,7 +18,7 @@
 #
 # What it does:
 #   Plays one chime (the same sound as the puzzle's note blocks),
-#   a random low note, every time a player passes. The sound comes
+#   a random low note, every time a player passes. It plays
 #   at the player, quietly. Heard only by that player. At most
 #   one chime per second per player.
 #
