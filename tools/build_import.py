@@ -8,9 +8,9 @@ paste.minr.org (once per unique content; links are cached in
 tools/paste_cache.json so unchanged scripts keep their link), writes the
 import script, uploads that too, and prints its link.
 
-    py tools/build_import.py            # everything except Room 4 (+ setup)
+    py tools/build_import.py            # everything except Room 4 (+ setup),
+                                        # including the testers' heads
     py tools/build_import.py room4      # Room 4 only (no setup)
-    py tools/build_import.py testing    # testers' heads (remove before release)
     add --dry-run to write the file without uploading anything
 
 Every cached link is checked first: paste.minr.org pastes can expire,
@@ -149,16 +149,15 @@ def upload(text, cache, dry):
 def main():
     args = sys.argv[1:]
     dry = "--dry-run" in args
-    part = "room4" if "room4" in args else "testing" if "testing" in args else "all"
-    binds = {"room4": ROOM4, "testing": TESTING, "all": BINDS}[part]
+    part = "room4" if "room4" in args else "all"
+    binds = ROOM4 if part == "room4" else BINDS + TESTING
     if not binds:
         sys.exit("Nothing to import yet (Room 4 coordinates aren't set in this tool).")
     cache = json.load(open(CACHE)) if os.path.exists(CACHE) else {}
     n_binds = sum(len(c) for _, _, _, c in binds)
     lines = [
         "# ==============================================================",
-        "# OCEAN PUZZLE - ADMIN IMPORT (" + {"room4": "Room 4 only", "testing": "testers' heads only; remove them before release",
-                                            "all": "everything except Room 4"}[part] + ")",
+        f"# OCEAN PUZZLE - ADMIN IMPORT ({'Room 4 only' if part == 'room4' else 'everything except Room 4'})",
         "# ==============================================================",
         "# Import this on any spare block, click it once, then remove it:",
         "#   /s i i <this paste's URL>, click a block, click it again to run,",
