@@ -11,6 +11,8 @@ import script, uploads that too, and prints its link.
     py tools/build_import.py            # everything except Room 4 (+ setup),
                                         # including the testers' heads
     py tools/build_import.py room4      # Room 4 only (no setup)
+    py tools/build_import.py update     # only the scripts in UPDATE (changed
+                                        # since the admins' last import)
     add --dry-run to write the file without uploading anything
 
 Every cached link is checked first: paste.minr.org pastes can expire,
@@ -113,6 +115,18 @@ TESTING = [
 ]
 
 
+# Update imports, for scripts changed after the admins already imported
+# the full set. (section, path, type, coords, replace): replace=True
+# removes the old script from each block first, so nothing is bound twice.
+# Edit this list for each round of changes and run with "update".
+UPDATE = [
+    ("Room 1 (changed)", "Ocean_Puzzle_Noteblocks.msc", "i", [(11474, 163, 10978)], True),
+    ("Room 1 (changed)", "Ocean_Puzzle_Exit.msc", "w",
+     [(11429, 159, 10990), (11429, 159, 10991), (11430, 159, 10990), (11430, 159, 10991)], True),
+    ("Room 1 (new)", "Ocean_Puzzle_Stairway.msc", "i", [(11440, 161, 10975)], False),
+] + [(sec, path, typ, coords, True) for sec, path, typ, coords in TESTING]
+
+
 def alive(doc):
     try:
         req = urllib.request.Request(f"{PASTE}/raw/{doc}", headers={"User-Agent": "msc-import-builder"})
@@ -150,15 +164,20 @@ def upload(text, cache, dry):
 def main():
     args = sys.argv[1:]
     dry = "--dry-run" in args
-    part = "room4" if "room4" in args else "all"
-    binds = ROOM4 if part == "room4" else BINDS + TESTING
+    part = "room4" if "room4" in args else "update" if "update" in args else "all"
+    if part == "update":
+        binds = UPDATE
+    else:
+        binds = [b + (False,) for b in (ROOM4 if part == "room4" else BINDS + TESTING)]
     if not binds:
         sys.exit("Nothing to import yet (Room 4 coordinates aren't set in this tool).")
     cache = json.load(open(CACHE)) if os.path.exists(CACHE) else {}
-    n_binds = sum(len(c) for _, _, _, c in binds)
+    n_binds = sum(len(c) for _, _, _, c, _ in binds)
+    title = {"room4": "Room 4 only", "update": "changed scripts only",
+             "all": "everything except Room 4"}[part]
     lines = [
         "# ==============================================================",
-        f"# OCEAN PUZZLE - ADMIN IMPORT ({'Room 4 only' if part == 'room4' else 'everything except Room 4'})",
+        f"# OCEAN PUZZLE - ADMIN IMPORT ({title})",
         "# ==============================================================",
         "# Import this on any spare block, click it once, then remove it:",
         "#   /s i i <this paste's URL>, click a block, click it again to run,",
@@ -170,15 +189,22 @@ def main():
     if part == "all":
         lines.append("# --- One-time setup: namespace and variables ---")
         lines += [f"@command {c}" for c in setup_commands()]
+    if part == "update":
+        lines += ["# Each changed block's old script is removed first, then the",
+                  "# new one is bound. Blocks marked (new) had no script before.",
+                  "# ==============================================================",]
     section = None
-    for sec, path, typ, coords in binds:
+    for sec, path, typ, coords, replace in binds:
         if sec != section:
             lines.append(f"# --- {sec} ---")
             section = sec
         text = open(os.path.join(MAIN, path), encoding="utf-8").read()
         url = upload(text, cache, dry)
         lines.append(f"# {path}")
+        long_type = {"i": "interact", "w": "walk"}[typ]
         for x, y, z in coords:
+            if replace:
+                lines.append(f"@command /script remove {long_type} {x} {y} {z} {WORLD}")
             lines.append(f"@command /s i {typ} {x} {y} {z} {WORLD} {url}")
     out = "\n".join(lines) + "\n"
     os.makedirs(os.path.join(MAIN, "Import"), exist_ok=True)
