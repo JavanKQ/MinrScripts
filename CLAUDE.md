@@ -71,9 +71,10 @@ Room 3 altar and doors (designed 2026-11-24):
 | Room2_Symbols/Ocean_Puzzle_Symbol_01..10.msc | interact | Room 2 symbols (7 of 12). Each plays its slot of `answer` as a chime, heard only by the clicking player. The 10 files are identical except `slot` (0-9). Symbol N pairs with Room 1 note block N. |
 | Instructions/Ocean_Puzzle_Instructions_Room1/3/4.msc | interact | Oracle instructions |
 
-## Where we left off (2026-11-30, before a machine change)
+## Where we left off (2026-12-01, before a machine change)
 
-- **Session 2026-11-30:** Exit's anti-trap teleport fixed (selector fallback removed) and tested; test doors switched to prismarine walls and tested (they look normal); Room 4 instrument now judges the order only after all 10 voices (tested); all solo failure paths tested; intro story written (`MainMap/Story/`, 7 scripts, plus player reactions to the Oracle); tunnel chime crescendo approved via `Testing/Test_Tunnel_Chimes.msc` (players will sprint; the 1s chime cooldown still lets every chime play). Built the one-click admin import (see "Admin import"; link now `https://paste.minr.org/uyiwemonud`, everything but Room 4). Next session: random Oracle quotes and chimes through the maze (user will bring spots/coordinates), then the other dialogue.
+- **Session 2026-11-30:** Exit's anti-trap teleport fixed (selector fallback removed) and tested; test doors switched to prismarine walls and tested (they look normal); Room 4 instrument now judges the order only after all 10 voices (tested); all solo failure paths tested; intro story written (`MainMap/Story/`, 7 scripts, plus player reactions to the Oracle); tunnel chime crescendo approved via `Testing/Test_Tunnel_Chimes.msc` (players will sprint; the 1s chime cooldown still lets every chime play). Built the one-click admin import (see "Admin import"; link now `https://paste.minr.org/uyiwemonud`, everything but Room 4). Next: random Oracle quotes and chimes through the maze (user will bring spots/coordinates), then the other dialogue.
+- **Session 2026-12-01:** added the testers' heads to the main map (`MainMap/Testing/`, 5 scripts gated by the `testers` name list) and folded them into the main import (97 binds, link `https://paste.minr.org/uyiwemonud`; it replaces `ulayamiqaf` and `egikodutur`). All paste links were checked and still alive. Waiting on the user to confirm `JavanKQ` is their exact Minecraft name and whether other testers should be added (changing the list changes the import link; re-run `py tools/build_import.py`). Admins must remove the 5 testers' heads before release. Next session: random Oracle quotes and chimes through the maze (user brings spots/coordinates), then the other dialogue.
 - **Puzzle:** all 4 rooms are scripted, imported on the test server, and a full solo run works, including all solo failure paths (2026-11-30). Co-op works for Rooms 1-2. Co-op for Rooms 3-4 and the team edge cases are untested.
 - **Current phase:** preparing the main map for Minr's playtesting phase. The user gives coordinates piece by piece; Claude copies them into the `MainMap/` script headers and code (hand copies, plus `MAIN` in the generator, regenerated with `py tools/gen_room_scripts.py main`), into `MainMap/ADMINS.md`, and into the list below, then commits and pushes each batch. The user talks to the admins directly.
 - **Filled so far (main map):**
@@ -123,6 +124,7 @@ Everything on the test server was imported, and all variables defined, by 2026-1
 | Script | Bind to | What changed |
 |---|---|---|
 | Ocean_Puzzle_Reset.msc | The Reset blocks | Now also clears `story_seen` (2026-11-30). **First run** `/variable define puzzle1 relative String story_seen = ""` on the test server, or Reset will fail. |
+| Testing/Test_Reset_All.msc | Any spare test block (new, optional) | Clears all progress and cooldowns for quick re-tests (2026-12-01). Needs `story_seen` defined too. |
 
 All one-time setup commands are listed in the Submit script header.
 
