@@ -23,7 +23,7 @@
 # ==============================================================
 @using puzzle1
 # --- Testers only: anyone else gets a message and nothing changes ---
-@define String testers = "JavanKQ"
+@define String testers = "wocz,xTomcio,InsideJokez"
 @define Boolean allowed = false
 @for String t in testers.split(",")
 @if t == player.getName()

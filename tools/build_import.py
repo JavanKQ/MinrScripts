@@ -74,6 +74,7 @@ BINDS = [
     ("Room 1", "Ocean_Puzzle_Noteblocks.msc", "i", [(11474, 163, 10978)]),
     ("Room 1", "Ocean_Puzzle_Exit.msc", "w",
      [(11429, 159, 10990), (11429, 159, 10991), (11430, 159, 10990), (11430, 159, 10991)]),
+    ("Room 1", "Ocean_Puzzle_Stairway.msc", "i", [(11440, 161, 10975)]),
     ("Room 1", "Instructions/Ocean_Puzzle_Instructions_Room1.msc", "i", [(11459, 161, 10971)]),
     ("Room 1", "Ocean_Puzzle_TeamConduit.msc", "i", [(11460, 161, 10979)]),
     ("Room 1", "Ocean_Puzzle_Forget.msc", "i", [(11444, 161, 10999)]),

@@ -1,0 +1,40 @@
+# ==============================================================
+# OCEAN PUZZLE - STAIRWAY HEAD (Room 1 extra, main map only)
+# ==============================================================
+# Script type : interact
+# Bind to     : 11440 161 10975 (head/button in Room 1)
+# Map/area    : [FILL IN: map name / room]
+# Import      : /s i i <paste URL>, then click the head or button
+#
+# What it does:
+#   For a player who already solved Room 1 and dropped back in by
+#   accident: opens the Room 1 stairway (fills it with air), the
+#   same as Submit does on a correct answer. Players who haven't
+#   solved Room 1 get one line and nothing opens. Exit closes the
+#   stairway again as usual.
+#   Each player can click it once every 5 seconds (shares the
+#   door heads' cooldown), so it can't be spammed.
+#
+# Map coordinates used inside this script:
+#   Stairway (2 regions, must match Submit and Exit):
+#     11442 163 10980 to 11445 163 10976
+#     11445 162 10976 to 11442 160 10976
+#
+# Requires: puzzle1 namespace (reads solved, door_ready_at; see
+#   the Submit script header)
+# Related scripts: Submit (1), Exit (3), Doors (8)
+# ==============================================================
+@using puzzle1
+@define Long now = system::currentTimeMillis()
+@if door_ready_at > now
+@return
+@fi
+@var door_ready_at = now + 5000L
+@if !solved
+@player &3Oracle: &bThe way above does not yet know your song...
+@return
+@fi
+@bypass /fill 11442 163 10980 11445 163 10976 air
+@bypass /fill 11445 162 10976 11442 160 10976 air
+@bypass /playsound minecraft:block.conduit.activate record {{player.getName()}} ~ ~ ~ 1 1
+@player &f&oThe way above opens.

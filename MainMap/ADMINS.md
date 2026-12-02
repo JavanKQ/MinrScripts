@@ -12,7 +12,7 @@ All scripts are MSC 2.0 in the namespace `puzzle1`. **Only use the files in this
 
 ## One-click import
 
-Everything except Room 4 (not built yet) is in one import script, `Import/IMPORT_ALL.msc`. It runs the setup commands below, then binds all 97 scripts in Theta (including the 5 testers' heads below). Import it on any spare block (`/s i i <link>`), click the block once, then remove it (`/script remove interact`, click the block). The link is given separately; it changes whenever a script changes. Room 4 will get its own small import (`Import/IMPORT_ROOM4.msc`) once it's built.
+Everything except Room 4 (not built yet) is in one import script, `Import/IMPORT_ALL.msc`. It runs the setup commands below, then binds all 98 scripts in Theta (including the 5 testers' heads below). Import it on any spare block (`/s i i <link>`), click the block once, then remove it (`/script remove interact`, click the block). The link is given separately; it changes whenever a script changes. Room 4 will get its own small import (`Import/IMPORT_ROOM4.msc`) once it's built.
 
 **Testers' heads (included in the one-click import):** 5 heads that let the map team skip puzzle stages while testing. They only work for the names listed in each script; anyone else gets a note and nothing happens. **Remove them before release** (`/script remove interact` and click each): `11447 167 11001`, `11447 167 11002`, `11444 167 11003`, `11443 167 11003`, `11440 167 11002`.
 
@@ -74,11 +74,12 @@ The tables below list every bind, for reference or for importing by hand.
 | `Ocean_Puzzle_NoteTune.msc` | interact | Each of the 10 Room 1 note blocks (10 binds, same paste): see the note block table below |
 | `Ocean_Puzzle_Noteblocks.msc` (Submit) | interact | Submit block: `11474 163 10978` |
 | `Ocean_Puzzle_Exit.msc` | walk | 4 binds (the floor of the Room 3 doorway): `11429 159 10990`, `11429 159 10991`, `11430 159 10990`, `11430 159 10991` |
+| `Ocean_Puzzle_Stairway.msc` | interact | Stairway head (reopens the stairway for players who already solved Room 1): `11440 161 10975` |
 | `Instructions/Ocean_Puzzle_Instructions_Room1.msc` | interact | Room 1 instructions head: `11459 161 10971` |
 | `Ocean_Puzzle_TeamConduit.msc` | interact | Team Conduit: `11460 161 10979` |
 | `Ocean_Puzzle_Forget.msc` | interact | Forget block: `11444 161 10999` |
 
-Room 1 stairway (set in the Submit and Exit scripts; opened by Submit, closed by Exit): `11438 163 10979` to `11449 163 10981`, `11442 162 10978` to `11445 162 10978`, `11442 162 10977` to `11445 161 10977`, all prismarine bricks except prismarine stairs (facing north) at `11442 163 10980` to `11445 163 10980`.
+Room 1 stairway (set in the Submit, Stairway and Exit scripts; opened by Submit or the Stairway head, closed by Exit): prismarine bricks at `11445 162 10976` to `11442 160 10976` and `11445 163 10976` to `11442 163 10979`, plus prismarine stairs (facing north) at `11445 163 10980` to `11442 163 10980`.
 
 ### Room 2
 

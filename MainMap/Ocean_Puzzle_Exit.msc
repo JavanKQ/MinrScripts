@@ -25,17 +25,15 @@
 #   through the entrance.
 #
 # Map coordinates used inside this script:
-#   Stairway (3 regions):
-#     11438 163 10979 to 11449 163 10981
-#     11442 162 10978 to 11445 162 10978
-#     11442 162 10977 to 11445 161 10977
-#   all prismarine bricks, except the stairs:
-#     11442 163 10980 to 11445 163 10980 (prismarine stairs,
-#     facing north)
-#   (must match the Submit script)
+#   Stairway, prismarine bricks:
+#     11445 162 10976 to 11442 160 10976
+#     11445 163 10976 to 11442 163 10979
+#   and prismarine stairs (facing north), filled last:
+#     11445 163 10980 to 11442 163 10980
+#   (must match the Submit and Stairway head scripts)
 #   Safe spots: solved 11445.5 161 10992.5 (standing on 11445 160 10992),
 #   not solved 11448.5 160 10972.5 (standing on 11448 159 10972)
-#   Search box: 11437 159 10976 to 11450 163 10982
+#   Search box: 11441 158 10975 to 11446 164 10981
 #
 # Requires: puzzle1 namespace (reads solved)
 # Related scripts: Submit (1), Entrance (2), Reset (4), Note Tune (5), Team Conduit (6), Symbols (7)
@@ -43,7 +41,7 @@
 @using puzzle1
 # --- Move anyone out of the blocks about to reappear ---
 # Everyone near the stairway (feet within 1 block of it):
-@define Region near = Region(11437, 159, 10976, 11450, 163, 10982, block.getWorld())
+@define Region near = Region(11441, 158, 10975, 11446, 164, 10981, block.getWorld())
 @define Double px = 0.0D
 @define Double py = 0.0D
 @define Double pz = 0.0D
@@ -52,7 +50,7 @@
 @var py = p.getY()
 @var pz = p.getZ()
 # Does their body (0.6 wide, 1.8 tall) overlap a refilled block?
-@if (px > 11437.7D && px < 11450.3D && py > 161.2D && py < 164.0D && pz > 10978.7D && pz < 10982.3D) || (px > 11441.7D && px < 11446.3D && py > 160.2D && py < 163.0D && pz > 10977.7D && pz < 10979.3D) || (px > 11441.7D && px < 11446.3D && py > 159.2D && py < 163.0D && pz > 10976.7D && pz < 10978.3D)
+@if (px > 11441.7D && px < 11446.3D && py > 158.2D && py < 163.0D && pz > 10975.7D && pz < 10977.3D) || (px > 11441.7D && px < 11446.3D && py > 161.2D && py < 164.0D && pz > 10975.7D && pz < 10981.3D)
 @if solved[p]
 # Solved Room 1: out at the top of the stairway
 @bypass /tp {{p.getName()}} 11445.5 161 10992.5
@@ -63,7 +61,6 @@
 @fi
 @done
 # --- Refill the stairway ---
-@bypass /fill 11438 163 10979 11449 163 10981 prismarine_bricks
-@bypass /fill 11442 162 10978 11445 162 10978 prismarine_bricks
-@bypass /fill 11442 162 10977 11445 161 10977 prismarine_bricks
-@bypass /fill 11442 163 10980 11445 163 10980 prismarine_stairs[facing=north]
+@bypass /fill 11445 162 10976 11442 160 10976 prismarine_bricks
+@bypass /fill 11445 163 10976 11442 163 10979 prismarine_bricks
+@bypass /fill 11445 163 10980 11442 163 10980 prismarine_stairs[facing=north]
