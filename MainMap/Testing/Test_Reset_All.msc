@@ -1,0 +1,53 @@
+# ==============================================================
+# OCEAN PUZZLE - TEST ONLY: RESET ALL
+# ==============================================================
+# Script type : interact (main map, testers only; remove before release)
+# Bind to     : 11440 167 11002 (Theta)
+# Import      : /s i i <paste URL>, then click the block
+# What it does:
+#   Clears all of the clicking player's puzzle progress, like the
+#   Reset script: song, Rooms 1/3/4 solved, finished, any altar
+#   offering or melody in progress, team, and the intro story
+#   lines heard. Also clears every cooldown (submit, Oracle
+#   instructions, chimes, altar, doors, conduit), so things can
+#   be re-tested straight away.
+#   Unlike Reset, teammates are NOT told or regrouped; use it solo.
+#   The next drop through the Entrance gives a new song.
+#   Only works for the names in "testers" below (comma-separated with
+#   no spaces, exact Minecraft names); anyone else gets a note and nothing
+#   changes. Imported by Import/IMPORT_TESTING.msc.
+# Requires: puzzle1 namespace (see Submit script header)
+# ==============================================================
+@using puzzle1
+# --- Testers only: anyone else gets a message and nothing changes ---
+@define String testers = "JavanKQ"
+@define Boolean allowed = false
+@for String t in testers.split(",")
+@if t == player.getName()
+@var allowed = true
+@fi
+@done
+@if !allowed
+@player &7&o[Note] This is a map tester's tool. It does nothing for you.
+@return
+@fi
+@var solved = false
+@var solved3 = false
+@var solved4 = false
+@var finished = false
+@var altar_seq = ""
+@var inst_started_at = 0L
+@var inst_seq = ""
+@var inst_wrong = 0
+@var answer = ""
+@var team = ""
+@var team_members = ""
+@var story_seen = ""
+@var submit_ready_at = 0L
+@var oracle_ready_at = 0L
+@var chime_ready_at = 0L
+@var altar_ready_at = 0L
+@var altar_last_at = 0L
+@var door_ready_at = 0L
+@var conduit_ready_at = 0L
+@player &7[Test] All puzzle progress and cooldowns cleared.

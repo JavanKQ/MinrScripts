@@ -14,6 +14,8 @@ All scripts are MSC 2.0 in the namespace `puzzle1`. **Only use the files in this
 
 Everything except Room 4 (not built yet) is in one import script, `Import/IMPORT_ALL.msc`. It runs the setup commands below, then binds all 92 scripts in Theta. Import it on any spare block (`/s i i <link>`), click the block once, then remove it (`/script remove interact`, click the block). The link is given separately; it changes whenever a script changes. Room 4 will get its own small import (`Import/IMPORT_ROOM4.msc`) once it's built.
 
+**Testers' heads (separate import, `Import/IMPORT_TESTING.msc`):** 5 heads that let the map team skip puzzle stages while testing. They only work for the names listed in each script; anyone else gets a note and nothing happens. **Remove them before release** (`/script remove interact` and click each): `11447 167 11001`, `11447 167 11002`, `11444 167 11003`, `11443 167 11003`, `11440 167 11002`.
+
 The tables below list every bind, for reference or for importing by hand.
 
 ## Checkpoints

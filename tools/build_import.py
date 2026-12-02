@@ -10,7 +10,12 @@ import script, uploads that too, and prints its link.
 
     py tools/build_import.py            # everything except Room 4 (+ setup)
     py tools/build_import.py room4      # Room 4 only (no setup)
+    py tools/build_import.py testing    # testers' heads (remove before release)
     add --dry-run to write the file without uploading anything
+
+Every cached link is checked first: paste.minr.org pastes can expire,
+so any link that no longer loads is uploaded again (which also changes
+the import script's own link).
 
 Output: MainMap/Import/IMPORT_<part>.msc (kept in git so the links are
 on record). Edit BINDS below when a bind changes, then re-run.
@@ -96,6 +101,26 @@ ROOM4 = [
     if INSTRUCTIONS_ROOM4 else [])
 
 
+TESTING = [
+    ("Testing (testers only; remove before release)", f"Testing/{f}", "i", [xyz]) for f, xyz in [
+        ("Test_Complete_Room1.msc", (11447, 167, 11001)),
+        ("Test_Complete_Room3.msc", (11447, 167, 11002)),
+        ("Test_Complete_Room4.msc", (11444, 167, 11003)),
+        ("Test_Complete_All.msc", (11443, 167, 11003)),
+        ("Test_Reset_All.msc", (11440, 167, 11002)),
+    ]
+]
+
+
+def alive(doc):
+    try:
+        req = urllib.request.Request(f"{PASTE}/raw/{doc}", headers={"User-Agent": "msc-import-builder"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return len(r.read()) > 0
+    except Exception:
+        return False
+
+
 def setup_commands():
     """The /namespace and /variable define lines from ADMINS.md's setup block."""
     text = open(os.path.join(MAIN, "ADMINS.md"), encoding="utf-8").read()
@@ -105,8 +130,11 @@ def setup_commands():
 
 def upload(text, cache, dry):
     key = hashlib.sha256(text.encode("utf-8")).hexdigest()
-    if key in cache:
+    if key in cache and (dry or alive(cache[key])):
         return f"{PASTE}/{cache[key]}"
+    if key in cache:
+        print(f"Expired, uploading again: {cache[key]}")
+        del cache[key]
     if dry:
         return f"{PASTE}/<not-uploaded>"
     req = urllib.request.Request(f"{PASTE}/documents", data=text.encode("utf-8"),
@@ -121,15 +149,16 @@ def upload(text, cache, dry):
 def main():
     args = sys.argv[1:]
     dry = "--dry-run" in args
-    part = "room4" if "room4" in args else "all"
-    binds = ROOM4 if part == "room4" else BINDS
+    part = "room4" if "room4" in args else "testing" if "testing" in args else "all"
+    binds = {"room4": ROOM4, "testing": TESTING, "all": BINDS}[part]
     if not binds:
         sys.exit("Nothing to import yet (Room 4 coordinates aren't set in this tool).")
     cache = json.load(open(CACHE)) if os.path.exists(CACHE) else {}
     n_binds = sum(len(c) for _, _, _, c in binds)
     lines = [
         "# ==============================================================",
-        f"# OCEAN PUZZLE - ADMIN IMPORT ({'Room 4 only' if part == 'room4' else 'everything except Room 4'})",
+        "# OCEAN PUZZLE - ADMIN IMPORT (" + {"room4": "Room 4 only", "testing": "testers' heads only; remove them before release",
+                                            "all": "everything except Room 4"}[part] + ")",
         "# ==============================================================",
         "# Import this on any spare block, click it once, then remove it:",
         "#   /s i i <this paste's URL>, click a block, click it again to run,",
