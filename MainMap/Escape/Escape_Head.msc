@@ -1,0 +1,82 @@
+# ==============================================================
+# ESCAPE - MAIN HEAD (1 of 3)
+# ==============================================================
+# Script type : interact
+# Bind to     : 11444 168 10955 (the head by the checkpoint after
+#               the puzzle)
+# Map/area    : [FILL IN: map name] - two-part maze after Finish
+# Import      : /s i i <paste URL>, then click the head
+#
+# What it does:
+#   The two-part mini maze after the Ocean Puzzle. Players must
+#   click two hidden heads (Escape Echo 1 and 2, any order), then
+#   come back and click this head, which teleports them up to
+#   stand on 11443 240 10980 and gives cryptic directions to the
+#   way out.
+#   - Neither or only one echo found: the Oracle's riddle about
+#     the two echoes (45s cooldown, shared with the Oracle
+#     instruction heads); during the cooldown, a one-line reminder
+#     of how many echoes have answered.
+#   - Both found: teleport, both echoes cleared (so the maze can be
+#     done again), then the escape lines.
+#   Each player can click it once every 5 seconds (shares the door
+#   heads' cooldown).
+#
+# Requires: puzzle1 namespace, including:
+#   /variable define puzzle1 relative Boolean echo1 = false
+#   /variable define puzzle1 relative Boolean echo2 = false
+#   (also reads oracle_ready_at and door_ready_at)
+#
+# Map coordinates used inside this script:
+#   Teleport: 11443.5 241 10980.5 (standing on 11443 240 10980)
+#
+# Related scripts: Escape Echo 1 and 2, Ocean Puzzle Finish (11)
+# ==============================================================
+@using puzzle1
+@define Long now = system::currentTimeMillis()
+@if door_ready_at > now
+@return
+@fi
+@var door_ready_at = now + 5000L
+@if echo1 && echo2
+@var echo1 = false
+@var echo2 = false
+@var oracle_ready_at = now + 45000L
+@bypass /playsound minecraft:block.conduit.activate record {{player.getName()}} ~ ~ ~ 1 1
+@player &3Oracle: &bBoth echoes have returned to you. Rise, seeker.
+@delay 1s
+@bypass /tp {{player.getName()}} 11443.5 241 10980.5
+@bypass /playsound minecraft:block.note_block.chime record {{player.getName()}} ~ ~ ~ 1 0.5
+@delay 3s
+@player &3Oracle: &bThe light is close now... but the sea keeps one last door.
+@delay 4s
+@player &3Oracle: &bIt does not show itself to those who only look ahead. Search where the water would hide it.
+@delay 4s
+@player &3Oracle: &bGo, and carry the song with you.
+@return
+@fi
+@define Int found = 0
+@if echo1
+@var found = found + 1
+@fi
+@if echo2
+@var found = found + 1
+@fi
+@if oracle_ready_at > now
+@if found == 1
+@player &3Oracle: &bOne echo has answered you. The other still sleeps.
+@else
+@player &3Oracle: &bNeither echo has answered you yet.
+@fi
+@return
+@fi
+@var oracle_ready_at = now + 45000L
+@player &3Oracle: &bThe deep does not let its singers go so easily, seeker.
+@delay 4s
+@player &3Oracle: &bTwo echoes of your song have drifted from this place. One followed the setting sun, the other the rising.
+@delay 4s
+@player &3Oracle: &bWake them both, in whatever order the tides allow. Then return to me, and I will lift you toward the light.
+@if found == 1
+@delay 4s
+@player &3Oracle: &bOne echo has already answered you. The other still sleeps.
+@fi

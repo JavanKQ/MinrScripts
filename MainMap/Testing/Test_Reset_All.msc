@@ -8,7 +8,7 @@
 #   Clears all of the clicking player's puzzle progress, like the
 #   Reset script: song, Rooms 1/3/4 solved, finished, any altar
 #   offering or melody in progress, team, and the intro story
-#   lines heard. Also clears every cooldown (submit, Oracle
+#   lines heard, and the escape maze's two echoes. Also clears every cooldown (submit, Oracle
 #   instructions, chimes, altar, doors, conduit), so things can
 #   be re-tested straight away.
 #   Unlike Reset, teammates are NOT told or regrouped; use it solo.
@@ -43,6 +43,8 @@
 @var team = ""
 @var team_members = ""
 @var story_seen = ""
+@var echo1 = false
+@var echo2 = false
 @var submit_ready_at = 0L
 @var oracle_ready_at = 0L
 @var chime_ready_at = 0L

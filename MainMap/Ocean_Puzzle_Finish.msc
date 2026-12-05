@@ -33,7 +33,12 @@
 #   including:
 #   /variable define puzzle1 relative Boolean solved4 = false
 #   /variable define puzzle1 relative Boolean finished = false
-# Related scripts: Instrument (10), Reset (4), Team Conduit (6)
+#   /variable define puzzle1 relative Boolean echo1 = false
+#   /variable define puzzle1 relative Boolean echo2 = false
+#   (echo1/echo2: the escape maze after the puzzle; cleared here
+#   so it always starts fresh. Main map only.)
+# Related scripts: Instrument (10), Reset (4), Team Conduit (6),
+#   Escape Head (the maze that follows)
 # ==============================================================
 @using puzzle1
 @if finished
@@ -73,4 +78,6 @@
 @var answer = ""
 @var team = ""
 @var team_members = ""
-@player &3Oracle: &bThe deep releases you, seeker... Your song will echo in these halls long after you have gone.
+@var echo1 = false
+@var echo2 = false
+@player &3Oracle: &bYour song is complete, seeker... but the deep is not yet ready to release you.

@@ -1,0 +1,40 @@
+# ==============================================================
+# ESCAPE - ECHO 2 (3 of 3)
+# ==============================================================
+# Script type : interact
+# Bind to     : 11477 168 10959 (hidden head, east (the rising sun))
+# Map/area    : [FILL IN: map name] - two-part maze after Finish
+# Import      : /s i i <paste URL>, then click the head
+#
+# What it does:
+#   One of the two heads players must find in the mini maze after
+#   the puzzle (any order). The first click marks it found for that
+#   player (a chime and one Oracle line); later clicks just remind
+#   them it has already answered. Once both echoes are found, the
+#   main head (11444 168 10955) teleports them out.
+#   Clicks within 2 seconds of the last are silent (shares the
+#   chime cooldown).
+#
+# Requires: puzzle1 namespace, including:
+#   /variable define puzzle1 relative Boolean echo2 = false
+#   (also reads echo1/echo2 and chime_ready_at)
+#
+# Related scripts: Escape Head, Escape Echo 1
+# ==============================================================
+@using puzzle1
+@define Long now = system::currentTimeMillis()
+@if chime_ready_at > now
+@return
+@fi
+@var chime_ready_at = now + 2000L
+@if echo2
+@player &3Oracle: &bThis echo has already answered you.
+@return
+@fi
+@var echo2 = true
+@bypass /playsound minecraft:block.note_block.chime record {{player.getName()}} ~ ~ ~ 1 1.0
+@if echo1
+@player &3Oracle: &bThe second echo wakes and sings back to you. Return to where I first spoke.
+@else
+@player &3Oracle: &bAn echo wakes and sings back to you... but its twin still sleeps.
+@fi

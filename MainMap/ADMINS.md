@@ -12,7 +12,7 @@ All scripts are MSC 2.0 in the namespace `puzzle1`. **Only use the files in this
 
 ## One-click import
 
-Everything except Room 4 (not built yet) is in one import script, `Import/IMPORT_ALL.msc`. It runs the setup commands below, then binds all 98 scripts in Theta (including the 5 testers' heads below). Import it on any spare block (`/s i i <link>`), click the block once, then remove it (`/script remove interact`, click the block). The link is given separately; it changes whenever a script changes. Room 4 will get its own small import (`Import/IMPORT_ROOM4.msc`) once it's built.
+Everything except Room 4 (not built yet) is in one import script, `Import/IMPORT_ALL.msc`. It runs the setup commands below, then binds all 101 scripts in Theta (including the 5 testers' heads below). Import it on any spare block (`/s i i <link>`), click the block once, then remove it (`/script remove interact`, click the block). The link is given separately; it changes whenever a script changes. Room 4 will get its own small import (`Import/IMPORT_ROOM4.msc`) once it's built.
 
 **Testers' heads (included in the one-click import):** 5 heads that let the map team skip puzzle stages while testing. They only work for the names listed in each script; anyone else gets a note and nothing happens. **Remove them before release** (`/script remove interact` and click each): `11447 167 11001`, `11447 167 11002`, `11444 167 11003`, `11443 167 11003`, `11440 167 11002`.
 
@@ -47,6 +47,8 @@ The tables below list every bind, for reference or for importing by hand.
 /variable define puzzle1 relative Long conduit_ready_at = 0L
 /variable define puzzle1 relative String story_seen = ""
 /variable define puzzle1 String team_registry = ""
+/variable define puzzle1 relative Boolean echo1 = false
+/variable define puzzle1 relative Boolean echo2 = false
 /variable define puzzle1 Long door3_close_at = 0L
 /variable define puzzle1 Long door4_close_at = 0L
 /variable define puzzle1 Long parkour_close_at = 0L
@@ -108,6 +110,16 @@ Room 3 door (set in the door scripts): prismarine wall, two regions: `11429 160-
 | `Doors/Ocean_Puzzle_Door_Room4_Outside.msc` | interact | Head outside the Room 4 door: `11453 161 10992` |
 | `Doors/Ocean_Puzzle_Door_Room4_Inside.msc` | interact | Button inside the Room 4 door: `11458 161 10989` |
 | `Ocean_Puzzle_Finish.msc` | walk | `11443 167 10964` and `11444 167 10964` (one bind each) |
+
+### Escape maze (after the puzzle)
+
+Players click both echo heads (any order), then the main head teleports them up to stand on `11443 240 10980`.
+
+| Script | Type | Bind to |
+|---|---|---|
+| `Escape/Escape_Head.msc` | interact | Main head by the checkpoint: `11444 168 10955` |
+| `Escape/Escape_Echo_1.msc` | interact | Echo head 1 (west): `11410 168 10961` |
+| `Escape/Escape_Echo_2.msc` | interact | Echo head 2 (east): `11477 168 10959` |
 
 Room 4 door (set in the door scripts): prismarine wall, two regions: `11457 160-162 10990-10991` and `11454 160-162 10990-10991`.
 Parkour course (set in the Instrument scripts; players should find it hidden, i.e. air, before playtesting): 11 single glass panes, from `11443 161 10994` up to `11445 170 10990`. The Instrument scripts place them with `/setblock` and clear them back to air 30 s later.
