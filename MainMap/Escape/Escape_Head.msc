@@ -17,8 +17,13 @@
 #     the two echoes (45s cooldown, shared with the Oracle
 #     instruction heads); during the cooldown, a one-line reminder
 #     of how many echoes have answered.
-#   - Both found: teleport, both echoes cleared (so the maze can be
-#     done again), then the escape lines.
+#   - Both found: teleport into the open water outside the temple,
+#     water breathing and dolphin's grace (1,000,000 seconds, about
+#     11 days, so effectively unlimited; no particles), both echoes
+#     cleared (so the maze can be done again), then hints that the
+#     way out is inside a glass bottle somewhere in the water.
+#   The effects last until the player dies, drinks milk, or the
+#   map clears them.
 #   Each player can click it once every 5 seconds (shares the door
 #   heads' cooldown).
 #
@@ -46,13 +51,15 @@
 @player &3Oracle: &bBoth echoes have returned to you. Rise, seeker.
 @delay 1s
 @bypass /tp {{player.getName()}} 11443.5 241 10980.5
+@bypass /effect give {{player.getName()}} minecraft:water_breathing 1000000 0 true
+@bypass /effect give {{player.getName()}} minecraft:dolphins_grace 1000000 0 true
 @bypass /playsound minecraft:block.note_block.chime record {{player.getName()}} ~ ~ ~ 1 0.5
 @delay 3s
-@player &3Oracle: &bThe light is close now... but the sea keeps one last door.
+@player &3Oracle: &bBreathe freely, seeker. The sea will carry you now.
 @delay 4s
-@player &3Oracle: &bIt does not show itself to those who only look ahead. Search where the water would hide it.
+@player &3Oracle: &bSomewhere in these waters rests a vessel of glass, and your way home is sealed within it.
 @delay 4s
-@player &3Oracle: &bGo, and carry the song with you.
+@player &3Oracle: &bWander as you wish. There is no hurry left in the deep.
 @return
 @fi
 @define Int found = 0
