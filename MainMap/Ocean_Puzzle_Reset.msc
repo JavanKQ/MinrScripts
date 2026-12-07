@@ -18,6 +18,9 @@
 #   If the player was on a team, their online teammates are told
 #   right away and regrouped without them (or made solo if only
 #   one is left).
+#   Then the Oracle congratulates the player on finding their way
+#   through the maze and hints at the song ahead (4 lines, ~12s;
+#   a 5s guard on door_ready_at stops the second bind repeating it).
 #
 # Placement note:
 #   Partway down the one-way drop at the end of the maze, into
@@ -80,3 +83,17 @@
 @var team_members = ""
 # Intro story lines (Story 1-7) play again on the next run
 @var story_seen = ""
+# --- The Oracle marks the end of the maze (once per pass: Reset has
+#     2 binds, so a 5s guard on door_ready_at stops it playing twice) ---
+@define Long now = system::currentTimeMillis()
+@if door_ready_at > now
+@return
+@fi
+@var door_ready_at = now + 5000L
+@player &3Oracle: &bThe winding dark has released you, seeker. Few find their way out of it.
+@delay 4s
+@player &3Oracle: &bAbove you lies the heart of the temple, where the elders' songs still sleep.
+@delay 4s
+@player &3Oracle: &bThere you will be given a song of your own. Hold it close... it will be asked of you more than once.
+@delay 4s
+@player &3Oracle: &bRise now, and let the current carry you.

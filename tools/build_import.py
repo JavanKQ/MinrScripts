@@ -154,11 +154,17 @@ TESTING = [
 # removes the old script from each block first, so nothing is bound twice.
 # Edit this list for each round of changes and run with "update".
 # Setup commands the update needs (new variables since the last import).
-UPDATE_SETUP = []
+UPDATE_SETUP = [
+    "/variable define puzzle1 relative String chime_spot = \"\"",
+]
 # 2026-12-07 (maze extras): the shrub, the attic entrance and the maze
-# chimes, all new binds. Earlier rounds: Room 4 https://paste.minr.org/wowegolebi,
-# escape https://paste.minr.org/oqosawuwoq.
-UPDATE = [(sec + " (new)", path, typ, coords, False) for sec, path, typ, coords in MAZE_EXTRAS]
+# chimes, all new binds, plus Reset replaced (Oracle's maze-complete lines).
+# Supersedes igicufegah / qanuwiwoke (not imported). Earlier rounds: Room 4
+# https://paste.minr.org/wowegolebi, escape https://paste.minr.org/oqosawuwoq.
+UPDATE = [(sec + " (new)", path, typ, coords, False) for sec, path, typ, coords in MAZE_EXTRAS] + [
+    ("Entry (changed: the Oracle's maze-complete lines)", "Ocean_Puzzle_Reset.msc", "w",
+     [(11443, 147, 10988), (11443, 147, 10989)], True),
+]
 
 
 def alive(doc):

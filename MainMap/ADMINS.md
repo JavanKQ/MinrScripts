@@ -32,6 +32,7 @@ The tables below list every bind, for reference or for importing by hand.
 /variable define puzzle1 relative Long submit_ready_at = 0L
 /variable define puzzle1 relative Long oracle_ready_at = 0L
 /variable define puzzle1 relative Long chime_ready_at = 0L
+/variable define puzzle1 relative String chime_spot = ""
 /variable define puzzle1 relative String team = ""
 /variable define puzzle1 relative String team_members = ""
 /variable define puzzle1 relative Boolean solved3 = false

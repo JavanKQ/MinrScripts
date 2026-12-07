@@ -5,8 +5,8 @@
 # Bind to     : 21 chime spots. Most spots are a short line of 2-3
 #               blocks; a walk script can only be bound to a single
 #               block, so bind EVERY block of each line (53 binds in
-#               all, same paste). Each line still plays one chime per
-#               pass (see the cooldown below). Fires when the
+#               all, same paste). Each line still counts as one spot
+#               (see "How a line counts as one spot"). Fires when the
 #               player's feet enter the space above:
 #   y135: 11431 135 10968-10970, 11372-11374 135 10971,
 #         11371 135 11000-11002, 11400-11402 135 10931,
@@ -17,33 +17,57 @@
 #         11439 147 10996-10998, 11452-11454 147 10975,
 #         11484-11486 147 11003, 11447 147 10984-10986,
 #         11440-11441 147 10987, 11442 147 10993-10994,
-#         11446 147 10989-10992
+#         11446 147 10989, 11446 147 10990, 11446 147 10991,
+#         11446 147 10992 (four single-block spots)
 # Map/area    : [FILL IN: map name] - the maze
 # Import      : /script import walk <paste URL>, then click the block
 #
 # What it does:
 #   Plays one chime (the same sound as the puzzle's note blocks)
 #   at the player, a random note from a calm pentatonic scale,
-#   every time they pass, to keep the temple's music with them in
-#   the maze. Heard only by that player. At most one chime every
-#   2 seconds per player, so crossing or walking along one line
-#   gives a single chime.
+#   at each spot they pass, to keep the temple's music with them
+#   in the maze. Heard only by that player. The spots grow closer
+#   together near the end of the maze, so the chimes come faster
+#   and faster there on purpose.
+#
+# How a line counts as one spot: the "lines" list below holds each
+#   multi-block spot as "x1 y z1 x2 z2". A spot stays silent only if
+#   it is the SAME spot that chimed last, within 3 seconds, so
+#   walking along a line gives one chime, but every different spot
+#   chimes as soon as it is reached. Single-block spots need no
+#   entry.
 #
 # Requires: puzzle1 namespace, including:
+#   /variable define puzzle1 relative String chime_spot = ""
 #   /variable define puzzle1 relative Long chime_ready_at = 0L
-#   (shared with the Room 2 symbols and tunnel chimes; harmless)
+#   (chime_spot: the spot that chimed last. chime_ready_at is
+#   shared with the Room 2 symbols and tunnel chimes; harmless)
 #
-# Map coordinates used inside this script: none
+# Map coordinates used inside this script: the "lines" list
 #
 # Related scripts: Story 3 and 4 (tunnel chimes), Maze Attic,
-#   Maze Shrub
+#   Maze Shrub, Ocean Puzzle Reset (4, right after the last spots)
 # ==============================================================
 @using puzzle1
 @define Long now = system::currentTimeMillis()
-@if chime_ready_at > now
+@define String[] lines = String["11431 135 10968 11431 10970", "11372 135 10971 11374 10971", "11371 135 11000 11371 11002", "11400 135 10931 11402 10931", "11476 135 10967 11478 10967", "11472 142 10963 11474 10963", "11379 142 11004 11379 11006", "11368 142 11027 11370 11027", "11391 142 10932 11391 10934", "11407 147 10928 11407 10930", "11479 147 10952 11479 10954", "11439 147 10996 11439 10998", "11452 147 10975 11454 10975", "11484 147 11003 11486 11003", "11447 147 10984 11447 10986", "11440 147 10987 11441 10987", "11442 147 10993 11442 10994"]
+@define Int bx = block.getX()
+@define Int by = block.getY()
+@define Int bz = block.getZ()
+# This block's spot: its line, or the block itself
+@define String spot = "{{bx}} {{by}} {{bz}}"
+@define String[] p = String["0"]
+@for String s in lines
+@var p = s.split(" ")
+@if by == Int(p[1]) && bx >= Int(p[0]) && bx <= Int(p[3]) && bz >= Int(p[2]) && bz <= Int(p[4])
+@var spot = s
+@fi
+@done
+@if spot == chime_spot && chime_ready_at > now
 @return
 @fi
-@var chime_ready_at = now + 2000L
+@var chime_spot = spot
+@var chime_ready_at = now + 3000L
 @define String[] pitches = String["0.5", "0.561231", "0.629961", "0.749154", "0.840896", "1.0", "1.122462"]
 @var pitches.shuffle()
 @bypass /playsound minecraft:block.note_block.chime record {{player.getName()}} ~ ~ ~ 0.7 {{pitches[0]}}
