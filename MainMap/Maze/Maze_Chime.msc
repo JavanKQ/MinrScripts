@@ -2,9 +2,12 @@
 # MAZE - CHIMES
 # ==============================================================
 # Script type : walk
-# Bind to     : 53 blocks, one bind each (same paste), across the
-#               maze paths on all three floors (fires when the
-#               player's feet enter the space above):
+# Bind to     : 21 chime spots. Most spots are a short line of 2-3
+#               blocks; a walk script can only be bound to a single
+#               block, so bind EVERY block of each line (53 binds in
+#               all, same paste). Each line still plays one chime per
+#               pass (see the cooldown below). Fires when the
+#               player's feet enter the space above:
 #   y135: 11431 135 10968-10970, 11372-11374 135 10971,
 #         11371 135 11000-11002, 11400-11402 135 10931,
 #         11476-11478 135 10967
@@ -22,8 +25,9 @@
 #   Plays one chime (the same sound as the puzzle's note blocks)
 #   at the player, a random note from a calm pentatonic scale,
 #   every time they pass, to keep the temple's music with them in
-#   the maze. Heard only by that player. At most one chime per
-#   second per player.
+#   the maze. Heard only by that player. At most one chime every
+#   2 seconds per player, so crossing or walking along one line
+#   gives a single chime.
 #
 # Requires: puzzle1 namespace, including:
 #   /variable define puzzle1 relative Long chime_ready_at = 0L
@@ -39,7 +43,7 @@
 @if chime_ready_at > now
 @return
 @fi
-@var chime_ready_at = now + 1000L
+@var chime_ready_at = now + 2000L
 @define String[] pitches = String["0.5", "0.561231", "0.629961", "0.749154", "0.840896", "1.0", "1.122462"]
 @var pitches.shuffle()
 @bypass /playsound minecraft:block.note_block.chime record {{player.getName()}} ~ ~ ~ 0.7 {{pitches[0]}}

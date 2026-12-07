@@ -2,19 +2,19 @@
 # MAZE - ENTRANCE TO THE ATTIC
 # ==============================================================
 # Script type : walk
-# Bind to     : 3 blocks, one bind each, at the entrance to the
-#               attic: 11480 162 10969, 11481 162 10969 and
-#               11482 162 10969 (fires when the player's feet enter
-#               the space above)
+# Bind to     : 3 blocks, one bind each (same paste), along the
+#               entrance to the attic: 11480 162 10969,
+#               11481 162 10969 and 11482 162 10969 (fires when the
+#               player's feet enter the space above)
 # Map/area    : [FILL IN: map name] - the attic
 # Import      : /script import walk <paste URL>, then click the block
 #
 # What it does:
-#   Once per player (like the intro story; cleared by Reset): the
-#   player notices the attic has been abandoned for a long time,
-#   then reads words carved into a beam: the second stanza of
-#   Edgar Allan Poe's "A Dream Within a Dream" (1849, public
-#   domain), credited to him, then reacts. About 40 seconds.
+#   Once per player (like the intro story; cleared by Reset): a
+#   creator's-note style passage in white italics, the first stanza
+#   of Edgar Allan Poe's "The City in the Sea" (1845, public
+#   domain), about a lost city lying beneath melancholy waters,
+#   credited to him at the end. About 16 seconds.
 #
 # Requires: puzzle1 namespace, including:
 #   /variable define puzzle1 relative String story_seen = ""
@@ -29,24 +29,12 @@
 @return
 @fi
 @var story_seen = story_seen + "[attic]"
-@player &e{{player.getName()}}: &f&oAn attic... Nobody has set foot up here in a very long time.
+@player &f&oLo! Death has reared himself a throne / In a strange city lying alone
 @delay 4s
-@player &7&oWords are carved into a beam above you, half worn away by the salt:
+@player &f&oFar down within the dim West, / Where the good and the bad and the worst and the best / Have gone to their eternal rest.
 @delay 4s
-@player &9&oI stand amid the roar / Of a surf-tormented shore,
+@player &f&oThere shrines and palaces and towers / (Time-eaten towers that tremble not!) / Resemble nothing that is ours.
 @delay 4s
-@player &9&oAnd I hold within my hand / Grains of the golden sand -
-@delay 4s
-@player &9&oHow few! yet how they creep / Through my fingers to the deep,
-@delay 4s
-@player &9&oWhile I weep - while I weep!
-@delay 4s
-@player &9&oO God! Can I not grasp / Them with a tighter clasp?
-@delay 4s
-@player &9&oO God! can I not save / One from the pitiless wave?
-@delay 4s
-@player &9&oIs all that we see or seem / But a dream within a dream?
+@player &f&oAround, by lifting winds forgot, / Resignedly beneath the sky / The melancholy waters lie.
 @delay 2s
-@player &8- Edgar Allan Poe, "A Dream Within a Dream" (1849)
-@delay 4s
-@player &e{{player.getName()}}: &f&oWhoever carved this was left behind down here... and never found their way back up.
+@player &f&o- Edgar Allan Poe, "The City in the Sea" (1845)
