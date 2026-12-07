@@ -2,31 +2,35 @@
 # OCEAN PUZZLE - ROOM 4 INSTRUMENT VOICE 2 of 10 (script 10 of 12)
 # ==============================================================
 # Script type : interact
-# Bind to     : [FILL IN: x y z of the Room 4 note block for Symbol 2]
-#               This note block must be marked with the SAME skin
-#               as Symbol 2 (design letter B) in Rooms 2 and 3,
-#               and sit on PACKED ICE (chime) like Room 1's blocks.
-#               Do NOT also bind Note Tune (5) to Room 4's blocks:
-#               this script already shows the same tuning message.
+# Bind to     : [FILL IN: x y z of the Room 4 PLAY button for Symbol 2]
+#               This button must be marked with the SAME skin as
+#               Symbol 2 (design letter B) in Rooms 2 and 3 (a head
+#               next to it), and paired with Voice 2's TUNE button.
 # Map/area    : [FILL IN: map name / room]
-# Import      : /s i i <paste URL>, then click the note block
+# Import      : /s i i <paste URL>, then click the button
 #
 # What it does:
-#   The ancient instrument. Players tune each Room 4 note block
-#   to its symbol's note (the note that symbol plays in Room 2),
-#   click the Start object, then hit (left-click) the blocks in
-#   order of the symbols' Room 3 values, lowest first:
+#   The ancient instrument (buttons, no note blocks; 2026-12-07).
+#   Each of the 10 voices has a PLAY button (this script) and a TUNE
+#   button (Instrument Tune 2). Every player has their OWN tuning
+#   (stored in inst_tune), so nobody can retune anyone else's voices,
+#   and the chimes are heard only by the clicking player.
+#   Players tune each voice to its symbol's note (the note that
+#   symbol plays in Room 2), click the Start object, then press the
+#   PLAY buttons in order of the symbols' Room 3 values, lowest first:
 #   Symbols 7, 9, 4, 6, 10, 5, 1, 2, 8, 3,
 #   within 15 seconds of clicking Start.
-#   - Before Start is clicked, the blocks are free to play.
-#   - Right-click (tuning) shows the new pitch, like Note Tune,
-#     and breaks a performance in progress.
+#   - Every press plays this voice's chime at the player's tuning
+#     (a voice never tuned is at its 1st position, like a fresh
+#     note block). Before Start is clicked, the buttons are free
+#     to play.
+#   - Tuning (the TUNE button) breaks a performance in progress.
 #   - Nothing is said about the order until all 10 voices have
 #     been played (so it can't be found by trial and error);
 #     then a wrong order gets one message, never which voice.
 #   - Hitting the same voice twice breaks the performance.
 #   - Too slow: the Start script says the melody faded.
-#   - All 10 in order and in time, but some blocks mistuned: the
+#   - All 10 in order and in time, but some voices mistuned: the
 #     Oracle says how many (never which). No hearts are lost.
 #   - All 10 in order, in time and in tune: the parkour course
 #     appears for 30 seconds, and the player and online
@@ -45,6 +49,7 @@
 #   /variable define puzzle1 relative String inst_seq = ""
 #   /variable define puzzle1 relative Long inst_started_at = 0L
 #   /variable define puzzle1 relative Int inst_wrong = 0
+#   /variable define puzzle1 relative String inst_tune = ""
 #   /variable define puzzle1 relative Boolean solved4 = false
 #   /variable define puzzle1 Long parkour_close_at = 0L
 #   (parkour_close_at is NOT relative: shared by all)
@@ -53,8 +58,8 @@
 #   Parkour course: the "course" setting below
 #
 # Related scripts: Instrument voices 1-10 (identical except for
-#   the symbol number below), Instrument Start (10), Finish (11),
-#   Reset (4), Symbols (7), Altar signs (9)
+#   the symbol number below), Instrument Tune 1-10, Instrument
+#   Start (10), Finish (11), Reset (4), Symbols (7), Altar signs (9)
 # ==============================================================
 @using puzzle1
 @define Int symbol = 2
@@ -63,21 +68,15 @@
 # course: "x y z block" of each parkour block, separated by ;
 @define String course = "-1824 75 1571 minecraft:sea_lantern;-1826 76 1571 minecraft:sea_lantern;-1829 77 1571 minecraft:sea_lantern;-1832 78 1571 minecraft:sea_lantern;-1835 79 1571 minecraft:sea_lantern;-1838 80 1571 minecraft:sea_lantern;-1838 81 1568 minecraft:sea_lantern;-1838 82 1565 minecraft:sea_lantern;-1838 83 1562 minecraft:sea_lantern;-1838 84 1559 minecraft:sea_lantern;-1836 85 1558 minecraft:sea_lantern;-1833 86 1558 minecraft:sea_lantern;-1830 87 1558 minecraft:sea_lantern"
 # --- End settings ---
-@define String before = block.getBlockDataValue("note")
-@delay 1
-@define String after = block.getBlockDataValue("note")
-# --- Right-click (tuning): show the pitch; breaks a performance ---
-@if after != before
-@define String[] ordinals = String["1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th", "10th", "11th", "12th", "13th", "14th", "15th", "16th", "17th", "18th", "19th", "20th", "21st", "22nd", "23rd", "24th", "25th"]
-@player &f&oThe note shifts to its {{ordinals[Int(after)]}} position.
-@if inst_started_at != 0L
-@var inst_started_at = 0L
-@var inst_seq = ""
-@player &3Oracle: &bA voice shifts mid-song, and the melody breaks...
+# --- Play this voice at the player's own tuning ---
+@define String[] pitches = String["0.5", "0.529732", "0.561231", "0.594604", "0.629961", "0.667420", "0.707107", "0.749154", "0.793701", "0.840896", "0.890899", "0.943874", "1.0", "1.059463", "1.122462", "1.189207", "1.259921", "1.334840", "1.414214", "1.498307", "1.587401", "1.681793", "1.781797", "1.887749", "2.0"]
+@define String[] tune = String["0", "0", "0", "0", "0", "0", "0", "0", "0", "0"]
+@if inst_tune != ""
+@var tune = inst_tune.split(",")
 @fi
-@return
-@fi
-# --- A hit: only counts during a performance ---
+@define String mine = tune[symbol - 1]
+@bypass /playsound minecraft:block.note_block.chime record {{player.getName()}} ~ ~ ~ 1 {{pitches[Int(mine)]}}
+# --- Only counts during a performance ---
 @if inst_started_at == 0L || !solved || !solved3 || answer == ""
 @return
 @fi
@@ -105,7 +104,7 @@
 @fi
 @fi
 @define String[] notes = answer.split(",")
-@if after != notes[symbol - 1]
+@if mine != notes[symbol - 1]
 @var inst_wrong = inst_wrong + 1
 @fi
 @if played == 0

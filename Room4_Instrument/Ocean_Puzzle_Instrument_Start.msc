@@ -9,9 +9,9 @@
 #
 # What it does:
 #   Starts a performance of the Room 4 melody. After clicking it,
-#   the player has 15 seconds to hit all 10 instrument note
-#   blocks in order (see the Instrument voice scripts). Until it
-#   is clicked, the note blocks are free to play and tune.
+#   the player has 15 seconds to press all 10 voices' PLAY
+#   buttons in order (see the Instrument voice scripts). Until it
+#   is clicked, the voices are free to play and tune.
 #   Clicking it again restarts the performance.
 #   Only players who solved Rooms 1 and 3 can start it.
 #

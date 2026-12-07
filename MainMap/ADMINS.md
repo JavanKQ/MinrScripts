@@ -41,6 +41,7 @@ The tables below list every bind, for reference or for importing by hand.
 /variable define puzzle1 relative String inst_seq = ""
 /variable define puzzle1 relative Long inst_started_at = 0L
 /variable define puzzle1 relative Int inst_wrong = 0
+/variable define puzzle1 relative String inst_tune = ""
 /variable define puzzle1 relative Boolean solved4 = false
 /variable define puzzle1 relative Boolean finished = false
 /variable define puzzle1 relative Long door_ready_at = 0L
@@ -105,7 +106,8 @@ Room 3 door (set in the door scripts): prismarine wall, two regions: `11429 160-
 
 | Script | Type | Bind to |
 |---|---|---|
-| `Room4_Instrument/Ocean_Puzzle_Instrument_01.msc` ... `_10.msc` | interact | Symbol N's note block in Room 4: see the symbol table below. **Do NOT also bind NoteTune here** |
+| `Room4_Instrument/Ocean_Puzzle_Instrument_01.msc` ... `_10.msc` | interact | Voice N's PLAY button in Room 4 (marked with Symbol N's skin): see the symbol table below |
+| `Room4_Instrument/Ocean_Puzzle_Instrument_Tune_01.msc` ... `_10.msc` | interact | Voice N's TUNE button, next to its PLAY button: [FILL IN] |
 | `Room4_Instrument/Ocean_Puzzle_Instrument_Start.msc` | interact | Start object: [FILL IN] |
 | `Instructions/Ocean_Puzzle_Instructions_Room4.msc` | interact | Room 4 instructions head: [FILL IN] |
 | `Doors/Ocean_Puzzle_Door_Room4_Outside.msc` | interact | Head outside the Room 4 door: `11453 161 10992` |
@@ -129,7 +131,7 @@ Parkour course (set in the Instrument scripts; players should find it hidden, i.
 
 ### Symbol table (one row per symbol)
 
-| Symbol | Room 1 note block | Room 2 symbol head | Room 3 altar head | Room 4 note block |
+| Symbol | Room 1 note block | Room 2 symbol head | Room 3 altar head | Room 4 PLAY button |
 |---|---|---|---|---|
 | 1 (A) | `11476 162 10968` | `11424 161 10977` | `11421 168 10996` | [FILL IN] |
 | 2 (B) | `11476 162 10969` | `11420 168 10972` | `11420 169 10996` | [FILL IN] |

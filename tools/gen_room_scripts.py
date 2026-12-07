@@ -226,6 +226,9 @@ MAIN = {
     "ALTAR_HEADS": ["11421 168 10996", "11420 169 10996", "11420 168 10996", "11419 168 10996",
                     "11417 168 10996", "11419 169 10996", "11417 169 10996", "11418 169 10996",
                     "11418 168 10996", "11421 169 10996"],
+    # Room 4 PLAY and TUNE buttons, by symbol 1-10 (not built yet).
+    "INSTRUMENT_PLAY": [],
+    "INSTRUMENT_TUNE": [],
 }
 # Doors: corners "x1 y1 z1 x2 y2 z2" and block, per door (3 = Room 3, 4 = Room 4).
 # A door made of several regions lists each one, separated by ;
@@ -234,6 +237,9 @@ DOOR_CORNERS = {"3": "-1846 77 1553 -1841 75 1553", "4": "-1839 76 1558 -1839 74
 DOOR_MATERIAL = {"3": "minecraft:prismarine_wall", "4": "minecraft:prismarine_wall"}
 DOOR_HEADS = {}
 ALTAR_HEADS = []
+# Room 4 buttons ("x y z", by symbol 1-10; empty = not known yet)
+INSTRUMENT_PLAY = []
+INSTRUMENT_TUNE = []
 # -------------------------------------------
 
 DOOR = """# ==============================================================
@@ -345,9 +351,9 @@ START = """# ==============================================================
 #
 # What it does:
 #   Starts a performance of the Room 4 melody. After clicking it,
-#   the player has @SECS@ seconds to hit all 10 instrument note
-#   blocks in order (see the Instrument voice scripts). Until it
-#   is clicked, the note blocks are free to play and tune.
+#   the player has @SECS@ seconds to press all 10 voices' PLAY
+#   buttons in order (see the Instrument voice scripts). Until it
+#   is clicked, the voices are free to play and tune.
 #   Clicking it again restarts the performance.
 #   Only players who solved Rooms 1 and 3 can start it.
 #
@@ -387,31 +393,35 @@ INSTRUMENT = """# ==============================================================
 # OCEAN PUZZLE - ROOM 4 INSTRUMENT VOICE @N@ of 10 (script 10 of 12)
 # ==============================================================
 # Script type : interact
-# Bind to     : [FILL IN: x y z of the Room 4 note block for Symbol @N@]
-#               This note block must be marked with the SAME skin
-#               as Symbol @N@ (design letter @L@) in Rooms 2 and 3,
-#               and sit on PACKED ICE (chime) like Room 1's blocks.
-#               Do NOT also bind Note Tune (5) to Room 4's blocks:
-#               this script already shows the same tuning message.
+# Bind to     : @PLAYAT@
+#               This button must be marked with the SAME skin as
+#               Symbol @N@ (design letter @L@) in Rooms 2 and 3 (a head
+#               next to it), and paired with Voice @N@'s TUNE button.
 # Map/area    : [FILL IN: map name / room]
-# Import      : /s i i <paste URL>, then click the note block
+# Import      : /s i i <paste URL>, then click the button
 #
 # What it does:
-#   The ancient instrument. Players tune each Room 4 note block
-#   to its symbol's note (the note that symbol plays in Room 2),
-#   click the Start object, then hit (left-click) the blocks in
-#   order of the symbols' Room 3 values, lowest first:
+#   The ancient instrument (buttons, no note blocks; 2026-12-07).
+#   Each of the 10 voices has a PLAY button (this script) and a TUNE
+#   button (Instrument Tune @N@). Every player has their OWN tuning
+#   (stored in inst_tune), so nobody can retune anyone else's voices,
+#   and the chimes are heard only by the clicking player.
+#   Players tune each voice to its symbol's note (the note that
+#   symbol plays in Room 2), click the Start object, then press the
+#   PLAY buttons in order of the symbols' Room 3 values, lowest first:
 #   Symbols 7, 9, 4, 6, 10, 5, 1, 2, 8, 3,
 #   within @SECS@ seconds of clicking Start.
-#   - Before Start is clicked, the blocks are free to play.
-#   - Right-click (tuning) shows the new pitch, like Note Tune,
-#     and breaks a performance in progress.
+#   - Every press plays this voice's chime at the player's tuning
+#     (a voice never tuned is at its 1st position, like a fresh
+#     note block). Before Start is clicked, the buttons are free
+#     to play.
+#   - Tuning (the TUNE button) breaks a performance in progress.
 #   - Nothing is said about the order until all 10 voices have
 #     been played (so it can't be found by trial and error);
 #     then a wrong order gets one message, never which voice.
 #   - Hitting the same voice twice breaks the performance.
 #   - Too slow: the Start script says the melody faded.
-#   - All 10 in order and in time, but some blocks mistuned: the
+#   - All 10 in order and in time, but some voices mistuned: the
 #     Oracle says how many (never which). No hearts are lost.
 #   - All 10 in order, in time and in tune: the parkour course
 #     appears for @PSECS@ seconds, and the player and online
@@ -430,6 +440,7 @@ INSTRUMENT = """# ==============================================================
 #   /variable define puzzle1 relative String inst_seq = ""
 #   /variable define puzzle1 relative Long inst_started_at = 0L
 #   /variable define puzzle1 relative Int inst_wrong = 0
+#   /variable define puzzle1 relative String inst_tune = ""
 #   /variable define puzzle1 relative Boolean solved4 = false
 #   /variable define puzzle1 Long parkour_close_at = 0L
 #   (parkour_close_at is NOT relative: shared by all)
@@ -438,8 +449,8 @@ INSTRUMENT = """# ==============================================================
 #   Parkour course: the "course" setting below
 #
 # Related scripts: Instrument voices 1-10 (identical except for
-#   the symbol number below), Instrument Start (10), Finish (11),
-#   Reset (4), Symbols (7), Altar signs (9)
+#   the symbol number below), Instrument Tune 1-10, Instrument
+#   Start (10), Finish (11), Reset (4), Symbols (7), Altar signs (9)
 # ==============================================================
 @using puzzle1
 @define Int symbol = @N@
@@ -448,21 +459,15 @@ INSTRUMENT = """# ==============================================================
 # course: "x y z block" of each parkour block, separated by ;
 @define String course = "@COURSE@"
 # --- End settings ---
-@define String before = block.getBlockDataValue("note")
-@delay 1
-@define String after = block.getBlockDataValue("note")
-# --- Right-click (tuning): show the pitch; breaks a performance ---
-@if after != before
-@define String[] ordinals = @ORDINALS@
-@player &f&oThe note shifts to its {{ordinals[Int(after)]}} position.
-@if inst_started_at != 0L
-@var inst_started_at = 0L
-@var inst_seq = ""
-@player &3Oracle: &bA voice shifts mid-song, and the melody breaks...
+# --- Play this voice at the player's own tuning ---
+@define String[] pitches = @PITCHES@
+@define String[] tune = @UNTUNED@
+@if inst_tune != ""
+@var tune = inst_tune.split(",")
 @fi
-@return
-@fi
-# --- A hit: only counts during a performance ---
+@define String mine = tune[symbol - 1]
+@bypass /playsound minecraft:block.note_block.chime record {{player.getName()}} ~ ~ ~ 1 {{pitches[Int(mine)]}}
+# --- Only counts during a performance ---
 @if inst_started_at == 0L || !solved || !solved3 || answer == ""
 @return
 @fi
@@ -490,7 +495,7 @@ INSTRUMENT = """# ==============================================================
 @fi
 @fi
 @define String[] notes = answer.split(",")
-@if after != notes[symbol - 1]
+@if mine != notes[symbol - 1]
 @var inst_wrong = inst_wrong + 1
 @fi
 @if played == 0
@@ -556,6 +561,75 @@ INSTRUMENT = """# ==============================================================
 @fi
 """
 
+TUNE = """# ==============================================================
+# OCEAN PUZZLE - ROOM 4 INSTRUMENT TUNE @N@ of 10 (script 10 of 12)
+# ==============================================================
+# Script type : interact
+# Bind to     : @TUNEAT@
+#               The TUNE button of Voice @N@ (Symbol @N@, design letter
+#               @L@), next to that voice's PLAY button.
+# Map/area    : [FILL IN: map name / room]
+# Import      : /s i i <paste URL>, then click the button
+#
+# What it does:
+#   Raises Voice @N@ one step for the clicking player only, like
+#   right-clicking a note block: 1st position up to 25th, then back
+#   to 1st. Plays the new pitch and says "The note shifts to its
+#   Nth position." Each player's tuning is their own (inst_tune:
+#   10 positions 0-24, comma-joined; empty = all at 1st position),
+#   so nobody can retune anyone else's voices.
+#   Tuning in the middle of a performance breaks it.
+#
+# Requires: puzzle1 namespace (see Submit script header),
+#   including:
+#   /variable define puzzle1 relative String inst_tune = ""
+#   (also reads inst_started_at, inst_seq)
+#
+# Map coordinates used inside this script: none
+#
+# Related scripts: Instrument voices 1-10 (the PLAY buttons),
+#   Instrument Tune 1-10 (identical except for the symbol number),
+#   Instrument Start (10)
+# ==============================================================
+@using puzzle1
+@define Int symbol = @N@
+@define String[] pitches = @PITCHES@
+@define String[] ordinals = @ORDINALS@
+@define String[] tune = @UNTUNED@
+@if inst_tune != ""
+@var tune = inst_tune.split(",")
+@fi
+@define Int pos = Int(tune[symbol - 1]) + 1
+@if pos > 24
+@var pos = 0
+@fi
+@define String joined = ""
+@for Int i in list::range(0, 10)
+@if i > 0
+@var joined = joined + ","
+@fi
+@if i == symbol - 1
+@var joined = joined + String(pos)
+@else
+@var joined = joined + tune[i]
+@fi
+@done
+@var inst_tune = joined
+@bypass /playsound minecraft:block.note_block.chime record {{player.getName()}} ~ ~ ~ 1 {{pitches[pos]}}
+@player &f&oThe note shifts to its {{ordinals[pos]}} position.
+@if inst_started_at != 0L
+@var inst_started_at = 0L
+@var inst_seq = ""
+@player &3Oracle: &bA voice shifts mid-song, and the melody breaks...
+@fi
+"""
+
+PITCHES = ('String["0.5", "0.529732", "0.561231", "0.594604", "0.629961", "0.667420", "0.707107", '
+           '"0.749154", "0.793701", "0.840896", "0.890899", "0.943874", "1.0", "1.059463", "1.122462", '
+           '"1.189207", "1.259921", "1.334840", "1.414214", "1.498307", "1.587401", "1.681793", '
+           '"1.781797", "1.887749", "2.0"]')
+UNTUNED = 'String["0", "0", "0", "0", "0", "0", "0", "0", "0", "0"]'
+
 import sys
 OUT = ROOT
 if len(sys.argv) > 1 and sys.argv[1] == "main":
@@ -569,6 +643,8 @@ if len(sys.argv) > 1 and sys.argv[1] == "main":
     DOOR_COOLDOWN = MAIN["DOOR_COOLDOWN"]
     DOOR_HEADS = MAIN["DOOR_HEADS"]
     ALTAR_HEADS = MAIN["ALTAR_HEADS"]
+    INSTRUMENT_PLAY = MAIN["INSTRUMENT_PLAY"]
+    INSTRUMENT_TUNE = MAIN["INSTRUMENT_TUNE"]
 
 def write(folder, name, text):
     os.makedirs(os.path.join(OUT, folder), exist_ok=True)
@@ -578,6 +654,7 @@ def write(folder, name, text):
 def fill_inst(t):
     return (t.replace("@ORDINALS@", ORDINALS).replace("@SECS@", str(INST_SECONDS))
             .replace("@MS@", str(INST_SECONDS * 1000)).replace("@PSECS@", str(PARKOUR_SECONDS))
+            .replace("@PITCHES@", PITCHES).replace("@UNTUNED@", UNTUNED)
             .replace("@PMS@", str(PARKOUR_SECONDS * 1000)).replace("@COURSE@", ";".join(
                 b if len(b.split()) == 4 else b + " " + PARKOUR_MATERIAL for b in PARKOUR_BLOCKS)))
 
@@ -588,8 +665,14 @@ for n in range(1, 11):
                       f"{ALTAR_HEADS[n - 1]} (altar head @N@ in Room 3)")
     t = t.replace("@TEAM@", TEAM_CHECK).replace("@N@", str(n)).replace("@L@", LETTERS[n - 1])
     write("Room3_Altar", f"Ocean_Puzzle_Altar_{n:02d}.msc", t)
-    t = fill_inst(INSTRUMENT).replace("@N@", str(n)).replace("@L@", LETTERS[n - 1])
+    play_at = (f"{INSTRUMENT_PLAY[n - 1]} (Voice @N@ PLAY button in Room 4)" if INSTRUMENT_PLAY
+               else "[FILL IN: x y z of the Room 4 PLAY button for Symbol @N@]")
+    tune_at = (f"{INSTRUMENT_TUNE[n - 1]} (Voice @N@ TUNE button in Room 4)" if INSTRUMENT_TUNE
+               else "[FILL IN: x y z of the Room 4 TUNE button for Symbol @N@]")
+    t = fill_inst(INSTRUMENT).replace("@PLAYAT@", play_at).replace("@N@", str(n)).replace("@L@", LETTERS[n - 1])
     write("Room4_Instrument", f"Ocean_Puzzle_Instrument_{n:02d}.msc", t)
+    t = fill_inst(TUNE).replace("@TUNEAT@", tune_at).replace("@N@", str(n)).replace("@L@", LETTERS[n - 1])
+    write("Room4_Instrument", f"Ocean_Puzzle_Instrument_Tune_{n:02d}.msc", t)
 write("Room4_Instrument", "Ocean_Puzzle_Instrument_Start.msc", fill_inst(START))
 for name, d, need, where, who in DOORS:
     t = (DOOR.replace("@TITLE@", name.replace("_", " ").upper()).replace("@D@", d)

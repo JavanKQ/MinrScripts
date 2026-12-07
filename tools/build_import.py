@@ -55,7 +55,10 @@ ALTAR_HEADS = [(11421, 168, 10996), (11420, 169, 10996), (11420, 168, 10996), (1
                (11417, 168, 10996), (11419, 169, 10996), (11417, 169, 10996), (11418, 169, 10996),
                (11418, 168, 10996), (11421, 169, 10996)]
 # Room 4 instrument note blocks, Symbol 1..10 (not built yet)
+# (buttons since 2026-12-07: INSTRUMENT_BLOCKS = the PLAY buttons,
+#  INSTRUMENT_TUNE = the TUNE buttons, Symbol 1..10)
 INSTRUMENT_BLOCKS = []
+INSTRUMENT_TUNE = []
 INSTRUMENT_START = None
 INSTRUCTIONS_ROOM4 = None
 
@@ -107,6 +110,9 @@ BINDS = [
 ROOM4 = [
     ("Room 4", f"Room4_Instrument/Ocean_Puzzle_Instrument_{n:02d}.msc", "i", [INSTRUMENT_BLOCKS[n - 1]])
     for n in range(1, 11) if len(INSTRUMENT_BLOCKS) == 10
+] + [
+    ("Room 4", f"Room4_Instrument/Ocean_Puzzle_Instrument_Tune_{n:02d}.msc", "i", [INSTRUMENT_TUNE[n - 1]])
+    for n in range(1, 11) if len(INSTRUMENT_TUNE) == 10
 ] + ([("Room 4", "Room4_Instrument/Ocean_Puzzle_Instrument_Start.msc", "i", [INSTRUMENT_START])]
      if INSTRUMENT_START else []) + (
     [("Room 4", "Instructions/Ocean_Puzzle_Instructions_Room4.msc", "i", [INSTRUCTIONS_ROOM4])]

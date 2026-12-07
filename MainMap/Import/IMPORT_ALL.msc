@@ -23,6 +23,7 @@
 @command /variable define puzzle1 relative String inst_seq = ""
 @command /variable define puzzle1 relative Long inst_started_at = 0L
 @command /variable define puzzle1 relative Int inst_wrong = 0
+@command /variable define puzzle1 relative String inst_tune = ""
 @command /variable define puzzle1 relative Boolean solved4 = false
 @command /variable define puzzle1 relative Boolean finished = false
 @command /variable define puzzle1 relative Long door_ready_at = 0L
@@ -108,7 +109,7 @@
 @command /s i i 11476 162 10976 Theta https://paste.minr.org/ejiwiwonek
 @command /s i i 11476 162 10977 Theta https://paste.minr.org/ejiwiwonek
 # Ocean_Puzzle_Noteblocks.msc
-@command /s i i 11474 163 10978 Theta https://paste.minr.org/ciqunerowa
+@command /s i i 11474 163 10978 Theta https://paste.minr.org/capefodaxu
 # Ocean_Puzzle_Exit.msc
 @command /s i w 11429 159 10990 Theta https://paste.minr.org/efirupegiw
 @command /s i w 11429 159 10991 Theta https://paste.minr.org/efirupegiw

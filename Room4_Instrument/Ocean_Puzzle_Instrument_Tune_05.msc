@@ -1,0 +1,61 @@
+# ==============================================================
+# OCEAN PUZZLE - ROOM 4 INSTRUMENT TUNE 5 of 10 (script 10 of 12)
+# ==============================================================
+# Script type : interact
+# Bind to     : [FILL IN: x y z of the Room 4 TUNE button for Symbol 5]
+#               The TUNE button of Voice 5 (Symbol 5, design letter
+#               E), next to that voice's PLAY button.
+# Map/area    : [FILL IN: map name / room]
+# Import      : /s i i <paste URL>, then click the button
+#
+# What it does:
+#   Raises Voice 5 one step for the clicking player only, like
+#   right-clicking a note block: 1st position up to 25th, then back
+#   to 1st. Plays the new pitch and says "The note shifts to its
+#   Nth position." Each player's tuning is their own (inst_tune:
+#   10 positions 0-24, comma-joined; empty = all at 1st position),
+#   so nobody can retune anyone else's voices.
+#   Tuning in the middle of a performance breaks it.
+#
+# Requires: puzzle1 namespace (see Submit script header),
+#   including:
+#   /variable define puzzle1 relative String inst_tune = ""
+#   (also reads inst_started_at, inst_seq)
+#
+# Map coordinates used inside this script: none
+#
+# Related scripts: Instrument voices 1-10 (the PLAY buttons),
+#   Instrument Tune 1-10 (identical except for the symbol number),
+#   Instrument Start (10)
+# ==============================================================
+@using puzzle1
+@define Int symbol = 5
+@define String[] pitches = String["0.5", "0.529732", "0.561231", "0.594604", "0.629961", "0.667420", "0.707107", "0.749154", "0.793701", "0.840896", "0.890899", "0.943874", "1.0", "1.059463", "1.122462", "1.189207", "1.259921", "1.334840", "1.414214", "1.498307", "1.587401", "1.681793", "1.781797", "1.887749", "2.0"]
+@define String[] ordinals = String["1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th", "10th", "11th", "12th", "13th", "14th", "15th", "16th", "17th", "18th", "19th", "20th", "21st", "22nd", "23rd", "24th", "25th"]
+@define String[] tune = String["0", "0", "0", "0", "0", "0", "0", "0", "0", "0"]
+@if inst_tune != ""
+@var tune = inst_tune.split(",")
+@fi
+@define Int pos = Int(tune[symbol - 1]) + 1
+@if pos > 24
+@var pos = 0
+@fi
+@define String joined = ""
+@for Int i in list::range(0, 10)
+@if i > 0
+@var joined = joined + ","
+@fi
+@if i == symbol - 1
+@var joined = joined + String(pos)
+@else
+@var joined = joined + tune[i]
+@fi
+@done
+@var inst_tune = joined
+@bypass /playsound minecraft:block.note_block.chime record {{player.getName()}} ~ ~ ~ 1 {{pitches[pos]}}
+@player &f&oThe note shifts to its {{ordinals[pos]}} position.
+@if inst_started_at != 0L
+@var inst_started_at = 0L
+@var inst_seq = ""
+@player &3Oracle: &bA voice shifts mid-song, and the melody breaks...
+@fi
