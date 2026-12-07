@@ -2,7 +2,7 @@
 # OCEAN PUZZLE - ROOM 4 INSTRUMENT VOICE 7 of 10 (script 10 of 12)
 # ==============================================================
 # Script type : interact
-# Bind to     : [FILL IN: x y z of the Room 4 PLAY button for Symbol 7]
+# Bind to     : 11474 161 10987 (Voice 7 PLAY button in Room 4)
 #               This button must be marked with the SAME skin as
 #               Symbol 7 (design letter G) in Rooms 2 and 3 (a head
 #               next to it), and paired with Voice 7's TUNE button.

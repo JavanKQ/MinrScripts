@@ -2,7 +2,7 @@
 # OCEAN PUZZLE - ROOM 4 INSTRUMENT TUNE 6 of 10 (script 10 of 12)
 # ==============================================================
 # Script type : interact
-# Bind to     : [FILL IN: x y z of the Room 4 TUNE button for Symbol 6]
+# Bind to     : 11475 161 10995 (Voice 6 TUNE button in Room 4)
 #               The TUNE button of Voice 6 (Symbol 6, design letter
 #               F), next to that voice's PLAY button.
 # Map/area    : [FILL IN: map name / room]

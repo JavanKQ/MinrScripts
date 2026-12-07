@@ -8,7 +8,7 @@ paste.minr.org (once per unique content; links are cached in
 tools/paste_cache.json so unchanged scripts keep their link), writes the
 import script, uploads that too, and prints its link.
 
-    py tools/build_import.py            # everything except Room 4 (+ setup),
+    py tools/build_import.py            # everything (+ setup),
                                         # including the testers' heads
     py tools/build_import.py room4      # Room 4 only (no setup)
     py tools/build_import.py update     # only the scripts in UPDATE (changed
@@ -57,10 +57,14 @@ ALTAR_HEADS = [(11421, 168, 10996), (11420, 169, 10996), (11420, 168, 10996), (1
 # Room 4 instrument note blocks, Symbol 1..10 (not built yet)
 # (buttons since 2026-12-07: INSTRUMENT_BLOCKS = the PLAY buttons,
 #  INSTRUMENT_TUNE = the TUNE buttons, Symbol 1..10)
-INSTRUMENT_BLOCKS = []
-INSTRUMENT_TUNE = []
-INSTRUMENT_START = None
-INSTRUCTIONS_ROOM4 = None
+INSTRUMENT_BLOCKS = [(11475, 162, 10990), (11475, 162, 10994), (11475, 162, 10986), (11474, 161, 10991),
+                     (11474, 161, 10989), (11474, 161, 10995), (11474, 161, 10987), (11475, 162, 10992),
+                     (11475, 162, 10988), (11474, 161, 10993)]
+INSTRUMENT_TUNE = [(11476, 162, 10990), (11476, 162, 10994), (11476, 162, 10986), (11475, 161, 10991),
+                   (11475, 161, 10989), (11475, 161, 10995), (11475, 161, 10987), (11476, 162, 10992),
+                   (11476, 162, 10988), (11475, 161, 10993)]
+INSTRUMENT_START = (11477, 163, 10985)
+INSTRUCTIONS_ROOM4 = (11464, 166, 10990)
 
 # The two-part escape maze after Finish (2026-12-05)
 ESCAPE = [
@@ -136,12 +140,12 @@ TESTING = [
 # Edit this list for each round of changes and run with "update".
 # Setup commands the update needs (new variables since the last import).
 UPDATE_SETUP = [
-    "/variable define puzzle1 relative Long escape_started_at = 0L",
+    "/variable define puzzle1 relative String inst_tune = \"\"",
 ]
-# 2026-12-07: timed escape run (head + echoes replaced), bottle scripts new
-# (this round replaces the earlier ubelemibet update, which wasn't imported)
-UPDATE = [(sec + (" (new)" if "Bottle" in path else " (changed: 56s timed run, send-off)"),
-           path, typ, coords, "Bottle" not in path) for sec, path, typ, coords in ESCAPE]
+# 2026-12-07 (Room 4): the button instrument, Start and Room 4 instructions,
+# all new binds (Room 4 was never imported). The escape round before this
+# was https://paste.minr.org/oqosawuwoq.
+UPDATE = [(sec + " (new)", path, typ, coords, False) for sec, path, typ, coords in ROOM4]
 
 
 def alive(doc):
@@ -185,13 +189,13 @@ def main():
     if part == "update":
         binds = UPDATE
     else:
-        binds = [b + (False,) for b in (ROOM4 if part == "room4" else BINDS + TESTING)]
+        binds = [b + (False,) for b in (ROOM4 if part == "room4" else BINDS + ROOM4 + TESTING)]
     if not binds:
         sys.exit("Nothing to import yet (Room 4 coordinates aren't set in this tool).")
     cache = json.load(open(CACHE)) if os.path.exists(CACHE) else {}
     n_binds = sum(len(c) for _, _, _, c, _ in binds)
     title = {"room4": "Room 4 only", "update": "changed scripts only",
-             "all": "everything except Room 4"}[part]
+             "all": "everything"}[part]
     lines = [
         "# ==============================================================",
         f"# OCEAN PUZZLE - ADMIN IMPORT ({title})",

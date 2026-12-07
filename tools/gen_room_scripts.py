@@ -226,9 +226,15 @@ MAIN = {
     "ALTAR_HEADS": ["11421 168 10996", "11420 169 10996", "11420 168 10996", "11419 168 10996",
                     "11417 168 10996", "11419 169 10996", "11417 169 10996", "11418 169 10996",
                     "11418 168 10996", "11421 169 10996"],
-    # Room 4 PLAY and TUNE buttons, by symbol 1-10 (not built yet).
-    "INSTRUMENT_PLAY": [],
-    "INSTRUMENT_TUNE": [],
+    # Room 4 PLAY and TUNE buttons, by symbol 1-10 (2026-12-07; the user's
+    # "B" buttons play, "A" buttons tune).
+    "INSTRUMENT_PLAY": ["11475 162 10990", "11475 162 10994", "11475 162 10986", "11474 161 10991",
+                        "11474 161 10989", "11474 161 10995", "11474 161 10987", "11475 162 10992",
+                        "11475 162 10988", "11474 161 10993"],
+    "INSTRUMENT_TUNE": ["11476 162 10990", "11476 162 10994", "11476 162 10986", "11475 161 10991",
+                        "11475 161 10989", "11475 161 10995", "11475 161 10987", "11476 162 10992",
+                        "11476 162 10988", "11475 161 10993"],
+    "INSTRUMENT_START": "11477 163 10985",
 }
 # Doors: corners "x1 y1 z1 x2 y2 z2" and block, per door (3 = Room 3, 4 = Room 4).
 # A door made of several regions lists each one, separated by ;
@@ -240,6 +246,7 @@ ALTAR_HEADS = []
 # Room 4 buttons ("x y z", by symbol 1-10; empty = not known yet)
 INSTRUMENT_PLAY = []
 INSTRUMENT_TUNE = []
+INSTRUMENT_START = ""
 # -------------------------------------------
 
 DOOR = """# ==============================================================
@@ -645,6 +652,7 @@ if len(sys.argv) > 1 and sys.argv[1] == "main":
     ALTAR_HEADS = MAIN["ALTAR_HEADS"]
     INSTRUMENT_PLAY = MAIN["INSTRUMENT_PLAY"]
     INSTRUMENT_TUNE = MAIN["INSTRUMENT_TUNE"]
+    INSTRUMENT_START = MAIN["INSTRUMENT_START"]
 
 def write(folder, name, text):
     os.makedirs(os.path.join(OUT, folder), exist_ok=True)
@@ -673,7 +681,11 @@ for n in range(1, 11):
     write("Room4_Instrument", f"Ocean_Puzzle_Instrument_{n:02d}.msc", t)
     t = fill_inst(TUNE).replace("@TUNEAT@", tune_at).replace("@N@", str(n)).replace("@L@", LETTERS[n - 1])
     write("Room4_Instrument", f"Ocean_Puzzle_Instrument_Tune_{n:02d}.msc", t)
-write("Room4_Instrument", "Ocean_Puzzle_Instrument_Start.msc", fill_inst(START))
+t = fill_inst(START)
+if INSTRUMENT_START:
+    t = t.replace("[FILL IN: x y z of the Start object in Room 4\n#               (a head, button or similar, near the instrument)]",
+                  f"{INSTRUMENT_START} (the Start button in Room 4)")
+write("Room4_Instrument", "Ocean_Puzzle_Instrument_Start.msc", t)
 for name, d, need, where, who in DOORS:
     t = (DOOR.replace("@TITLE@", name.replace("_", " ").upper()).replace("@D@", d)
          .replace("@HEAD@", f"{DOOR_HEADS[name]} ({where}; a head or button)" if DOOR_HEADS.get(name)

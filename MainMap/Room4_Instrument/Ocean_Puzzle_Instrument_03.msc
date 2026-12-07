@@ -2,7 +2,7 @@
 # OCEAN PUZZLE - ROOM 4 INSTRUMENT VOICE 3 of 10 (script 10 of 12)
 # ==============================================================
 # Script type : interact
-# Bind to     : [FILL IN: x y z of the Room 4 PLAY button for Symbol 3]
+# Bind to     : 11475 162 10986 (Voice 3 PLAY button in Room 4)
 #               This button must be marked with the SAME skin as
 #               Symbol 3 (design letter C) in Rooms 2 and 3 (a head
 #               next to it), and paired with Voice 3's TUNE button.

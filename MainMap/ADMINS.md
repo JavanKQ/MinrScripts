@@ -12,7 +12,7 @@ All scripts are MSC 2.0 in the namespace `puzzle1`. **Only use the files in this
 
 ## One-click import
 
-Everything except Room 4 (not built yet) is in one import script, `Import/IMPORT_ALL.msc`. It runs the setup commands below, then binds all 103 scripts in Theta (including the 5 testers' heads below). Import it on any spare block (`/s i i <link>`), click the block once, then remove it (`/script remove interact`, click the block). The link is given separately; it changes whenever a script changes. Room 4 will get its own small import (`Import/IMPORT_ROOM4.msc`) once it's built.
+Every script is in one import script, `Import/IMPORT_ALL.msc`. It runs the setup commands below, then binds all 125 scripts in Theta (including the 5 testers' heads below). Import it on any spare block (`/s i i <link>`), click the block once, then remove it (`/script remove interact`, click the block). The link is given separately; it changes whenever a script changes. After the first import, changes come as small update imports (`Import/IMPORT_UPDATE.msc`).
 
 **Testers' heads (included in the one-click import):** 5 heads that let the map team skip puzzle stages while testing. They only work for the names listed in each script; anyone else gets a note and nothing happens. **Remove them before release** (`/script remove interact` and click each): `11447 167 11001`, `11447 167 11002`, `11444 167 11003`, `11443 167 11003`, `11440 167 11002`.
 
@@ -107,9 +107,9 @@ Room 3 door (set in the door scripts): prismarine wall, two regions: `11429 160-
 | Script | Type | Bind to |
 |---|---|---|
 | `Room4_Instrument/Ocean_Puzzle_Instrument_01.msc` ... `_10.msc` | interact | Voice N's PLAY button in Room 4 (marked with Symbol N's skin): see the symbol table below |
-| `Room4_Instrument/Ocean_Puzzle_Instrument_Tune_01.msc` ... `_10.msc` | interact | Voice N's TUNE button, next to its PLAY button: [FILL IN] |
-| `Room4_Instrument/Ocean_Puzzle_Instrument_Start.msc` | interact | Start object: [FILL IN] |
-| `Instructions/Ocean_Puzzle_Instructions_Room4.msc` | interact | Room 4 instructions head: [FILL IN] |
+| `Room4_Instrument/Ocean_Puzzle_Instrument_Tune_01.msc` ... `_10.msc` | interact | Voice N's TUNE button, next to its PLAY button: see the symbol table below |
+| `Room4_Instrument/Ocean_Puzzle_Instrument_Start.msc` | interact | Start button: `11477 163 10985` |
+| `Instructions/Ocean_Puzzle_Instructions_Room4.msc` | interact | Room 4 instructions head: `11464 166 10990` |
 | `Doors/Ocean_Puzzle_Door_Room4_Outside.msc` | interact | Head outside the Room 4 door: `11453 161 10992` |
 | `Doors/Ocean_Puzzle_Door_Room4_Inside.msc` | interact | Button inside the Room 4 door: `11458 161 10989` |
 | `Ocean_Puzzle_Finish.msc` | walk | `11443 167 10964` and `11444 167 10964` (one bind each) |
@@ -131,18 +131,18 @@ Parkour course (set in the Instrument scripts; players should find it hidden, i.
 
 ### Symbol table (one row per symbol)
 
-| Symbol | Room 1 note block | Room 2 symbol head | Room 3 altar head | Room 4 PLAY button |
-|---|---|---|---|---|
-| 1 (A) | `11476 162 10968` | `11424 161 10977` | `11421 168 10996` | [FILL IN] |
-| 2 (B) | `11476 162 10969` | `11420 168 10972` | `11420 169 10996` | [FILL IN] |
-| 3 (C) | `11476 162 10970` | `11417 161 10976` | `11420 168 10996` | [FILL IN] |
-| 4 (D) | `11476 162 10971` | `11428 166 10967` | `11419 168 10996` | [FILL IN] |
-| 5 (E) | `11476 162 10972` | `11411 161 10972` | `11417 168 10996` | [FILL IN] |
-| 6 (F) | `11476 162 10973` | `11411 168 10972` | `11419 169 10996` | [FILL IN] |
-| 7 (G) | `11476 162 10974` | `11411 161 10970` | `11417 169 10996` | [FILL IN] |
-| 8 (H) | `11476 162 10975` | `11423 168 10967` | `11418 169 10996` | [FILL IN] |
-| 9 (I) | `11476 162 10976` | `11426 161 10970` | `11418 168 10996` | [FILL IN] |
-| 10 (J) | `11476 162 10977` | `11427 161 10976` | `11421 169 10996` | [FILL IN] |
+| Symbol | Room 1 note block | Room 2 symbol head | Room 3 altar head | Room 4 PLAY button | Room 4 TUNE button |
+|---|---|---|---|---|---|
+| 1 (A) | `11476 162 10968` | `11424 161 10977` | `11421 168 10996` | `11475 162 10990` | `11476 162 10990` |
+| 2 (B) | `11476 162 10969` | `11420 168 10972` | `11420 169 10996` | `11475 162 10994` | `11476 162 10994` |
+| 3 (C) | `11476 162 10970` | `11417 161 10976` | `11420 168 10996` | `11475 162 10986` | `11476 162 10986` |
+| 4 (D) | `11476 162 10971` | `11428 166 10967` | `11419 168 10996` | `11474 161 10991` | `11475 161 10991` |
+| 5 (E) | `11476 162 10972` | `11411 161 10972` | `11417 168 10996` | `11474 161 10989` | `11475 161 10989` |
+| 6 (F) | `11476 162 10973` | `11411 168 10972` | `11419 169 10996` | `11474 161 10995` | `11475 161 10995` |
+| 7 (G) | `11476 162 10974` | `11411 161 10970` | `11417 169 10996` | `11474 161 10987` | `11475 161 10987` |
+| 8 (H) | `11476 162 10975` | `11423 168 10967` | `11418 169 10996` | `11475 162 10992` | `11476 162 10992` |
+| 9 (I) | `11476 162 10976` | `11426 161 10970` | `11418 168 10996` | `11475 162 10988` | `11476 162 10988` |
+| 10 (J) | `11476 162 10977` | `11427 161 10976` | `11421 169 10996` | `11474 161 10993` | `11475 161 10993` |
 
 Room 1 note block N is the block whose note Symbol N plays (Submit checks them in this order). The Room 1 block does not need to sit next to its symbol; only the order matters.
 

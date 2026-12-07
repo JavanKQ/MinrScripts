@@ -2,8 +2,7 @@
 # OCEAN PUZZLE - ROOM 4 INSTRUMENT: START (script 10 of 12)
 # ==============================================================
 # Script type : interact
-# Bind to     : [FILL IN: x y z of the Start object in Room 4
-#               (a head, button or similar, near the instrument)]
+# Bind to     : 11477 163 10985 (the Start button in Room 4)
 # Map/area    : [FILL IN: map name / room]
 # Import      : /s i i <paste URL>, then click the Start object
 #
