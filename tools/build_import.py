@@ -64,6 +64,8 @@ ESCAPE = [
     ("Escape maze", "Escape/Escape_Head.msc", "i", [(11444, 168, 10955)]),
     ("Escape maze", "Escape/Escape_Echo_1.msc", "i", [(11410, 168, 10961)]),
     ("Escape maze", "Escape/Escape_Echo_2.msc", "i", [(11477, 168, 10959)]),
+    ("Escape maze", "Escape/Escape_Bottle_Enter.msc", "w", [(11456, 236, 11104)]),
+    ("Escape maze", "Escape/Escape_Bottle_Exit.msc", "w", [(11459, 236, 11104)]),
 ]
 
 # (section, script path under MainMap, type "i"/"w", [coords])
@@ -127,16 +129,9 @@ TESTING = [
 # removes the old script from each block first, so nothing is bound twice.
 # Edit this list for each round of changes and run with "update".
 # Setup commands the update needs (new variables since the last import).
-UPDATE_SETUP = [
-    "/variable define puzzle1 relative Boolean echo1 = false",
-    "/variable define puzzle1 relative Boolean echo2 = false",
-]
-UPDATE = [
-    ("Finish (changed: new last line, clears the escape echoes)", "Ocean_Puzzle_Finish.msc", "w",
-     [(11443, 167, 10964), (11444, 167, 10964)], True),
-    ("Testing (changed: Reset All also clears the escape echoes)", "Testing/Test_Reset_All.msc", "i",
-     [(11440, 167, 11002)], True),
-] + [(sec + " (new)", path, typ, coords, False) for sec, path, typ, coords in ESCAPE]
+UPDATE_SETUP = []
+UPDATE = [(sec + " (new)", path, typ, coords, False) for sec, path, typ, coords in ESCAPE
+          if "Bottle" in path]
 
 
 def alive(doc):

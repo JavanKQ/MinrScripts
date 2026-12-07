@@ -12,7 +12,7 @@ All scripts are MSC 2.0 in the namespace `puzzle1`. **Only use the files in this
 
 ## One-click import
 
-Everything except Room 4 (not built yet) is in one import script, `Import/IMPORT_ALL.msc`. It runs the setup commands below, then binds all 101 scripts in Theta (including the 5 testers' heads below). Import it on any spare block (`/s i i <link>`), click the block once, then remove it (`/script remove interact`, click the block). The link is given separately; it changes whenever a script changes. Room 4 will get its own small import (`Import/IMPORT_ROOM4.msc`) once it's built.
+Everything except Room 4 (not built yet) is in one import script, `Import/IMPORT_ALL.msc`. It runs the setup commands below, then binds all 103 scripts in Theta (including the 5 testers' heads below). Import it on any spare block (`/s i i <link>`), click the block once, then remove it (`/script remove interact`, click the block). The link is given separately; it changes whenever a script changes. Room 4 will get its own small import (`Import/IMPORT_ROOM4.msc`) once it's built.
 
 **Testers' heads (included in the one-click import):** 5 heads that let the map team skip puzzle stages while testing. They only work for the names listed in each script; anyone else gets a note and nothing happens. **Remove them before release** (`/script remove interact` and click each): `11447 167 11001`, `11447 167 11002`, `11444 167 11003`, `11443 167 11003`, `11440 167 11002`.
 
@@ -120,6 +120,8 @@ Players click both echo heads (any order), then the main head teleports them up 
 | `Escape/Escape_Head.msc` | interact | Main head by the checkpoint: `11444 168 10955` |
 | `Escape/Escape_Echo_1.msc` | interact | Echo head 1 (west): `11410 168 10961` |
 | `Escape/Escape_Echo_2.msc` | interact | Echo head 2 (east): `11477 168 10959` |
+| `Escape/Escape_Bottle_Enter.msc` | walk | Last block of the entry into the glass bottle (clears the water effects): `11456 236 11104` |
+| `Escape/Escape_Bottle_Exit.msc` | walk | Last block of the exit out of the glass bottle (gives the water effects back): `11459 236 11104` |
 
 Room 4 door (set in the door scripts): prismarine wall, two regions: `11457 160-162 10990-10991` and `11454 160-162 10990-10991`.
 Parkour course (set in the Instrument scripts; players should find it hidden, i.e. air, before playtesting): 11 single glass panes, from `11443 161 10994` up to `11445 170 10990`. The Instrument scripts place them with `/setblock` and clear them back to air 30 s later.

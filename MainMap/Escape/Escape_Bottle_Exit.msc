@@ -1,0 +1,20 @@
+# ==============================================================
+# ESCAPE - BOTTLE EXIT: EFFECTS BACK (5 of 5)
+# ==============================================================
+# Script type : walk
+# Bind to     : 11459 236 11104 (the last block of the exit out of
+#               the glass bottle)
+# Map/area    : [FILL IN: map name] - the glass bottle (map finish)
+# Import      : /script import walk <paste URL>, then click the block
+#
+# What it does:
+#   Gives back water breathing and dolphin's grace (same as the
+#   Escape head: 1,000,000 seconds, no particles) to players who
+#   leave the bottle to keep exploring the water. Silent; fires on
+#   every pass.
+#
+# Related scripts: Escape Head (1), Escape Bottle Entry (4) clears
+#   the effects on the way in.
+# ==============================================================
+@bypass /effect give {{player.getName()}} minecraft:water_breathing 1000000 0 true
+@bypass /effect give {{player.getName()}} minecraft:dolphins_grace 1000000 0 true

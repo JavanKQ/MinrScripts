@@ -1,0 +1,20 @@
+# ==============================================================
+# ESCAPE - BOTTLE ENTRY: CLEAR EFFECTS (4 of 5)
+# ==============================================================
+# Script type : walk
+# Bind to     : 11456 236 11104 (the last block of the entry into
+#               the glass bottle)
+# Map/area    : [FILL IN: map name] - the glass bottle (map finish)
+# Import      : /script import walk <paste URL>, then click the block
+#
+# What it does:
+#   Removes the water breathing and dolphin's grace that the Escape
+#   head gave, so players are free of them by the time they reach
+#   the map's finish inside the bottle. Only those two effects are
+#   cleared. Silent; fires on every pass.
+#
+# Related scripts: Escape Head (1), Escape Bottle Exit (5) gives
+#   the effects back when leaving the bottle.
+# ==============================================================
+@bypass /effect clear {{player.getName()}} minecraft:water_breathing
+@bypass /effect clear {{player.getName()}} minecraft:dolphins_grace
