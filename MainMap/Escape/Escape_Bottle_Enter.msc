@@ -11,10 +11,23 @@
 #   Removes the water breathing and dolphin's grace that the Escape
 #   head gave, so players are free of them by the time they reach
 #   the map's finish inside the bottle. Only those two effects are
-#   cleared. Silent; fires on every pass.
+#   cleared, on every pass.
+#   The first time, the player also thinks two lines about having
+#   escaped (once per player, like the intro story; cleared by Reset).
+#
+# Requires: puzzle1 namespace, including:
+#   /variable define puzzle1 relative String story_seen = ""
 #
 # Related scripts: Escape Head (1), Escape Bottle Exit (5) gives
 #   the effects back when leaving the bottle.
 # ==============================================================
+@using puzzle1
 @bypass /effect clear {{player.getName()}} minecraft:water_breathing
 @bypass /effect clear {{player.getName()}} minecraft:dolphins_grace
+@if story_seen.contains("[bottle]")
+@return
+@fi
+@var story_seen = story_seen + "[bottle]"
+@player &e{{player.getName()}}: &f&oAir... real air. I can breathe on my own again.
+@delay 4s
+@player &e{{player.getName()}}: &f&oI actually made it out of the deep. The temple let me go.

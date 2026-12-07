@@ -31,6 +31,7 @@
 @command /variable define puzzle1 String team_registry = ""
 @command /variable define puzzle1 relative Boolean echo1 = false
 @command /variable define puzzle1 relative Boolean echo2 = false
+@command /variable define puzzle1 relative Long escape_started_at = 0L
 @command /variable define puzzle1 Long door3_close_at = 0L
 @command /variable define puzzle1 Long door4_close_at = 0L
 @command /variable define puzzle1 Long parkour_close_at = 0L
@@ -180,13 +181,13 @@
 @command /s i w 11444 167 10964 Theta https://paste.minr.org/jobucayigo
 # --- Escape maze ---
 # Escape/Escape_Head.msc
-@command /s i i 11444 168 10955 Theta https://paste.minr.org/esotuvibuh
+@command /s i i 11444 168 10955 Theta https://paste.minr.org/gixefahizi
 # Escape/Escape_Echo_1.msc
-@command /s i i 11410 168 10961 Theta https://paste.minr.org/osocevicaz
+@command /s i i 11410 168 10961 Theta https://paste.minr.org/asumevixer
 # Escape/Escape_Echo_2.msc
-@command /s i i 11477 168 10959 Theta https://paste.minr.org/vasukeseqo
+@command /s i i 11477 168 10959 Theta https://paste.minr.org/yexamorifu
 # Escape/Escape_Bottle_Enter.msc
-@command /s i w 11456 236 11104 Theta https://paste.minr.org/qodumuvifo
+@command /s i w 11456 236 11104 Theta https://paste.minr.org/ayojagohuj
 # Escape/Escape_Bottle_Exit.msc
 @command /s i w 11459 236 11104 Theta https://paste.minr.org/ufiracazel
 # --- Testing (testers only; remove before release) ---

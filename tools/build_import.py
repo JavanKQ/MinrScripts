@@ -129,9 +129,13 @@ TESTING = [
 # removes the old script from each block first, so nothing is bound twice.
 # Edit this list for each round of changes and run with "update".
 # Setup commands the update needs (new variables since the last import).
-UPDATE_SETUP = []
-UPDATE = [(sec + " (new)", path, typ, coords, False) for sec, path, typ, coords in ESCAPE
-          if "Bottle" in path]
+UPDATE_SETUP = [
+    "/variable define puzzle1 relative Long escape_started_at = 0L",
+]
+# 2026-12-07: timed escape run (head + echoes replaced), bottle scripts new
+# (this round replaces the earlier ubelemibet update, which wasn't imported)
+UPDATE = [(sec + (" (new)" if "Bottle" in path else " (changed: 56s timed run, send-off)"),
+           path, typ, coords, "Bottle" not in path) for sec, path, typ, coords in ESCAPE]
 
 
 def alive(doc):

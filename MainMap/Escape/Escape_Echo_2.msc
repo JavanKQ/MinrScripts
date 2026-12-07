@@ -7,17 +7,21 @@
 # Import      : /s i i <paste URL>, then click the head
 #
 # What it does:
-#   One of the two heads players must find in the mini maze after
-#   the puzzle (any order). The first click marks it found for that
-#   player (a chime and one Oracle line); later clicks just remind
-#   them it has already answered. Once both echoes are found, the
-#   main head (11444 168 10955) teleports them out.
+#   One of the two heads players must find in the timed mini maze
+#   after the puzzle (any order). It only answers during a run (the
+#   56 seconds after clicking the main head): the first click marks it
+#   found (a chime, one Oracle line and the seconds left); later clicks
+#   remind them it has already answered. Outside a run it only says
+#   to start at the main head.
+#   With both found, returning to the main head (11444 168 10955) in
+#   time teleports them out.
 #   Clicks within 2 seconds of the last are silent (shares the
 #   chime cooldown).
 #
 # Requires: puzzle1 namespace, including:
 #   /variable define puzzle1 relative Boolean echo2 = false
-#   (also reads echo1/echo2 and chime_ready_at)
+#   /variable define puzzle1 relative Long escape_started_at = 0L
+#   (also reads echo1/echo2, escape_started_at and chime_ready_at)
 #
 # Related scripts: Escape Head, Escape Echo 1
 # ==============================================================
@@ -27,6 +31,11 @@
 @return
 @fi
 @var chime_ready_at = now + 2000L
+# Only answers during a run (56s after the main head was clicked)
+@if escape_started_at == 0L || now > escape_started_at + 56000L
+@player &3Oracle: &bThis echo sleeps too deeply to hear you. Wake your song where I first spoke, and the tide will begin.
+@return
+@fi
 @if echo2
 @player &3Oracle: &bThis echo has already answered you.
 @return
@@ -38,3 +47,5 @@
 @else
 @player &3Oracle: &bAn echo wakes and sings back to you... but its twin still sleeps.
 @fi
+@define Long left = (escape_started_at + 56000L - now) / 1000L
+@player &f&o{{left}} heartbeats remain.

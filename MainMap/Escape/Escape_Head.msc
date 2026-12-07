@@ -8,34 +8,40 @@
 # Import      : /s i i <paste URL>, then click the head
 #
 # What it does:
-#   The two-part mini maze after the Ocean Puzzle. Players must
-#   click two hidden heads (Escape Echo 1 and 2, any order), then
-#   come back and click this head, which teleports them up to
-#   stand on 11443 240 10980 and gives cryptic directions to the
-#   way out.
-#   - Neither or only one echo found: the Oracle's riddle about
-#     the two echoes (45s cooldown, shared with the Oracle
-#     instruction heads); during the cooldown, a one-line reminder
-#     of how many echoes have answered.
-#   - Both found: teleport into the open water outside the temple,
-#     water breathing and dolphin's grace (1,000,000 seconds, about
-#     11 days, so effectively unlimited; no particles), both echoes
-#     cleared (so the maze can be done again), then hints that the
-#     way out is inside a glass bottle somewhere in the water.
-#   The effects last until the player dies, drinks milk, or the
-#   map clears them.
+#   The timed two-part mini maze after the Ocean Puzzle. Clicking
+#   this head starts a run: players then have 56 seconds to click
+#   both hidden heads (Escape Echo 1 and 2, any order) and come back
+#   and click this head again.
+#   - Start / restart: any click that doesn't finish a run clears
+#     both echoes and starts the 56 seconds again (so a botched run
+#     can be restarted at once). The first time (and again once the
+#     45s Oracle cooldown has passed) the Oracle gives the riddle
+#     first and the timer starts after its last line; otherwise one
+#     short line and the timer starts at once.
+#   - Time runs out: 56 seconds after the start, if the run hasn't
+#     been finished or restarted, the Oracle says the tide has turned
+#     and the echoes are cleared.
+#   - Both echoes found and back in time: the Oracle's send-off
+#     (the player's song joins the elders' chorus), teleport into
+#     the open water outside the temple (standing on 11443 240
+#     10980), water breathing and dolphin's grace (1,000,000
+#     seconds, no particles), then hints that the way out is inside
+#     a glass bottle somewhere in the water.
 #   Each player can click it once every 5 seconds (shares the door
 #   heads' cooldown).
 #
 # Requires: puzzle1 namespace, including:
 #   /variable define puzzle1 relative Boolean echo1 = false
 #   /variable define puzzle1 relative Boolean echo2 = false
-#   (also reads oracle_ready_at and door_ready_at)
+#   /variable define puzzle1 relative Long escape_started_at = 0L
+#   (escape_started_at: when the current run's 56 seconds began;
+#   0 = no run. Also reads oracle_ready_at and door_ready_at)
 #
 # Map coordinates used inside this script:
 #   Teleport: 11443.5 241 10980.5 (standing on 11443 240 10980)
 #
-# Related scripts: Escape Echo 1 and 2, Ocean Puzzle Finish (11)
+# Related scripts: Escape Echo 1 and 2 (2, 3), Escape Bottle (4, 5),
+#   Ocean Puzzle Finish (11)
 # ==============================================================
 @using puzzle1
 @define Long now = system::currentTimeMillis()
@@ -43,47 +49,57 @@
 @return
 @fi
 @var door_ready_at = now + 5000L
-@if echo1 && echo2
+# --- Finished in time: send-off and teleport ---
+@if echo1 && echo2 && escape_started_at > 0L && now <= escape_started_at + 56000L
+@var escape_started_at = 0L
 @var echo1 = false
 @var echo2 = false
 @var oracle_ready_at = now + 45000L
 @bypass /playsound minecraft:block.conduit.activate record {{player.getName()}} ~ ~ ~ 1 1
-@player &3Oracle: &bBoth echoes have returned to you. Rise, seeker.
+@player &3Oracle: &bBoth echoes have returned to you, before the tide could turn. Rise, seeker.
 @delay 1s
 @bypass /tp {{player.getName()}} 11443.5 241 10980.5
 @bypass /effect give {{player.getName()}} minecraft:water_breathing 1000000 0 true
 @bypass /effect give {{player.getName()}} minecraft:dolphins_grace 1000000 0 true
 @bypass /playsound minecraft:block.note_block.chime record {{player.getName()}} ~ ~ ~ 1 0.5
 @delay 3s
-@player &3Oracle: &bBreathe freely, seeker. The sea will carry you now.
+@player &3Oracle: &bYour song does not end here, seeker. The elders have taken it into their chorus.
+@delay 4s
+@player &3Oracle: &bLong after you have gone, it will echo through these halls, for as long as the sea endures.
+@delay 4s
+@player &3Oracle: &bBreathe freely now. The sea will carry you.
 @delay 4s
 @player &3Oracle: &bSomewhere in these waters rests a vessel of glass, and your way home is sealed within it.
 @delay 4s
-@player &3Oracle: &bWander as you wish. There is no hurry left in the deep.
+@player &3Oracle: &bWander as you wish. There is no hurry left in the deep. Farewell, singer of the elders.
 @return
 @fi
-@define Int found = 0
-@if echo1
-@var found = found + 1
-@fi
-@if echo2
-@var found = found + 1
-@fi
-@if oracle_ready_at > now
-@if found == 1
-@player &3Oracle: &bOne echo has answered you. The other still sleeps.
-@else
-@player &3Oracle: &bNeither echo has answered you yet.
-@fi
-@return
-@fi
+# --- Otherwise: start (or restart) a run ---
+@var echo1 = false
+@var echo2 = false
+@if oracle_ready_at <= now
 @var oracle_ready_at = now + 45000L
+# No run while the riddle is spoken; the timer starts after it
+@var escape_started_at = 0L
 @player &3Oracle: &bThe deep does not let its singers go so easily, seeker.
 @delay 4s
 @player &3Oracle: &bTwo echoes of your song have drifted from this place. One followed the setting sun, the other the rising.
 @delay 4s
-@player &3Oracle: &bWake them both, in whatever order the tides allow. Then return to me, and I will lift you toward the light.
-@if found == 1
+@player &3Oracle: &bWake them both, in whatever order the tides allow, and return to me before fifty-six heartbeats have passed.
 @delay 4s
-@player &3Oracle: &bOne echo has already answered you. The other still sleeps.
+@player &3Oracle: &bShould you falter, touch me again and the tide begins anew. Go now... the tide is already turning.
+@else
+@player &3Oracle: &bThe echoes sleep again. Go now... the tide is already turning.
+@fi
+@define Long started = system::currentTimeMillis()
+@var escape_started_at = started
+@bypass /playsound minecraft:block.note_block.chime record {{player.getName()}} ~ ~ ~ 1 0.5
+# --- Time limit: if this run is still going after 56s, it fails ---
+@delay 56s
+@if escape_started_at == started
+@var escape_started_at = 0L
+@var echo1 = false
+@var echo2 = false
+@bypass /playsound minecraft:block.conduit.deactivate record {{player.getName()}} ~ ~ ~ 1 1
+@player &3Oracle: &bThe tide has turned, and the echoes sink back into sleep. Return to me when you would try again.
 @fi

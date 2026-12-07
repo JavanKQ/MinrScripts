@@ -49,6 +49,7 @@ The tables below list every bind, for reference or for importing by hand.
 /variable define puzzle1 String team_registry = ""
 /variable define puzzle1 relative Boolean echo1 = false
 /variable define puzzle1 relative Boolean echo2 = false
+/variable define puzzle1 relative Long escape_started_at = 0L
 /variable define puzzle1 Long door3_close_at = 0L
 /variable define puzzle1 Long door4_close_at = 0L
 /variable define puzzle1 Long parkour_close_at = 0L
