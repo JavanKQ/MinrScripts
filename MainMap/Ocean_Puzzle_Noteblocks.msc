@@ -48,7 +48,8 @@
 #   /variable define puzzle1 Long door3_close_at = 0L
 #   /variable define puzzle1 Long door4_close_at = 0L
 #   /variable define puzzle1 Long parkour_close_at = 0L
-#   (team_registry, the door variables and parkour_close_at are NOT relative: they
+#   /variable define puzzle1 Long reset_gate_close_at = 0L
+#   (team_registry, the door variables, parkour_close_at and reset_gate_close_at are NOT relative: they
 #   are shared by all players)
 #
 # Map coordinates used inside this script:

@@ -156,10 +156,11 @@ TESTING = [
 # Setup commands the update needs (new variables since the last import).
 UPDATE_SETUP = [
     "/variable define puzzle1 relative String chime_spot = \"\"",
+    "/variable define puzzle1 Long reset_gate_close_at = 0L",
 ]
 # 2026-12-07 (maze extras): the shrub, the attic entrance and the maze
 # chimes, all new binds, plus Reset replaced (Oracle's maze-complete lines).
-# Supersedes igicufegah / qanuwiwoke (not imported). Earlier rounds: Room 4
+# Reset also opens/closes the warped-fence gate. Supersedes dawafozuzu / igicufegah / qanuwiwoke (not imported). Earlier rounds: Room 4
 # https://paste.minr.org/wowegolebi, escape https://paste.minr.org/oqosawuwoq.
 UPDATE = [(sec + " (new)", path, typ, coords, False) for sec, path, typ, coords in MAZE_EXTRAS] + [
     ("Entry (changed: the Oracle's maze-complete lines)", "Ocean_Puzzle_Reset.msc", "w",

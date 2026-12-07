@@ -37,6 +37,7 @@
 @command /variable define puzzle1 Long door3_close_at = 0L
 @command /variable define puzzle1 Long door4_close_at = 0L
 @command /variable define puzzle1 Long parkour_close_at = 0L
+@command /variable define puzzle1 Long reset_gate_close_at = 0L
 # --- Story ---
 # Story/Story_1_Start.msc
 @command /s i w 11443 240 11070 Theta https://paste.minr.org/eqeloputul
@@ -149,8 +150,8 @@
 @command /s i w 11446 147 10992 Theta https://paste.minr.org/ozasohaneq
 # --- Entry ---
 # Ocean_Puzzle_Reset.msc
-@command /s i w 11443 147 10988 Theta https://paste.minr.org/omuqelapas
-@command /s i w 11443 147 10989 Theta https://paste.minr.org/omuqelapas
+@command /s i w 11443 147 10988 Theta https://paste.minr.org/ujinoviveq
+@command /s i w 11443 147 10989 Theta https://paste.minr.org/ujinoviveq
 # Ocean_Puzzle_Entrance.msc
 @command /s i w 11441 162 10975 Theta https://paste.minr.org/popoqujaxe
 @command /s i w 11442 162 10975 Theta https://paste.minr.org/popoqujaxe
@@ -171,7 +172,7 @@
 @command /s i i 11476 162 10976 Theta https://paste.minr.org/ejiwiwonek
 @command /s i i 11476 162 10977 Theta https://paste.minr.org/ejiwiwonek
 # Ocean_Puzzle_Noteblocks.msc
-@command /s i i 11474 163 10978 Theta https://paste.minr.org/qiqoloyuso
+@command /s i i 11474 163 10978 Theta https://paste.minr.org/yasirifese
 # Ocean_Puzzle_Exit.msc
 @command /s i w 11429 159 10990 Theta https://paste.minr.org/efirupegiw
 @command /s i w 11429 159 10991 Theta https://paste.minr.org/efirupegiw

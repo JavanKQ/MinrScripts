@@ -55,6 +55,7 @@ The tables below list every bind, for reference or for importing by hand.
 /variable define puzzle1 Long door3_close_at = 0L
 /variable define puzzle1 Long door4_close_at = 0L
 /variable define puzzle1 Long parkour_close_at = 0L
+/variable define puzzle1 Long reset_gate_close_at = 0L
 ```
 
 ### Entry and maze
@@ -72,7 +73,7 @@ The tables below list every bind, for reference or for importing by hand.
 | `Maze/Maze_Shrub.msc` | interact | The shrub: `11461 137 11044` |
 | `Maze/Maze_Attic.msc` | walk | Entrance to the attic, 3 binds: `11480 162 10969` to `11482 162 10969` |
 | `Maze/Maze_Chime.msc` | walk | 21 chime spots, most of them short lines of 2-3 blocks; bind every block of each line (53 binds, same paste): see the list in the script header |
-| `Ocean_Puzzle_Reset.msc` | walk | On the way up from the maze, 2 binds: `11443 147 10988` and `11443 147 10989` |
+| `Ocean_Puzzle_Reset.msc` | walk | On the way up from the maze, 2 binds: `11443 147 10988` and `11443 147 10989`. **Build:** a warped fence at `11443 148 10989` (in place by default); the script opens it after the Oracle's lines and puts it back 60 s later |
 | `Ocean_Puzzle_Entrance.msc` | walk | The one-way drop into the puzzle area: 6 binds, `11441 162 10975` to `11446 162 10975` (fires as players drop through y163; bind to air with a temporary block) |
 
 ### Room 1

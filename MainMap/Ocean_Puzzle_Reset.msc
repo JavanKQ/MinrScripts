@@ -21,6 +21,17 @@
 #   Then the Oracle congratulates the player on finding their way
 #   through the maze and hints at the song ahead (4 lines, ~12s;
 #   a 5s guard on door_ready_at stops the second bind repeating it).
+#   Gate (main map only, 2026-12-07): a warped fence at
+#   11443 148 10989 (above the southern Reset block, right before
+#   the bubble column) holds players while they read. After the
+#   Oracle's last line it is removed, and it is put back 60 seconds
+#   after the LAST player's lines finish, so teammates following
+#   behind can pass too.
+#   BUILD: place a warped fence at 11443 148 10989 (it must be
+#   there by default).
+#
+# Map coordinates used inside this script:
+#   Gate: 11443 148 10989 (warped fence)
 #
 # Placement note:
 #   Partway down the one-way drop at the end of the maze, into
@@ -29,7 +40,9 @@
 #   there should keep progress. Bind to the air block below the
 #   drop space the same way as the Entrance script.
 #
-# Requires: puzzle1 namespace (see Submit script header)
+# Requires: puzzle1 namespace (see Submit script header), including:
+#   /variable define puzzle1 Long reset_gate_close_at = 0L
+#   (NOT relative: shared by all, like the door variables)
 # Related scripts: Submit (1), Entrance (2), Exit (3), Note Tune (5), Team Conduit (6), Symbols (7)
 # ==============================================================
 @using puzzle1
@@ -97,3 +110,12 @@
 @player &3Oracle: &bThere you will be given a song of your own. Hold it close... it will be asked of you more than once.
 @delay 4s
 @player &3Oracle: &bRise now, and let the current carry you.
+# --- Open the gate; close it 60s after the LAST player's lines ---
+@define Long closeAt = system::currentTimeMillis() + 60000L
+@var reset_gate_close_at = closeAt
+@bypass /setblock 11443 148 10989 air
+@bypass /playsound minecraft:block.conduit.activate record {{player.getName()}} ~ ~ ~ 1 1
+@delay 60s
+@if reset_gate_close_at <= closeAt
+@bypass /setblock 11443 148 10989 minecraft:warped_fence
+@fi
