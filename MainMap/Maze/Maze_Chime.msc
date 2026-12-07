@@ -1,0 +1,45 @@
+# ==============================================================
+# MAZE - CHIMES
+# ==============================================================
+# Script type : walk
+# Bind to     : 53 blocks, one bind each (same paste), across the
+#               maze paths on all three floors (fires when the
+#               player's feet enter the space above):
+#   y135: 11431 135 10968-10970, 11372-11374 135 10971,
+#         11371 135 11000-11002, 11400-11402 135 10931,
+#         11476-11478 135 10967
+#   y142: 11472-11474 142 10963, 11379 142 11004-11006,
+#         11368-11370 142 11027, 11391 142 10932-10934
+#   y147: 11407 147 10928-10930, 11479 147 10952-10954,
+#         11439 147 10996-10998, 11452-11454 147 10975,
+#         11484-11486 147 11003, 11447 147 10984-10986,
+#         11440-11441 147 10987, 11442 147 10993-10994,
+#         11446 147 10989-10992
+# Map/area    : [FILL IN: map name] - the maze
+# Import      : /script import walk <paste URL>, then click the block
+#
+# What it does:
+#   Plays one chime (the same sound as the puzzle's note blocks)
+#   at the player, a random note from a calm pentatonic scale,
+#   every time they pass, to keep the temple's music with them in
+#   the maze. Heard only by that player. At most one chime per
+#   second per player.
+#
+# Requires: puzzle1 namespace, including:
+#   /variable define puzzle1 relative Long chime_ready_at = 0L
+#   (shared with the Room 2 symbols and tunnel chimes; harmless)
+#
+# Map coordinates used inside this script: none
+#
+# Related scripts: Story 3 and 4 (tunnel chimes), Maze Attic,
+#   Maze Shrub
+# ==============================================================
+@using puzzle1
+@define Long now = system::currentTimeMillis()
+@if chime_ready_at > now
+@return
+@fi
+@var chime_ready_at = now + 1000L
+@define String[] pitches = String["0.5", "0.561231", "0.629961", "0.749154", "0.840896", "1.0", "1.122462"]
+@var pitches.shuffle()
+@bypass /playsound minecraft:block.note_block.chime record {{player.getName()}} ~ ~ ~ 0.7 {{pitches[0]}}

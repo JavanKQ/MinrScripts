@@ -75,6 +75,20 @@ ESCAPE = [
     ("Escape maze", "Escape/Escape_Bottle_Exit.msc", "w", [(11459, 236, 11104)]),
 ]
 
+# Maze chimes (2026-12-07), 53 walk spots on the maze's three floors
+MAZE_CHIMES = (zs(11431, 135, 10968, 10970) + xs(11372, 11374, 135, 10971) + zs(11371, 135, 11000, 11002)
+               + xs(11400, 11402, 135, 10931) + xs(11476, 11478, 135, 10967)
+               + xs(11472, 11474, 142, 10963) + zs(11379, 142, 11004, 11006) + xs(11368, 11370, 142, 11027)
+               + zs(11391, 142, 10932, 10934)
+               + zs(11407, 147, 10928, 10930) + zs(11479, 147, 10952, 10954) + zs(11439, 147, 10996, 10998)
+               + xs(11452, 11454, 147, 10975) + xs(11484, 11486, 147, 11003) + zs(11447, 147, 10984, 10986)
+               + xs(11440, 11441, 147, 10987) + zs(11442, 147, 10993, 10994) + zs(11446, 147, 10989, 10992))
+MAZE_EXTRAS = [
+    ("Maze extras", "Maze/Maze_Shrub.msc", "i", [(11461, 137, 11044)]),
+    ("Maze extras", "Maze/Maze_Attic.msc", "w", xs(11480, 11482, 162, 10969)),
+    ("Maze extras", "Maze/Maze_Chime.msc", "w", MAZE_CHIMES),
+]
+
 # (section, script path under MainMap, type "i"/"w", [coords])
 BINDS = [
     ("Story", "Story/Story_1_Start.msc", "w", both(240, 11070)),
@@ -86,6 +100,7 @@ BINDS = [
     ("Story", "Story/Story_6_Temple.msc", "w", xs(11441, 11446, 135, 11001)),
     ("Story", "Story/Story_7_Maze.msc", "w", zs(11455, 135, 10984, 10990)),
     ("Maze", "Maze/Maze_Teleport.msc", "w", [(11407, 162, 10964), (11405, 162, 11002)]),
+] + MAZE_EXTRAS + [
     ("Entry", "Ocean_Puzzle_Reset.msc", "w", [(11443, 147, 10988), (11443, 147, 10989)]),
     ("Entry", "Ocean_Puzzle_Entrance.msc", "w", xs(11441, 11446, 162, 10975)),
     ("Room 1", "Ocean_Puzzle_NoteTune.msc", "i", NOTE_BLOCKS),
@@ -139,13 +154,11 @@ TESTING = [
 # removes the old script from each block first, so nothing is bound twice.
 # Edit this list for each round of changes and run with "update".
 # Setup commands the update needs (new variables since the last import).
-UPDATE_SETUP = [
-    "/variable define puzzle1 relative String inst_tune = \"\"",
-]
-# 2026-12-07 (Room 4): the button instrument, Start and Room 4 instructions,
-# all new binds (Room 4 was never imported). The escape round before this
-# was https://paste.minr.org/oqosawuwoq.
-UPDATE = [(sec + " (new)", path, typ, coords, False) for sec, path, typ, coords in ROOM4]
+UPDATE_SETUP = []
+# 2026-12-07 (maze extras): the shrub, the attic entrance and the maze
+# chimes, all new binds. Earlier rounds: Room 4 https://paste.minr.org/wowegolebi,
+# escape https://paste.minr.org/oqosawuwoq.
+UPDATE = [(sec + " (new)", path, typ, coords, False) for sec, path, typ, coords in MAZE_EXTRAS]
 
 
 def alive(doc):

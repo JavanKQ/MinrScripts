@@ -12,7 +12,7 @@ All scripts are MSC 2.0 in the namespace `puzzle1`. **Only use the files in this
 
 ## One-click import
 
-Every script is in one import script, `Import/IMPORT_ALL.msc`. It runs the setup commands below, then binds all 125 scripts in Theta (including the 5 testers' heads below). Import it on any spare block (`/s i i <link>`), click the block once, then remove it (`/script remove interact`, click the block). The link is given separately; it changes whenever a script changes. After the first import, changes come as small update imports (`Import/IMPORT_UPDATE.msc`).
+Every script is in one import script, `Import/IMPORT_ALL.msc`. It runs the setup commands below, then binds all 182 scripts in Theta (including the 5 testers' heads below). Import it on any spare block (`/s i i <link>`), click the block once, then remove it (`/script remove interact`, click the block). The link is given separately; it changes whenever a script changes. After the first import, changes come as small update imports (`Import/IMPORT_UPDATE.msc`).
 
 **Testers' heads (included in the one-click import):** 5 heads that let the map team skip puzzle stages while testing. They only work for the names listed in each script; anyone else gets a note and nothing happens. **Remove them before release** (`/script remove interact` and click each): `11447 167 11001`, `11447 167 11002`, `11444 167 11003`, `11443 167 11003`, `11440 167 11002`.
 
@@ -68,6 +68,9 @@ The tables below list every bind, for reference or for importing by hand.
 | `Story/Story_6_Temple.msc` | walk | Temple entrance, 6 binds: `11441 135 11001` to `11446 135 11001` |
 | `Story/Story_7_Maze.msc` | walk | Maze entrance, 7 binds: `11455 135 10984` to `11455 135 10990` |
 | `Maze/Maze_Teleport.msc` | walk | The block UNDER each pressure plate (2 binds): `11407 162 10964` and `11405 162 11002` |
+| `Maze/Maze_Shrub.msc` | interact | The shrub: `11461 137 11044` |
+| `Maze/Maze_Attic.msc` | walk | Entrance to the attic, 3 binds: `11480 162 10969` to `11482 162 10969` |
+| `Maze/Maze_Chime.msc` | walk | 53 binds (same paste) across the maze floors: see the list in the script header |
 | `Ocean_Puzzle_Reset.msc` | walk | On the way up from the maze, 2 binds: `11443 147 10988` and `11443 147 10989` |
 | `Ocean_Puzzle_Entrance.msc` | walk | The one-way drop into the puzzle area: 6 binds, `11441 162 10975` to `11446 162 10975` (fires as players drop through y163; bind to air with a temporary block) |
 

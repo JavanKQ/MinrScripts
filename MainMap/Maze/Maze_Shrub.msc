@@ -1,0 +1,43 @@
+# ==============================================================
+# MAZE - THE SHRUB
+# ==============================================================
+# Script type : interact
+# Bind to     : 11461 137 11044 (the shrub)
+# Map/area    : [FILL IN: map name]
+# Import      : /s i i <paste URL>, then click the shrub
+#
+# What it does:
+#   A small joke. Clicking the shrub gives Speed II for 30 seconds
+#   (no particles). The first time, the shrub "speaks" and the
+#   player reacts (once per player, like the intro story; cleared
+#   by Reset); later clicks get one rustle line and refresh the
+#   speed. At most one click every 2 seconds per player.
+#
+# Requires: puzzle1 namespace, including:
+#   /variable define puzzle1 relative String story_seen = ""
+#   /variable define puzzle1 relative Long chime_ready_at = 0L
+#
+# Map coordinates used inside this script: none
+#
+# Related scripts: Maze Chimes, Maze Attic, Story 1-7
+# ==============================================================
+@using puzzle1
+@define Long now = system::currentTimeMillis()
+@if chime_ready_at > now
+@return
+@fi
+@var chime_ready_at = now + 2000L
+@bypass /effect give {{player.getName()}} minecraft:speed 30 1 true
+@bypass /playsound minecraft:block.azalea_leaves.break record {{player.getName()}} ~ ~ ~ 1 1
+@if story_seen.contains("[shrub]")
+@player &2The Shrub: &a*rustles approvingly*
+@return
+@fi
+@var story_seen = story_seen + "[shrub]"
+@player &2The Shrub: &a*rustles*
+@delay 2s
+@player &e{{player.getName()}}: &f&oDid... did that shrub just move?
+@delay 3s
+@player &2The Shrub: &aGo swiftly, little seeker.
+@delay 3s
+@player &e{{player.getName()}}: &f&oI'm not going to question it. My legs feel lighter.
