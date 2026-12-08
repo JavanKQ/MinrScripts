@@ -1,0 +1,863 @@
+levels/level2.txt - walkthrough (30 bamboo)
+
+How to read this: rows are counted from the top (row 1) and columns from the left
+(column 1), the same as the layout you typed in.  "(6 clicks)" means click the end, then click it
+again where it moved to, 6 clicks in all.  A chain slides toward the end you click.  The [...]
+line under each step gives the exact cells (R<row>C<column>) if you need to check one.
+
+Pictures: each one is the board BEFORE the step, drawn the way you typed it (row numbers down
+the left, column numbers along the top).  Lowercase = glass, UPPERCASE = concrete, . = empty,
+# = wall, SEA = sea lantern.  [bl] = use bamboo on this block.  (BL) = click this block.
+
+PART 1: plan   [bamboo used after this part: 30]
+  1. Bamboo 2 of the clump of 7 blue glass on rows 4-7, columns 2-4: the top one and the 3rd-from-top one in the middle column. Then click the top one: it slides 1 row up, up against the wall.
+       [bamboo R4C3 R6C3; click R4C3]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  .   bl  bl  #   .   .   bl  bl  .
+       4  r   r  [bl] .   .   #   .   .   bl  .   .
+       5  .   .   bl  bl  r   #   bl  bl  .   bl  bl
+       6  .   bl [bl] .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   bl  bl  bl  .   bl
+       8  #   #   #   #   .   .   .   #   #   #   #
+       9  .   r   bl  .   .   .   bl  bl  bl  .   .
+      10  .   bl  bl  .   bl  #   .   bl  bl  bl  r
+      11  r   .   bl  .   .   #   bl  .   .   .   .
+      12  .   .   .   r   .   #   r   .   bl  .   .
+      13  bl  bl  bl  .   .   #   bl  .   bl  r   .
+
+  2. Bamboo the lone blue glass 1 down from where that chain's end stopped. Then click the bottom end of that new chain: it slides 1 row down.
+       [bamboo R4C3; click R5C3]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  r   r  [bl] .   .   #   .   .   bl  .   .
+       5  .   .  (BL) bl  r   #   bl  bl  .   bl  bl
+       6  .   bl  .   .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   bl  bl  bl  .   bl
+       8  #   #   #   #   .   .   .   #   #   #   #
+       9  .   r   bl  .   .   .   bl  bl  bl  .   .
+      10  .   bl  bl  .   bl  #   .   bl  bl  bl  r
+      11  r   .   bl  .   .   #   bl  .   .   .   .
+      12  .   .   .   r   .   #   r   .   bl  .   .
+      13  bl  bl  bl  .   .   #   bl  .   bl  r   .
+
+  3. Bamboo all of the clump of 2 blue glass on row 5, columns 7-8. Then click the right one: it slides 1 column right.
+       [bamboo R5C7 R5C8; click R5C8]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  r   r   .   .   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  r   #  [bl][bl] .   bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   bl  bl  bl  .   bl
+       8  #   #   #   #   .   .   .   #   #   #   #
+       9  .   r   bl  .   .   .   bl  bl  bl  .   .
+      10  .   bl  bl  .   bl  #   .   bl  bl  bl  r
+      11  r   .   bl  .   .   #   bl  .   .   .   .
+      12  .   .   .   r   .   #   r   .   bl  .   .
+      13  bl  bl  bl  .   .   #   bl  .   bl  r   .
+
+  4. Bamboo 2 of the clump of 3 blue glass on row 7, columns 7-9: the left one and the right one. Then click the right one: it slides 1 column right.
+       [bamboo R7C7 R7C9; click R7C9]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  r   r   .   .   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  r   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .  [bl] bl [bl] .   bl
+       8  #   #   #   #   .   .   .   #   #   #   #
+       9  .   r   bl  .   .   .   bl  bl  bl  .   .
+      10  .   bl  bl  .   bl  #   .   bl  bl  bl  r
+      11  r   .   bl  .   .   #   bl  .   .   .   .
+      12  .   .   .   r   .   #   r   .   bl  .   .
+      13  bl  bl  bl  .   .   #   bl  .   bl  r   .
+
+  5. Bamboo all of the clump of 2 red glass on row 4, columns 1-2; and the lone red glass on row 5, column 5; and the lone red glass on row 9, column 2; and the lone red glass on row 10, column 11; and the lone red glass on row 11, column 1; and the lone red glass on row 12, column 4; and the lone red glass on row 12, column 7; and the lone red glass on row 13, column 10. Then click the right one of the red clump (3 clicks): it slides 3 columns right, up against the wall.
+       [bamboo R4C1 R4C2 R5C5 R9C2 R10C11 R11C1 R12C4 R12C7 R13C10; click R4C2 x3 (to R4C4)]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4 [r] [r]  .   .   .   #   .   .   bl  .   .
+       5  .   .   BL  bl [r]  #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   .   .   .   #   #   #   #
+       9  .  [r]  bl  .   .   .   bl  bl  bl  .   .
+      10  .   bl  bl  .   bl  #   .   bl  bl  bl [r]
+      11 [r]  .   bl  .   .   #   bl  .   .   .   .
+      12  .   .   .  [r]  .   #  [r]  .   bl  .   .
+      13  bl  bl  bl  .   .   #   bl  .   bl [r]  .
+
+  6. Click the bottom end of the same red chain (4 clicks): it slides 4 rows down.
+       [click R5C5 x4 (to R8C5)]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   R   #   .   .   bl  .   .
+       5  .   .   BL  bl (R)  #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   .   .   .   #   #   #   #
+       9  .   R   bl  .   .   .   bl  bl  bl  .   .
+      10  .   bl  bl  .   bl  #   .   bl  bl  bl  R
+      11  R   .   bl  .   .   #   bl  .   .   .   .
+      12  .   .   .   R   .   #   R   .   bl  .   .
+      13  bl  bl  bl  .   .   #   bl  .   bl  R   .
+
+  7. Bamboo 2 of the clump of 4 blue glass on rows 9-11, columns 2-3: the upper one and the lower one. Then click the lower one: it slides 1 row down.
+       [bamboo R9C3 R11C3; click R11C3]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   R   .   .   #   #   #   #
+       9  .   R  [bl] .   R   .   bl  bl  bl  .   .
+      10  .   bl  bl  .   bl  #   .   bl  bl  bl  R
+      11  R   .  [bl] .   .   #   bl  .   .   .   .
+      12  .   .   .   R   .   #   R   .   bl  .   .
+      13  bl  bl  bl  .   .   #   bl  .   bl  R   .
+
+  8. Bamboo the lone blue glass 1 up from where that chain's end stopped. Then click the top end of that new chain: it slides 1 row up, up against the wall.
+       [bamboo R11C3; click R10C3]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   R   .   .   #   #   #   #
+       9  .   R   .   .   R   .   bl  bl  bl  .   .
+      10  .   bl (BL) .   bl  #   .   bl  bl  bl  R
+      11  R   .  [bl] .   .   #   bl  .   .   .   .
+      12  .   .   BL  R   .   #   R   .   bl  .   .
+      13  bl  bl  bl  .   .   #   bl  .   bl  R   .
+
+  9. Bamboo the lone blue glass 1 down and 1 left from where that chain's end stopped. Then click it: it slides 1 column left, all the way to the left edge.
+       [bamboo R10C2; click R10C2]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   R   .   .   #   #   #   #
+       9  .   R   BL  .   R   .   bl  bl  bl  .   .
+      10  .  [bl] BL  .   bl  #   .   bl  bl  bl  R
+      11  R   .   .   .   .   #   bl  .   .   .   .
+      12  .   .   BL  R   .   #   R   .   bl  .   .
+      13  bl  bl  bl  .   .   #   bl  .   bl  R   .
+
+ 10. Bamboo 1 of the clump of 3 blue glass on row 13, columns 1-3: the right one. Then click the top end of that new chain (2 clicks): it slides 2 rows up.
+       [bamboo R13C3; click R12C3 x2 (to R11C3)]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   R   .   .   #   #   #   #
+       9  .   R   BL  .   R   .   bl  bl  bl  .   .
+      10  BL  BL  .   .   bl  #   .   bl  bl  bl  R
+      11  R   .   .   .   .   #   bl  .   .   .   .
+      12  .   .  (BL) R   .   #   R   .   bl  .   .
+      13  bl  bl [bl] .   .   #   bl  .   bl  R   .
+
+ 11. Click the right end of the same blue chain: it slides 1 column right.
+       [click R10C3]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   R   .   .   #   #   #   #
+       9  .   R   BL  .   R   .   bl  bl  bl  .   .
+      10  BL  BL (BL) .   bl  #   .   bl  bl  bl  R
+      11  R   .   BL  .   .   #   bl  .   .   .   .
+      12  .   .   .   R   .   #   R   .   bl  .   .
+      13  bl  bl  .   .   .   #   bl  .   bl  R   .
+
+ 12. Click the bottom end of the blue chain you moved in step 10: it slides 1 row down.
+       [click R11C3]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   R   .   .   #   #   #   #
+       9  .   R   BL  .   R   .   bl  bl  bl  .   .
+      10  BL  .   BL  BL  bl  #   .   bl  bl  bl  R
+      11  R   .  (BL) .   .   #   bl  .   .   .   .
+      12  .   .   .   R   .   #   R   .   bl  .   .
+      13  bl  bl  .   .   .   #   bl  .   bl  R   .
+
+ 13. Bamboo the lone blue glass on row 10, column 5. Then click the left end of that new chain: it slides 1 column left.
+       [bamboo R10C5; click R10C4]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   R   .   .   #   #   #   #
+       9  .   R   BL  .   R   .   bl  bl  bl  .   .
+      10  BL  .   .  (BL)[bl] #   .   bl  bl  bl  R
+      11  R   .   BL  .   .   #   bl  .   .   .   .
+      12  .   .   BL  R   .   #   R   .   bl  .   .
+      13  bl  bl  .   .   .   #   bl  .   bl  R   .
+
+ 14. Click the bottom end of the red chain you moved in step 6 (3 clicks): it slides 3 rows down.
+       [click R9C5 x3 (to R11C5)]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   R   .   .   #   #   #   #
+       9  .   R   BL  .  (R)  .   bl  bl  bl  .   .
+      10  BL  .   BL  BL  .   #   .   bl  bl  bl  R
+      11  R   .   BL  .   .   #   bl  .   .   .   .
+      12  .   .   BL  R   .   #   R   .   bl  .   .
+      13  bl  bl  .   .   .   #   bl  .   bl  R   .
+
+ 15. Click the right end of the blue chain you moved in step 13: it slides 1 column right, up against the wall.
+       [click R10C4]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   .   .   .   #   #   #   #
+       9  .   R   BL  .   .   .   bl  bl  bl  .   .
+      10  BL  .   BL (BL) .   #   .   bl  bl  bl  R
+      11  R   .   BL  .   R   #   bl  .   .   .   .
+      12  .   .   BL  R   R   #   R   .   bl  .   .
+      13  bl  bl  .   .   .   #   bl  .   bl  R   .
+
+ 16. Click the top end of the blue chain you moved in step 12: it slides 1 row up.
+       [click R11C3]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   .   .   .   #   #   #   #
+       9  .   R   BL  .   .   .   bl  bl  bl  .   .
+      10  BL  .   .   BL  BL  #   .   bl  bl  bl  R
+      11  R   .  (BL) .   R   #   bl  .   .   .   .
+      12  .   .   BL  R   R   #   R   .   bl  .   .
+      13  bl  bl  .   .   .   #   bl  .   bl  R   .
+
+ 17. Click the left end of the red chain you moved in step 14 (3 clicks): it slides 3 columns left, all the way to the left edge.
+       [click R12C4 x3 (to R12C2)]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   .   .   .   #   #   #   #
+       9  .   R   BL  .   .   .   bl  bl  bl  .   .
+      10  BL  .   BL  BL  BL  #   .   bl  bl  bl  R
+      11  R   .   BL  .   R   #   bl  .   .   .   .
+      12  .   .   .  (R)  R   #   R   .   bl  .   .
+      13  bl  bl  .   .   .   #   bl  .   bl  R   .
+
+ 18. Click the left end of the blue chain you moved in step 16: it slides 1 column left.
+       [click R10C3]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   .   .   .   #   #   #   #
+       9  .   R   BL  .   .   .   bl  bl  bl  .   .
+      10  BL  .  (BL) BL  BL  #   .   bl  bl  bl  R
+      11  R   .   BL  .   R   #   bl  .   .   .   .
+      12  R   R   .   .   .   #   R   .   bl  .   .
+      13  bl  bl  .   .   .   #   bl  .   bl  R   .
+
+ 19. Click the bottom end of the blue chain you moved in step 16: it slides 1 row down.
+       [click R11C3]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   .   .   .   #   #   #   #
+       9  .   R   BL  .   .   .   bl  bl  bl  .   .
+      10  BL  BL  BL  .   BL  #   .   bl  bl  bl  R
+      11  R   .  (BL) .   R   #   bl  .   .   .   .
+      12  R   R   .   .   .   #   R   .   bl  .   .
+      13  bl  bl  .   .   .   #   bl  .   bl  R   .
+
+ 20. Click the right end of the blue chain you moved in step 18: it slides 1 column right.
+       [click R10C2]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   .   .   .   #   #   #   #
+       9  .   R   BL  .   .   .   bl  bl  bl  .   .
+      10  BL (BL) .   .   BL  #   .   bl  bl  bl  R
+      11  R   .   BL  .   R   #   bl  .   .   .   .
+      12  R   R   BL  .   .   #   R   .   bl  .   .
+      13  bl  bl  .   .   .   #   bl  .   bl  R   .
+
+ 21. Click the top end of the red chain you moved in step 17 (2 clicks): it slides 2 rows up, up against the wall.
+       [click R11C1 x2 (to R10C1)]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   .   .   .   #   #   #   #
+       9  .   R   BL  .   .   .   bl  bl  bl  .   .
+      10  .   BL  BL  .   BL  #   .   bl  bl  bl  R
+      11 (R)  .   BL  .   R   #   bl  .   .   .   .
+      12  R   R   BL  .   .   #   R   .   bl  .   .
+      13  bl  bl  .   .   .   #   bl  .   bl  R   .
+
+ 22. Click the bottom end of the blue chain you moved in step 19: it slides 1 row down, all the way to the bottom.
+       [click R12C3]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   .   .   .   #   #   #   #
+       9  R   R   BL  .   .   .   bl  bl  bl  .   .
+      10  R   BL  BL  .   BL  #   .   bl  bl  bl  R
+      11  .   .   BL  .   R   #   bl  .   .   .   .
+      12  .   R  (BL) .   .   #   R   .   bl  .   .
+      13  bl  bl  .   .   .   #   bl  .   bl  R   .
+
+ 23. Click the blue block on row 10, column 3 - it is a corner where two blue chains meet, so both move at once: one right and one down.
+       [click R10C3]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   .   .   .   #   #   #   #
+       9  R   R   BL  .   .   .   bl  bl  bl  .   .
+      10  R   BL (BL) .   BL  #   .   bl  bl  bl  R
+      11  .   .   .   .   R   #   bl  .   .   .   .
+      12  .   R   BL  .   .   #   R   .   bl  .   .
+      13  bl  bl  BL  .   .   #   bl  .   bl  R   .
+
+ 24. Click the right end of the red chain you moved in step 21 (4 clicks): it slides 4 columns right.
+       [click R9C2 x4 (to R9C5)]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   .   .   .   #   #   #   #
+       9  R  (R)  .   .   .   .   bl  bl  bl  .   .
+      10  R   .   BL  BL  BL  #   .   bl  bl  bl  R
+      11  .   .   BL  .   R   #   bl  .   .   .   .
+      12  .   R   BL  .   .   #   R   .   bl  .   .
+      13  bl  bl  BL  .   .   #   bl  .   bl  R   .
+
+ 25. Bamboo 2 of the clump of 6 blue glass on rows 9-10, columns 7-10: the leftmost one and the upper one in the 3rd-from-left column. Then click the upper one in the 3rd-from-left column: it slides 1 column right.
+       [bamboo R9C7 R9C9; click R9C9]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   .   .   .   #   #   #   #
+       9  .   .   .   .   R   R  [bl] bl [bl] .   .
+      10  R   .   BL  BL  BL  #   .   bl  bl  bl  R
+      11  .   .   BL  .   R   #   bl  .   .   .   .
+      12  .   R   BL  .   .   #   R   .   bl  .   .
+      13  bl  bl  BL  .   .   #   bl  .   bl  R   .
+
+ 26. Bamboo 1 of the clump of 4 blue glass on rows 9-10, columns 8-10: the right one. Then click the right one: it slides 1 row down.
+       [bamboo R10C10; click R10C10]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   .   .   .   #   #   #   #
+       9  .   .   .   .   R   R   .   BL  bl  BL  .
+      10  R   .   BL  BL  BL  #   .   bl  bl [bl] R
+      11  .   .   BL  .   R   #   bl  .   .   .   .
+      12  .   R   BL  .   .   #   R   .   bl  .   .
+      13  bl  bl  BL  .   .   #   bl  .   bl  R   .
+
+ 27. Bamboo 2 of the clump of 3 blue glass on rows 9-10, columns 8-9: the 2 in the right column. Then click the lower one in the right column: it slides 1 row down.
+       [bamboo R9C9 R10C9; click R10C9]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   .   .   .   #   #   #   #
+       9  .   .   .   .   R   R   .   BL [bl] .   .
+      10  R   .   BL  BL  BL  #   .   bl [bl] BL  R
+      11  .   .   BL  .   R   #   bl  .   .   BL  .
+      12  .   R   BL  .   .   #   R   .   bl  .   .
+      13  bl  bl  BL  .   .   #   bl  .   bl  R   .
+
+ 28. Click the left end of the same blue chain: it slides 1 column left.
+       [click R11C9]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   .   .   .   #   #   #   #
+       9  .   .   .   .   R   R   .   BL  .   .   .
+      10  R   .   BL  BL  BL  #   .   bl  BL  BL  R
+      11  .   .   BL  .   R   #   bl  .  (BL) BL  .
+      12  .   R   BL  .   .   #   R   .   bl  .   .
+      13  bl  bl  BL  .   .   #   bl  .   bl  R   .
+
+ 29. Click the bottom end of the same blue chain: it slides 1 row down.
+       [click R11C8]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   .   .   .   #   #   #   #
+       9  .   .   .   .   R   R   .   BL  .   .   .
+      10  R   .   BL  BL  BL  #   .   bl  BL  BL  R
+      11  .   .   BL  .   R   #   bl (BL) BL  .   .
+      12  .   R   BL  .   .   #   R   .   bl  .   .
+      13  bl  bl  BL  .   .   #   bl  .   bl  R   .
+
+ 30. Click the right end of the red chain you moved in step 24 (5 clicks): it slides 5 columns right, all the way to the right edge.
+       [click R9C6 x5 (to R9C10)]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   .   .   .   #   #   #   #
+       9  .   .   .   .   R  (R)  .   .   .   .   .
+      10  R   .   BL  BL  BL  #   .   BL  BL  BL  R
+      11  .   .   BL  .   R   #   bl  bl  BL  .   .
+      12  .   R   BL  .   .   #   R   BL  bl  .   .
+      13  bl  bl  BL  .   .   #   bl  .   bl  R   .
+
+ 31. Click the bottom end of the same red chain (3 clicks): it slides 3 rows down, all the way to the bottom.
+       [click R10C11 x3 (to R12C11)]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   .   .   .   #   #   #   #
+       9  .   .   .   .   .   .   .   .   .   R   R
+      10  R   .   BL  BL  BL  #   .   BL  BL  BL (R)
+      11  .   .   BL  .   R   #   bl  bl  BL  .   .
+      12  .   R   BL  .   .   #   R   BL  bl  .   .
+      13  bl  bl  BL  .   .   #   bl  .   bl  R   .
+
+ 32. Click the right end of the 2-long blue chain lying left-right in row 10: it slides 1 column right, all the way to the right edge.
+       [click R10C10]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   .   .   .   #   #   #   #
+       9  .   .   .   .   .   .   .   .   .   R   .
+      10  R   .   BL  BL  BL  #   .   BL  BL (BL) .
+      11  .   .   BL  .   R   #   bl  bl  BL  .   .
+      12  .   R   BL  .   .   #   R   BL  bl  .   R
+      13  bl  bl  BL  .   .   #   bl  .   bl  R   R
+
+ 33. Bamboo 1 of the clump of 2 blue glass on rows 12-13, column 9: the lower one. Then click the top end of that new chain (2 clicks): it slides 2 rows up, up against the wall.
+       [bamboo R13C9; click R11C9 x2 (to R10C9)]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   .   .   .   #   #   #   #
+       9  .   .   .   .   .   .   .   .   .   R   .
+      10  R   .   BL  BL  BL  #   .   BL  .   BL  BL
+      11  .   .   BL  .   R   #   bl  bl (BL) .   .
+      12  .   R   BL  .   .   #   R   BL  bl  .   R
+      13  bl  bl  BL  .   .   #   bl  .  [bl] R   R
+
+ 34. Click the bottom end of the blue chain you moved in step 29: it slides 1 row down, all the way to the bottom.
+       [click R12C8]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   .   .   .   #   #   #   #
+       9  .   .   .   .   .   .   .   .   BL  R   .
+      10  R   .   BL  BL  BL  #   .   BL  bl  BL  BL
+      11  .   .   BL  .   R   #   bl  bl  BL  .   .
+      12  .   R   BL  .   .   #   R  (BL) .   .   R
+      13  bl  bl  BL  .   .   #   bl  .   .   R   R
+
+ 35. Bamboo the lone blue glass 1 left from where that chain's end stopped. Then click the right end of that new chain: it slides 1 column right.
+       [bamboo R13C7; click R13C8]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   .   .   .   #   #   #   #
+       9  .   .   .   .   .   .   .   .   BL  R   .
+      10  R   .   BL  BL  BL  #   .   .   bl  BL  BL
+      11  .   .   BL  .   R   #   bl  BL  BL  .   .
+      12  .   R   BL  .   .   #   R   bl  .   .   R
+      13  bl  bl  BL  .   .   #  [bl](BL) .   R   R
+
+ 36. Click the top end of the blue chain you moved in step 34: it slides 1 row up.
+       [click R11C8]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   .   .   .   #   #   #   #
+       9  .   .   .   .   .   .   .   .   BL  R   .
+      10  R   .   BL  BL  BL  #   .   .   bl  BL  BL
+      11  .   .   BL  .   R   #   bl (BL) BL  .   .
+      12  .   R   BL  .   .   #   R   bl  .   .   R
+      13  bl  bl  BL  .   .   #   .   BL  BL  R   R
+
+ 37. Click that same end again - it is now a corner where two blue chains meet, so both move at once: one left and one up.
+       [click R10C8]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   .   .   .   #   #   #   #
+       9  .   .   .   .   .   .   .   .   BL  R   .
+      10  R   .   BL  BL  BL  #   .  (BL) bl  BL  BL
+      11  .   .   BL  .   R   #   bl  bl  BL  .   .
+      12  .   R   BL  .   .   #   R   BL  .   .   R
+      13  bl  bl  BL  .   .   #   .   .   BL  R   R
+
+ 38. Click the blue block on row 11, column 9 - it is a corner where two blue chains meet, so both move at once: one right and one down.
+       [click R11C9]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   .   .   .   #   #   #   #
+       9  .   .   .   .   .   .   .   BL  BL  R   .
+      10  R   .   BL  BL  BL  #   BL  bl  BL  .   BL
+      11  .   .   BL  .   R   #   bl  BL (BL) .   .
+      12  .   R   BL  .   .   #   R   .   .   .   R
+      13  bl  bl  BL  .   .   #   .   .   BL  R   R
+
+ 39. Click the right end of the same blue chain: it slides 1 column right, all the way to the right edge.
+       [click R11C10]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   .   .   .   #   #   #   #
+       9  .   .   .   .   .   .   .   BL  BL  R   .
+      10  R   .   BL  BL  BL  #   BL  bl  .   .   BL
+      11  .   .   BL  .   R   #   bl  .   BL (BL) .
+      12  .   R   BL  .   .   #   R   .   BL  .   R
+      13  bl  bl  BL  .   .   #   .   .   BL  R   R
+
+ 40. Click the top end of the blue chain you moved in step 38: it slides 1 row up.
+       [click R12C9]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   .   .   .   #   #   #   #
+       9  .   .   .   .   .   .   .   BL  BL  R   .
+      10  R   .   BL  BL  BL  #   BL  bl  .   .   BL
+      11  .   .   BL  .   R   #   bl  .   .   BL  BL
+      12  .   R   BL  .   .   #   R   .  (BL) .   R
+      13  bl  bl  BL  .   .   #   .   .   BL  R   R
+
+ 41. Click the left end of the red chain you moved in step 31 (3 clicks): it slides 3 columns left, up against the wall.
+       [click R13C10 x3 (to R13C8)]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   .   .   .   #   #   #   #
+       9  .   .   .   .   .   .   .   BL  BL  R   .
+      10  R   .   BL  BL  BL  #   BL  bl  .   .   BL
+      11  .   .   BL  .   R   #   bl  .   BL  BL  BL
+      12  .   R   BL  .   .   #   R   .   BL  .   R
+      13  bl  bl  BL  .   .   #   .   .   .  (R)  R
+
+ 42. Click the blue block on row 11, column 9 - it is a corner where two blue chains meet, so both move at once: one left and one up.
+       [click R11C9]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   .   .   .   #   #   #   #
+       9  .   .   .   .   .   .   .   BL  BL  R   .
+      10  R   .   BL  BL  BL  #   BL  bl  .   .   BL
+      11  .   .   BL  .   R   #   bl  .  (BL) BL  BL
+      12  .   R   BL  .   .   #   R   .   BL  .   R
+      13  bl  bl  BL  .   .   #   R   R   .   .   .
+
+ 43. Click the bottom end of the same blue chain: it slides 1 row down.
+       [click R11C8]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   .   .   .   #   #   #   #
+       9  .   .   .   .   .   .   .   BL  BL  R   .
+      10  R   .   BL  BL  BL  #   BL  bl  BL  .   BL
+      11  .   .   BL  .   R   #   bl (BL) BL  .   BL
+      12  .   R   BL  .   .   #   R   .   .   .   R
+      13  bl  bl  BL  .   .   #   R   R   .   .   .
+
+ 44. Click the bottom end of the blue chain you moved in step 42: it slides 1 row down.
+       [click R11C9]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   .   .   .   #   #   #   #
+       9  .   .   .   .   .   .   .   .   BL  R   .
+      10  R   .   BL  BL  BL  #   BL  BL  BL  .   BL
+      11  .   .   BL  .   R   #   bl  bl (BL) .   BL
+      12  .   R   BL  .   .   #   R   BL  .   .   R
+      13  bl  bl  BL  .   .   #   R   R   .   .   .
+
+ 45. Click that same end again - it is now a corner where two blue chains meet, so both move at once: one right and one down.
+       [click R12C9]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   .   .   .   #   #   #   #
+       9  .   .   .   .   .   .   .   .   BL  R   .
+      10  R   .   BL  BL  BL  #   BL  BL  .   .   BL
+      11  .   .   BL  .   R   #   bl  bl  BL  .   BL
+      12  .   R   BL  .   .   #   R   BL (BL) .   R
+      13  bl  bl  BL  .   .   #   R   R   .   .   .
+
+ 46. Click the right end of the 2-long blue chain lying left-right in row 10: it slides 1 column right.
+       [click R10C8]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   .   .   .   #   #   #   #
+       9  .   .   .   .   .   .   .   .   BL  R   .
+      10  R   .   BL  BL  BL  #   BL (BL) .   .   BL
+      11  .   .   BL  .   R   #   bl  bl  .   .   BL
+      12  .   R   BL  .   .   #   R   .   BL  BL  R
+      13  bl  bl  BL  .   .   #   R   R   BL  .   .
+
+ 47. Click that same end again - it is now a corner where two blue chains meet, so both move at once: one right and one down.
+       [click R10C9]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   .   .   .   #   #   #   #
+       9  .   .   .   .   .   .   .   .   BL  R   .
+      10  R   .   BL  BL  BL  #   .   BL (BL) .   BL
+      11  .   .   BL  .   R   #   bl  bl  .   .   BL
+      12  .   R   BL  .   .   #   R   .   BL  BL  R
+      13  bl  bl  BL  .   .   #   R   R   BL  .   .
+
+ 48. Bamboo 1 of the clump of 2 blue glass on row 11, columns 7-8: the left one. Then click the right end of that new chain: it slides 1 column right.
+       [bamboo R11C7; click R11C9]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   .   .   .   #   #   #   #
+       9  .   .   .   .   .   .   .   .   .   R   .
+      10  R   .   BL  BL  BL  #   .   .   BL  BL  BL
+      11  .   .   BL  .   R   #  [bl] bl (BL) .   BL
+      12  .   R   BL  .   .   #   R   .   BL  BL  R
+      13  bl  bl  BL  .   .   #   R   R   BL  .   .
+
+ 49. Click the top end of the red chain you moved in step 41 (10 clicks): it slides 10 rows up, all the way to the top.
+       [click R12C7 x10 (to R3C7)]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   .   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   .   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   .   .   .   #   #   #   #
+       9  .   .   .   .   .   .   .   .   .   R   .
+      10  R   .   BL  BL  BL  #   .   .   BL  BL  BL
+      11  .   .   BL  .   R   #   .   BL  bl  BL  BL
+      12  .   R   BL  .   .   #  (R)  .   BL  BL  R
+      13  bl  bl  BL  .   .   #   R   R   BL  .   .
+
+
+Result: WON, 30 bamboo of 32.
+
+FINAL BOARD - won
+          1   2   3   4   5   6   7   8   9   10  11
+       1  #   #   #   #   #   #  SEA  #   #   #   #
+       2  #   #   #   #   #   #   R   #   #   #   #
+       3  bl  bl  BL  bl  bl  #   R   .   bl  bl  .
+       4  .   .   .   R   .   #   .   .   bl  .   .
+       5  .   .   BL  bl  .   #   .   BL  BL  bl  bl
+       6  .   bl  BL  .   .   #   .   .   .   .   .
+       7  bl  .   bl  bl  .   .   .   BL  bl  BL  bl
+       8  #   #   #   #   .   .   .   #   #   #   #
+       9  .   .   .   .   .   .   .   .   .   R   .
+      10  R   .   BL  BL  BL  #   .   .   BL  BL  BL
+      11  .   .   BL  .   R   #   .   BL  bl  BL  BL
+      12  .   R   BL  .   .   #   .   .   BL  BL  R
+      13  bl  bl  BL  .   .   #   .   R   BL  .   .

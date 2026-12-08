@@ -9,7 +9,9 @@ produce a wrong one.
 
 Usage: .venv/Scripts/python heart_nb2.py LEVEL PREFIX GOAL BOX [--bamboo N] [--colors r,bl]
                                          [--click r,bl] [--mem MB] [--out PLAN] [--only CELLS]
-                                         [--set CELL=VAL,...]
+                                         [--set CELL=VAL,...] [--reach] [--freeze CELLS]
+  --reach: only click / bamboo a block with an empty neighbour (the player can see a face)
+  --freeze CELLS: comma-separated cells taken out of the box (they can't change)
 """
 import sys, time, re
 import numpy as np
@@ -133,8 +135,15 @@ def undo_log(st, lc, lo, nlog):
 
 @njit(cache=True)
 def search(nb, base, box, pos, inbox, below, powder_cells, gcell, geq, gval, ggrp, ngrp, max_b,
-           bam_ok, click_ok, max_states, pool_max, Z):
+           bam_ok, click_ok, max_states, pool_max, Z, reach, maxg, extra):
+    """Returns (status, u, parent, act, n, goals, ng).  status 1: goals found (goals[:ng] are
+    state ids; with maxg 1 it stops at the first, as before), 0: none, 2: state cap hit (u = level
+    being expanded; goals found so far are still returned).  With maxg > 1 it keeps collecting goal
+    states (not expanding them) up to maxg, through `extra` bamboo levels past the first goal."""
     m = box.shape[0]
+    goals = np.full(max(maxg, 1), -1, np.int32)
+    ng = 0
+    bfirst = -1
     parent = np.full(max_states, -1, np.int32)
     act = np.zeros(max_states, np.int32)          # >=0 click box index, <0: -(bamboo box index)-1
     bcost = np.zeros(max_states, np.int8)
@@ -179,6 +188,8 @@ def search(nb, base, box, pos, inbox, below, powder_cells, gcell, geq, gval, ggr
     tail[0] = 0
     cur = 0
     for b in range(max_b + 1):
+        if ng > 0 and b > bfirst + extra:
+            break
         u = head[b]
         while u >= 0:
             # move the working state from cur to u (undo up to the common ancestor, redo down)
@@ -222,13 +233,29 @@ def search(nb, base, box, pos, inbox, below, powder_cells, gcell, geq, gval, ggr
                     ok = True
                     break
             if ok:
-                return 1, u, parent, act, n
+                if ng == 0:
+                    bfirst = b
+                goals[ng] = u
+                ng += 1
+                if ng >= maxg:
+                    return 1, u, parent, act, n, goals, ng
+                u = nxtq[u]
+                continue
             hu = hkey[u]
             for i in range(m):
                 x = box[i]
                 v = st[x]
                 if v == 0 or v == WATER or v >= POWDER:
                     continue
+                if reach:                    # the player must see a face: some neighbour is empty
+                    seen = False
+                    for d in range(6):
+                        y = nb[x, d]
+                        if y >= 0 and st[y] == 0:
+                            seen = True
+                            break
+                    if not seen:
+                        continue
                 nb_ = b
                 aa = i
                 nlog = 0
@@ -283,7 +310,7 @@ def search(nb, base, box, pos, inbox, below, powder_cells, gcell, geq, gval, ggr
                     undo_log(st, lc, lo, nlog)
                     continue
                 if n >= max_states or npool + nd > pool_max:
-                    return 2, -1, parent, act, n
+                    return 2, b, parent, act, n, goals, ng   # cap hit while expanding level b
                 dstart[n] = npool
                 for j in range(nu):
                     cc = uc[j]
@@ -307,7 +334,9 @@ def search(nb, base, box, pos, inbox, below, powder_cells, gcell, geq, gval, ggr
                 n += 1
                 undo_log(st, lc, lo, nlog)
             u = nxtq[u]
-    return 0, -1, parent, act, n
+    if ng > 0:
+        return 1, goals[0], parent, act, n, goals, ng
+    return 0, -1, parent, act, n, goals, ng
 
 
 def main():
@@ -323,6 +352,10 @@ def main():
     only = opt('--only', None)
     setv = opt('--set', None)     # experiments only: CELL=VAL,... changes the start position
     click_colors = opt('--click', None)
+    freeze = opt('--freeze', None)
+    reach = '--reach' in args
+    if reach:
+        args.remove('--reach')
     level, prefix, goal_s, box_s = args
 
     lv = cw.Level(level)
@@ -342,6 +375,9 @@ def main():
     box = [k for k in range(lv.n)
            if any(z1 <= -lv.coord[k][1] <= z2 and r1 <= lv.coord[k][2] <= r2 and c1 <= lv.coord[k][0] <= c2
                   for (z1, z2), (r1, r2), (c1, c2) in boxes)]
+    if freeze:
+        fz = {lv.cell(c) for c in freeze.split(',')}
+        box = [k for k in box if k not in fz]
     pos_d = {k: i for i, k in enumerate(box)}
 
     def val(t):
@@ -416,12 +452,16 @@ def main():
     base = np.frombuffer(s0, np.uint8).copy()
     print('box cells %d, bamboo used before %d, state cap %d (%.0f MB)' % (m, used, cap, mem), flush=True)
     t0 = time.time()
-    status, u, parent, act, n = search(nb, base, np.array(box, np.int32), pos, inbox, below, powder_cells,
+    status, u, parent, act, n, _g, _ng = search(nb, base, np.array(box, np.int32), pos, inbox, below, powder_cells,
                                        np.array(gc, np.int32), np.array(ge, np.bool_), np.array(gv, np.uint8),
-                                       np.array(gg, np.int32), ngrp, max_b, bam_ok, click_ok, cap, pool_max, Z)
+                                       np.array(gg, np.int32), ngrp, max_b, bam_ok, click_ok, cap, pool_max, Z,
+                                       reach, 1, 0)
     dt = time.time() - t0
     if status != 1:
         print('%s: %d states, %.1fs' % ('EXHAUSTED (no solution)' if status == 0 else 'STATE CAP', n, dt))
+        if status == 2:
+            print('  levels 0-%d fully searched: no plan with %d or fewer bamboo in this box' % (u - 1, u - 1)
+                  if u > 0 else '  cap hit at 0 bamboo: proves nothing')
         sys.exit(1)
     acts = []
     while parent[u] >= 0:

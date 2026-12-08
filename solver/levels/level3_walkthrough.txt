@@ -1,371 +1,1786 @@
-LEVEL 3 WALKTHROUGH (plan uses 50 bamboo; you have 49, so it stops one short near the end)
+levels/level3.txt - walkthrough (49 bamboo)
 
-How to read it:
-  Flat grid  = the grid lying on its back. "Far" = away from you, "near" = toward you.
-  Wall grid  = the standing grid. "Up"/"down" as you look at it.
-  Shared row = the one row both grids share (where they cross).
-  Positions in (brackets) count from the edges, e.g. "3rd row from the far edge,
-  5th from the left", only in case the description is ambiguous.
-  A step marked ** moves two chains at once; watch exactly what moves there.
-  After each stage, compare the game with the "Check" board.  If anything differs,
-  stop and report the stage and step number.
+How to read this: stand facing the wall.  Columns go left -> right, layers go from the
+top layer down to the bottom layer, and rows go from the row against the wall toward you
+(the front).  "Wall-side end" / "front end" are a chain's ends toward / away from the wall.
+"(6 clicks)" means click the end, then click it again where it moved to, 6 clicks in all.
+A chain slides toward the end you click.  The [...] line under each step gives the exact
+cells (CL<layer>R<row>C<column>; layer 1 = top, row 1 = the wall) if you need to check one.
 
-==============================================================================
-STAGE 1: Forced start (already played)
-==============================================================================
-  1. Bamboo both ends of the 3-long black line running away from you  (flat grid, 7th row from far edge, 2nd from left & flat grid, 9th row from far edge, 2nd from left)   [bamboo used: 2]
-  2. Click the near end of the 3-long black chain -> it slides toward you.  (flat grid, 9th row from far edge, 2nd from left)
-  3. Bamboo both ends of the 4-long orange side-to-side row  (flat grid, 7th row from far edge, 3rd from left & flat grid, 7th row from far edge, 6th from left)   [bamboo used: 4]
-  4. Click the left end of the 4-long orange chain -> it slides left.  (flat grid, 7th row from far edge, 3rd from left)
-  5. Bamboo the 1st and 2nd of the 4 brown blocks in a line running away from you (counting from the far end)  (flat grid, 8th row from far edge, 6th from left & flat grid, 9th row from far edge, 6th from left)   [bamboo used: 6]
-  6. Click the far end of the 2-long brown chain -> it slides away from you.  (flat grid, 8th row from far edge, 6th from left)
-  7. Bamboo the 1st and 3rd of the 4 pink blocks in a side-to-side row (counting from the left)  (flat grid, 9th row from far edge, 7th from left & flat grid, 9th row from far edge, 9th from left)   [bamboo used: 8]
-  8. Click the left end of the 3-long pink chain -> it slides left.  (flat grid, 9th row from far edge, 7th from left)
-  9. Bamboo both ends of the 2-long red line running away from you  (flat grid, 10th row from far edge, 9th from left & flat grid, 11th row from far edge, 9th from left)   [bamboo used: 10]
- 10. Click the far end of the 2-long red chain 8 times (keep clicking the same end as it moves) -> it slides away from you one step per click, 8 steps in all.  (flat grid, 10th row from far edge, 9th from left)
- 11. Click the right end of the 3-long pink chain -> it slides right.  (flat grid, 9th row from far edge, 8th from left)
+Pictures: each one is the board BEFORE the step, drawn the way you typed it (row numbers down
+the left, column numbers along the top).  Lowercase = glass, UPPERCASE = concrete, . = empty,
+# = wall, SEA = sea lantern.  [bl] = use bamboo on this block.  (BL) = click this block.
+Both grids are drawn: A (lying flat), B (standing up).
 
-Check after stage 1 (bamboo used: 10). Lowercase = glass, Capital = concrete:
-Grid A (flat)
-A1   l  r  .  pk pk pk .  .  l  l 
-A2   .  .  .  .  .  o  .  p  R  r 
-A3   .  p  .  .  .  o  .  .  R  . 
-A4   .  .  .  .  .  y  .  .  .  y 
-A5   l  .  p  .  .  y  bk .  .  . 
-A6   l  .  .  .  .  y  bk .  .  . 
-A7   .  O  o  o  O  Bn r  .  .  . 
-A8   .  Bk r  .  .  Bn .  .  .  . 
-A9   .  bk .  .  bl .  Pk pk Pk pk
-A10  r  Bk .  .  bl bn .  .  .  . 
-A11  l  l  .  .  r  bn y  .  .  . 
-Grid B (vertical)
-B1   #  #  #  # SEA #  #  #  #  # 
-B2   #  #  #  #  .  #  #  #  #  # 
-B3   bn bn l  .  .  .  .  p  .  . 
-B4   bn .  l  bn o  o  .  p  .  . 
-B5   g  g  .  .  y  y  y  .  y  y 
-B6   .  .  .  .  bn .  .  .  p  p 
-B7   (shared row, see flat grid)
-B8   .  .  bn g  r  bk r  .  .  . 
-B9   .  bn .  g  .  .  o  o  o  o 
-B10  o  .  .  g  .  .  .  r  .  . 
-B11  .  .  p  .  r  .  g  .  .  bn
-B12  .  .  p  p  y  .  g  .  .  bn
+PART 1: plan   [bamboo used after this part: 49]
+  1. Bamboo 2 of the clump of 3 black glass on the 6th layer from the top, rows 7-9 from the wall, the 2nd column from the left: the wall-side one and the front one. Then click the front one: it slides 1 row toward the front.
+       [bamboo A7C2 A9C2; click A9C2]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   r   .   pk  pk  pk  .   .   l   l
+       2  .   .   .   .   .   o   .   p   .   r
+       3  .   p   .   .   .   o   .   .   .   .
+       4  .   .   .   .   .   y   .   .   .   y
+       5  l   .   p   .   .   y   bk  .   .   .
+       6  l   .   .   .   .   y   bk  .   .   .
+       7  .  [bk] o   o   o   o   r   .   .   .
+       8  .   bk  r   .   .   bn  .   .   .   .
+       9  .  [bk] .   .   bl  bn  pk  pk  pk  pk
+      10  r   .   .   .   bl  bn  .   .   r   .
+      11  l   l   .   .   r   bn  y   .   r   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  bn  bn  l   .   .   .   .   p   .   .
+       4  bn  .   l   bn  o   o   .   p   .   .
+       5  g   g   .   .   y   y   y   .   y   y
+       6  .   .   .   .   bn  .   .   .   p   p
+       7  l   .   .   .   .   y   bk  .   .   .
+       8  .   .   bn  g   r   bk  r   .   .   .
+       9  .   bn  .   g   .   .   o   o   o   o
+      10  o   .   .   g   .   .   .   r   .   .
+      11  .   .   p   .   r   .   g   .   .   bn
+      12  .   .   p   p   y   .   g   .   .   bn
 
-==============================================================================
-STAGE 2: Bamboo the remaining red blocks
-==============================================================================
-  1. Bamboo the lone red block just right of a lime block  (flat grid, 1st row from far edge, 2nd from left)   [bamboo used: 11]
-  2. Bamboo the right end of the 2-long red side-to-side row  (flat grid, 2nd row from far edge, 10th from left)   [bamboo used: 12]
-  3. Bamboo the lone red block just right of a brown block  (flat grid, 7th row from far edge, 7th from left)   [bamboo used: 13]
-  4. Bamboo the lone red block just right of a black block  (flat grid, 8th row from far edge, 3rd from left)   [bamboo used: 14]
-  5. Bamboo the lone red block just below an orange block  (wall grid, 10th row from top, 8th from left)   [bamboo used: 15]
-  6. Bamboo the lone red block just above a yellow block  (wall grid, 11th row from top, 5th from left)   [bamboo used: 16]
-  7. Bamboo the lone red block just left of a black block  (wall grid, 8th row from top, 5th from left)   [bamboo used: 17]
-  8. Bamboo the lone red block just right of a black block  (wall grid, 8th row from top, 7th from left)   [bamboo used: 18]
+  2. Bamboo 2 of the clump of 4 orange glass on the 6th layer from the top, the 5th row from the front, columns 3-6 from the left: the leftmost one and the rightmost one. Then click the leftmost one: it slides 1 column left.
+       [bamboo A7C3 A7C6; click A7C3]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   r   .   pk  pk  pk  .   .   l   l
+       2  .   .   .   .   .   o   .   p   .   r
+       3  .   p   .   .   .   o   .   .   .   .
+       4  .   .   .   .   .   y   .   .   .   y
+       5  l   .   p   .   .   y   bk  .   .   .
+       6  l   .   .   .   .   y   bk  .   .   .
+       7  .   .  [o]  o   o  [o]  r   .   .   .
+       8  .   BK  r   .   .   bn  .   .   .   .
+       9  .   bk  .   .   bl  bn  pk  pk  pk  pk
+      10  r   BK  .   .   bl  bn  .   .   r   .
+      11  l   l   .   .   r   bn  y   .   r   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  bn  bn  l   .   .   .   .   p   .   .
+       4  bn  .   l   bn  o   o   .   p   .   .
+       5  g   g   .   .   y   y   y   .   y   y
+       6  .   .   .   .   bn  .   .   .   p   p
+       7  l   .   .   .   .   y   bk  .   .   .
+       8  .   .   bn  g   r   bk  r   .   .   .
+       9  .   bn  .   g   .   .   o   o   o   o
+      10  o   .   .   g   .   .   .   r   .   .
+      11  .   .   p   .   r   .   g   .   .   bn
+      12  .   .   p   p   y   .   g   .   .   bn
 
-Check after stage 2 (bamboo used: 18). Lowercase = glass, Capital = concrete:
-Grid A (flat)
-A1   l  R  .  pk pk pk .  .  l  l 
-A2   .  .  .  .  .  o  .  p  R  R 
-A3   .  p  .  .  .  o  .  .  R  . 
-A4   .  .  .  .  .  y  .  .  .  y 
-A5   l  .  p  .  .  y  bk .  .  . 
-A6   l  .  .  .  .  y  bk .  .  . 
-A7   .  O  o  o  O  Bn R  .  .  . 
-A8   .  Bk R  .  .  Bn .  .  .  . 
-A9   .  bk .  .  bl .  Pk pk Pk pk
-A10  r  Bk .  .  bl bn .  .  .  . 
-A11  l  l  .  .  r  bn y  .  .  . 
-Grid B (vertical)
-B1   #  #  #  # SEA #  #  #  #  # 
-B2   #  #  #  #  .  #  #  #  #  # 
-B3   bn bn l  .  .  .  .  p  .  . 
-B4   bn .  l  bn o  o  .  p  .  . 
-B5   g  g  .  .  y  y  y  .  y  y 
-B6   .  .  .  .  bn .  .  .  p  p 
-B7   (shared row, see flat grid)
-B8   .  .  bn g  R  bk R  .  .  . 
-B9   .  bn .  g  .  .  o  o  o  o 
-B10  o  .  .  g  .  .  .  R  .  . 
-B11  .  .  p  .  R  .  g  .  .  bn
-B12  .  .  p  p  y  .  g  .  .  bn
+  3. Bamboo 2 of the clump of 4 brown glass on the 6th layer from the top, the front 4 rows, the 5th column from the right: the wall-side one and the 2nd-from-wall-side one. Then click the wall-side one: it slides 1 row toward the wall.
+       [bamboo A8C6 A9C6; click A8C6]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   r   .   pk  pk  pk  .   .   l   l
+       2  .   .   .   .   .   o   .   p   .   r
+       3  .   p   .   .   .   o   .   .   .   .
+       4  .   .   .   .   .   y   .   .   .   y
+       5  l   .   p   .   .   y   bk  .   .   .
+       6  l   .   .   .   .   y   bk  .   .   .
+       7  .   O   o   o   O   .   r   .   .   .
+       8  .   BK  r   .   .  [bn] .   .   .   .
+       9  .   bk  .   .   bl [bn] pk  pk  pk  pk
+      10  r   BK  .   .   bl  bn  .   .   r   .
+      11  l   l   .   .   r   bn  y   .   r   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  bn  bn  l   .   .   .   .   p   .   .
+       4  bn  .   l   bn  o   o   .   p   .   .
+       5  g   g   .   .   y   y   y   .   y   y
+       6  .   .   .   .   bn  .   .   .   p   p
+       7  l   .   .   .   .   y   bk  .   .   .
+       8  .   .   bn  g   r   bk  r   .   .   .
+       9  .   bn  .   g   .   .   o   o   o   o
+      10  o   .   .   g   .   .   .   r   .   .
+      11  .   .   p   .   r   .   g   .   .   bn
+      12  .   .   p   p   y   .   g   .   .   bn
 
-==============================================================================
-STAGE 3: Pink line in the far row slides left (makes room in column 6)
-==============================================================================
-  1. Bamboo both ends of the 3-long pink side-to-side row  (flat grid, 1st row from far edge, 4th from left & flat grid, 1st row from far edge, 6th from left)   [bamboo used: 20]
-  2. Click the left end of the 3-long pink chain -> it slides left.  (flat grid, 1st row from far edge, 4th from left)
+  4. Bamboo 2 of the clump of 4 pink glass on the 6th layer from the top, the 3rd row from the front, the right 4 columns: the leftmost one and the 3rd-from-left one. Then click the leftmost one: it slides 1 column left.
+       [bamboo A9C7 A9C9; click A9C7]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   r   .   pk  pk  pk  .   .   l   l
+       2  .   .   .   .   .   o   .   p   .   r
+       3  .   p   .   .   .   o   .   .   .   .
+       4  .   .   .   .   .   y   .   .   .   y
+       5  l   .   p   .   .   y   bk  .   .   .
+       6  l   .   .   .   .   y   bk  .   .   .
+       7  .   O   o   o   O   BN  r   .   .   .
+       8  .   BK  r   .   .   BN  .   .   .   .
+       9  .   bk  .   .   bl  .  [pk] pk [pk] pk
+      10  r   BK  .   .   bl  bn  .   .   r   .
+      11  l   l   .   .   r   bn  y   .   r   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  bn  bn  l   .   .   .   .   p   .   .
+       4  bn  .   l   bn  o   o   .   p   .   .
+       5  g   g   .   .   y   y   y   .   y   y
+       6  .   .   .   .   bn  .   .   .   p   p
+       7  l   .   .   .   .   y   bk  .   .   .
+       8  .   .   bn  g   r   bk  r   .   .   .
+       9  .   bn  .   g   .   .   o   o   o   o
+      10  o   .   .   g   .   .   .   r   .   .
+      11  .   .   p   .   r   .   g   .   .   bn
+      12  .   .   p   p   y   .   g   .   .   bn
 
-Check after stage 3 (bamboo used: 20). Lowercase = glass, Capital = concrete:
-Grid A (flat)
-A1   l  R  Pk pk Pk .  .  .  l  l 
-A2   .  .  .  .  .  o  .  p  R  R 
-A3   .  p  .  .  .  o  .  .  R  . 
-A4   .  .  .  .  .  y  .  .  .  y 
-A5   l  .  p  .  .  y  bk .  .  . 
-A6   l  .  .  .  .  y  bk .  .  . 
-A7   .  O  o  o  O  Bn R  .  .  . 
-A8   .  Bk R  .  .  Bn .  .  .  . 
-A9   .  bk .  .  bl .  Pk pk Pk pk
-A10  r  Bk .  .  bl bn .  .  .  . 
-A11  l  l  .  .  r  bn y  .  .  . 
-Grid B (vertical)
-B1   #  #  #  # SEA #  #  #  #  # 
-B2   #  #  #  #  .  #  #  #  #  # 
-B3   bn bn l  .  .  .  .  p  .  . 
-B4   bn .  l  bn o  o  .  p  .  . 
-B5   g  g  .  .  y  y  y  .  y  y 
-B6   .  .  .  .  bn .  .  .  p  p 
-B7   (shared row, see flat grid)
-B8   .  .  bn g  R  bk R  .  .  . 
-B9   .  bn .  g  .  .  o  o  o  o 
-B10  o  .  .  g  .  .  .  R  .  . 
-B11  .  .  p  .  R  .  g  .  .  bn
-B12  .  .  p  p  y  .  g  .  .  bn
+  5. Bamboo all of the clump of 2 red glass on the 6th layer from the top, the front 2 rows, the 2nd column from the right. Then click the wall-side one (8 clicks): it slides 8 rows toward the wall.
+       [bamboo A10C9 A11C9; click A10C9 x8 (to A3C9)]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   r   .   pk  pk  pk  .   .   l   l
+       2  .   .   .   .   .   o   .   p   .   r
+       3  .   p   .   .   .   o   .   .   .   .
+       4  .   .   .   .   .   y   .   .   .   y
+       5  l   .   p   .   .   y   bk  .   .   .
+       6  l   .   .   .   .   y   bk  .   .   .
+       7  .   O   o   o   O   BN  r   .   .   .
+       8  .   BK  r   .   .   BN  .   .   .   .
+       9  .   bk  .   .   bl  PK  pk  PK  .   pk
+      10  r   BK  .   .   bl  bn  .   .  [r]  .
+      11  l   l   .   .   r   bn  y   .  [r]  .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  bn  bn  l   .   .   .   .   p   .   .
+       4  bn  .   l   bn  o   o   .   p   .   .
+       5  g   g   .   .   y   y   y   .   y   y
+       6  .   .   .   .   bn  .   .   .   p   p
+       7  l   .   .   .   .   y   bk  .   .   .
+       8  .   .   bn  g   r   bk  r   .   .   .
+       9  .   bn  .   g   .   .   o   o   o   o
+      10  o   .   .   g   .   .   .   r   .   .
+      11  .   .   p   .   r   .   g   .   .   bn
+      12  .   .   p   p   y   .   g   .   .   bn
 
-==============================================================================
-STAGE 4: Orange pair in the flat grid moves away from you
-==============================================================================
-  1. Bamboo both ends of the 2-long orange line running away from you  (flat grid, 2nd row from far edge, 6th from left & flat grid, 3rd row from far edge, 6th from left)   [bamboo used: 22]
-  2. Click the far end of the 2-long orange chain -> it slides away from you.  (flat grid, 2nd row from far edge, 6th from left)
+  6. Click the right end of the pink chain you moved in step 4: it slides 1 column right.
+       [click A9C8]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   r   .   pk  pk  pk  .   .   l   l
+       2  .   .   .   .   .   o   .   p   R   r
+       3  .   p   .   .   .   o   .   .   R   .
+       4  .   .   .   .   .   y   .   .   .   y
+       5  l   .   p   .   .   y   bk  .   .   .
+       6  l   .   .   .   .   y   bk  .   .   .
+       7  .   O   o   o   O   BN  r   .   .   .
+       8  .   BK  r   .   .   BN  .   .   .   .
+       9  .   bk  .   .   bl  PK  pk (PK) .   pk
+      10  r   BK  .   .   bl  bn  .   .   .   .
+      11  l   l   .   .   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  bn  bn  l   .   .   .   .   p   .   .
+       4  bn  .   l   bn  o   o   .   p   .   .
+       5  g   g   .   .   y   y   y   .   y   y
+       6  .   .   .   .   bn  .   .   .   p   p
+       7  l   .   .   .   .   y   bk  .   .   .
+       8  .   .   bn  g   r   bk  r   .   .   .
+       9  .   bn  .   g   .   .   o   o   o   o
+      10  o   .   .   g   .   .   .   r   .   .
+      11  .   .   p   .   r   .   g   .   .   bn
+      12  .   .   p   p   y   .   g   .   .   bn
 
-Check after stage 4 (bamboo used: 22). Lowercase = glass, Capital = concrete:
-Grid A (flat)
-A1   l  R  Pk pk Pk O  .  .  l  l 
-A2   .  .  .  .  .  O  .  p  R  R 
-A3   .  p  .  .  .  .  .  .  R  . 
-A4   .  .  .  .  .  y  .  .  .  y 
-A5   l  .  p  .  .  y  bk .  .  . 
-A6   l  .  .  .  .  y  bk .  .  . 
-A7   .  O  o  o  O  Bn R  .  .  . 
-A8   .  Bk R  .  .  Bn .  .  .  . 
-A9   .  bk .  .  bl .  Pk pk Pk pk
-A10  r  Bk .  .  bl bn .  .  .  . 
-A11  l  l  .  .  r  bn y  .  .  . 
-Grid B (vertical)
-B1   #  #  #  # SEA #  #  #  #  # 
-B2   #  #  #  #  .  #  #  #  #  # 
-B3   bn bn l  .  .  .  .  p  .  . 
-B4   bn .  l  bn o  o  .  p  .  . 
-B5   g  g  .  .  y  y  y  .  y  y 
-B6   .  .  .  .  bn .  .  .  p  p 
-B7   (shared row, see flat grid)
-B8   .  .  bn g  R  bk R  .  .  . 
-B9   .  bn .  g  .  .  o  o  o  o 
-B10  o  .  .  g  .  .  .  R  .  . 
-B11  .  .  p  .  R  .  g  .  .  bn
-B12  .  .  p  p  y  .  g  .  .  bn
+  7. Bamboo the lone red glass on the 6th layer from the top, the row against the wall, the 2nd column from the left; and the lone red glass on the 6th layer from the top, the 2nd row from the wall, the right edge; and the lone red glass on the 6th layer from the top, the 5th row from the front, the 4th column from the right; and the lone red glass on the 6th layer from the top, the 4th row from the front, the 3rd column from the left; and the lone red glass on the 3rd layer from the bottom, the 6th row from the wall, the 3rd column from the right; and the lone red glass on the 2nd layer from the bottom, the 6th row from the wall, the 5th column from the left; and the lone red glass on the 5th layer from the bottom, the 6th row from the wall, the 5th column from the left; and the lone red glass on the 5th layer from the bottom, the 6th row from the wall, the 4th column from the right; and 2 of the clump of 3 pink glass on the 6th layer from the top, the row against the wall, columns 4-6 from the left: the left one and the right one. Then click the left one of the pink clump: it slides 1 column left.
+       [bamboo A1C2 A2C10 A7C7 A8C3 B10C8 B11C5 B8C5 B8C7 A1C4 A1C6; click A1C4]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l  [r]  .  [pk] pk [pk] .   .   l   l
+       2  .   .   .   .   .   o   .   p   R  [r]
+       3  .   p   .   .   .   o   .   .   R   .
+       4  .   .   .   .   .   y   .   .   .   y
+       5  l   .   p   .   .   y   bk  .   .   .
+       6  l   .   .   .   .   y   bk  .   .   .
+       7  .   O   o   o   O   BN [r]  .   .   .
+       8  .   BK [r]  .   .   BN  .   .   .   .
+       9  .   bk  .   .   bl  .   PK  pk  PK  pk
+      10  r   BK  .   .   bl  bn  .   .   .   .
+      11  l   l   .   .   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  bn  bn  l   .   .   .   .   p   .   .
+       4  bn  .   l   bn  o   o   .   p   .   .
+       5  g   g   .   .   y   y   y   .   y   y
+       6  .   .   .   .   bn  .   .   .   p   p
+       7  l   .   .   .   .   y   bk  .   .   .
+       8  .   .   bn  g  [r]  bk [r]  .   .   .
+       9  .   bn  .   g   .   .   o   o   o   o
+      10  o   .   .   g   .   .   .  [r]  .   .
+      11  .   .   p   .  [r]  .   g   .   .   bn
+      12  .   .   p   p   y   .   g   .   .   bn
 
-==============================================================================
-STAGE 5: Brown relay on the wall grid (clears the way for the purple)
-==============================================================================
-  1. Bamboo both ends of the 2-long lime up-and-down column  (wall grid, 4th row from top, 3rd from left & wall grid, 3rd row from top, 3rd from left)   [bamboo used: 24]
-  2. Click the bottom end of the 2-long lime chain -> it slides down.  (wall grid, 4th row from top, 3rd from left)
-  3. Bamboo both ends of the 2-long brown side-to-side row  (wall grid, 3rd row from top, 1st from left & wall grid, 3rd row from top, 2nd from left)   [bamboo used: 26]
-  4. Click the right end of the 2-long brown chain 2 times (keep clicking the same end as it moves) -> it slides right one step per click, 2 steps in all.  (wall grid, 3rd row from top, 2nd from left)
-  5. Bamboo the bottom end of the 2-long brown up-and-down column  (wall grid, 4th row from top, 4th from left)   [bamboo used: 27]
-  6. Click the bottom end of the 2-long brown chain 2 times (keep clicking the same end as it moves) -> it slides down one step per click, 2 steps in all.  (wall grid, 4th row from top, 4th from left)
-  7. Bamboo the right end of the 2-long brown side-to-side row  (wall grid, 6th row from top, 5th from left)   [bamboo used: 28]
-  8. Click the brown block where 2 brown chains meet -> the 2-long brown chain slides left AND the 2-long brown chain slides down.  (wall grid, 6th row from top, 4th from left)  ** moves 2 chains at once
-  9. Bamboo both ends of the 3-long green up-and-down column  (wall grid, 10th row from top, 4th from left & wall grid, 8th row from top, 4th from left)   [bamboo used: 30]
- 10. Click the bottom end of the 3-long green chain -> it slides down.  (wall grid, 10th row from top, 4th from left)
- 11. Click the bottom end of the 2-long brown chain -> it slides down.  (shared row, 4th from left)
- 12. Bamboo the left end of the 2-long brown side-to-side row  (wall grid, 8th row from top, 3rd from left)   [bamboo used: 31]
- 13. Click the left end of the 2-long brown chain 2 times (keep clicking the same end as it moves) -> it slides left one step per click, 2 steps in all.  (wall grid, 8th row from top, 3rd from left)
+  8. Bamboo all of the clump of 2 orange glass on the 6th layer from the top, rows 2-3 from the wall, the 5th column from the right. Then click the wall-side one: it slides 1 row toward the wall, all the way to the wall.
+       [bamboo A2C6 A3C6; click A2C6]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   R   PK  pk  PK  .   .   .   l   l
+       2  .   .   .   .   .  [o]  .   p   R   R
+       3  .   p   .   .   .  [o]  .   .   R   .
+       4  .   .   .   .   .   y   .   .   .   y
+       5  l   .   p   .   .   y   bk  .   .   .
+       6  l   .   .   .   .   y   bk  .   .   .
+       7  .   O   o   o   O   BN  R   .   .   .
+       8  .   BK  R   .   .   BN  .   .   .   .
+       9  .   bk  .   .   bl  .   PK  pk  PK  pk
+      10  r   BK  .   .   bl  bn  .   .   .   .
+      11  l   l   .   .   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  bn  bn  l   .   .   .   .   p   .   .
+       4  bn  .   l   bn  o   o   .   p   .   .
+       5  g   g   .   .   y   y   y   .   y   y
+       6  .   .   .   .   bn  .   .   .   p   p
+       7  l   .   .   .   .   y   bk  .   .   .
+       8  .   .   bn  g   R   bk  R   .   .   .
+       9  .   bn  .   g   .   .   o   o   o   o
+      10  o   .   .   g   .   .   .   R   .   .
+      11  .   .   p   .   R   .   g   .   .   bn
+      12  .   .   p   p   y   .   g   .   .   bn
 
-Check after stage 5 (bamboo used: 31). Lowercase = glass, Capital = concrete:
-Grid A (flat)
-A1   l  R  Pk pk Pk O  .  .  l  l 
-A2   .  .  .  .  .  O  .  p  R  R 
-A3   .  p  .  .  .  .  .  .  R  . 
-A4   .  .  .  .  .  y  .  .  .  y 
-A5   l  .  p  .  .  y  bk .  .  . 
-A6   l  .  .  Bn .  y  bk .  .  . 
-A7   .  O  o  o  O  Bn R  .  .  . 
-A8   .  Bk R  .  .  Bn .  .  .  . 
-A9   .  bk .  .  bl .  Pk pk Pk pk
-A10  r  Bk .  .  bl bn .  .  .  . 
-A11  l  l  .  .  r  bn y  .  .  . 
-Grid B (vertical)
-B1   #  #  #  # SEA #  #  #  #  # 
-B2   #  #  #  #  .  #  #  #  #  # 
-B3   .  .  Bn .  .  .  .  p  .  . 
-B4   bn .  L  .  o  o  .  p  .  . 
-B5   g  g  L  .  y  y  y  .  y  y 
-B6   .  .  Bn .  .  .  .  .  p  p 
-B7   (shared row, see flat grid)
-B8   Bn Bn .  .  R  bk R  .  .  . 
-B9   .  bn .  G  .  .  o  o  o  o 
-B10  o  .  .  g  .  .  .  R  .  . 
-B11  .  .  p  G  R  .  g  .  .  bn
-B12  .  .  p  p  y  .  g  .  .  bn
+  9. Bamboo all of the clump of 2 lime glass on layers 2-3 from the top, the 6th row from the wall, the 3rd column from the left. Then click the lower one: it slides 1 layer down.
+       [bamboo B4C3 B3C3; click B4C3]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   R   PK  pk  PK  O   .   .   l   l
+       2  .   .   .   .   .   O   .   p   R   R
+       3  .   p   .   .   .   .   .   .   R   .
+       4  .   .   .   .   .   y   .   .   .   y
+       5  l   .   p   .   .   y   bk  .   .   .
+       6  l   .   .   .   .   y   bk  .   .   .
+       7  .   O   o   o   O   BN  R   .   .   .
+       8  .   BK  R   .   .   BN  .   .   .   .
+       9  .   bk  .   .   bl  .   PK  pk  PK  pk
+      10  r   BK  .   .   bl  bn  .   .   .   .
+      11  l   l   .   .   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  bn  bn [l]  .   .   .   .   p   .   .
+       4  bn  .  [l]  bn  o   o   .   p   .   .
+       5  g   g   .   .   y   y   y   .   y   y
+       6  .   .   .   .   bn  .   .   .   p   p
+       7  l   .   .   .   .   y   bk  .   .   .
+       8  .   .   bn  g   R   bk  R   .   .   .
+       9  .   bn  .   g   .   .   o   o   o   o
+      10  o   .   .   g   .   .   .   R   .   .
+      11  .   .   p   .   R   .   g   .   .   bn
+      12  .   .   p   p   y   .   g   .   .   bn
 
-==============================================================================
-STAGE 6: Purple comes up from the wall grid and frees the far purple
-==============================================================================
-  1. Bamboo both ends of the 2-long purple up-and-down column  (wall grid, 11th row from top, 3rd from left & wall grid, 12th row from top, 3rd from left)   [bamboo used: 33]
-  2. Click the top end of the 2-long purple chain 4 times (keep clicking the same end as it moves) -> it slides up one step per click, 4 steps in all.  (wall grid, 11th row from top, 3rd from left)
-  3. Bamboo the far end of the 2-long purple line running away from you  (flat grid, 5th row from far edge, 3rd from left)   [bamboo used: 34]
-  4. Click the far end of the 2-long purple chain 3 times (keep clicking the same end as it moves) -> it slides away from you one step per click, 3 steps in all.  (flat grid, 5th row from far edge, 3rd from left)
-  5. Bamboo the left end of the 2-long purple side-to-side row  (flat grid, 3rd row from far edge, 2nd from left)   [bamboo used: 35]
-  6. Click the purple block where 2 purple chains meet -> the 2-long purple chain slides right AND the 2-long purple chain slides toward you.  (flat grid, 3rd row from far edge, 3rd from left)  ** moves 2 chains at once
-  7. Click the right end of the 2-long purple chain 4 times (keep clicking the same end as it moves) -> it slides right one step per click, 4 steps in all.  (flat grid, 3rd row from far edge, 4th from left)
-  8. Bamboo the far end of the 2-long purple line running away from you  (flat grid, 2nd row from far edge, 8th from left)   [bamboo used: 36]
-  9. Click the near end of the 2-long purple chain -> it slides toward you.  (flat grid, 3rd row from far edge, 8th from left)
+ 10. Bamboo 2 of the clump of 3 brown glass on layers 2-3 from the top, the 6th row from the wall, the left 2 columns: the 2 on the upper layer. Then click the right one (2 clicks): it slides 2 columns right.
+       [bamboo B3C1 B3C2; click B3C2 x2 (to B3C3)]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   R   PK  pk  PK  O   .   .   l   l
+       2  .   .   .   .   .   O   .   p   R   R
+       3  .   p   .   .   .   .   .   .   R   .
+       4  .   .   .   .   .   y   .   .   .   y
+       5  l   .   p   .   .   y   bk  .   .   .
+       6  l   .   .   .   .   y   bk  .   .   .
+       7  .   O   o   o   O   BN  R   .   .   .
+       8  .   BK  R   .   .   BN  .   .   .   .
+       9  .   bk  .   .   bl  .   PK  pk  PK  pk
+      10  r   BK  .   .   bl  bn  .   .   .   .
+      11  l   l   .   .   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3 [bn][bn] .   .   .   .   .   p   .   .
+       4  bn  .   L   bn  o   o   .   p   .   .
+       5  g   g   L   .   y   y   y   .   y   y
+       6  .   .   .   .   bn  .   .   .   p   p
+       7  l   .   .   .   .   y   bk  .   .   .
+       8  .   .   bn  g   R   bk  R   .   .   .
+       9  .   bn  .   g   .   .   o   o   o   o
+      10  o   .   .   g   .   .   .   R   .   .
+      11  .   .   p   .   R   .   g   .   .   bn
+      12  .   .   p   p   y   .   g   .   .   bn
 
-Check after stage 6 (bamboo used: 36). Lowercase = glass, Capital = concrete:
-Grid A (flat)
-A1   l  R  Pk pk Pk O  .  .  l  l 
-A2   .  .  .  .  .  O  .  .  R  R 
-A3   .  .  .  .  .  .  P  P  R  . 
-A4   .  .  P  .  .  y  .  P  .  y 
-A5   l  .  .  .  .  y  bk .  .  . 
-A6   l  .  .  Bn .  y  bk .  .  . 
-A7   .  O  o  o  O  Bn R  .  .  . 
-A8   .  Bk R  .  .  Bn .  .  .  . 
-A9   .  bk .  .  bl .  Pk pk Pk pk
-A10  r  Bk .  .  bl bn .  .  .  . 
-A11  l  l  .  .  r  bn y  .  .  . 
-Grid B (vertical)
-B1   #  #  #  # SEA #  #  #  #  # 
-B2   #  #  #  #  .  #  #  #  #  # 
-B3   .  .  Bn .  .  .  .  p  .  . 
-B4   bn .  L  .  o  o  .  p  .  . 
-B5   g  g  L  .  y  y  y  .  y  y 
-B6   .  .  Bn .  .  .  .  .  p  p 
-B7   (shared row, see flat grid)
-B8   Bn Bn P  .  R  bk R  .  .  . 
-B9   .  bn .  G  .  .  o  o  o  o 
-B10  o  .  .  g  .  .  .  R  .  . 
-B11  .  .  .  G  R  .  g  .  .  bn
-B12  .  .  .  p  y  .  g  .  .  bn
+ 11. Bamboo the lone brown glass 1 down from where that chain's end stopped. Then click it (2 clicks): it slides 2 layers down.
+       [bamboo B4C4; click B4C4 x2 (to B5C4)]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   R   PK  pk  PK  O   .   .   l   l
+       2  .   .   .   .   .   O   .   p   R   R
+       3  .   p   .   .   .   .   .   .   R   .
+       4  .   .   .   .   .   y   .   .   .   y
+       5  l   .   p   .   .   y   bk  .   .   .
+       6  l   .   .   .   .   y   bk  .   .   .
+       7  .   O   o   o   O   BN  R   .   .   .
+       8  .   BK  R   .   .   BN  .   .   .   .
+       9  .   bk  .   .   bl  .   PK  pk  PK  pk
+      10  r   BK  .   .   bl  bn  .   .   .   .
+      11  l   l   .   .   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  BN  .   .   .   p   .   .
+       4  bn  .   L  [bn] o   o   .   p   .   .
+       5  g   g   L   .   y   y   y   .   y   y
+       6  .   .   .   .   bn  .   .   .   p   p
+       7  l   .   .   .   .   y   bk  .   .   .
+       8  .   .   bn  g   R   bk  R   .   .   .
+       9  .   bn  .   g   .   .   o   o   o   o
+      10  o   .   .   g   .   .   .   R   .   .
+      11  .   .   p   .   R   .   g   .   .   bn
+      12  .   .   p   p   y   .   g   .   .   bn
 
-==============================================================================
-STAGE 7: Column-6 shuffle in the flat grid (opens a gap for the red)
-==============================================================================
-  1. Click the near end of the 2-long brown chain -> it slides toward you.  (flat grid, 8th row from far edge, 6th from left)
-  2. Bamboo both ends of the 3-long yellow line running away from you  (flat grid, 4th row from far edge, 6th from left & shared row, 6th from left)   [bamboo used: 38]
-  3. Click the near end of the 3-long yellow chain -> it slides toward you.  (shared row, 6th from left)
-  4. Click the near end of the 2-long orange chain 2 times (keep clicking the same end as it moves) -> it slides toward you one step per click, 2 steps in all.  (flat grid, 2nd row from far edge, 6th from left)
+ 12. Bamboo the lone brown glass 1 right from where that chain's end stopped. Click that same end again - it is now a corner where two brown chains meet, so both move at once: one left and one down.
+       [bamboo B6C5; click B6C4]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   R   PK  pk  PK  O   .   .   l   l
+       2  .   .   .   .   .   O   .   p   R   R
+       3  .   p   .   .   .   .   .   .   R   .
+       4  .   .   .   .   .   y   .   .   .   y
+       5  l   .   p   .   .   y   bk  .   .   .
+       6  l   .   .   .   .   y   bk  .   .   .
+       7  .   O   o   o   O   BN  R   .   .   .
+       8  .   BK  R   .   .   BN  .   .   .   .
+       9  .   bk  .   .   bl  .   PK  pk  PK  pk
+      10  r   BK  .   .   bl  bn  .   .   .   .
+      11  l   l   .   .   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   BN  y   y   y   .   y   y
+       6  .   .   .  (BN)[bn] .   .   .   p   p
+       7  l   .   .   .   .   y   bk  .   .   .
+       8  .   .   bn  g   R   bk  R   .   .   .
+       9  .   bn  .   g   .   .   o   o   o   o
+      10  o   .   .   g   .   .   .   R   .   .
+      11  .   .   p   .   R   .   g   .   .   bn
+      12  .   .   p   p   y   .   g   .   .   bn
 
-Check after stage 7 (bamboo used: 38). Lowercase = glass, Capital = concrete:
-Grid A (flat)
-A1   l  R  Pk pk Pk .  .  .  l  l 
-A2   .  .  .  .  .  .  .  .  R  R 
-A3   .  .  .  .  .  O  P  P  R  . 
-A4   .  .  P  .  .  O  .  P  .  y 
-A5   l  .  .  .  .  Y  bk .  .  . 
-A6   l  .  .  Bn .  y  bk .  .  . 
-A7   .  O  o  o  O  Y  R  .  .  . 
-A8   .  Bk R  .  .  Bn .  .  .  . 
-A9   .  bk .  .  bl Bn Pk pk Pk pk
-A10  r  Bk .  .  bl bn .  .  .  . 
-A11  l  l  .  .  r  bn y  .  .  . 
-Grid B (vertical)
-B1   #  #  #  # SEA #  #  #  #  # 
-B2   #  #  #  #  .  #  #  #  #  # 
-B3   .  .  Bn .  .  .  .  p  .  . 
-B4   bn .  L  .  o  o  .  p  .  . 
-B5   g  g  L  .  y  y  y  .  y  y 
-B6   .  .  Bn .  .  .  .  .  p  p 
-B7   (shared row, see flat grid)
-B8   Bn Bn P  .  R  bk R  .  .  . 
-B9   .  bn .  G  .  .  o  o  o  o 
-B10  o  .  .  g  .  .  .  R  .  . 
-B11  .  .  .  G  R  .  g  .  .  bn
-B12  .  .  .  p  y  .  g  .  .  bn
+ 13. Bamboo 2 of the clump of 3 green glass on layers 7-9 from the top, the 6th row from the wall, the 4th column from the left: the upper one and the lower one. Then click the lower one: it slides 1 layer down.
+       [bamboo B10C4 B8C4; click B10C4]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   R   PK  pk  PK  O   .   .   l   l
+       2  .   .   .   .   .   O   .   p   R   R
+       3  .   p   .   .   .   .   .   .   R   .
+       4  .   .   .   .   .   y   .   .   .   y
+       5  l   .   p   .   .   y   bk  .   .   .
+       6  l   .   .   BN  .   y   bk  .   .   .
+       7  .   O   o   o   O   BN  R   .   .   .
+       8  .   BK  R   .   .   BN  .   .   .   .
+       9  .   bk  .   .   bl  .   PK  pk  PK  pk
+      10  r   BK  .   .   bl  bn  .   .   .   .
+      11  l   l   .   .   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   .   y   y   y   .   y   y
+       6  .   .   BN  BN  .   .   .   .   p   p
+       7  l   .   .   BN  .   y   bk  .   .   .
+       8  .   .   bn [g]  R   bk  R   .   .   .
+       9  .   bn  .   g   .   .   o   o   o   o
+      10  o   .   .  [g]  .   .   .   R   .   .
+      11  .   .   p   .   R   .   g   .   .   bn
+      12  .   .   p   p   y   .   g   .   .   bn
 
-==============================================================================
-STAGE 8: Red crosses the far row, comes down the left side; column-6 shuffle again
-==============================================================================
-  1. Click the left end of the 2-long red chain 7 times (keep clicking the same end as it moves) -> it slides left one step per click, 7 steps in all.  (flat grid, 2nd row from far edge, 9th from left)
-  2. Click the left end of the 4-long orange chain -> it slides left.  (flat grid, 7th row from far edge, 2nd from left)
-  3. Bamboo both ends of the 2-long lime side-to-side row  (flat grid, 11th row from far edge, 1st from left & flat grid, 11th row from far edge, 2nd from left)   [bamboo used: 40]
-  4. Click the right end of the 2-long lime chain 2 times (keep clicking the same end as it moves) -> it slides right one step per click, 2 steps in all.  (flat grid, 11th row from far edge, 2nd from left)
-  5. Click the near end of the 3-long black chain -> it slides toward you.  (flat grid, 10th row from far edge, 2nd from left)
-  6. Bamboo a middle block of the 4-long orange side-to-side row  (flat grid, 7th row from far edge, 2nd from left)   [bamboo used: 41]
-  7. Click the right end of the 3-long orange chain -> it slides right.  (flat grid, 7th row from far edge, 4th from left)
-  8. Click the red block where 2 red chains meet -> the 2-long red chain slides left AND the 2-long red chain slides toward you.  (flat grid, 2nd row from far edge, 2nd from left)  ** moves 2 chains at once
-  9. Click the near end of the 2-long red chain 5 times (keep clicking the same end as it moves) -> it slides toward you one step per click, 5 steps in all.  (flat grid, 3rd row from far edge, 2nd from left)
- 10. Click the right end of the 2-long red chain 2 times (keep clicking the same end as it moves) -> it slides right one step per click, 2 steps in all.  (flat grid, 8th row from far edge, 3rd from left)
- 11. Click the far end of the 2-long orange chain 2 times (keep clicking the same end as it moves) -> it slides away from you one step per click, 2 steps in all.  (flat grid, 3rd row from far edge, 6th from left)
- 12. Click the far end of the 3-long yellow chain 2 times (keep clicking the same end as it moves) -> it slides away from you one step per click, 2 steps in all.  (flat grid, 5th row from far edge, 6th from left)
- 13. Click the far end of the 2-long brown chain 2 times (keep clicking the same end as it moves) -> it slides away from you one step per click, 2 steps in all.  (flat grid, 8th row from far edge, 6th from left)
+ 14. Click the bottom end of the brown chain you moved in step 12: it slides 1 layer down.
+       [click A6C4*]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   R   PK  pk  PK  O   .   .   l   l
+       2  .   .   .   .   .   O   .   p   R   R
+       3  .   p   .   .   .   .   .   .   R   .
+       4  .   .   .   .   .   y   .   .   .   y
+       5  l   .   p   .   .   y   bk  .   .   .
+       6  l   .   .  (BN) .   y   bk  .   .   .
+       7  .   O   o   o   O   BN  R   .   .   .
+       8  .   BK  R   .   .   BN  .   .   .   .
+       9  .   bk  .   .   bl  .   PK  pk  PK  pk
+      10  r   BK  .   .   bl  bn  .   .   .   .
+      11  l   l   .   .   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   .   y   y   y   .   y   y
+       6  .   .   BN  BN  .   .   .   .   p   p
+       7  l   .   .  (BN) .   y   bk  .   .   .
+       8  .   .   bn  .   R   bk  R   .   .   .
+       9  .   bn  .   G   .   .   o   o   o   o
+      10  o   .   .   g   .   .   .   R   .   .
+      11  .   .   p   G   R   .   g   .   .   bn
+      12  .   .   p   p   y   .   g   .   .   bn
 
-Check after stage 8 (bamboo used: 41). Lowercase = glass, Capital = concrete:
-Grid A (flat)
-A1   l  .  Pk pk Pk O  .  .  l  l 
-A2   R  .  .  .  .  O  .  .  .  . 
-A3   .  .  .  .  .  Y  P  P  R  . 
-A4   .  .  P  .  .  y  .  P  .  y 
-A5   l  .  .  .  .  Y  bk .  .  . 
-A6   l  .  .  Bn .  Bn bk .  .  . 
-A7   O  R  O  o  O  Bn R  .  .  . 
-A8   .  .  .  R  R  .  .  .  .  . 
-A9   .  Bk .  .  bl .  Pk pk Pk pk
-A10  r  bk .  .  bl bn .  .  .  . 
-A11  .  Bk L  L  r  bn y  .  .  . 
-Grid B (vertical)
-B1   #  #  #  # SEA #  #  #  #  # 
-B2   #  #  #  #  .  #  #  #  #  # 
-B3   .  .  Bn .  .  .  .  p  .  . 
-B4   bn .  L  .  o  o  .  p  .  . 
-B5   g  g  L  .  y  y  y  .  y  y 
-B6   .  .  Bn .  .  .  .  .  p  p 
-B7   (shared row, see flat grid)
-B8   Bn Bn P  .  R  bk R  .  .  . 
-B9   .  bn .  G  .  .  o  o  o  o 
-B10  o  .  .  g  .  .  .  R  .  . 
-B11  .  .  .  G  R  .  g  .  .  bn
-B12  .  .  .  p  y  .  g  .  .  bn
+ 15. Bamboo the lone brown glass 1 left from where that chain's end stopped. Then click it (2 clicks): it slides 2 columns left, all the way to the left edge.
+       [bamboo B8C3; click B8C3 x2 (to B8C2)]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   R   PK  pk  PK  O   .   .   l   l
+       2  .   .   .   .   .   O   .   p   R   R
+       3  .   p   .   .   .   .   .   .   R   .
+       4  .   .   .   .   .   y   .   .   .   y
+       5  l   .   p   .   .   y   bk  .   .   .
+       6  l   .   .   BN  .   y   bk  .   .   .
+       7  .   O   o   o   O   BN  R   .   .   .
+       8  .   BK  R   .   .   BN  .   .   .   .
+       9  .   bk  .   .   bl  .   PK  pk  PK  pk
+      10  r   BK  .   .   bl  bn  .   .   .   .
+      11  l   l   .   .   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   .   y   y   y   .   y   y
+       6  .   .   BN  .   .   .   .   .   p   p
+       7  l   .   .   BN  .   y   bk  .   .   .
+       8  .   .  [bn] BN  R   bk  R   .   .   .
+       9  .   bn  .   G   .   .   o   o   o   o
+      10  o   .   .   g   .   .   .   R   .   .
+      11  .   .   p   G   R   .   g   .   .   bn
+      12  .   .   p   p   y   .   g   .   .   bn
 
-==============================================================================
-STAGE 9: Red crosses into the wall grid and climbs to the sea lantern
-==============================================================================
-  1. Click the right end of the 2-long red chain 2 times (keep clicking the same end as it moves) -> it slides right one step per click, 2 steps in all.  (flat grid, 8th row from far edge, 5th from left)
-  2. Bamboo both ends of the 2-long black line running away from you  (flat grid, 5th row from far edge, 7th from left & shared row, 7th from left)   [bamboo used: 43]
-  3. Click the far end of the 2-long black chain -> it slides away from you.  (flat grid, 5th row from far edge, 7th from left)
-  4. Click the far end of the 2-long red chain -> it slides away from you.  (flat grid, 7th row from far edge, 7th from left)
-  5. Bamboo the 1st and 3rd of the 4 orange blocks in a side-to-side row (counting from the left)  (wall grid, 9th row from top, 7th from left & wall grid, 9th row from top, 9th from left)   [bamboo used: 45]
-  6. Click the left end of the 3-long orange chain -> it slides left.  (wall grid, 9th row from top, 7th from left)
-  7. Bamboo a middle block of the 3-long orange side-to-side row  (wall grid, 9th row from top, 7th from left)   [bamboo used: 46]
-  8. Click the right end of the 2-long orange chain -> it slides right.  (wall grid, 9th row from top, 8th from left)
-  9. Click the bottom end of the 2-long red chain 2 times (keep clicking the same end as it moves) -> it slides down one step per click, 2 steps in all.  (wall grid, 8th row from top, 7th from left)
- 10. Click the left end of the 2-long red chain 2 times (keep clicking the same end as it moves) -> it slides left one step per click, 2 steps in all.  (wall grid, 10th row from top, 7th from left)
- 11. Click the top end of the 2-long red chain -> it slides up.  (wall grid, 10th row from top, 5th from left)
- 12. Click the top end of the 2-long red chain 2 times (keep clicking the same end as it moves) -> it slides up one step per click, 2 steps in all.  (wall grid, 8th row from top, 5th from left)
- 13. Bamboo both ends of the 3-long yellow side-to-side row  (wall grid, 5th row from top, 5th from left & wall grid, 5th row from top, 7th from left)   [bamboo used: 48]
- 14. Click the right end of the 3-long yellow chain -> it slides right.  (wall grid, 5th row from top, 7th from left)
- 15. Click the top end of the 2-long red chain -> it slides up.  (wall grid, 6th row from top, 5th from left)
- 16. Bamboo both ends of the 2-long orange side-to-side row  (wall grid, 4th row from top, 5th from left & wall grid, 4th row from top, 6th from left)   [bamboo used: 50]   <-- OUT OF BAMBOO HERE (budget 49): stop
- 17. Click the right end of the 2-long orange chain -> it slides right.  (wall grid, 4th row from top, 6th from left)
- 18. Click the top end of the 2-long red chain 3 times (keep clicking the same end as it moves) -> it slides up one step per click, 3 steps in all.  (wall grid, 5th row from top, 5th from left)
+ 16. Bamboo 2 of the clump of 3 purple glass on the bottom 2 layers, the 6th row from the wall, columns 3-4 from the left: the 2 in the left column. Then click the upper one (4 clicks): it slides 4 layers up.
+       [bamboo B11C3 B12C3; click B11C3 x4 (to B8C3)]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   R   PK  pk  PK  O   .   .   l   l
+       2  .   .   .   .   .   O   .   p   R   R
+       3  .   p   .   .   .   .   .   .   R   .
+       4  .   .   .   .   .   y   .   .   .   y
+       5  l   .   p   .   .   y   bk  .   .   .
+       6  l   .   .   BN  .   y   bk  .   .   .
+       7  .   O   o   o   O   BN  R   .   .   .
+       8  .   BK  R   .   .   BN  .   .   .   .
+       9  .   bk  .   .   bl  .   PK  pk  PK  pk
+      10  r   BK  .   .   bl  bn  .   .   .   .
+      11  l   l   .   .   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   .   y   y   y   .   y   y
+       6  .   .   BN  .   .   .   .   .   p   p
+       7  l   .   .   BN  .   y   bk  .   .   .
+       8  BN  BN  .   .   R   bk  R   .   .   .
+       9  .   bn  .   G   .   .   o   o   o   o
+      10  o   .   .   g   .   .   .   R   .   .
+      11  .   .  [p]  G   R   .   g   .   .   bn
+      12  .   .  [p]  p   y   .   g   .   .   bn
 
-Check after stage 9 (bamboo used: 50). Lowercase = glass, Capital = concrete:
-Grid A (flat)
-A1   l  .  Pk pk Pk O  .  .  l  l 
-A2   R  .  .  .  .  O  .  .  .  . 
-A3   .  .  .  .  .  Y  P  P  R  . 
-A4   .  .  P  .  .  y  Bk P  .  y 
-A5   l  .  .  .  .  Y  Bk .  .  . 
-A6   l  .  .  Bn .  Bn .  .  .  . 
-A7   O  R  O  o  O  Bn R  .  .  . 
-A8   .  .  .  .  .  R  .  .  .  . 
-A9   .  Bk .  .  bl .  Pk pk Pk pk
-A10  r  bk .  .  bl bn .  .  .  . 
-A11  .  Bk L  L  r  bn y  .  .  . 
-Grid B (vertical)
-B1   #  #  #  # SEA #  #  #  #  # 
-B2   #  #  #  #  R  #  #  #  #  # 
-B3   .  .  Bn .  R  .  .  p  .  . 
-B4   bn .  L  .  .  O  O  p  .  . 
-B5   g  g  L  .  .  Y  y  Y  y  y 
-B6   .  .  Bn .  .  .  .  .  p  p 
-B7   (shared row, see flat grid)
-B8   Bn Bn P  .  .  bk .  .  .  . 
-B9   .  bn .  G  .  O  R  O  O  o 
-B10  o  .  .  g  R  R  .  .  .  . 
-B11  .  .  .  G  .  .  g  .  .  bn
-B12  .  .  .  p  y  .  g  .  .  bn
+ 17. Bamboo the lone purple glass 1 toward the wall from where that chain's end stopped. Then click it (3 clicks): it slides 3 rows toward the wall.
+       [bamboo A5C3; click A5C3 x3 (to A3C3)]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   R   PK  pk  PK  O   .   .   l   l
+       2  .   .   .   .   .   O   .   p   R   R
+       3  .   p   .   .   .   .   .   .   R   .
+       4  .   .   .   .   .   y   .   .   .   y
+       5  l   .  [p]  .   .   y   bk  .   .   .
+       6  l   .   P   BN  .   y   bk  .   .   .
+       7  .   O   o   o   O   BN  R   .   .   .
+       8  .   BK  R   .   .   BN  .   .   .   .
+       9  .   bk  .   .   bl  .   PK  pk  PK  pk
+      10  r   BK  .   .   bl  bn  .   .   .   .
+      11  l   l   .   .   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   .   y   y   y   .   y   y
+       6  .   .   BN  .   .   .   .   .   p   p
+       7  l   .   P   BN  .   y   bk  .   .   .
+       8  BN  BN  P   .   R   bk  R   .   .   .
+       9  .   bn  .   G   .   .   o   o   o   o
+      10  o   .   .   g   .   .   .   R   .   .
+      11  .   .   .   G   R   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
 
+ 18. Bamboo the lone purple glass 1 left and 1 toward the front from where that chain's end stopped. Click the purple block on the 6th layer from the top, the 3rd row from the wall, the 3rd column from the left - it is a corner where two purple chains meet, so both move at once: one right and one toward the front.
+       [bamboo A3C2; click A3C3]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   R   PK  pk  PK  O   .   .   l   l
+       2  .   .   P   .   .   O   .   p   R   R
+       3  .  [p] (P)  .   .   .   .   .   R   .
+       4  .   .   .   .   .   y   .   .   .   y
+       5  l   .   .   .   .   y   bk  .   .   .
+       6  l   .   .   BN  .   y   bk  .   .   .
+       7  .   O   o   o   O   BN  R   .   .   .
+       8  .   BK  R   .   .   BN  .   .   .   .
+       9  .   bk  .   .   bl  .   PK  pk  PK  pk
+      10  r   BK  .   .   bl  bn  .   .   .   .
+      11  l   l   .   .   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   .   y   y   y   .   y   y
+       6  .   .   BN  .   .   .   .   .   p   p
+       7  l   .   .   BN  .   y   bk  .   .   .
+       8  BN  BN  P   .   R   bk  R   .   .   .
+       9  .   bn  .   G   .   .   o   o   o   o
+      10  o   .   .   g   .   .   .   R   .   .
+      11  .   .   .   G   R   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
+
+ 19. Click the right end of the same purple chain (4 clicks): it slides 4 columns right.
+       [click A3C4 x4 (to A3C7)]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   R   PK  pk  PK  O   .   .   l   l
+       2  .   .   .   .   .   O   .   p   R   R
+       3  .   .   P  (P)  .   .   .   .   R   .
+       4  .   .   P   .   .   y   .   .   .   y
+       5  l   .   .   .   .   y   bk  .   .   .
+       6  l   .   .   BN  .   y   bk  .   .   .
+       7  .   O   o   o   O   BN  R   .   .   .
+       8  .   BK  R   .   .   BN  .   .   .   .
+       9  .   bk  .   .   bl  .   PK  pk  PK  pk
+      10  r   BK  .   .   bl  bn  .   .   .   .
+      11  l   l   .   .   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   .   y   y   y   .   y   y
+       6  .   .   BN  .   .   .   .   .   p   p
+       7  l   .   .   BN  .   y   bk  .   .   .
+       8  BN  BN  P   .   R   bk  R   .   .   .
+       9  .   bn  .   G   .   .   o   o   o   o
+      10  o   .   .   g   .   .   .   R   .   .
+      11  .   .   .   G   R   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
+
+ 20. Bamboo the lone purple glass 1 toward the wall from where that chain's end stopped. Then click the front end of that new chain: it slides 1 row toward the front.
+       [bamboo A2C8; click A3C8]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   R   PK  pk  PK  O   .   .   l   l
+       2  .   .   .   .   .   O   .  [p]  R   R
+       3  .   .   .   .   .   .   P  (P)  R   .
+       4  .   .   P   .   .   y   .   .   .   y
+       5  l   .   .   .   .   y   bk  .   .   .
+       6  l   .   .   BN  .   y   bk  .   .   .
+       7  .   O   o   o   O   BN  R   .   .   .
+       8  .   BK  R   .   .   BN  .   .   .   .
+       9  .   bk  .   .   bl  .   PK  pk  PK  pk
+      10  r   BK  .   .   bl  bn  .   .   .   .
+      11  l   l   .   .   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   .   y   y   y   .   y   y
+       6  .   .   BN  .   .   .   .   .   p   p
+       7  l   .   .   BN  .   y   bk  .   .   .
+       8  BN  BN  P   .   R   bk  R   .   .   .
+       9  .   bn  .   G   .   .   o   o   o   o
+      10  o   .   .   g   .   .   .   R   .   .
+      11  .   .   .   G   R   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
+
+ 21. Click the front end of the brown chain you moved in step 3: it slides 1 row toward the front.
+       [click A8C6]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   R   PK  pk  PK  O   .   .   l   l
+       2  .   .   .   .   .   O   .   .   R   R
+       3  .   .   .   .   .   .   P   P   R   .
+       4  .   .   P   .   .   y   .   P   .   y
+       5  l   .   .   .   .   y   bk  .   .   .
+       6  l   .   .   BN  .   y   bk  .   .   .
+       7  .   O   o   o   O   BN  R   .   .   .
+       8  .   BK  R   .   .  (BN) .   .   .   .
+       9  .   bk  .   .   bl  .   PK  pk  PK  pk
+      10  r   BK  .   .   bl  bn  .   .   .   .
+      11  l   l   .   .   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   .   y   y   y   .   y   y
+       6  .   .   BN  .   .   .   .   .   p   p
+       7  l   .   .   BN  .   y   bk  .   .   .
+       8  BN  BN  P   .   R   bk  R   .   .   .
+       9  .   bn  .   G   .   .   o   o   o   o
+      10  o   .   .   g   .   .   .   R   .   .
+      11  .   .   .   G   R   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
+
+ 22. Bamboo 2 of the clump of 3 yellow glass on the 6th layer from the top, rows 4-6 from the wall, the 5th column from the right: the wall-side one and the front one. Then click the front one: it slides 1 row toward the front.
+       [bamboo A4C6 A6C6*; click A6C6*]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   R   PK  pk  PK  O   .   .   l   l
+       2  .   .   .   .   .   O   .   .   R   R
+       3  .   .   .   .   .   .   P   P   R   .
+       4  .   .   P   .   .  [y]  .   P   .   y
+       5  l   .   .   .   .   y   bk  .   .   .
+       6  l   .   .   BN  .  [y]  bk  .   .   .
+       7  .   O   o   o   O   .   R   .   .   .
+       8  .   BK  R   .   .   BN  .   .   .   .
+       9  .   bk  .   .   bl  BN  PK  pk  PK  pk
+      10  r   BK  .   .   bl  bn  .   .   .   .
+      11  l   l   .   .   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   .   y   y   y   .   y   y
+       6  .   .   BN  .   .   .   .   .   p   p
+       7  l   .   .   BN  .  [y]  bk  .   .   .
+       8  BN  BN  P   .   R   bk  R   .   .   .
+       9  .   bn  .   G   .   .   o   o   o   o
+      10  o   .   .   g   .   .   .   R   .   .
+      11  .   .   .   G   R   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
+
+ 23. Click the front end of the orange chain you moved in step 8 (2 clicks): it slides 2 rows toward the front.
+       [click A2C6 x2 (to A3C6)]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   R   PK  pk  PK  O   .   .   l   l
+       2  .   .   .   .   .  (O)  .   .   R   R
+       3  .   .   .   .   .   .   P   P   R   .
+       4  .   .   P   .   .   .   .   P   .   y
+       5  l   .   .   .   .   Y   bk  .   .   .
+       6  l   .   .   BN  .   y   bk  .   .   .
+       7  .   O   o   o   O   Y   R   .   .   .
+       8  .   BK  R   .   .   BN  .   .   .   .
+       9  .   bk  .   .   bl  BN  PK  pk  PK  pk
+      10  r   BK  .   .   bl  bn  .   .   .   .
+      11  l   l   .   .   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   .   y   y   y   .   y   y
+       6  .   .   BN  .   .   .   .   .   p   p
+       7  l   .   .   BN  .   y   bk  .   .   .
+       8  BN  BN  P   .   R   bk  R   .   .   .
+       9  .   bn  .   G   .   .   o   o   o   o
+      10  o   .   .   g   .   .   .   R   .   .
+      11  .   .   .   G   R   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
+
+ 24. Click the left end of the 2-long red chain lying left-right on the 6th layer from the top, the 2nd row from the wall (7 clicks): it slides 7 columns left.
+       [click A2C9 x7 (to A2C3)]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   R   PK  pk  PK  .   .   .   l   l
+       2  .   .   .   .   .   .   .   .  (R)  R
+       3  .   .   .   .   .   O   P   P   R   .
+       4  .   .   P   .   .   O   .   P   .   y
+       5  l   .   .   .   .   Y   bk  .   .   .
+       6  l   .   .   BN  .   y   bk  .   .   .
+       7  .   O   o   o   O   Y   R   .   .   .
+       8  .   BK  R   .   .   BN  .   .   .   .
+       9  .   bk  .   .   bl  BN  PK  pk  PK  pk
+      10  r   BK  .   .   bl  bn  .   .   .   .
+      11  l   l   .   .   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   .   y   y   y   .   y   y
+       6  .   .   BN  .   .   .   .   .   p   p
+       7  l   .   .   BN  .   y   bk  .   .   .
+       8  BN  BN  P   .   R   bk  R   .   .   .
+       9  .   bn  .   G   .   .   o   o   o   o
+      10  o   .   .   g   .   .   .   R   .   .
+      11  .   .   .   G   R   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
+
+ 25. Click the left end of the orange chain you moved in step 2: it slides 1 column left, all the way to the left edge.
+       [click A7C2]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   R   PK  pk  PK  .   .   .   l   l
+       2  .   R   R   .   .   .   .   .   .   .
+       3  .   .   .   .   .   O   P   P   R   .
+       4  .   .   P   .   .   O   .   P   .   y
+       5  l   .   .   .   .   Y   bk  .   .   .
+       6  l   .   .   BN  .   y   bk  .   .   .
+       7  .  (O)  o   o   O   Y   R   .   .   .
+       8  .   BK  R   .   .   BN  .   .   .   .
+       9  .   bk  .   .   bl  BN  PK  pk  PK  pk
+      10  r   BK  .   .   bl  bn  .   .   .   .
+      11  l   l   .   .   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   .   y   y   y   .   y   y
+       6  .   .   BN  .   .   .   .   .   p   p
+       7  l   .   .   BN  .   y   bk  .   .   .
+       8  BN  BN  P   .   R   bk  R   .   .   .
+       9  .   bn  .   G   .   .   o   o   o   o
+      10  o   .   .   g   .   .   .   R   .   .
+      11  .   .   .   G   R   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
+
+ 26. Bamboo all of the clump of 2 lime glass on the 6th layer from the top, the front row, the left 2 columns. Then click the right one (2 clicks): it slides 2 columns right.
+       [bamboo A11C1 A11C2; click A11C2 x2 (to A11C3)]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   R   PK  pk  PK  .   .   .   l   l
+       2  .   R   R   .   .   .   .   .   .   .
+       3  .   .   .   .   .   O   P   P   R   .
+       4  .   .   P   .   .   O   .   P   .   y
+       5  l   .   .   .   .   Y   bk  .   .   .
+       6  l   .   .   BN  .   y   bk  .   .   .
+       7  O   o   o   O   .   Y   R   .   .   .
+       8  .   BK  R   .   .   BN  .   .   .   .
+       9  .   bk  .   .   bl  BN  PK  pk  PK  pk
+      10  r   BK  .   .   bl  bn  .   .   .   .
+      11 [l] [l]  .   .   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   .   y   y   y   .   y   y
+       6  .   .   BN  .   .   .   .   .   p   p
+       7  l   .   .   BN  .   y   bk  .   .   .
+       8  BN  BN  P   .   R   bk  R   .   .   .
+       9  .   bn  .   G   .   .   o   o   o   o
+      10  o   .   .   g   .   .   .   R   .   .
+      11  .   .   .   G   R   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
+
+ 27. Click the front end of the black chain you moved in step 1: it slides 1 row toward the front, all the way to the front.
+       [click A10C2]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   R   PK  pk  PK  .   .   .   l   l
+       2  .   R   R   .   .   .   .   .   .   .
+       3  .   .   .   .   .   O   P   P   R   .
+       4  .   .   P   .   .   O   .   P   .   y
+       5  l   .   .   .   .   Y   bk  .   .   .
+       6  l   .   .   BN  .   y   bk  .   .   .
+       7  O   o   o   O   .   Y   R   .   .   .
+       8  .   BK  R   .   .   BN  .   .   .   .
+       9  .   bk  .   .   bl  BN  PK  pk  PK  pk
+      10  r  (BK) .   .   bl  bn  .   .   .   .
+      11  .   .   L   L   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   .   y   y   y   .   y   y
+       6  .   .   BN  .   .   .   .   .   p   p
+       7  l   .   .   BN  .   y   bk  .   .   .
+       8  BN  BN  P   .   R   bk  R   .   .   .
+       9  .   bn  .   G   .   .   o   o   o   o
+      10  o   .   .   g   .   .   .   R   .   .
+      11  .   .   .   G   R   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
+
+ 28. Bamboo 1 of the clump of 2 orange glass on the 6th layer from the top, the 5th row from the front, columns 2-3 from the left: the left one. Then click the right end of that new chain: it slides 1 column right.
+       [bamboo A7C2; click A7C4]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   R   PK  pk  PK  .   .   .   l   l
+       2  .   R   R   .   .   .   .   .   .   .
+       3  .   .   .   .   .   O   P   P   R   .
+       4  .   .   P   .   .   O   .   P   .   y
+       5  l   .   .   .   .   Y   bk  .   .   .
+       6  l   .   .   BN  .   y   bk  .   .   .
+       7  O  [o]  o  (O)  .   Y   R   .   .   .
+       8  .   .   R   .   .   BN  .   .   .   .
+       9  .   BK  .   .   bl  BN  PK  pk  PK  pk
+      10  r   bk  .   .   bl  bn  .   .   .   .
+      11  .   BK  L   L   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   .   y   y   y   .   y   y
+       6  .   .   BN  .   .   .   .   .   p   p
+       7  l   .   .   BN  .   y   bk  .   .   .
+       8  BN  BN  P   .   R   bk  R   .   .   .
+       9  .   bn  .   G   .   .   o   o   o   o
+      10  o   .   .   g   .   .   .   R   .   .
+      11  .   .   .   G   R   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
+
+ 29. Click the red block on the 6th layer from the top, the 2nd row from the wall, the 2nd column from the left - it is a corner where two red chains meet, so both move at once: one left and one toward the front.
+       [click A2C2]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   R   PK  pk  PK  .   .   .   l   l
+       2  .  (R)  R   .   .   .   .   .   .   .
+       3  .   .   .   .   .   O   P   P   R   .
+       4  .   .   P   .   .   O   .   P   .   y
+       5  l   .   .   .   .   Y   bk  .   .   .
+       6  l   .   .   BN  .   y   bk  .   .   .
+       7  O   .   O   o   O   Y   R   .   .   .
+       8  .   .   R   .   .   BN  .   .   .   .
+       9  .   BK  .   .   bl  BN  PK  pk  PK  pk
+      10  r   bk  .   .   bl  bn  .   .   .   .
+      11  .   BK  L   L   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   .   y   y   y   .   y   y
+       6  .   .   BN  .   .   .   .   .   p   p
+       7  l   .   .   BN  .   y   bk  .   .   .
+       8  BN  BN  P   .   R   bk  R   .   .   .
+       9  .   bn  .   G   .   .   o   o   o   o
+      10  o   .   .   g   .   .   .   R   .   .
+      11  .   .   .   G   R   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
+
+ 30. Click the front end of the same red chain (5 clicks): it slides 5 rows toward the front.
+       [click A3C2 x5 (to A7C2)]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   .   PK  pk  PK  .   .   .   l   l
+       2  R   R   .   .   .   .   .   .   .   .
+       3  .  (R)  .   .   .   O   P   P   R   .
+       4  .   .   P   .   .   O   .   P   .   y
+       5  l   .   .   .   .   Y   bk  .   .   .
+       6  l   .   .   BN  .   y   bk  .   .   .
+       7  O   .   O   o   O   Y   R   .   .   .
+       8  .   .   R   .   .   BN  .   .   .   .
+       9  .   BK  .   .   bl  BN  PK  pk  PK  pk
+      10  r   bk  .   .   bl  bn  .   .   .   .
+      11  .   BK  L   L   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   .   y   y   y   .   y   y
+       6  .   .   BN  .   .   .   .   .   p   p
+       7  l   .   .   BN  .   y   bk  .   .   .
+       8  BN  BN  P   .   R   bk  R   .   .   .
+       9  .   bn  .   G   .   .   o   o   o   o
+      10  o   .   .   g   .   .   .   R   .   .
+      11  .   .   .   G   R   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
+
+ 31. Click the right end of the same red chain (2 clicks): it slides 2 columns right.
+       [click A8C3 x2 (to A8C4)]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   .   PK  pk  PK  .   .   .   l   l
+       2  R   .   .   .   .   .   .   .   .   .
+       3  .   .   .   .   .   O   P   P   R   .
+       4  .   .   P   .   .   O   .   P   .   y
+       5  l   .   .   .   .   Y   bk  .   .   .
+       6  l   .   .   BN  .   y   bk  .   .   .
+       7  O   R   O   o   O   Y   R   .   .   .
+       8  .   R  (R)  .   .   BN  .   .   .   .
+       9  .   BK  .   .   bl  BN  PK  pk  PK  pk
+      10  r   bk  .   .   bl  bn  .   .   .   .
+      11  .   BK  L   L   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   .   y   y   y   .   y   y
+       6  .   .   BN  .   .   .   .   .   p   p
+       7  l   .   .   BN  .   y   bk  .   .   .
+       8  BN  BN  P   .   R   bk  R   .   .   .
+       9  .   bn  .   G   .   .   o   o   o   o
+      10  o   .   .   g   .   .   .   R   .   .
+      11  .   .   .   G   R   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
+
+ 32. Click the wall-side end of the orange chain you moved in step 23 (2 clicks): it slides 2 rows toward the wall, all the way to the wall.
+       [click A3C6 x2 (to A2C6)]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   .   PK  pk  PK  .   .   .   l   l
+       2  R   .   .   .   .   .   .   .   .   .
+       3  .   .   .   .   .  (O)  P   P   R   .
+       4  .   .   P   .   .   O   .   P   .   y
+       5  l   .   .   .   .   Y   bk  .   .   .
+       6  l   .   .   BN  .   y   bk  .   .   .
+       7  O   R   O   o   O   Y   R   .   .   .
+       8  .   .   .   R   R   BN  .   .   .   .
+       9  .   BK  .   .   bl  BN  PK  pk  PK  pk
+      10  r   bk  .   .   bl  bn  .   .   .   .
+      11  .   BK  L   L   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   .   y   y   y   .   y   y
+       6  .   .   BN  .   .   .   .   .   p   p
+       7  l   .   .   BN  .   y   bk  .   .   .
+       8  BN  BN  P   .   R   bk  R   .   .   .
+       9  .   bn  .   G   .   .   o   o   o   o
+      10  o   .   .   g   .   .   .   R   .   .
+      11  .   .   .   G   R   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
+
+ 33. Click the wall-side end of the yellow chain you moved in step 22 (2 clicks): it slides 2 rows toward the wall.
+       [click A5C6 x2 (to A4C6)]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   .   PK  pk  PK  O   .   .   l   l
+       2  R   .   .   .   .   O   .   .   .   .
+       3  .   .   .   .   .   .   P   P   R   .
+       4  .   .   P   .   .   .   .   P   .   y
+       5  l   .   .   .   .  (Y)  bk  .   .   .
+       6  l   .   .   BN  .   y   bk  .   .   .
+       7  O   R   O   o   O   Y   R   .   .   .
+       8  .   .   .   R   R   BN  .   .   .   .
+       9  .   BK  .   .   bl  BN  PK  pk  PK  pk
+      10  r   bk  .   .   bl  bn  .   .   .   .
+      11  .   BK  L   L   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   .   y   y   y   .   y   y
+       6  .   .   BN  .   .   .   .   .   p   p
+       7  l   .   .   BN  .   y   bk  .   .   .
+       8  BN  BN  P   .   R   bk  R   .   .   .
+       9  .   bn  .   G   .   .   o   o   o   o
+      10  o   .   .   g   .   .   .   R   .   .
+      11  .   .   .   G   R   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
+
+ 34. Click the wall-side end of the brown chain you moved in step 21 (2 clicks): it slides 2 rows toward the wall.
+       [click A8C6 x2 (to A7C6)]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   .   PK  pk  PK  O   .   .   l   l
+       2  R   .   .   .   .   O   .   .   .   .
+       3  .   .   .   .   .   Y   P   P   R   .
+       4  .   .   P   .   .   y   .   P   .   y
+       5  l   .   .   .   .   Y   bk  .   .   .
+       6  l   .   .   BN  .   .   bk  .   .   .
+       7  O   R   O   o   O   .   R   .   .   .
+       8  .   .   .   R   R  (BN) .   .   .   .
+       9  .   BK  .   .   bl  BN  PK  pk  PK  pk
+      10  r   bk  .   .   bl  bn  .   .   .   .
+      11  .   BK  L   L   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   .   y   y   y   .   y   y
+       6  .   .   BN  .   .   .   .   .   p   p
+       7  l   .   .   BN  .   .   bk  .   .   .
+       8  BN  BN  P   .   R   bk  R   .   .   .
+       9  .   bn  .   G   .   .   o   o   o   o
+      10  o   .   .   g   .   .   .   R   .   .
+      11  .   .   .   G   R   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
+
+ 35. Click the right end of the red chain you moved in step 31 (3 clicks): it slides 3 columns right.
+       [click A8C5 x3 (to A8C7)]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   .   PK  pk  PK  O   .   .   l   l
+       2  R   .   .   .   .   O   .   .   .   .
+       3  .   .   .   .   .   Y   P   P   R   .
+       4  .   .   P   .   .   y   .   P   .   y
+       5  l   .   .   .   .   Y   bk  .   .   .
+       6  l   .   .   BN  .   BN  bk  .   .   .
+       7  O   R   O   o   O   BN  R   .   .   .
+       8  .   .   .   R  (R)  .   .   .   .   .
+       9  .   BK  .   .   bl  .   PK  pk  PK  pk
+      10  r   bk  .   .   bl  bn  .   .   .   .
+      11  .   BK  L   L   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   .   y   y   y   .   y   y
+       6  .   .   BN  .   .   .   .   .   p   p
+       7  l   .   .   BN  .   BN  bk  .   .   .
+       8  BN  BN  P   .   R   bk  R   .   .   .
+       9  .   bn  .   G   .   .   o   o   o   o
+      10  o   .   .   g   .   .   .   R   .   .
+      11  .   .   .   G   R   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
+
+ 36. Bamboo all of the clump of 2 black glass on the 6th layer from the top, rows 5-6 from the wall, the 4th column from the right. Then click the wall-side one: it slides 1 row toward the wall.
+       [bamboo A5C7 A6C7*; click A5C7]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   .   PK  pk  PK  O   .   .   l   l
+       2  R   .   .   .   .   O   .   .   .   .
+       3  .   .   .   .   .   Y   P   P   R   .
+       4  .   .   P   .   .   y   .   P   .   y
+       5  l   .   .   .   .   Y  [bk] .   .   .
+       6  l   .   .   BN  .   BN [bk] .   .   .
+       7  O   R   O   o   O   BN  R   .   .   .
+       8  .   .   .   .   .   .   R   R   .   .
+       9  .   BK  .   .   bl  .   PK  pk  PK  pk
+      10  r   bk  .   .   bl  bn  .   .   .   .
+      11  .   BK  L   L   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   .   y   y   y   .   y   y
+       6  .   .   BN  .   .   .   .   .   p   p
+       7  l   .   .   BN  .   BN [bk] .   .   .
+       8  BN  BN  P   .   R   bk  R   .   .   .
+       9  .   bn  .   G   .   .   o   o   o   o
+      10  o   .   .   g   .   .   .   R   .   .
+      11  .   .   .   G   R   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
+
+ 37. Click the wall-side end of the 2-long red chain running toward the wall on the 6th layer from the top, the 4th column from the right: it slides 1 row toward the wall.
+       [click A7C7]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   .   PK  pk  PK  O   .   .   l   l
+       2  R   .   .   .   .   O   .   .   .   .
+       3  .   .   .   .   .   Y   P   P   R   .
+       4  .   .   P   .   .   y   BK  P   .   y
+       5  l   .   .   .   .   Y   BK  .   .   .
+       6  l   .   .   BN  .   BN  .   .   .   .
+       7  O   R   O   o   O   BN (R)  .   .   .
+       8  .   .   .   .   .   .   R   R   .   .
+       9  .   BK  .   .   bl  .   PK  pk  PK  pk
+      10  r   bk  .   .   bl  bn  .   .   .   .
+      11  .   BK  L   L   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   .   y   y   y   .   y   y
+       6  .   .   BN  .   .   .   .   .   p   p
+       7  l   .   .   BN  .   BN  .   .   .   .
+       8  BN  BN  P   .   R   bk  R   .   .   .
+       9  .   bn  .   G   .   .   o   o   o   o
+      10  o   .   .   g   .   .   .   R   .   .
+      11  .   .   .   G   R   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
+
+ 38. Bamboo 2 of the clump of 4 orange glass on the 4th layer from the bottom, the 6th row from the wall, the right 4 columns: the leftmost one and the 2nd-from-left one. Then click the leftmost one (2 clicks): it slides 2 columns left.
+       [bamboo B9C7 B9C8; click B9C7 x2 (to B9C6)]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   .   PK  pk  PK  O   .   .   l   l
+       2  R   .   .   .   .   O   .   .   .   .
+       3  .   .   .   .   .   Y   P   P   R   .
+       4  .   .   P   .   .   y   BK  P   .   y
+       5  l   .   .   .   .   Y   BK  .   .   .
+       6  l   .   .   BN  .   BN  R   .   .   .
+       7  O   R   O   o   O   BN  R   .   .   .
+       8  .   .   .   .   .   .   .   R   .   .
+       9  .   BK  .   .   bl  .   PK  pk  PK  pk
+      10  r   bk  .   .   bl  bn  .   .   .   .
+      11  .   BK  L   L   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   .   y   y   y   .   y   y
+       6  .   .   BN  .   .   .   .   .   p   p
+       7  l   .   .   BN  .   BN  R   .   .   .
+       8  BN  BN  P   .   R   bk  R   .   .   .
+       9  .   bn  .   G   .   .  [o] [o]  o   o
+      10  o   .   .   g   .   .   .   R   .   .
+      11  .   .   .   G   R   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
+
+ 39. Click the bottom end of the red chain you moved in step 37 (2 clicks): it slides 2 layers down.
+       [click B8C7 x2 (to B9C7)]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   .   PK  pk  PK  O   .   .   l   l
+       2  R   .   .   .   .   O   .   .   .   .
+       3  .   .   .   .   .   Y   P   P   R   .
+       4  .   .   P   .   .   y   BK  P   .   y
+       5  l   .   .   .   .   Y   BK  .   .   .
+       6  l   .   .   BN  .   BN  R   .   .   .
+       7  O   R   O   o   O   BN  R   .   .   .
+       8  .   .   .   .   .   .   .   R   .   .
+       9  .   BK  .   .   bl  .   PK  pk  PK  pk
+      10  r   bk  .   .   bl  bn  .   .   .   .
+      11  .   BK  L   L   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   .   y   y   y   .   y   y
+       6  .   .   BN  .   .   .   .   .   p   p
+       7  l   .   .   BN  .   BN  R   .   .   .
+       8  BN  BN  P   .   R   bk (R)  .   .   .
+       9  .   bn  .   G   O   O   .   .   o   o
+      10  o   .   .   g   .   .   .   R   .   .
+      11  .   .   .   G   R   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
+
+ 40. Click the left end of the same red chain (2 clicks): it slides 2 columns left.
+       [click B10C7 x2 (to B10C6)]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   .   PK  pk  PK  O   .   .   l   l
+       2  R   .   .   .   .   O   .   .   .   .
+       3  .   .   .   .   .   Y   P   P   R   .
+       4  .   .   P   .   .   y   BK  P   .   y
+       5  l   .   .   .   .   Y   BK  .   .   .
+       6  l   .   .   BN  .   BN  .   .   .   .
+       7  O   R   O   o   O   BN  R   .   .   .
+       8  .   .   .   .   .   .   .   R   .   .
+       9  .   BK  .   .   bl  .   PK  pk  PK  pk
+      10  r   bk  .   .   bl  bn  .   .   .   .
+      11  .   BK  L   L   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   .   y   y   y   .   y   y
+       6  .   .   BN  .   .   .   .   .   p   p
+       7  l   .   .   BN  .   BN  .   .   .   .
+       8  BN  BN  P   .   R   bk  .   .   .   .
+       9  .   bn  .   G   O   O   R   .   o   o
+      10  o   .   .   g   .   .  (R)  R   .   .
+      11  .   .   .   G   R   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
+
+ 41. Click the front end of the brown chain you moved in step 34: it slides 1 row toward the front.
+       [click A7C6]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   .   PK  pk  PK  O   .   .   l   l
+       2  R   .   .   .   .   O   .   .   .   .
+       3  .   .   .   .   .   Y   P   P   R   .
+       4  .   .   P   .   .   y   BK  P   .   y
+       5  l   .   .   .   .   Y   BK  .   .   .
+       6  l   .   .   BN  .   BN  .   .   .   .
+       7  O   R   O   o   O  (BN) R   .   .   .
+       8  .   .   .   .   .   .   .   R   .   .
+       9  .   BK  .   .   bl  .   PK  pk  PK  pk
+      10  r   bk  .   .   bl  bn  .   .   .   .
+      11  .   BK  L   L   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   .   y   y   y   .   y   y
+       6  .   .   BN  .   .   .   .   .   p   p
+       7  l   .   .   BN  .   BN  .   .   .   .
+       8  BN  BN  P   .   R   bk  .   .   .   .
+       9  .   bn  .   G   O   O   R   .   o   o
+      10  o   .   .   g   R   R   .   .   .   .
+      11  .   .   .   G   R   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
+
+ 42. Click the front end of the yellow chain you moved in step 33: it slides 1 row toward the front.
+       [click A5C6]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   .   PK  pk  PK  O   .   .   l   l
+       2  R   .   .   .   .   O   .   .   .   .
+       3  .   .   .   .   .   Y   P   P   R   .
+       4  .   .   P   .   .   y   BK  P   .   y
+       5  l   .   .   .   .  (Y)  BK  .   .   .
+       6  l   .   .   BN  .   .   .   .   .   .
+       7  O   R   O   o   O   BN  R   .   .   .
+       8  .   .   .   .   .   BN  .   R   .   .
+       9  .   BK  .   .   bl  .   PK  pk  PK  pk
+      10  r   bk  .   .   bl  bn  .   .   .   .
+      11  .   BK  L   L   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   .   y   y   y   .   y   y
+       6  .   .   BN  .   .   .   .   .   p   p
+       7  l   .   .   BN  .   .   .   .   .   .
+       8  BN  BN  P   .   R   bk  .   .   .   .
+       9  .   bn  .   G   O   O   R   .   o   o
+      10  o   .   .   g   R   R   .   .   .   .
+      11  .   .   .   G   R   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
+
+ 43. Click the left end of the purple chain you moved in step 19 (4 clicks): it slides 4 columns left.
+       [click A3C7 x4 (to A3C4)]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   .   PK  pk  PK  O   .   .   l   l
+       2  R   .   .   .   .   O   .   .   .   .
+       3  .   .   .   .   .   .  (P)  P   R   .
+       4  .   .   P   .   .   Y   BK  P   .   y
+       5  l   .   .   .   .   y   BK  .   .   .
+       6  l   .   .   BN  .   Y   .   .   .   .
+       7  O   R   O   o   O   BN  R   .   .   .
+       8  .   .   .   .   .   BN  .   R   .   .
+       9  .   BK  .   .   bl  .   PK  pk  PK  pk
+      10  r   bk  .   .   bl  bn  .   .   .   .
+      11  .   BK  L   L   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   .   y   y   y   .   y   y
+       6  .   .   BN  .   .   .   .   .   p   p
+       7  l   .   .   BN  .   Y   .   .   .   .
+       8  BN  BN  P   .   R   bk  .   .   .   .
+       9  .   bn  .   G   O   O   R   .   o   o
+      10  o   .   .   g   R   R   .   .   .   .
+      11  .   .   .   G   R   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
+
+ 44. Click the front end of the same purple chain (2 clicks): it slides 2 rows toward the front.
+       [click A4C3 x2 (to A5C3)]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   .   PK  pk  PK  O   .   .   l   l
+       2  R   .   .   .   .   O   .   .   .   .
+       3  .   .   P   P   .   .   .   .   R   .
+       4  .   .  (P)  .   .   Y   BK  P   .   y
+       5  l   .   .   .   .   y   BK  .   .   .
+       6  l   .   .   BN  .   Y   .   .   .   .
+       7  O   R   O   o   O   BN  R   .   .   .
+       8  .   .   .   .   .   BN  .   R   .   .
+       9  .   BK  .   .   bl  .   PK  pk  PK  pk
+      10  r   bk  .   .   bl  bn  .   .   .   .
+      11  .   BK  L   L   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   .   y   y   y   .   y   y
+       6  .   .   BN  .   .   .   .   .   p   p
+       7  l   .   .   BN  .   Y   .   .   .   .
+       8  BN  BN  P   .   R   bk  .   .   .   .
+       9  .   bn  .   G   O   O   R   .   o   o
+      10  o   .   .   g   R   R   .   .   .   .
+      11  .   .   .   G   R   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
+
+ 45. Click the bottom end of the same purple chain (2 clicks): it slides 2 layers down.
+       [click B8C3 x2 (to B9C3)]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   .   PK  pk  PK  O   .   .   l   l
+       2  R   .   .   .   .   O   .   .   .   .
+       3  .   .   .   P   .   .   .   .   R   .
+       4  .   .   .   .   .   Y   BK  P   .   y
+       5  l   .   P   .   .   y   BK  .   .   .
+       6  l   .   P   BN  .   Y   .   .   .   .
+       7  O   R   O   o   O   BN  R   .   .   .
+       8  .   .   .   .   .   BN  .   R   .   .
+       9  .   BK  .   .   bl  .   PK  pk  PK  pk
+      10  r   bk  .   .   bl  bn  .   .   .   .
+      11  .   BK  L   L   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   .   y   y   y   .   y   y
+       6  .   .   BN  .   .   .   .   .   p   p
+       7  l   .   P   BN  .   Y   .   .   .   .
+       8  BN  BN (P)  .   R   bk  .   .   .   .
+       9  .   bn  .   G   O   O   R   .   o   o
+      10  o   .   .   g   R   R   .   .   .   .
+      11  .   .   .   G   R   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
+
+ 46. Click the right end of the brown chain you moved in step 15 (2 clicks): it slides 2 columns right.
+       [click B8C2 x2 (to B8C3)]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   .   PK  pk  PK  O   .   .   l   l
+       2  R   .   .   .   .   O   .   .   .   .
+       3  .   .   .   P   .   .   .   .   R   .
+       4  .   .   .   .   .   Y   BK  P   .   y
+       5  l   .   P   .   .   y   BK  .   .   .
+       6  l   .   .   BN  .   Y   .   .   .   .
+       7  O   R   O   o   O   BN  R   .   .   .
+       8  .   .   .   .   .   BN  .   R   .   .
+       9  .   BK  .   .   bl  .   PK  pk  PK  pk
+      10  r   bk  .   .   bl  bn  .   .   .   .
+      11  .   BK  L   L   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   .   y   y   y   .   y   y
+       6  .   .   BN  .   .   .   .   .   p   p
+       7  l   .   .   BN  .   Y   .   .   .   .
+       8  BN (BN) .   .   R   bk  .   .   .   .
+       9  .   bn  P   G   O   O   R   .   o   o
+      10  o   .   P   g   R   R   .   .   .   .
+      11  .   .   .   G   R   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
+
+ 47. Click the top end of the same brown chain: it slides 1 layer up.
+       [click A6C4*]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   .   PK  pk  PK  O   .   .   l   l
+       2  R   .   .   .   .   O   .   .   .   .
+       3  .   .   .   P   .   .   .   .   R   .
+       4  .   .   .   .   .   Y   BK  P   .   y
+       5  l   .   P   .   .   y   BK  .   .   .
+       6  l   .   .  (BN) .   Y   .   .   .   .
+       7  O   R   O   o   O   BN  R   .   .   .
+       8  .   .   .   .   .   BN  .   R   .   .
+       9  .   BK  .   .   bl  .   PK  pk  PK  pk
+      10  r   bk  .   .   bl  bn  .   .   .   .
+      11  .   BK  L   L   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   .   y   y   y   .   y   y
+       6  .   .   BN  .   .   .   .   .   p   p
+       7  l   .   .  (BN) .   Y   .   .   .   .
+       8  .   .   BN  BN  R   bk  .   .   .   .
+       9  .   bn  P   G   O   O   R   .   o   o
+      10  o   .   P   g   R   R   .   .   .   .
+      11  .   .   .   G   R   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
+
+ 48. Click that same end again - it is now a corner where two brown chains meet, so both move at once: one right and one up.
+       [click B6C4]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   .   PK  pk  PK  O   .   .   l   l
+       2  R   .   .   .   .   O   .   .   .   .
+       3  .   .   .   P   .   .   .   .   R   .
+       4  .   .   .   .   .   Y   BK  P   .   y
+       5  l   .   P   .   .   y   BK  .   .   .
+       6  l   .   .   BN  .   Y   .   .   .   .
+       7  O   R   O   o   O   BN  R   .   .   .
+       8  .   .   .   .   .   BN  .   R   .   .
+       9  .   BK  .   .   bl  .   PK  pk  PK  pk
+      10  r   bk  .   .   bl  bn  .   .   .   .
+      11  .   BK  L   L   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   .   y   y   y   .   y   y
+       6  .   .   BN (BN) .   .   .   .   p   p
+       7  l   .   .   BN  .   Y   .   .   .   .
+       8  .   .   BN  .   R   bk  .   .   .   .
+       9  .   bn  P   G   O   O   R   .   o   o
+      10  o   .   P   g   R   R   .   .   .   .
+      11  .   .   .   G   R   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
+
+ 49. Click the right end of the same brown chain (2 clicks): it slides 2 columns right.
+       [click B6C5 x2 (to B6C6)]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   .   PK  pk  PK  O   .   .   l   l
+       2  R   .   .   .   .   O   .   .   .   .
+       3  .   .   .   P   .   .   .   .   R   .
+       4  .   .   .   .   .   Y   BK  P   .   y
+       5  l   .   P   .   .   y   BK  .   .   .
+       6  l   .   .   .   .   Y   .   .   .   .
+       7  O   R   O   o   O   BN  R   .   .   .
+       8  .   .   .   .   .   BN  .   R   .   .
+       9  .   BK  .   .   bl  .   PK  pk  PK  pk
+      10  r   bk  .   .   bl  bn  .   .   .   .
+      11  .   BK  L   L   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   BN  y   y   y   .   y   y
+       6  .   .   .   BN (BN) .   .   .   p   p
+       7  l   .   .   .   .   Y   .   .   .   .
+       8  .   .   BN  .   R   bk  .   .   .   .
+       9  .   bn  P   G   O   O   R   .   o   o
+      10  o   .   P   g   R   R   .   .   .   .
+      11  .   .   .   G   R   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
+
+ 50. Click the top end of the green chain you moved in step 13 (3 clicks): it slides 3 layers up.
+       [click B9C4 x3 (to A6C4*)]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   .   PK  pk  PK  O   .   .   l   l
+       2  R   .   .   .   .   O   .   .   .   .
+       3  .   .   .   P   .   .   .   .   R   .
+       4  .   .   .   .   .   Y   BK  P   .   y
+       5  l   .   P   .   .   y   BK  .   .   .
+       6  l   .   .   .   .   Y   .   .   .   .
+       7  O   R   O   o   O   BN  R   .   .   .
+       8  .   .   .   .   .   BN  .   R   .   .
+       9  .   BK  .   .   bl  .   PK  pk  PK  pk
+      10  r   bk  .   .   bl  bn  .   .   .   .
+      11  .   BK  L   L   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   BN  y   y   y   .   y   y
+       6  .   .   .   .   .   BN  BN  .   p   p
+       7  l   .   .   .   .   Y   .   .   .   .
+       8  .   .   BN  .   R   bk  .   .   .   .
+       9  .   bn  P  (G)  O   O   R   .   o   o
+      10  o   .   P   g   R   R   .   .   .   .
+      11  .   .   .   G   R   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
+
+ 51. Click the bottom end of the purple chain you moved in step 45: it slides 1 layer down.
+       [click B10C3]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   .   PK  pk  PK  O   .   .   l   l
+       2  R   .   .   .   .   O   .   .   .   .
+       3  .   .   .   P   .   .   .   .   R   .
+       4  .   .   .   .   .   Y   BK  P   .   y
+       5  l   .   P   .   .   y   BK  .   .   .
+       6  l   .   .   g   .   Y   .   .   .   .
+       7  O   R   O   o   O   BN  R   .   .   .
+       8  .   .   .   .   .   BN  .   R   .   .
+       9  .   BK  .   .   bl  .   PK  pk  PK  pk
+      10  r   bk  .   .   bl  bn  .   .   .   .
+      11  .   BK  L   L   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   BN  y   y   y   .   y   y
+       6  .   .   .   G   .   BN  BN  .   p   p
+       7  l   .   .   g   .   Y   .   .   .   .
+       8  .   .   BN  G   R   bk  .   .   .   .
+       9  .   bn  P   .   O   O   R   .   o   o
+      10  o   .  (P)  .   R   R   .   .   .   .
+      11  .   .   .   .   R   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
+
+ 52. Click the left end of the orange chain you moved in step 38 (2 clicks): it slides 2 columns left.
+       [click B9C5 x2 (to B9C4)]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   .   PK  pk  PK  O   .   .   l   l
+       2  R   .   .   .   .   O   .   .   .   .
+       3  .   .   .   P   .   .   .   .   R   .
+       4  .   .   .   .   .   Y   BK  P   .   y
+       5  l   .   P   .   .   y   BK  .   .   .
+       6  l   .   .   g   .   Y   .   .   .   .
+       7  O   R   O   o   O   BN  R   .   .   .
+       8  .   .   .   .   .   BN  .   R   .   .
+       9  .   BK  .   .   bl  .   PK  pk  PK  pk
+      10  r   bk  .   .   bl  bn  .   .   .   .
+      11  .   BK  L   L   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   BN  y   y   y   .   y   y
+       6  .   .   .   G   .   BN  BN  .   p   p
+       7  l   .   .   g   .   Y   .   .   .   .
+       8  .   .   BN  G   R   bk  .   .   .   .
+       9  .   bn  .   .  (O)  O   R   .   o   o
+      10  o   .   P   .   R   R   .   .   .   .
+      11  .   .   P   .   R   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
+
+ 53. Click the red block on the 3rd layer from the bottom, the 6th row from the wall, the 5th column from the left - it is a corner where two red chains meet, so both move at once: one left and one up.
+       [click B10C5]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   .   PK  pk  PK  O   .   .   l   l
+       2  R   .   .   .   .   O   .   .   .   .
+       3  .   .   .   P   .   .   .   .   R   .
+       4  .   .   .   .   .   Y   BK  P   .   y
+       5  l   .   P   .   .   y   BK  .   .   .
+       6  l   .   .   g   .   Y   .   .   .   .
+       7  O   R   O   o   O   BN  R   .   .   .
+       8  .   .   .   .   .   BN  .   R   .   .
+       9  .   BK  .   .   bl  .   PK  pk  PK  pk
+      10  r   bk  .   .   bl  bn  .   .   .   .
+      11  .   BK  L   L   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   BN  y   y   y   .   y   y
+       6  .   .   .   G   .   BN  BN  .   p   p
+       7  l   .   .   g   .   Y   .   .   .   .
+       8  .   .   BN  G   R   bk  .   .   .   .
+       9  .   bn  O   O   .   .   R   .   o   o
+      10  o   .   P   .  (R)  R   .   .   .   .
+      11  .   .   P   .   R   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
+
+ 54. Click the top end of the same red chain (2 clicks): it slides 2 layers up.
+       [click B8C5 x2 (to A6C5*)]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   .   PK  pk  PK  O   .   .   l   l
+       2  R   .   .   .   .   O   .   .   .   .
+       3  .   .   .   P   .   .   .   .   R   .
+       4  .   .   .   .   .   Y   BK  P   .   y
+       5  l   .   P   .   .   y   BK  .   .   .
+       6  l   .   .   g   .   Y   .   .   .   .
+       7  O   R   O   o   O   BN  R   .   .   .
+       8  .   .   .   .   .   BN  .   R   .   .
+       9  .   BK  .   .   bl  .   PK  pk  PK  pk
+      10  r   bk  .   .   bl  bn  .   .   .   .
+      11  .   BK  L   L   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   BN  y   y   y   .   y   y
+       6  .   .   .   G   .   BN  BN  .   p   p
+       7  l   .   .   g   .   Y   .   .   .   .
+       8  .   .   BN  G  (R)  bk  .   .   .   .
+       9  .   bn  O   O   R   .   R   .   o   o
+      10  o   .   P   R   R   .   .   .   .   .
+      11  .   .   P   .   .   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
+
+ 55. Bamboo 2 of the clump of 3 yellow glass on the 4th layer from the top, the 6th row from the wall, columns 5-7 from the left: the left one and the right one. Then click the right one: it slides 1 column right.
+       [bamboo B5C5 B5C7; click B5C7]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   .   PK  pk  PK  O   .   .   l   l
+       2  R   .   .   .   .   O   .   .   .   .
+       3  .   .   .   P   .   .   .   .   R   .
+       4  .   .   .   .   .   Y   BK  P   .   y
+       5  l   .   P   .   .   y   BK  .   .   .
+       6  l   .   .   g   R   Y   .   .   .   .
+       7  O   R   O   o   O   BN  R   .   .   .
+       8  .   .   .   .   .   BN  .   R   .   .
+       9  .   BK  .   .   bl  .   PK  pk  PK  pk
+      10  r   bk  .   .   bl  bn  .   .   .   .
+      11  .   BK  L   L   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   BN [y]  y  [y]  .   y   y
+       6  .   .   .   G   R   BN  BN  .   p   p
+       7  l   .   .   g   R   Y   .   .   .   .
+       8  .   .   BN  G   .   bk  .   .   .   .
+       9  .   bn  O   O   .   .   R   .   o   o
+      10  o   .   P   R   R   .   .   .   .   .
+      11  .   .   P   .   .   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
+
+ 56. Click the top end of the red chain you moved in step 54: it slides 1 layer up.
+       [click B6C5]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   .   PK  pk  PK  O   .   .   l   l
+       2  R   .   .   .   .   O   .   .   .   .
+       3  .   .   .   P   .   .   .   .   R   .
+       4  .   .   .   .   .   Y   BK  P   .   y
+       5  l   .   P   .   .   y   BK  .   .   .
+       6  l   .   .   g   R   Y   .   .   .   .
+       7  O   R   O   o   O   BN  R   .   .   .
+       8  .   .   .   .   .   BN  .   R   .   .
+       9  .   BK  .   .   bl  .   PK  pk  PK  pk
+      10  r   bk  .   .   bl  bn  .   .   .   .
+      11  .   BK  L   L   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   o   o   .   p   .   .
+       5  g   g   L   BN  .   Y   y   Y   y   y
+       6  .   .   .   G  (R)  BN  BN  .   p   p
+       7  l   .   .   g   R   Y   .   .   .   .
+       8  .   .   BN  G   .   bk  .   .   .   .
+       9  .   bn  O   O   .   .   R   .   o   o
+      10  o   .   P   R   R   .   .   .   .   .
+      11  .   .   P   .   .   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
+
+ 57. Bamboo all of the clump of 2 orange glass on the 3rd layer from the top, the 6th row from the wall, columns 5-6 from the left. Then click the right one: it slides 1 column right.
+       [bamboo B4C5 B4C6; click B4C6]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   .   PK  pk  PK  O   .   .   l   l
+       2  R   .   .   .   .   O   .   .   .   .
+       3  .   .   .   P   .   .   .   .   R   .
+       4  .   .   .   .   .   Y   BK  P   .   y
+       5  l   .   P   .   .   y   BK  .   .   .
+       6  l   .   .   g   .   Y   .   .   .   .
+       7  O   R   O   o   O   BN  R   .   .   .
+       8  .   .   .   .   .   BN  .   R   .   .
+       9  .   BK  .   .   bl  .   PK  pk  PK  pk
+      10  r   bk  .   .   bl  bn  .   .   .   .
+      11  .   BK  L   L   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .  [o] [o]  .   p   .   .
+       5  g   g   L   BN  R   Y   y   Y   y   y
+       6  .   .   .   G   R   BN  BN  .   p   p
+       7  l   .   .   g   .   Y   .   .   .   .
+       8  .   .   BN  G   .   bk  .   .   .   .
+       9  .   bn  O   O   .   .   R   .   o   o
+      10  o   .   P   R   R   .   .   .   .   .
+      11  .   .   P   .   .   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
+
+ 58. Click the top end of the red chain you moved in step 56 (3 clicks): it slides 3 layers up, all the way to the top.
+       [click B5C5 x3 (to B3C5)]
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   .   PK  pk  PK  O   .   .   l   l
+       2  R   .   .   .   .   O   .   .   .   .
+       3  .   .   .   P   .   .   .   .   R   .
+       4  .   .   .   .   .   Y   BK  P   .   y
+       5  l   .   P   .   .   y   BK  .   .   .
+       6  l   .   .   g   .   Y   .   .   .   .
+       7  O   R   O   o   O   BN  R   .   .   .
+       8  .   .   .   .   .   BN  .   R   .   .
+       9  .   BK  .   .   bl  .   PK  pk  PK  pk
+      10  r   bk  .   .   bl  bn  .   .   .   .
+      11  .   BK  L   L   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   .   #   #   #   #   #
+       3  .   .   BN  .   .   .   .   p   .   .
+       4  bn  .   L   .   .   O   O   p   .   .
+       5  g   g   L   BN (R)  Y   y   Y   y   y
+       6  .   .   .   G   R   BN  BN  .   p   p
+       7  l   .   .   g   .   Y   .   .   .   .
+       8  .   .   BN  G   .   bk  .   .   .   .
+       9  .   bn  O   O   .   .   R   .   o   o
+      10  o   .   P   R   R   .   .   .   .   .
+      11  .   .   P   .   .   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
+
+
+Result: WON, 49 bamboo of 49.
+
+FINAL BOARD - won
+    Grid A (lying flat)
+          1   2   3   4   5   6   7   8   9   10
+       1  l   .   PK  pk  PK  O   .   .   l   l
+       2  R   .   .   .   .   O   .   .   .   .
+       3  .   .   .   P   .   .   .   .   R   .
+       4  .   .   .   .   .   Y   BK  P   .   y
+       5  l   .   P   .   .   y   BK  .   .   .
+       6  l   .   .   g   .   Y   .   .   .   .
+       7  O   R   O   o   O   BN  R   .   .   .
+       8  .   .   .   .   .   BN  .   R   .   .
+       9  .   BK  .   .   bl  .   PK  pk  PK  pk
+      10  r   bk  .   .   bl  bn  .   .   .   .
+      11  .   BK  L   L   r   bn  y   .   .   .
+    Grid B (standing up; its shared row is drawn from grid A)
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   #   #  SEA  #   #   #   #   #
+       2  #   #   #   #   R   #   #   #   #   #
+       3  .   .   BN  .   R   .   .   p   .   .
+       4  bn  .   L   .   .   O   O   p   .   .
+       5  g   g   L   BN  .   Y   y   Y   y   y
+       6  .   .   .   G   .   BN  BN  .   p   p
+       7  l   .   .   g   .   Y   .   .   .   .
+       8  .   .   BN  G   .   bk  .   .   .   .
+       9  .   bn  O   O   .   .   R   .   o   o
+      10  o   .   P   R   R   .   .   .   .   .
+      11  .   .   P   .   .   .   g   .   .   bn
+      12  .   .   .   p   y   .   g   .   .   bn
