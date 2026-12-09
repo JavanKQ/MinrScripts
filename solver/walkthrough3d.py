@@ -22,11 +22,12 @@ lv = cw.Level(LEVEL)
 SRC = open(LEVEL).read()
 G = lv.grids[0]['name']
 HEART = G == 'H'
+TITLE = re.sub(r'(?<=[a-z])(?=[A-Z0-9])', ' ', LEVEL.replace('\\', '/').split('/')[-1].replace('.txt', ''))   # TheHeart -> The Heart
 ABOVE = 'view: above' in SRC
 BAMBOO = lv.bamboo or 0
 RC = cw.enc(cw.RED, True)
-NAMES = {'bk': 'black', 'bn': 'brown', 'bl': 'blue', 'pk': 'pink', 'l': 'light blue', 'r': 'red',
-         'p': 'purple', 'o': 'orange', 'y': 'yellow', 'g': 'green', 'w': 'white', 'a': 'aqua'}
+NAMES = {'bk': 'black', 'bn': 'brown', 'bl': 'blue', 'pk': 'pink', 'l': 'lime', 'r': 'red',
+         'p': 'purple', 'o': 'orange', 'y': 'yellow', 'g': 'green', 'w': 'white', 'a': 'aqua', 'm': 'magenta', 'gr': 'gray'}
 
 # ---------------------------------------------------------------- geometry and words
 POS = {}
@@ -213,6 +214,35 @@ def edge_words(cells):
     return 'in the %s, %s' % (rw.replace('the the', 'the'), cw_)
 
 
+RED_LM = 'landmark: red' in SRC     # '// landmark: red' in the map: say where blocks are from the front red
+
+
+def red_ref(st):
+    """The red concrete block nearest the target (the 'front red')."""
+    reds = [k for k in range(lv.n) if st[k] == RC]
+    if not reds or not lv.targets:
+        return None
+    tg = [lrc(t) for t in lv.targets]
+    return min(reds, key=lambda k: min(sum(abs(a - b) for a, b in zip(lrc(k), t)) for t in tg))
+
+
+def red_words(st, x):
+    """'1 up, 2 right and 1 toward the wall from the front red block' (None if x is red)."""
+    ref = red_ref(st)
+    if ref is None or ckey(st[x]) == ckey(RC):
+        return None, None
+    (L0, r0, c0), (L, r, c) = lrc(ref), lrc(x)
+    parts = []
+    if L != L0:
+        parts.append('%d %s' % (abs(L - L0), 'up' if L < L0 else 'down'))
+    if c != c0:
+        parts.append('%d %s' % (abs(c - c0), 'right' if c > c0 else 'left'))
+    if r != r0:
+        parts.append('%d %s' % (abs(r - r0), ZW[1] if r > r0 else ZW[0]))
+    words = ', '.join(parts[:-1]) + ' and ' + parts[-1] if len(parts) > 1 else parts[0]
+    return words + ' from the front red block', ref
+
+
 # ---------------------------------------------------------------- lamps and powder
 LAMPW = {'HL8R2C9': 'FRONT', 'HL8R10C1': 'LEFT', 'HL8R10C17': 'RIGHT', 'HL8R18C9': 'BACK',
          'HL16R10C9': 'FLOOR'} if HEART else {}
@@ -366,7 +396,7 @@ res = []
 w = res.append
 tot_b = sum(a == 'b' for _, acts in parts for a, _ in acts)
 tot_c = sum(a == 'c' for _, acts in parts for a, _ in acts)
-w('%s - speedrun walkthrough' % LEVEL.replace('\\', '/').split('/')[-1].replace('.txt', '').replace('level', 'Level '))
+w('%s - speedrun walkthrough' % TITLE)
 w('%d clicks and %d bamboo (of %d).' % (tot_c, tot_b, BAMBOO))
 w('')
 w('How to read it')
@@ -381,8 +411,13 @@ else:
 if HEART:
     w('  Rows are counted from each layer\'s own front row, and blocks from the left end of the row,')
     w('  exactly as you typed the map.')
-w('  Landmarks: "the only X on this layer" means nothing else on that layer has that colour and size,')
-w('  so you can spot it at a glance.  Distances are counted in blocks from the landmark.')
+if RED_LM:
+    w('  Every block is found from the FRONT RED block (the red block nearest the sea lantern, {R } in')
+    w('  the pictures): "2 up, 1 left and 1 toward the wall from the front red block" = go 2 layers up,')
+    w('  1 column left and 1 row toward the wall from it.  The layer number is given too.')
+else:
+    w('  Landmarks: "the only X on this layer" means nothing else on that layer has that colour and size,')
+    w('  so you can spot it at a glance.  Distances are counted in blocks from the landmark.')
 w('  Pictures show each layer the step touches, BEFORE and AFTER.  In BEFORE:')
 w('    [bl] = use bamboo on it    (BL) = click it    {Y } = the landmark named in the text')
 w('  Lowercase = glass, UPPERCASE = concrete, *r = powder, ~ = water, . = empty, LMP = lamp.')
@@ -480,12 +515,19 @@ for pi, (title, acts) in enumerate(parts, 1):
                     head = 'the %s end of the %s' % (END[dd], what)
                 else:
                     head = 'the %s block where %d %s chains meet' % (col, len(mv), col)
-                mode, where, lm = locate(mid, [x])
-                for k in lm:
-                    marks.setdefault(k, 'l')
-                if mode == 'only':
-                    where = 'the only %s on that layer' % where
-                lines.append('%s %s on layer %d, %s.' % (cx, head, lrc(x)[0], where))
+                rw, ref = red_words(mid, x) if RED_LM else (None, None)
+                if RED_LM and ckey(mid[x]) == ckey(RC) and len(mv) == 1:
+                    lines.append('%s the %s end of the red %s.' % (cx, END[mv[0][1]], 'pair' if len(mv[0][0]) == 2 else 'chain'))
+                elif rw:
+                    marks.setdefault(ref, 'l')
+                    lines.append('%s %s: %s (layer %d).' % (cx, head, rw, lrc(x)[0]))
+                else:
+                    mode, where, lm = locate(mid, [x])
+                    for k in lm:
+                        marks.setdefault(k, 'l')
+                    if mode == 'only':
+                        where = 'the only %s on that layer' % where
+                    lines.append('%s %s on layer %d, %s.' % (cx, head, lrc(x)[0], where))
                 lines.append('    (exact: %s)' % exact(x))
             if len(mv) == 1:
                 lines.append('  -> the %s moves %d %s.' % ('pair' if len(mv[0][0]) == 2 else 'chain', nclicks, MOVE[mv[0][1]]))

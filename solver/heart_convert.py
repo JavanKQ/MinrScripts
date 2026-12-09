@@ -6,7 +6,7 @@ Outside the room is solid.  Lamps sit in the walls behind the centre of each '+'
 front/back/left/right in layer 8, and under the floor + (layer 16) as a 17th layer.
 """
 import re
-TOK = re.compile(r'water|\*(?:[Bb][KkNnLl]|[Pp][Kk]|[LlRrPpOoYyGgWwAa])|[Bb][KkNnLl]|[Pp][Kk]|[LlRrPpOoYyGgWwAa]|\.')
+TOK = re.compile(r'water|\*(?:[Bb][KkNnLl]|[Pp][Kk]|[LlRrPpOoYyGgWwAaMm])|[Bb][KkNnLl]|[Pp][Kk]|[LlRrPpOoYyGgWwAaMm]|\.')
 layers = []
 for line in open('levels/level9_raw.txt'):
     line = line.strip()

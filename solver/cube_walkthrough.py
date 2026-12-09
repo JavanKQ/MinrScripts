@@ -14,7 +14,7 @@ import sys
 import cw
 
 NAME = {'bk': 'black', 'bn': 'brown', 'bl': 'blue', 'pk': 'pink', 'l': 'lime', 'r': 'red',
-        'p': 'purple', 'o': 'orange', 'y': 'yellow', 'g': 'green', 'w': 'white', 'a': 'aqua'}
+        'p': 'purple', 'o': 'orange', 'y': 'yellow', 'g': 'green', 'w': 'white', 'a': 'aqua', 'm': 'magenta', 'gr': 'gray'}
 # direction index -> (singular, plural) of how a chain moves; coords are (col, -layer, row)
 DIRS = {0: ('right 1 column', 'right %d columns'), 1: ('left 1 column', 'left %d columns'),
         2: ('up 1 layer', 'up %d layers'), 3: ('down 1 layer', 'down %d layers'),

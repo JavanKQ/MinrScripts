@@ -37,12 +37,13 @@ def grid_rows(lv, gname, layer=None):
     """[(row number, [(col, coord or None, token)])] for one grid (one layer of a cube grid).
     A vertical grid's shared row is filled in from the flat grid's cells."""
     g, rows = lv.layout[gname]
+    nums = getattr(lv, 'rownums', {}).get(gname, {})
     out, cur, r = [], None, 0
-    for row in rows:
+    for i, row in enumerate(rows):
         if isinstance(row, tuple) and row[0] == 'layer':
             cur, r = row[1], 0
             continue
-        r += 1
+        r = nums.get(i, r + 1)                           # true row number ('0:' rows in front of row 1)
         if layer is not None and cur != layer:
             continue
         if row is None:                                  # vertical grid's shared row

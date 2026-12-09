@@ -1,0 +1,20 @@
+# Level 4 solution (0 bamboo, 17 clicks); click 4 moves two white chains into the same cell
+# == Clear row 5 between the red pair and the sea lantern
+c R6C5
+c R7C5
+c R6C4
+c R7C4
+c R7C3
+c R4C6
+c R7C6
+c R6C9
+c R6C7
+c R7C7
+# == Slide the red pair into the sea lantern's gap
+c R5C9
+c R5C8
+c R5C7
+c R5C6
+c R5C5
+c R5C4
+c R5C3

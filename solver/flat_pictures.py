@@ -37,6 +37,8 @@ def board(st, marks):
 
 BR = re.compile(r'^\s*\[(.*)\]\s*$')
 lines = open(WALK).read().splitlines()
+TITLE = re.sub(r'(?<=[a-z])(?=[A-Z0-9])', ' ', LEVEL.replace('\\', '/').split('/')[-1].replace('.txt', ''))   # Blue1 -> Blue 1
+lines[0] = re.sub(r'^\S+\.txt', TITLE, lines[0])
 res, st = [], lv.init
 legend_done = False
 for i, line in enumerate(lines):

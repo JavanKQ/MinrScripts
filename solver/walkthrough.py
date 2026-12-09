@@ -9,7 +9,7 @@ import sys
 import cw
 
 COLOR_NAME = {'bk': 'black', 'bn': 'brown', 'bl': 'blue', 'pk': 'pink', 'l': 'lime', 'r': 'red',
-              'p': 'purple', 'o': 'orange', 'y': 'yellow', 'g': 'green', 'w': 'white', 'a': 'aqua'}
+              'p': 'purple', 'o': 'orange', 'y': 'yellow', 'g': 'green', 'w': 'white', 'a': 'aqua', 'm': 'magenta', 'gr': 'gray'}
 # direction index -> (word for movement, word for the end of a chain pointing that way)
 MOVE = {0: ('right', 'right'), 1: ('left', 'left'), 2: ('up', 'top'), 3: ('down', 'bottom'),
         4: ('toward you', 'near'), 5: ('away from you', 'far')}

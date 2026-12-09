@@ -1,0 +1,32 @@
+# Yellow 2 solution (0 bamboo, 27 clicks); every click is on an open face or touches air reachable from one
+# == Free the red pair and walk it 3 toward the sea lantern wall
+c YL6R9C6
+c YL6R10C5
+c YL6R9C7
+c YL7R8C5
+c YL6R8C6
+c YL6R9C5
+c YL6R8C5
+# == Clear the next 2 blocks in the red's path and walk it 2 more
+c YL5R5C5
+c YL4R6C3
+c YL7R7C5
+c YL4R6C5
+c YL6R6C3
+c YL6R7C5
+c YL5R3C5
+c YL6R6C5
+# == Clear 2 more and walk it 2 more
+c YL5R1C5
+c YL5R2C5
+c YL6R2C5
+c YL6R3C4
+c YL6R5C5
+c YL6R4C5
+# == Clear the last 2 and walk the red into the sea lantern's spot
+c YL5R2C5
+c YL4R2C5
+c YL6R3C5
+c YL4R1C6
+c YL5R1C5
+c YL6R2C5

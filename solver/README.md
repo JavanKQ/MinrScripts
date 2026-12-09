@@ -5,29 +5,49 @@ The game rules are in [../Instructions.md](../Instructions.md).
 
 ## Walkthroughs (all played and confirmed in-game)
 
-| Level | File | Bamboo |
-|---|---|---|
-| 1 | `levels/level1_walkthrough.txt` | 26 |
-| 2 | `levels/level2_walkthrough.txt` | 30 |
-| 3 | `levels/level3_walkthrough.txt` | 49 / 49 |
-| 4 | `levels/level4_walkthrough.txt` | 60 / 60 |
-| 5 | `levels/level5_walkthrough.txt` | 0 (176 clicks) |
-| 6 | `levels/level6_walkthrough.txt` | 0 (10 clicks) |
-| 7 | `levels/level7_walkthrough.txt` | 0 |
-| 8 | `levels/level8_walkthrough.txt`, pictures in `levels/level8_pictures.txt` | 0 (44 clicks) |
-| 9 "The Heart" | `levels/level9_walkthrough.txt` (134 steps, 14 parts) | 30 / 32 (finished in-game with 3 left) |
+Levels go by their in-game names. The file in `levels/` is the name without the space.
 
-Flat levels (1, 2, 3, 5) have a picture of the board under every step. The 3D levels (4, 6, 7, 9)
+| Level | Walkthrough | Bamboo | Kind |
+|---|---|---|---|
+| Level 2 | `levels/Level2.txt` (your own route) | 0 (54 clicks) | flat |
+| Level 3 | `levels/Level3.txt` | 0 (49 clicks; none shorter than 38 exists) | flat |
+| Level 4 | `levels/Level4.txt` | 0 (17 clicks) | flat |
+| Level 5 | `levels/Level5.txt` | 2 / 2 (41 clicks) | flat |
+| Level 6 | `levels/Level6.txt` | 0 (93 clicks, shortest possible) | flat |
+| Level 7 | `levels/Level7.txt` | 26 | flat |
+| Blue 1 | `levels/Blue1.txt` | 30 | flat |
+| Blue 2 | `levels/Blue2.txt` | 49 / 49 | two flat planes |
+| Blue 3 | `levels/Blue3.txt` | 60 / 60 | 3D cube |
+| Yellow 2 | `levels/Yellow2.txt` | 0 (27 clicks) | 3D cube, reach rule |
+| Yellow 3 | `levels/Yellow3.txt` | 0 (140 clicks) | flat |
+| Red 1 | `levels/Red1.txt` | 0 (10 clicks) | 3D cube, lamps |
+| Red 2 | `levels/Red2.txt` | 0 (19 clicks) | 3D cube, lamps |
+| Red 3 | `levels/Red3.txt` | 0 (44 clicks) | flat, lamps |
+| The Heart | `levels/TheHeart.txt` (134 steps, 14 parts) | 30 / 32 (finished in-game with 3 left) | 3D, lamps, powder |
+
+Flat levels (Level 2, Level 3, Level 4, Level 5, Level 6, Level 7, Blue 1, Blue 2, Red 3, Yellow 3) have a picture of the board under every step.
+The 3D levels (Blue 3, Red 1, Red 2, Yellow 2, The Heart)
 are speedrun walkthroughs: each step names its target by a one-of-a-kind landmark on that layer
 ("2 left from the only yellow concrete block on that layer"), bamboo on neighbouring blocks is one
 step, and every layer the step touches is drawn before and after.
 
+**Step-through viewer:** open `levels/viewer/index.html` in a browser (needs internet the first time,
+for three.js). Every level has a 3D page: the next block to click glows (yellow = click, green =
+bamboo), the chains that will move are outlined in orange with a cyan arrow, and each move
+animates. Right/Left arrow = click by click, Shift+arrows = whole steps, Space = play, F = focus
+(fades blocks far from the action), W = walls, sliders hide layers/rows/columns, hover a block to
+see what it is, and `Yellow2.html#12` opens after 12 clicks. Regenerate after changing a plan or
+walkthrough with `.venv/Scripts/python viewer.py --all`.
+
 `levels/source/` keeps each level's map and its winning plan (the ones the walkthroughs were made
 from), so any walkthrough can be regenerated, e.g.
 
-    .venv/Scripts/python walkthrough3d.py levels/source/level9.txt levels/source/level9_solution.txt levels/level9_walkthrough.txt
-    .venv/Scripts/python cube_walkthrough.py levels/source/level1.txt levels/source/level1_solution.txt text.txt
-    .venv/Scripts/python flat_pictures.py levels/source/level1.txt text.txt levels/level1_walkthrough.txt
+    .venv/Scripts/python walkthrough3d.py levels/source/TheHeart.txt levels/source/TheHeart_solution.txt levels/TheHeart.txt
+    .venv/Scripts/python cube_walkthrough.py levels/source/Blue1.txt levels/source/Blue1_solution.txt text.txt
+    .venv/Scripts/python flat_pictures.py levels/source/Blue1.txt text.txt levels/Blue1.txt
+
+New levels: name the map `levels/source/<Name>.txt` (e.g. `Red4.txt`) and the plan
+`<Name>_solution.txt`; the walkthrough title is taken from the file name.
 
 ## Safety
 
@@ -44,7 +64,8 @@ process is left running.
 ## Level files
 
 Same notation as in-game: lowercase = glass, Uppercase = concrete, `.` = empty, `#` = wall,
-`SEA` = sea lantern, `LAMP` = redstone lamp, `*r` = red powder, `WATER` = water.
+`SEA` = sea lantern, `LAMP` = redstone lamp, `l` = lime, `m` = magenta,
+`GR`/`gr` = gray (only in levels with a `colors +gr` line, since older maps use `gr` for green + red), `*r` = red powder, `WATER` = water.
 
 ```
 bamboo 49
@@ -86,7 +107,7 @@ of a winning plan with fewer bamboo and only accepts a change if the rest still 
 
 ## Which method for which kind of level
 
-**Flat or cube levels with one red route (levels 3-4): pre-clear.**
+**Flat or cube levels with one red route (Blue 2, Blue 3): pre-clear.**
 
     .venv/Scripts/python preclear.py LEVEL ROUTE --out PLAN [--order "GROUP,GROUP,..."]
     .venv/Scripts/python shorten.py LEVEL PLAN SHORT
@@ -97,16 +118,16 @@ groups first via `--order`), keeping the route's empty cells empty, then walks t
 `macro.py`, `macro_nb.py` (leg-by-leg compiled search with a cost "compass"), `planner.py` and
 `hops.py`. `shorten.py` removes detours while the plan still wins with no more bamboo.
 
-**Click-only levels (level 5): chained sub-goals.** `subgoals.py` chains small goals ("this
+**Click-only levels (Yellow 3): chained sub-goals.** `subgoals.py` chains small goals ("this
 cell empty", "a red here"), each found by a capped IW(2) novelty search (`iw2.py`) and then a
 capped breadth-first search. `|rows,cols` limits clicks to a box, e.g.
 `R4C4=.&R4C5=.|1-7,1-7`.
 
-**Lamp levels (6-8): `lamp_search.py`** (see its docstring). Red concrete must touch every lamp
+**Lamp levels (Red 1-3): `lamp_search.py`** (see its docstring). Red concrete must touch every lamp
 at once. Key fact: a click moves one red exactly 2 cells, so the number of reds in each parity
 class never changes. Check that first; it often pins down which cells must end red.
 
-**Big 3D levels with many lamps and a bamboo budget (level 9): step planning.** This is what
+**Big 3D levels with many lamps and a bamboo budget (The Heart): step planning.** This is what
 finally worked, and it is the one to reach for on hard levels.
 - `heart_nov.py` searches the whole map, fewest bamboo first, keeping a position only if it puts
   a block (or pair of blocks) somewhere new. Takes seconds. Can miss long rearrangements, so a
@@ -119,9 +140,17 @@ finally worked, and it is the one to reach for on hard levels.
 - `heart_plan.py LEVEL STEPS.json` is the slower step planner: a JSON menu of steps (goal, boxes,
   bamboo cap, colours, `needs`, `hold`/`uses` for pieces saved for later), each run as a small
   exact search. `heart_steps_check.py` checks a known plan's parts fit their steps' boxes.
+- `shortcut.py LEVEL PLAN OUT DEPTH MAXSTATES MAXMEM` cuts detours from a winning plan: from each
+  point it searches DEPTH clicks ahead for a later board of the plan (Yellow 3: 172 -> 140 at depth
+  4, after `shorten.py` took 176 -> 172). `mitm.py` does the same meeting halfway (forward and back).
+- `reach_stage.py` (Yellow 2): capped A* that only clicks blocks you can actually get at - on an
+  open face of the cube, or touching air connected to one. `RADIUS=2` keeps it to blocks near the
+  goal, which makes 3D stages fast; `RED=k` walks a red pair toward the lantern row by row.
+  `reach_check.py LEVEL PLAN` checks a plan against that rule. `// landmark: red` in a map makes
+  `walkthrough3d.py` place every block from the front red block (for all-white levels).
 - `check_reach.py LEVEL PLAN` checks the reach rule on every action; `heart_shorten.py` trims
   a plan; `heart_walkthrough.py LEVEL PLAN OUT` writes the picture walkthrough seen from above.
-- `heart_convert.py` turned the typed layout (`levels/level9_raw.txt`) into the level file;
+- `heart_convert.py` turned the typed layout (the typed map, no longer kept) into the level file;
   its paths and lamp positions are level-9 specific, so copy and adjust it for a new 3D map.
 
 **Walkthroughs for any level:**
@@ -131,22 +160,26 @@ finally worked, and it is the one to reach for on hard levels.
 - Flat levels: `cube_walkthrough.py LEVEL PLAN TEXT` writes the step text, then
   `flat_pictures.py LEVEL TEXT OUT` adds a marked picture of the board under every step.
 - `pictures.py` holds the shared picture code ([bl] = bamboo, (BL) = click, {Y } = landmark).
-- Older: `grid_walkthrough.py` (single-letter pictures, used for level 8), `heart_walkthrough.py`
-  (the first level 9 format), `walkthrough.py` (the original flat version).
+- Older: `grid_walkthrough.py` (single-letter pictures, used for Red 3), `heart_walkthrough.py`
+  (the first The Heart format), `walkthrough.py` (the original flat version).
 
 ## Rules learned along the way
 
 - Clicking a concrete end moves **every** chain ending there one step toward it, as long as
-  the cell beyond is empty. Two- and three-chain clicks both work in-game (level 6 used
-  three-chain clicks). If two chains would write different blocks into one cell, the click is
-  refused.
+  the cell beyond is empty. Two- and three-chain clicks both work in-game (Red 1 used
+  three-chain clicks).
+- When two of those chains move into the same cell, they still all move at once and one of them
+  takes the cell (Level 2: a red pair sliding left onto the top of the red column R r r R - the pair
+  moves on, leaving a red behind, the column moves up, and the cell gets the column's glass).
+  `cw.COLLIDE` sets this; which chain wins in other layouts is a guess.  The compiled engines
+  (`engine.py`, `heart_nb2.py`) still treat such a click as refused.
 - Reach rule: you can only click or bamboo a block that has an empty neighbour inside the map.
   The map edge doesn't count.
-- Powder (level 9) falls straight down until something is under it, and becomes concrete when
+- Powder (The Heart) falls straight down until something is under it, and becomes concrete when
   it lands in water, using the water up. Before falling it is a fixed obstacle. A whole stack
   falls together. Water blocks chains. Nothing else has gravity.
 
-## Strategy lessons from level 9
+## Strategy lessons from The Heart
 
 - Look for a hub: a cell from which lanes run to several lamps. In The Heart, layer 8's centre
   fed all four wall lamps and the floor shaft.

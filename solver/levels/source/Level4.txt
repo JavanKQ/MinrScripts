@@ -1,0 +1,12 @@
+// Level 4 - single wall grid, click-only (0 bamboo).  X in the typed map = wall (#).
+// Sea lantern in the left wall at row 5; the empty cell beside it (R5C2) is the target.
+bamboo 0
+grid R
+##Ww..WWW.
+##..Ww.Ww.
+##.WwwWW.W
+##wWWW.W..
+SEA.WwW.w.RR
+##w.WWwwW.
+##.W..WW..
+##...W....

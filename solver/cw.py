@@ -17,10 +17,13 @@ import time
 print = functools.partial(print, flush=True)  # progress shows up live in logs
 
 DIRS = [(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)]  # opposite = d ^ 1
-COLORS = ['bk', 'bn', 'bl', 'pk', 'l', 'r', 'p', 'o', 'y', 'g', 'w', 'a']   # a = aqua (append new colours at the end)
+COLORS = ['bk', 'bn', 'bl', 'pk', 'l', 'r', 'p', 'o', 'y', 'g', 'w', 'a', 'm', 'gr']   # a = aqua, m = magenta, gr = gray (append new colours at the end)
 CIDX = {c: i for i, c in enumerate(COLORS)}
 RED = CIDX['r']
-TOKEN = re.compile(r'LAMP|SEA|WATER|\*(?:[Bb][KkNnLl]|[Pp][Kk]|[LlRrPpOoYyGgWwAa])|[Bb][KkNnLl]|[Pp][Kk]|[LlRrPpOoYyGgWwAa]|\.|#')
+TOKEN = re.compile(r'LAMP|SEA|WATER|\*(?:[Bb][KkNnLl]|[Pp][Kk]|[LlRrPpOoYyGgWwAaMm])|[Bb][KkNnLl]|[Pp][Kk]|[LlRrPpOoYyGgWwAaMm]|\.|#')
+# Gray is written GR / gr, which older maps use for green + red, so a level turns it on with a
+# line 'colors +gr' (then every GR / gr in that level is gray).
+TOKEN_GR = re.compile(r'LAMP|SEA|WATER|\*(?:[Gg][Rr]|[Bb][KkNnLl]|[Pp][Kk]|[LlRrPpOoYyGgWwAaMm])|[Gg][Rr]|[Bb][KkNnLl]|[Pp][Kk]|[LlRrPpOoYyGgWwAaMm]|\.|#')
 REDTAB = bytes(v if v in ((RED + 1) * 2, (RED + 1) * 2 + 1) else 0 for v in range(256))
 
 
@@ -66,8 +69,12 @@ def _mem_mb():
                         ('PagefileUsage', ctypes.c_size_t), ('PeakPagefileUsage', ctypes.c_size_t)]
         pmc = PMC()
         pmc.cb = ctypes.sizeof(PMC)
-        ctypes.windll.psapi.GetProcessMemoryInfo(ctypes.windll.kernel32.GetCurrentProcess(),
-                                                 ctypes.byref(pmc), pmc.cb)
+        k32, psapi = ctypes.WinDLL('kernel32'), ctypes.WinDLL('psapi')
+        k32.GetCurrentProcess.restype = wintypes.HANDLE        # 64-bit handle: without this it is cut to 32 bits
+        psapi.GetProcessMemoryInfo.argtypes = [wintypes.HANDLE, ctypes.c_void_p, wintypes.DWORD]
+        psapi.GetProcessMemoryInfo.restype = wintypes.BOOL
+        if not psapi.GetProcessMemoryInfo(k32.GetCurrentProcess(), ctypes.byref(pmc), pmc.cb):
+            raise OSError('GetProcessMemoryInfo failed')
         return pmc.PagefileUsage / 1e6
     except Exception:
         try:
@@ -119,7 +126,8 @@ class Level:
 
     Rows use the in-game notation (lowercase glass, Uppercase concrete, . empty,
     # wall, SEA sea lantern).  A row may start with 'N|' to give the column of its
-    first cell (e.g. '-1|SEA.bk...').  Text after '//' is a comment.
+    first cell (e.g. '-1|SEA.bk...'), or 'N:' to give its row number ('0:####SEA###' is a wall
+    row in front of row 1; later rows count on from it).  Text after '//' is a comment.
     """
 
     def __init__(self, path):
@@ -132,6 +140,9 @@ class Level:
             if not s:
                 continue
             low = s.lower()
+            if low.startswith('colors'):
+                self.token = TOKEN_GR if '+gr' in low else TOKEN
+                continue
             if low.startswith('bamboo'):
                 self.bamboo = int(s.split()[1])
                 continue
@@ -174,8 +185,10 @@ class Level:
         self.lamps = []
         order = sorted(self.grids, key=lambda g: g['kind'] != 'flat')  # flat first: owns shared names
         self.layout = {}   # grid name -> list of rows -> list of (col, coord or None, token)
+        self.rownums = {}  # grid name -> {index in layout rows: row number}
         for g in order:
             rows = []
+            rnum = self.rownums[g['name']] = {}
             widths = {}
             layer, r = 0, 0
             for line in g['rows']:
@@ -184,6 +197,9 @@ class Level:
                     r = 0
                     rows.append(('layer', layer))
                     continue
+                m = re.match(r'(-?\d+):', line)      # 'N:' sets this row's number (e.g. '0:' = a wall row in front of row 1)
+                if m:
+                    r, line = int(m.group(1)) - 1, line[m.end():]
                 r += 1
                 start = 1
                 if '|' in line:
@@ -192,7 +208,7 @@ class Level:
                 if g['kind'] == 'vertical' and r == g['shared']:
                     rows.append(None)
                     continue
-                toks = TOKEN.findall(line)
+                toks = getattr(self, 'token', TOKEN).findall(line)
                 if ''.join(toks) != line.replace(' ', ''):
                     raise ValueError('grid %s row %d has unknown symbols: %r' % (g['name'], r, line))
                 if start == 1:
@@ -224,6 +240,7 @@ class Level:
                                     enc(CIDX[t.lower()], t[0].isupper()))
                     self.alias[nm.rstrip('*').upper()] = self.index[p]
                     row.append((c, p, t))
+                rnum[len(rows)] = r
                 rows.append(row)
             if len(widths) > 1:
                 self.warnings.append('grid %s rows have different widths: %s' % (
@@ -260,12 +277,13 @@ class Level:
         for gname, (g, rows) in self.layout.items():
             out.append('Grid %s (%s)' % (gname, g['kind']))
             r = 0
-            for row in rows:
+            nums = self.rownums.get(gname, {})
+            for i, row in enumerate(rows):
                 if isinstance(row, tuple) and row[0] == 'layer':
                     out.append('-- layer %d (top = 1), seen from above, far side first' % row[1])
                     r = 0
                     continue
-                r += 1
+                r = nums.get(i, r + 1)
                 if row is None:
                     out.append('%s%-3d (shared row, see flat grid)' % (gname, r))
                     continue
@@ -310,8 +328,17 @@ def chains_at(lv, st, x):
     return out
 
 
+COLLIDE = 'overwrite'
+"""What happens when two chains moved by one click push different blocks into the same cell.
+'overwrite' (seen in-game, Level 2): all chains move at the same time and the chain listed later
+by chains_at wins the cell.  Seen once: a red pair sliding left onto the top of a red column
+(R r r R) while the column moved up - the pair moved on, the column moved up, and the cell got the
+column's glass.  Which chain wins in other layouts is a guess.  'refuse': the click does nothing
+(what the solver assumed before Level 2; heart_nb2.py's compiled engine still does this)."""
+
+
 def click(lv, st, x):
-    """New state after clicking x, or None if nothing moves / chains would collide."""
+    """New state after clicking x, or None if nothing moves (see COLLIDE for colliding chains)."""
     v = st[x]
     if v == 0 or not v & 1:
         return None
@@ -327,8 +354,8 @@ def click(lv, st, x):
     for p, d in mv:
         for q in p:
             t = nb[q][d]
-            if w.get(t, st[q]) != st[q]:
-                return None  # two chains push different blocks into one cell: avoid
+            if w.get(t, st[q]) != st[q] and COLLIDE == 'refuse':
+                return None  # two chains push different blocks into one cell
             w[t] = st[q]
     for t, val in w.items():
         new[t] = val

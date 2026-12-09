@@ -1,0 +1,627 @@
+"""Interactive step-through viewer: one HTML page per level (2D and 3D).
+
+The page shows the board in 3D (three.js, loaded from the web), highlights the block to click or
+bamboo next, outlines the chains that will move with an arrow for the direction, and animates each
+move.  The walkthrough's own wording is shown beside it (parsed from levels/<Name>.txt).
+
+Usage:
+    .venv/Scripts/python viewer.py --all                       # every level -> levels/viewer/*.html
+    .venv/Scripts/python viewer.py LEVEL PLAN WALKTHROUGH OUT   # one level
+
+In the page: Right/Left = next/previous click, Shift+Right/Left = next/previous step, Space = play,
+F = focus (fade blocks far from the action), W = walls, C = reset camera, drag = rotate,
+right-drag = pan, wheel = zoom, click a step in the list to jump there.  page.html#12 opens after
+12 actions.
+"""
+import glob
+import json
+import os
+import re
+import sys
+
+import cw
+
+NAMES = {'bk': 'black', 'bn': 'brown', 'bl': 'blue', 'pk': 'pink', 'l': 'lime', 'r': 'red', 'p': 'purple',
+         'o': 'orange', 'y': 'yellow', 'g': 'green', 'w': 'white', 'a': 'aqua', 'm': 'magenta', 'gr': 'gray'}
+HEX = {'bk': '#26262b', 'bn': '#835432', 'bl': '#3c44aa', 'pk': '#f38baa', 'l': '#80c71f', 'r': '#c0302a',
+       'p': '#8932b8', 'o': '#f9801d', 'y': '#fed83d', 'g': '#5e7c16', 'w': '#ececec', 'a': '#169c9c',
+       'm': '#c74ebd', 'gr': '#6b7376'}
+MOVES = {
+    'above': ['right', 'left', 'up (toward you)', 'down (deeper)', 'back', 'forward (toward the front)'],
+    'wall': ['right', 'left', 'up', 'down', 'toward you', 'toward the wall'],
+    'flat': ['right', 'left', 'up', 'down', 'out', 'in'],
+    'iso': ['right', 'left', 'up', 'down', 'toward you', 'away from you'],
+}
+
+
+def value_info(v):
+    if v == cw.WATER:
+        return {'c': '#3a7bd5', 'k': 'water', 'n': 'water'}
+    if cw.is_powder(v):
+        c = cw.COLORS[(v - cw.POWDER) // 2]
+        return {'c': HEX[c], 'k': 'powder', 'n': NAMES[c] + ' powder'}
+    c = cw.COLORS[cw.color_of(v)]
+    return {'c': HEX[c], 'k': 'conc' if v & 1 else 'glass', 'n': NAMES[c] + (' concrete' if v & 1 else ' glass')}
+
+
+def pretty(lv, name):
+    m = re.match(r'^([A-Z])L(-?\d+)R(-?\d+)C(-?\d+)$', name)
+    if m and m.group(1) == 'H':      # The Heart: rows from the layer's own first row, blocks from the row's left end
+        L, r, c = (int(v) for v in m.groups()[1:])
+        if not hasattr(lv, '_heart_rows'):
+            lv._heart_rows = {}
+            for (x, ml, z) in lv.coord:
+                rr = lv._heart_rows.setdefault(-ml, {})
+                lo, hi = rr.get(z, (x, x))
+                rr[z] = (min(lo, x), max(hi, x))
+        rows = lv._heart_rows[L]
+        n = c - rows[r][0] + 1
+        return 'layer %d, row %d, %d%s block from the left' % (L, r - min(rows) + 1, n,
+                                                               {1: 'st', 2: 'nd', 3: 'rd'}.get(n if n < 20 else n % 10, 'th'))
+    if m:
+        return 'layer %s, row %s, column %s' % m.groups()[1:]
+    m = re.match(r'^([A-Z])(-?\d+)C(-?\d+)\*?$', name)
+    if m:
+        pre = 'grid %s, ' % m.group(1) if len(lv.grids) > 1 else ''
+        return '%srow %s, column %s' % (pre, m.group(2), m.group(3))
+    return name
+
+
+def fixed_cells(lv):
+    """Walls, sea lanterns and lamps with their 3D positions."""
+    out, seen = [], set()
+    for gname, (g, rows) in lv.layout.items():
+        nums = lv.rownums.get(gname, {})
+        layer, r = 0, 0
+        for i, row in enumerate(rows):
+            if isinstance(row, tuple) and row[0] == 'layer':
+                layer, r = row[1], 0
+                continue
+            r = nums.get(i, r + 1)
+            if row is None:
+                continue
+            for c, p, t in row:
+                if p is None and t in ('#', 'SEA', 'LAMP'):
+                    q = lv._coord(g, r, c, layer)
+                    if q not in seen and q not in lv.index:
+                        seen.add(q)
+                        out.append([q[0], q[1], q[2], t])
+    return out
+
+
+def parse_walkthrough(path):
+    """[(actions in step, [text lines])] from a walkthrough file, or [] if it can't be read."""
+    if not os.path.exists(path):
+        return []
+    L = open(path, encoding='utf-8').read().split('\n')
+    steps = []
+    if any(re.match(r'^STEP \d+', l) for l in L):
+        i = 0
+        while i < len(L):
+            m = re.match(r'^STEP \d+\s+\(([^)]*)\)', L[i])
+            if not m:
+                i += 1
+                continue
+            cnt = sum(int(n) for n, _ in re.findall(r'(\d+) (bamboo|clicks?)', m.group(1)))
+            text = []
+            i += 1
+            while i < len(L) and L[i].strip() and not L[i].startswith(('STEP', '===', 'PART')) \
+                    and not re.match(r'^\s*(Layer |BEFORE|-?\d)', L[i]):
+                s, st = L[i], L[i].strip()
+                if text and s.startswith('    ') and not st.startswith(('->', '(exact')):
+                    text[-1] += ' ' + st
+                else:
+                    text.append(st)
+                i += 1
+            steps.append((cnt, text))
+        return steps
+    for i, l in enumerate(L):
+        m = re.match(r'^\s{1,4}(\d+)\. (.*)', l)
+        if not m:
+            continue
+        text = [m.group(2).strip()]
+        br = next((L[j].strip() for j in range(i + 1, min(len(L), i + 4)) if L[j].strip().startswith('[')), None)
+        if br is None:
+            return []
+        cnt = 0
+        for part in br.strip('[]').split(';'):
+            w = part.split()
+            if not w:
+                continue
+            if w[0] == 'bamboo':
+                cnt += len(w) - 1
+            elif w[0] == 'click':
+                mm = re.search(r'\bx(\d+)\b', part)
+                cnt += int(mm.group(1)) if mm else 1
+        steps.append((cnt, text))
+    return steps
+
+
+def build(level, plan_path, walk_path):
+    lv = cw.Level(level)
+    src = open(level, encoding='utf-8').read()
+    is_cube = any(g['kind'] == 'cube' for g in lv.grids)
+    flat2d = all(p[2] == 0 for p in lv.coord)
+    view = ('above' if 'view: above' in src else 'wall') if is_cube else ('flat' if flat2d else 'iso')
+    words = MOVES[view]
+
+    text = open(plan_path, encoding='utf-8').read()
+    text = re.sub(r'^\s*#\s*==', '==', text, flags=re.M)
+    plan = cw.parse_plan(lv, text)
+    parts, actions = [], []
+    st = lv.init
+    vals = set(v for v in st if v)
+    part = -1
+    for a, x in plan:
+        if a == '=':
+            parts.append(x)
+            part = len(parts) - 1
+            continue
+        mv = []
+        if a == 'c':
+            mv = [(p, d) for p, d in cw.chains_at(lv, st, x) if lv.nb[x][d] >= 0 and st[lv.nb[x][d]] == 0]
+            new = cw.click(lv, st, x)
+        else:
+            new = cw.bamboo(st, x)
+        assert new is not None, ('illegal action', a, lv.names[x])
+        df = [[k, st[k], new[k]] for k in range(lv.n) if st[k] != new[k]]
+        vals.update(v for v in new if v)
+        what = value_info(st[x])['n']
+        if a == 'b':
+            desc = 'Bamboo %s (%s)' % (pretty(lv, lv.names[x]), what)
+        else:
+            desc = 'Click %s (%s)' % (pretty(lv, lv.names[x]), what)
+            if len(mv) == 1:
+                desc += ' - the %s moves 1 %s' % ('pair' if len(mv[0][0]) == 2 else 'chain of %d' % len(mv[0][0]),
+                                                  words[mv[0][1]])
+            elif mv:
+                desc += ' - %d chains move at once: %s' % (len(mv), ', '.join(words[d] for _, d in mv))
+        actions.append({'a': a, 'x': x, 'df': df, 'mv': [[p, d] for p, d in mv], 'p': max(part, 0),
+                        'd': desc})
+        st = new
+    won = cw.won(lv, st)
+
+    steps = []
+    parsed = parse_walkthrough(walk_path)
+    if parsed and sum(c for c, _ in parsed) == len(actions):
+        k = 0
+        for c, t in parsed:
+            if c == 0:
+                continue
+            steps.append({'t': t, 'a': k, 'n': c, 'p': actions[k]['p']})
+            k += c
+    else:
+        if parsed:
+            print('  note: %s has %d actions, plan has %d - using plain step text'
+                  % (walk_path, sum(c for c, _ in parsed), len(actions)))
+        steps = [{'t': [ac['d']], 'a': i, 'n': 1, 'p': ac['p']} for i, ac in enumerate(actions)]
+
+    title = re.sub(r'(?<=[a-z])(?=[A-Z0-9])', ' ', os.path.basename(level).replace('.txt', ''))
+    nb = sum(1 for a in actions if a['a'] == 'b')
+    data = {
+        'title': title,
+        'sub': '%d clicks, %d bamboo%s' % (len(actions) - nb, nb, '' if won else ' (plan does not win!)'),
+        'view': view, 'cube': is_cube,
+        'cells': [list(p) for p in lv.coord],
+        'names': [pretty(lv, nm) for nm in lv.names],
+        'fixed': fixed_cells(lv),
+        'targets': lv.targets,
+        'pal': {str(v): value_info(v) for v in sorted(vals)},
+        'init': list(lv.init),
+        'actions': actions,
+        'steps': steps,
+        'parts': parts or ['Plan'],
+    }
+    return data
+
+
+def write(data, out):
+    blob = json.dumps(data, separators=(',', ':')).replace('</', '<\\/')
+    html = TEMPLATE.replace('/*TITLE*/', data['title']).replace('/*DATA*/', blob)
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+    open(out, 'w', encoding='utf-8').write(html)
+
+
+def main(argv):
+    if argv and argv[0] == '--all':
+        here = os.path.dirname(os.path.abspath(__file__))
+        outdir = os.path.join(here, 'levels', 'viewer')
+        rows = []
+        for plan in sorted(glob.glob(os.path.join(here, 'levels', 'source', '*_solution.txt'))):
+            name = os.path.basename(plan)[:-len('_solution.txt')]
+            level = os.path.join(here, 'levels', 'source', name + '.txt')
+            walk = os.path.join(here, 'levels', name + '.txt')
+            if not os.path.exists(level):
+                continue
+            data = build(level, plan, walk)
+            write(data, os.path.join(outdir, name + '.html'))
+            rows.append((data['title'], name, data['sub'], 'cube' if data['cube'] else data['view']))
+            print('written levels/viewer/%s.html  (%s)' % (name, data['sub']))
+        links = '\n'.join('<li><a href="%s.html">%s</a> <span>%s - %s</span></li>' % (n, t, s, 'flat' if k == 'flat' else '3D')
+                          for t, n, s, k in rows)
+        open(os.path.join(outdir, 'index.html'), 'w', encoding='utf-8').write(INDEX.replace('/*LINKS*/', links))
+        print('written levels/viewer/index.html')
+        return
+    if len(argv) != 4:
+        sys.exit(__doc__)
+    level, plan, walk, out = argv
+    data = build(level, plan, walk)
+    write(data, out)
+    print('written %s  (%s)' % (out, data['sub']))
+
+
+INDEX = """<!DOCTYPE html><html><head><meta charset="utf-8"><title>Chainweaver viewers</title>
+<style>body{background:#15171c;color:#e8e8e8;font:15px/1.6 system-ui,Segoe UI,sans-serif;padding:24px 40px}
+a{color:#8fb3ff;font-weight:600;text-decoration:none}a:hover{text-decoration:underline}span{color:#99a;margin-left:8px}
+ul{list-style:none;padding:0}li{margin:6px 0}</style></head><body>
+<h1>Chainweaver - step-through viewers</h1><ul>
+/*LINKS*/
+</ul><p style="color:#99a">Right/Left arrow = next/previous click &middot; Shift+arrows = whole steps &middot; Space = play &middot;
+F = focus &middot; W = walls &middot; C = reset camera &middot; drag to rotate, wheel to zoom.</p></body></html>
+"""
+
+TEMPLATE = r"""<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>/*TITLE*/ - Chainweaver viewer</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#15171c;color:#e8e8e8;font:14px/1.45 system-ui,"Segoe UI",sans-serif}
+#side{position:absolute;left:0;top:0;bottom:0;width:390px;display:flex;flex-direction:column;background:#1c1f26;border-right:1px solid #2f333d}
+#view{position:absolute;left:390px;right:0;top:0;bottom:0}
+#head{padding:12px 16px 10px}
+h1{font-size:19px;margin:0}
+#sub{color:#99a;font-size:12.5px}
+#bar{height:4px;background:#2a2e38}#barin{height:4px;background:#4a8cff;width:0}
+#now{padding:12px 16px;background:#232834;border-bottom:1px solid #2f333d}
+#part{color:#8fb3ff;font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+#stepno{font-weight:700;font-size:15px;margin:3px 0 6px}
+#steptext div{margin:3px 0}
+#steptext .ex{color:#99a;font-size:12.5px}
+#steptext .res{color:#9fd6a0;font-size:12.5px}
+#next{margin-top:9px;padding:7px 9px;background:#2e3442;border-left:3px solid #fff04a;border-radius:3px;font-size:12.5px}
+#next.b{border-left-color:#4cff6a}
+#btns{margin-top:9px;display:flex;gap:6px;align-items:center}
+#speed{display:flex;align-items:center;gap:4px;font-size:12px;color:#99a;margin-left:4px}#speed input{width:70px}
+button{background:#2e3442;color:#eee;border:1px solid #454c5c;border-radius:4px;padding:5px 10px;cursor:pointer;font:inherit;font-size:13px}
+button:hover{background:#3a4254}button.on{background:#3d5a8c;border-color:#5b7fc0}
+#list{flex:1;overflow:auto;padding:4px 0 10px}
+.pt{padding:10px 16px 3px;color:#8fb3ff;font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.st{padding:4px 16px 4px 22px;cursor:pointer;font-size:12.5px;color:#aab;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st:hover{background:#262b36}.st.cur{background:#34405a;color:#fff}.st.done{color:#6c7180}
+#ctl{padding:8px 16px 10px;border-top:1px solid #2f333d;font-size:12px;color:#99a}
+#ctl .row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+#slices label{display:grid;grid-template-columns:62px 1fr 1fr 54px;gap:6px;align-items:center;margin:1px 0}
+#slices input{width:100%}
+#tip{position:absolute;pointer-events:none;background:#000d;padding:3px 7px;border-radius:3px;font-size:12px;display:none;z-index:5}
+#legend{position:absolute;right:12px;top:10px;font-size:12px;color:#99a;text-align:right;pointer-events:none}
+#err{position:absolute;left:420px;top:20px;color:#f88;display:none}
+</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<div id="side">
+  <div id="head"><h1 id="title"></h1><div id="sub"></div></div>
+  <div id="bar"><div id="barin"></div></div>
+  <div id="now">
+    <div id="part"></div><div id="stepno"></div><div id="steptext"></div>
+    <div id="next"></div>
+    <div id="btns"><button id="bprev">&#9664; Back</button><button id="bnext">Next &#9654;</button><button id="bplay">Play</button>
+      <label id="speed">Speed <input id="spd" type="range" min="0.4" max="3" step="0.1" value="1.3"><span id="spdv"></span></label></div>
+  </div>
+  <div id="list"></div>
+  <div id="ctl">
+    <div class="row"><button id="bfocus">Focus (F)</button><button id="bwalls">Walls (W)</button><button id="bcam">Reset view (C)</button></div>
+    <div id="slices"></div>
+    <div>&rarr;/&larr; click by click &middot; Shift+&rarr;/&larr; whole steps &middot; Space play &middot; drag rotate &middot; right-drag pan &middot; wheel zoom</div>
+  </div>
+</div>
+<div id="view"></div><div id="tip"></div>
+<div id="legend"></div>
+<div id="err">Could not load three.js (needs an internet connection the first time).</div>
+<script id="data" type="application/json">/*DATA*/</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const DIRS = [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+const N = D.actions.length;
+let ANIM = 260;
+$('title').textContent = D.title; $('sub').textContent = D.sub;
+
+// ---------------------------------------------------------------- scene
+const view = $('view');
+const renderer = new THREE.WebGLRenderer({antialias: true});
+renderer.setPixelRatio(window.devicePixelRatio);
+view.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x15171c);
+const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 2000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.15;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x50586a, 2.2));
+const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(0.4, 0.8, 0.5); camera.add(sun); scene.add(camera);
+
+const all = D.cells.concat(D.fixed.map(f => f.slice(0, 3)));
+const lo = [0,1,2].map(i => Math.min(...all.map(p => p[i]))), hi = [0,1,2].map(i => Math.max(...all.map(p => p[i])));
+const center = new THREE.Vector3((lo[0]+hi[0])/2, (lo[1]+hi[1])/2, (lo[2]+hi[2])/2);
+const size = Math.max(hi[0]-lo[0], hi[1]-lo[1], hi[2]-lo[2], 4) + 1;
+function resetCam() {
+  const dist = size * (D.view === 'flat' ? 2.0 : D.view === 'above' ? 2.6 : 2.3);
+  if (D.view === 'above') camera.position.set(center.x, center.y + dist*0.85, center.z + dist*0.5);   // front wall at the top of the screen
+  else if (D.view === 'iso') camera.position.set(center.x + dist*0.35, center.y + dist*0.55, center.z + dist*0.8);
+  else if (D.view === 'wall') camera.position.set(center.x + dist*0.18, center.y + dist*0.38, center.z + dist);
+  else camera.position.set(center.x, center.y, center.z + dist);
+  controls.target.copy(center); controls.update();
+}
+function resize() { const w = view.clientWidth, h = view.clientHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(view); resize(); resetCam();
+
+// ---------------------------------------------------------------- fixed parts: walls, lanterns, lamps, targets
+const G = new THREE.BoxGeometry(0.92, 0.92, 0.92), GP = new THREE.BoxGeometry(0.72, 0.72, 0.72);
+const EG = new THREE.EdgesGeometry(G), EGP = new THREE.EdgesGeometry(GP);
+const walls = D.fixed.filter(f => f[3] === '#');
+const wallMat = new THREE.MeshLambertMaterial({color: 0x5a5f6b, transparent: true, opacity: D.cube ? 0.10 : 0.55, depthWrite: !D.cube});
+const wallMesh = new THREE.InstancedMesh(G, wallMat, Math.max(walls.length, 1));
+const mtx = new THREE.Matrix4();
+walls.forEach((f, i) => { mtx.makeTranslation(f[0], f[1], f[2]); wallMesh.setMatrixAt(i, mtx); });
+wallMesh.count = walls.length; scene.add(wallMesh);
+let wallsOn = !D.cube; wallMesh.visible = wallsOn;
+const pickables = [];
+for (const f of D.fixed) {
+  if (f[3] === '#') continue;
+  const sea = f[3] === 'SEA';
+  const m = new THREE.Mesh(G, new THREE.MeshLambertMaterial({color: sea ? 0x9fe8e0 : 0xffb347, emissive: sea ? 0x2a8a85 : 0x8a4a00}));
+  m.position.set(f[0], f[1], f[2]); m.userData = {fixed: sea ? 'sea lantern' : 'redstone lamp'};
+  scene.add(m); pickables.push(m);
+}
+for (const t of D.targets) {
+  const e = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.0, 1.0, 1.0)),
+                                   new THREE.LineBasicMaterial({color: 0xffd700, transparent: true, opacity: 0.8}));
+  e.position.set(...D.cells[t]); scene.add(e);
+}
+
+// ---------------------------------------------------------------- axis labels
+function label(text, pos, scale = 0.55, color = '#8a93a6') {
+  const c = document.createElement('canvas'); c.width = 128; c.height = 64;
+  const g = c.getContext('2d'); g.fillStyle = color; g.font = 'bold 40px system-ui,sans-serif';
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 64, 32);
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({map: new THREE.CanvasTexture(c), transparent: true, depthTest: false}));
+  s.position.set(...pos); s.scale.set(scale * 2, scale, 1); scene.add(s); return s;
+}
+const xs = [...new Set(D.cells.map(p => p[0]))].sort((a, b) => a - b);
+const ys = [...new Set(D.cells.map(p => p[1]))].sort((a, b) => a - b);
+const zs = [...new Set(D.cells.map(p => p[2]))].sort((a, b) => a - b);
+if (D.cube) {
+  for (const x of xs) label('C' + x, D.view === 'above' ? [x, hi[1] + 1.2, lo[2] - 1.3] : [x, hi[1] + 1.3, hi[2] + 0.6]);
+  for (const y of ys) label('L' + (-y), [lo[0] - 1.6, y, hi[2] + 0.6]);
+  for (const z of zs) label('R' + z, D.view === 'above' ? [lo[0] - 1.6, hi[1] + 1.2, z] : [hi[0] + 1.4, lo[1] - 1.2, z], 0.45);
+} else if (D.view === 'flat') {
+  for (const x of xs) label(String(x), [x, hi[1] + 1.1, 0]);
+  for (const y of ys) label(String(-y), [lo[0] - 1.3, y, 0]);
+}
+$('legend').innerHTML = D.cube ? (D.view === 'above' ? 'Seen from above &middot; L = layer (L1 top) &middot; R = row (R1 front) &middot; C = column'
+                                                       : 'Facing the wall &middot; L = layer (L1 top) &middot; R = row (R1 at the wall) &middot; C = column')
+                               : 'Solid = concrete &middot; see-through = glass &middot; gold outline = target';
+
+// ---------------------------------------------------------------- blocks
+let state = D.init.slice(), ai = 0;
+const blocks = new Map(), group = new THREE.Group(); scene.add(group);
+function makeBlock(k, v) {
+  const p = D.pal[v], glass = p.k === 'glass', water = p.k === 'water', pw = p.k === 'powder';
+  const mat = new THREE.MeshLambertMaterial({color: p.c, transparent: true, opacity: glass ? 0.38 : water ? 0.3 : 1,
+                                             depthWrite: !(glass || water)});
+  const m = new THREE.Mesh(pw ? GP : G, mat);
+  const e = new THREE.LineSegments(pw ? EGP : EG, new THREE.LineBasicMaterial({color: glass ? p.c : 0x000000, transparent: true, opacity: glass ? 0.95 : 0.4}));
+  m.add(e); m.position.set(...D.cells[k]);
+  m.userData = {k, v, base: mat.opacity, ebase: e.material.opacity, edge: e};
+  group.add(m); blocks.set(k, m); pickables.push(m);
+}
+function dropBlock(k) {
+  const m = blocks.get(k); group.remove(m); m.material.dispose(); m.userData.edge.material.dispose();
+  blocks.delete(k); pickables.splice(pickables.indexOf(m), 1);
+}
+function sync() {
+  for (let k = 0; k < state.length; k++) {
+    const v = state[k], b = blocks.get(k);
+    if (b && b.userData.v !== v) dropBlock(k);
+    if (v && !blocks.has(k)) makeBlock(k, v);
+  }
+  applyVis();
+}
+
+// ---------------------------------------------------------------- visibility: focus + slices
+let focusOn = !!D.cube, focusCells = [];
+const ranges = {0: [lo[0], hi[0]], 1: [lo[1], hi[1]], 2: [lo[2], hi[2]]};
+function applyVis() {
+  for (const m of blocks.values()) {
+    const p = m.position, k = m.userData.k, c = D.cells[k];
+    let vis = true;
+    for (const i of [0,1,2]) if (c[i] < ranges[i][0] || c[i] > ranges[i][1]) vis = false;
+    m.visible = vis;
+    let far = false;
+    if (focusOn && focusCells.length) {
+      let best = 99;
+      for (const f of focusCells) { const q = D.cells[f]; best = Math.min(best, Math.max(Math.abs(q[0]-c[0]), Math.abs(q[1]-c[1]), Math.abs(q[2]-c[2]))); }
+      far = best > 2;
+    }
+    m.material.opacity = far ? 0.1 : m.userData.base;
+    m.material.depthWrite = !far && m.userData.base === 1;
+    m.userData.edge.material.opacity = far ? 0.04 : m.userData.ebase;
+  }
+}
+if (D.cube || D.view === 'iso') {
+  const names = D.cube ? ['Columns', 'Layers', 'Rows'] : ['X', 'Y', 'Z'];
+  const disp = (i, v) => (D.cube && i === 1) ? -v : v;
+  for (const i of [0, 1, 2]) {
+    if (lo[i] === hi[i]) continue;
+    const lab = document.createElement('label');
+    const a = document.createElement('input'), b = document.createElement('input'), out = document.createElement('span');
+    for (const inp of [a, b]) { inp.type = 'range'; inp.min = lo[i]; inp.max = hi[i]; inp.step = 1; }
+    a.value = lo[i]; b.value = hi[i];
+    const upd = () => {
+      let x = +a.value, y = +b.value; if (x > y) [x, y] = [y, x];
+      ranges[i] = [x, y];
+      const s = [disp(i, x), disp(i, y)].sort((p, q) => p - q); out.textContent = s[0] + '-' + s[1];
+      applyVis();
+    };
+    a.oninput = b.oninput = upd;
+    lab.append(Object.assign(document.createElement('span'), {textContent: names[i]}), a, b, out);
+    $('slices').append(lab); upd();
+  }
+}
+
+// ---------------------------------------------------------------- highlight of the next action
+const hl = new THREE.Group(); scene.add(hl);
+let glow = [];
+function clearHL() { while (hl.children.length) hl.remove(hl.children[0]); glow = []; }
+function outline(k, color, s, opacity = 1) {
+  const e = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(s, s, s)),
+                                   new THREE.LineBasicMaterial({color, transparent: true, opacity, depthTest: false}));
+  e.position.set(...D.cells[k]); e.renderOrder = 998; hl.add(e); return e;
+}
+function showNext() {
+  clearHL(); focusCells = [];
+  if (ai >= N) { applyVis(); return; }
+  const act = D.actions[ai], col = act.a === 'b' ? 0x4cff6a : 0xfff04a;
+  const box = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.1, 1.1), new THREE.MeshBasicMaterial({color: col, transparent: true, opacity: 0.3, depthTest: false}));
+  box.position.set(...D.cells[act.x]); box.renderOrder = 999; hl.add(box); glow.push(box);
+  outline(act.x, col, 1.14);
+  focusCells = [act.x];
+  for (const [path, d] of act.mv) {
+    for (const q of path) { if (q !== act.x) outline(q, 0xffa640, 1.04, 0.95); focusCells.push(q); }
+    const ar = new THREE.ArrowHelper(new THREE.Vector3(...DIRS[d]), new THREE.Vector3(...D.cells[act.x]), 1.7, 0x40e0ff, 0.5, 0.32);
+    ar.traverse(o => { if (o.material) { o.material.depthTest = false; o.material.transparent = true; } o.renderOrder = 1000; });
+    hl.add(ar);
+  }
+  applyVis();
+}
+
+// ---------------------------------------------------------------- stepping
+const stepOf = new Array(N + 1).fill(0);
+D.steps.forEach((s, i) => { for (let j = s.a; j < s.a + s.n; j++) stepOf[j] = i; });
+stepOf[N] = D.steps.length - 1;
+let anim = null;
+function setState(act, dir) { for (const [k, o, n] of act.df) state[k] = dir > 0 ? n : o; }
+function next() {
+  if (anim) finishAnim();
+  ANIM = timer ? Math.min(450, secs * 350) : 260;     // slower slide while playing
+  if (ai >= N) return;
+  const act = D.actions[ai];
+  if (act.a === 'c' && act.mv.length) {
+    const movers = [];
+    for (const [path, d] of act.mv) for (const q of path) { const m = blocks.get(q); if (m) movers.push([m, DIRS[d]]); }
+    clearHL(); anim = {t0: performance.now(), movers, act};
+  } else { setState(act, 1); ai++; sync(); refresh(); }
+}
+function finishAnim() {
+  const a = anim; anim = null;
+  for (const [m] of a.movers) m.position.set(...D.cells[m.userData.k]);
+  setState(a.act, 1); ai++; sync(); refresh();
+}
+function prev() { if (anim) finishAnim(); if (ai === 0) return; ai--; setState(D.actions[ai], -1); sync(); refresh(); }
+function jump(t) {
+  if (anim) finishAnim();
+  t = Math.max(0, Math.min(N, t));
+  while (ai < t) setState(D.actions[ai++], 1);
+  while (ai > t) setState(D.actions[--ai], -1);
+  sync(); refresh();
+}
+function nextStep() { const s = stepOf[Math.min(ai, N - 1)]; const st = D.steps[s]; jump(ai < st.a + st.n ? st.a + st.n : ai + 1); }
+function prevStep() { const s = stepOf[Math.min(ai, N)]; const st = D.steps[s]; jump(ai > st.a ? st.a : (s > 0 ? D.steps[s - 1].a : 0)); }
+
+// ---------------------------------------------------------------- side panel
+const list = $('list'), rows = [];
+let lastPart = -1;
+D.steps.forEach((s, i) => {
+  if (s.p !== lastPart) { lastPart = s.p; list.append(Object.assign(document.createElement('div'), {className: 'pt', textContent: 'Part ' + (s.p + 1) + ': ' + D.parts[s.p]})); }
+  const r = document.createElement('div'); r.className = 'st';
+  r.textContent = (i + 1) + '. ' + s.t[0]; r.title = s.t.join('\n');
+  r.onclick = () => jump(s.a); list.append(r); rows.push(r);
+});
+function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+let curRow = -1;
+function refresh() {
+  const done = ai >= N, s = stepOf[Math.min(ai, N - 1)], st = D.steps[s];
+  $('barin').style.width = (100 * ai / N) + '%';
+  $('part').textContent = done ? 'Finished' : 'Part ' + (st.p + 1) + ' of ' + D.parts.length + ': ' + D.parts[st.p];
+  if (done) {
+    $('stepno').textContent = 'Done - ' + D.sub;
+    $('steptext').innerHTML = '<div>The red is in place. Press Home or Shift+&larr; to go back.</div>';
+    $('next').textContent = ''; $('next').style.display = 'none';
+  } else {
+    const within = ai - st.a;
+    $('stepno').textContent = 'Step ' + (s + 1) + ' of ' + D.steps.length + (st.n > 1 ? '   (action ' + (within + 1) + ' of ' + st.n + ')' : '');
+    $('steptext').innerHTML = st.t.map(t => '<div class="' + (t.startsWith('(exact') ? 'ex' : t.startsWith('->') ? 'res' : '') + '">' + esc(t) + '</div>').join('');
+    const act = D.actions[ai];
+    $('next').style.display = ''; $('next').className = act.a === 'b' ? 'b' : '';
+    $('next').textContent = 'Next (' + (ai + 1) + ' of ' + N + '): ' + act.d;
+  }
+  rows.forEach((r, i) => { r.classList.toggle('cur', i === s && !done); r.classList.toggle('done', i < s || done); });
+  if (s !== curRow) { curRow = s; rows[s]?.scrollIntoView({block: 'nearest'}); }
+  showNext();
+}
+
+// ---------------------------------------------------------------- controls
+// play speed: seconds per click (kept between visits)
+let timer = null, secs = parseFloat(localStorage.getItem('cwSpeed') || '1.3');
+$('spd').value = secs;
+const showSpd = () => { $('spdv').textContent = secs.toFixed(1) + ' s'; };
+$('spd').oninput = () => { secs = +$('spd').value; localStorage.setItem('cwSpeed', secs); showSpd(); };
+showSpd();
+function tick() { if (!timer) return; if (ai >= N) { play(); return; } next(); timer = setTimeout(tick, secs * 1000); }
+function play() {
+  if (timer) { clearTimeout(timer); timer = null; $('bplay').textContent = 'Play'; $('bplay').classList.remove('on'); return; }
+  $('bplay').textContent = 'Pause'; $('bplay').classList.add('on');
+  timer = setTimeout(tick, 0);
+}
+function setFocus(v) { focusOn = v; $('bfocus').classList.toggle('on', v); applyVis(); }
+function setWalls(v) { wallsOn = v; wallMesh.visible = v; $('bwalls').classList.toggle('on', v); }
+$('bnext').onclick = next; $('bprev').onclick = prev; $('bplay').onclick = play;
+$('bfocus').onclick = () => setFocus(!focusOn); $('bwalls').onclick = () => setWalls(!wallsOn); $('bcam').onclick = resetCam;
+setFocus(focusOn); setWalls(wallsOn);
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowRight' || e.key === 'd') { e.shiftKey ? nextStep() : next(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'a') { e.shiftKey ? prevStep() : prev(); }
+  else if (e.key === ' ') play();
+  else if (e.key === 'Home') jump(0);
+  else if (e.key === 'End') jump(N);
+  else if (e.key === 'f' || e.key === 'F') setFocus(!focusOn);
+  else if (e.key === 'w' || e.key === 'W') setWalls(!wallsOn);
+  else if (e.key === 'c' || e.key === 'C') resetCam();
+  else return;
+  e.preventDefault();
+});
+
+// hover: what is this block?
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(), tip = $('tip');
+renderer.domElement.addEventListener('mousemove', e => {
+  const r = renderer.domElement.getBoundingClientRect();
+  mouse.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(mouse, camera);
+  const hit = ray.intersectObjects(pickables.filter(m => m.visible && (m.material.opacity > 0.1)), false)[0];
+  if (!hit) { tip.style.display = 'none'; return; }
+  const u = hit.object.userData;
+  tip.textContent = u.fixed ? u.fixed : D.names[u.k] + ' - ' + D.pal[u.v].n;
+  tip.style.display = 'block'; tip.style.left = (e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 10) + 'px';
+});
+renderer.domElement.addEventListener('mouseleave', () => tip.style.display = 'none');
+
+// ---------------------------------------------------------------- loop
+sync(); refresh();
+const h0 = parseInt(location.hash.slice(1)); if (h0 > 0) jump(h0);     // page.html#12 opens after 12 actions
+addEventListener('hashchange', () => { const h = parseInt(location.hash.slice(1)); if (h >= 0) jump(h); });
+renderer.setAnimationLoop(now => {
+  if (anim) {
+    const t = Math.min(1, (now - anim.t0) / ANIM), e = t * t * (3 - 2 * t);
+    for (const [m, dv] of anim.movers) { const c = D.cells[m.userData.k]; m.position.set(c[0] + dv[0]*e, c[1] + dv[1]*e, c[2] + dv[2]*e); }
+    if (t >= 1) finishAnim();
+  }
+  const pulse = 0.22 + 0.16 * Math.sin(now / 180);
+  for (const g of glow) g.material.opacity = pulse;
+  controls.update(); renderer.render(scene, camera);
+});
+</script>
+<script>setTimeout(() => { if (!document.querySelector('#view canvas')) document.getElementById('err').style.display = 'block'; }, 4000);</script>
+</body></html>
+"""
+
+if __name__ == '__main__':
+    main(sys.argv[1:])
