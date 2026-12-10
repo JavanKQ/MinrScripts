@@ -279,7 +279,7 @@ h1{font-size:19px;margin:0}
 #next{margin-top:9px;padding:7px 9px;background:#2e3442;border-left:3px solid #fff04a;border-radius:3px;font-size:12.5px}
 #next.b{border-left-color:#4cff6a}
 #btns{margin-top:9px;display:flex;gap:6px;align-items:center}
-#speed{display:flex;align-items:center;gap:4px;font-size:12px;color:#99a;margin-left:4px}#speed input{width:70px}
+#speed{display:flex;align-items:center;gap:4px;font-size:12px;color:#99a;margin-left:4px}#speed input{width:100px}
 button{background:#2e3442;color:#eee;border:1px solid #454c5c;border-radius:4px;padding:5px 10px;cursor:pointer;font:inherit;font-size:13px}
 button:hover{background:#3a4254}button.on{background:#3d5a8c;border-color:#5b7fc0}
 #list{flex:1;overflow:auto;padding:4px 0 10px}
@@ -303,7 +303,7 @@ button:hover{background:#3a4254}button.on{background:#3d5a8c;border-color:#5b7fc
     <div id="part"></div><div id="stepno"></div><div id="steptext"></div>
     <div id="next"></div>
     <div id="btns"><button id="bprev">&#9664; Back</button><button id="bnext">Next &#9654;</button><button id="bplay">Play</button>
-      <label id="speed">Speed <input id="spd" type="range" min="0.4" max="3" step="0.1" value="1.3"><span id="spdv"></span></label></div>
+      <label id="speed">Speed <input id="spd" type="range" min="0.4" max="10" step="0.1" value="1.3"><span id="spdv"></span></label></div>
   </div>
   <div id="list"></div>
   <div id="ctl">
