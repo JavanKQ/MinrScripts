@@ -1,4 +1,4 @@
-# Level 5 solution (2 bamboo, 40 clicks)
+# Level 5 solution (2 bamboo, 42 clicks)
 # == Bamboo the two red glass in column 6 (top one becomes the red pair's partner, lower one joins the drop)
 b R2C6
 b R7C6
@@ -27,10 +27,12 @@ c R9C4
 c R9C7
 c R9C8
 # == Open row 3 between the red pair and column 6
+c R2C4
 c R5C4
 c R5C3
 c R4C4
 c R3C5
+c R2C5
 c R5C2
 c R4C4
 c R3C5

@@ -331,10 +331,14 @@ def chains_at(lv, st, x):
 COLLIDE = 'overwrite'
 """What happens when two chains moved by one click push different blocks into the same cell.
 'overwrite' (seen in-game, Level 2): all chains move at the same time and the chain listed later
-by chains_at wins the cell.  Seen once: a red pair sliding left onto the top of a red column
-(R r r R) while the column moved up - the pair moved on, the column moved up, and the cell got the
-column's glass.  Which chain wins in other layouts is a guess.  'refuse': the click does nothing
-(what the solver assumed before Level 2; heart_nb2.py's compiled engine still does this)."""
+wins the cell - except that GLASS BEATS CONCRETE.  The contested cell is always the clicked block:
+each chain's next block moves into it, glass for a 3+ long chain, concrete for a 2-long one.
+Seen twice in-game: Level 2, a red pair sliding left onto the top of a red column (R r r R) while
+the column moved up - the cell got the column's glass; Level 5, a white W-w-W row sliding left
+while a 2-long W-W column moved up - the row's glass stayed, and the column's lower block was
+gone from below and only its top block showed up one cell above the row.  When both blocks are
+the same kind, the chain listed later by chains_at wins (a guess).  'refuse': the click does
+nothing (what the solver assumed before Level 2; engine.py and heart_nb2.py still do this)."""
 
 
 def click(lv, st, x):
@@ -354,8 +358,12 @@ def click(lv, st, x):
     for p, d in mv:
         for q in p:
             t = nb[q][d]
-            if w.get(t, st[q]) != st[q] and COLLIDE == 'refuse':
-                return None  # two chains push different blocks into one cell
+            old = w.get(t)
+            if old is not None and old != st[q]:
+                if COLLIDE == 'refuse':
+                    return None  # two chains push different blocks into one cell
+                if not old & 1 and st[q] & 1:
+                    continue     # glass already moving in beats concrete
             w[t] = st[q]
     for t, val in w.items():
         new[t] = val

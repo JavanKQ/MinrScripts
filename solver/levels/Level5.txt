@@ -375,11 +375,28 @@ PART 4: Clear the bottom of column 6   [bamboo used after this part: 2]
 
 
 PART 5: Open row 3 between the red pair and column 6   [bamboo used after this part: 2]
- 22. Click the left end of the white chain you moved in step 16: it slides 1 column left.
+ 22. Click the right end of the 2-long white chain lying left-right in row 2: it slides 1 column right.
+       [click R2C4]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  W   .   W   w   .   w   W   W   W   w   W
+       2  w   w   W  (W)  .   R   W   W   .   .   .
+       3  W   W   r   W   W   w   W   .   .   R   R
+       4  W   .   .   W   .   .   W   w   W   w   .
+       5  .   .   .   W   W   .   W   W   W   W   W
+       6  W   .   w   w   .   .   W   w   .   .   .
+       7  W   W   W   W   r   R   .   w   .   w   W
+       8  .   w   r   W   .   .   r   W   W   .   W
+       9  W   .   .   W   .   .   W   w   W   w   .
+      10  .   w   W   .   .   .   W   W   W   W   .
+      11  .   .   .   w   .   .   .   .   w   .   .
+      12  #   #   #   #   #   .   #   #   #   #   #
+      13  #   #   #   #   #  SEA  #   #   #   #   #
+
+ 23. Click the left end of the white chain you moved in step 16: it slides 1 column left.
        [click R5C4]
           1   2   3   4   5   6   7   8   9   10  11
        1  W   .   W   w   .   w   W   W   W   w   W
-       2  w   w   W   W   .   R   W   W   .   .   .
+       2  w   w   .   W   W   R   W   W   .   .   .
        3  W   W   r   W   W   w   W   .   .   R   R
        4  W   .   .   W   .   .   W   w   W   w   .
        5  .   .   .  (W)  W   .   W   W   W   W   W
@@ -392,11 +409,11 @@ PART 5: Open row 3 between the red pair and column 6   [bamboo used after this p
       12  #   #   #   #   #   .   #   #   #   #   #
       13  #   #   #   #   #  SEA  #   #   #   #   #
 
- 23. Click that same end again - it is now a corner where two white chains meet, so both move at once: one left and one up.
+ 24. Click that same end again - it is now a corner where two white chains meet, so both move at once: one left and one up.
        [click R5C3]
           1   2   3   4   5   6   7   8   9   10  11
        1  W   .   W   w   .   w   W   W   W   w   W
-       2  w   w   W   W   .   R   W   W   .   .   .
+       2  w   w   .   W   W   R   W   W   .   .   .
        3  W   W   r   W   W   w   W   .   .   R   R
        4  W   .   .   W   .   .   W   w   W   w   .
        5  .   .  (W)  W   .   .   W   W   W   W   W
@@ -409,11 +426,11 @@ PART 5: Open row 3 between the red pair and column 6   [bamboo used after this p
       12  #   #   #   #   #   .   #   #   #   #   #
       13  #   #   #   #   #  SEA  #   #   #   #   #
 
- 24. Click the white block on row 4, column 4 - it is a corner where two white chains meet, so both move at once: one right and one down.
+ 25. Click the white block on row 4, column 4 - it is a corner where two white chains meet, so both move at once: one right and one down.
        [click R4C4]
           1   2   3   4   5   6   7   8   9   10  11
        1  W   .   W   w   .   w   W   W   W   w   W
-       2  w   w   W   W   .   R   W   W   .   .   .
+       2  w   w   .   W   W   R   W   W   .   .   .
        3  W   W   r   W   W   w   W   .   .   R   R
        4  W   .   W  (W)  .   .   W   w   W   w   .
        5  .   W   w   .   .   .   W   W   W   W   W
@@ -426,11 +443,11 @@ PART 5: Open row 3 between the red pair and column 6   [bamboo used after this p
       12  #   #   #   #   #   .   #   #   #   #   #
       13  #   #   #   #   #  SEA  #   #   #   #   #
 
- 25. Click the white block on row 3, column 5 - it is a corner where two white chains meet, so both move at once: one left and one up.
+ 26. Click the left end of the 3-long white chain lying left-right in row 3: it slides 1 column left.
        [click R3C5]
           1   2   3   4   5   6   7   8   9   10  11
        1  W   .   W   w   .   w   W   W   W   w   W
-       2  w   w   W   W   .   R   W   W   .   .   .
+       2  w   w   .   W   W   R   W   W   .   .   .
        3  W   W   r   .  (W)  w   W   .   .   R   R
        4  W   .   .   W   W   .   W   w   W   w   .
        5  .   W   w   W   .   .   W   W   W   W   W
@@ -443,11 +460,28 @@ PART 5: Open row 3 between the red pair and column 6   [bamboo used after this p
       12  #   #   #   #   #   .   #   #   #   #   #
       13  #   #   #   #   #  SEA  #   #   #   #   #
 
- 26. Click the left end of the white chain you moved in step 24: it slides 1 column left, all the way to the left edge.
-       [click R5C2]
+ 27. Click the top end of the 3-long white chain running up-down in column 5: it slides 1 row up, all the way to the top.
+       [click R2C5]
           1   2   3   4   5   6   7   8   9   10  11
        1  W   .   W   w   .   w   W   W   W   w   W
-       2  w   w   W   W   W   R   W   W   .   .   .
+       2  w   w   .   W  (W)  R   W   W   .   .   .
+       3  W   W   r   W   w   W   .   .   .   R   R
+       4  W   .   .   W   W   .   W   w   W   w   .
+       5  .   W   w   W   .   .   W   W   W   W   W
+       6  W   .   W   w   .   .   W   w   .   .   .
+       7  W   W   .   W   r   R   .   w   .   w   W
+       8  .   w   r   W   .   .   r   W   W   .   W
+       9  W   .   .   W   .   .   W   w   W   w   .
+      10  .   w   W   .   .   .   W   W   W   W   .
+      11  .   .   .   w   .   .   .   .   w   .   .
+      12  #   #   #   #   #   .   #   #   #   #   #
+      13  #   #   #   #   #  SEA  #   #   #   #   #
+
+ 28. Click the left end of the white chain you moved in step 25: it slides 1 column left, all the way to the left edge.
+       [click R5C2]
+          1   2   3   4   5   6   7   8   9   10  11
+       1  W   .   W   w   W   w   W   W   W   w   W
+       2  w   w   .   W   w   R   W   W   .   .   .
        3  W   W   r   W   W   W   .   .   .   R   R
        4  W   .   .   W   .   .   W   w   W   w   .
        5  .  (W)  w   W   .   .   W   W   W   W   W
@@ -460,11 +494,11 @@ PART 5: Open row 3 between the red pair and column 6   [bamboo used after this p
       12  #   #   #   #   #   .   #   #   #   #   #
       13  #   #   #   #   #  SEA  #   #   #   #   #
 
- 27. Click the bottom end of the white chain you moved in step 25: it slides 1 row down.
+ 29. Click the bottom end of the white chain you moved in step 26: it slides 1 row down.
        [click R4C4]
           1   2   3   4   5   6   7   8   9   10  11
-       1  W   .   W   w   .   w   W   W   W   w   W
-       2  w   w   W   W   W   R   W   W   .   .   .
+       1  W   .   W   w   W   w   W   W   W   w   W
+       2  w   w   .   W   w   R   W   W   .   .   .
        3  W   W   r   W   W   W   .   .   .   R   R
        4  W   .   .  (W)  .   .   W   w   W   w   .
        5  W   w   W   .   .   .   W   W   W   W   W
@@ -477,11 +511,11 @@ PART 5: Open row 3 between the red pair and column 6   [bamboo used after this p
       12  #   #   #   #   #   .   #   #   #   #   #
       13  #   #   #   #   #  SEA  #   #   #   #   #
 
- 28. Click the white block on row 3, column 5 - it is a corner where two white chains meet, so both move at once: one left and one down.
+ 30. Click the white block on row 3, column 5 - it is a corner where two white chains meet, so both move at once: one left and one down.
        [click R3C5]
           1   2   3   4   5   6   7   8   9   10  11
-       1  W   .   W   w   .   w   W   W   W   w   W
-       2  w   w   W   W   W   R   W   W   .   .   .
+       1  W   .   W   w   W   w   W   W   W   w   W
+       2  w   w   .   W   w   R   W   W   .   .   .
        3  W   W   r   .  (W)  W   .   .   .   R   R
        4  W   .   .   W   .   .   W   w   W   w   .
        5  W   w   W   W   .   .   W   W   W   W   W
@@ -496,12 +530,12 @@ PART 5: Open row 3 between the red pair and column 6   [bamboo used after this p
 
 
 PART 6: Slide the red pair left under the top red   [bamboo used after this part: 2]
- 29. Click the left end of the 2-long red chain lying left-right in row 3 (4 clicks): it slides 4 columns left.
+ 31. Click the left end of the 2-long red chain lying left-right in row 3 (4 clicks): it slides 4 columns left.
        [click R3C10 x4 (to R3C7)]
           1   2   3   4   5   6   7   8   9   10  11
        1  W   .   W   w   .   w   W   W   W   w   W
-       2  w   w   W   W   .   R   W   W   .   .   .
-       3  W   W   r   W   W   .   .   .   .  (R)  R
+       2  w   w   .   W   W   R   W   W   .   .   .
+       3  W   W   r   W   w   .   .   .   .  (R)  R
        4  W   .   .   W   W   .   W   w   W   w   .
        5  W   w   W   W   .   .   W   W   W   W   W
        6  W   .   W   w   .   .   W   w   .   .   .
@@ -515,12 +549,12 @@ PART 6: Slide the red pair left under the top red   [bamboo used after this part
 
 
 PART 7: Drop the red down column 6 into the sea lantern's gap   [bamboo used after this part: 2]
- 30. Click the bottom end of the same red chain (3 clicks): it slides 3 rows down.
+ 32. Click the bottom end of the same red chain (3 clicks): it slides 3 rows down.
        [click R3C6 x3 (to R5C6)]
           1   2   3   4   5   6   7   8   9   10  11
        1  W   .   W   w   .   w   W   W   W   w   W
-       2  w   w   W   W   .   R   W   W   .   .   .
-       3  W   W   r   W   W  (R)  R   .   .   .   .
+       2  w   w   .   W   W   R   W   W   .   .   .
+       3  W   W   r   W   w  (R)  R   .   .   .   .
        4  W   .   .   W   W   .   W   w   W   w   .
        5  W   w   W   W   .   .   W   W   W   W   W
        6  W   .   W   w   .   .   W   w   .   .   .
@@ -532,12 +566,12 @@ PART 7: Drop the red down column 6 into the sea lantern's gap   [bamboo used aft
       12  #   #   #   #   #   .   #   #   #   #   #
       13  #   #   #   #   #  SEA  #   #   #   #   #
 
- 31. Click the bottom end of the same red chain (5 clicks): it slides 5 rows down, all the way to the bottom.
+ 33. Click the bottom end of the same red chain (5 clicks): it slides 5 rows down, all the way to the bottom.
        [click R7C6 x5 (to R11C6)]
           1   2   3   4   5   6   7   8   9   10  11
        1  W   .   W   w   .   w   W   W   W   w   W
-       2  w   w   W   W   .   .   W   W   .   .   .
-       3  W   W   r   W   W   .   R   .   .   .   .
+       2  w   w   .   W   W   .   W   W   .   .   .
+       3  W   W   r   W   w   .   R   .   .   .   .
        4  W   .   .   W   W   .   W   w   W   w   .
        5  W   w   W   W   .   R   W   W   W   W   W
        6  W   .   W   w   .   R   W   w   .   .   .
@@ -555,8 +589,8 @@ Result: WON, 2 bamboo of 2.
 FINAL BOARD - won
           1   2   3   4   5   6   7   8   9   10  11
        1  W   .   W   w   .   w   W   W   W   w   W
-       2  w   w   W   W   .   .   W   W   .   .   .
-       3  W   W   r   W   W   .   R   .   .   .   .
+       2  w   w   .   W   W   .   W   W   .   .   .
+       3  W   W   r   W   w   .   R   .   .   .   .
        4  W   .   .   W   W   .   W   w   W   w   .
        5  W   w   W   W   .   R   W   W   W   W   W
        6  W   .   W   w   .   .   W   w   .   .   .

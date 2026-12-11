@@ -12,14 +12,14 @@ Levels go by their in-game names. The file in `levels/` is the name without the 
 | Level 2 | `levels/Level2.txt` (your own route) | 0 (54 clicks) | flat |
 | Level 3 | `levels/Level3.txt` | 0 (49 clicks; none shorter than 38 exists) | flat |
 | Level 4 | `levels/Level4.txt` | 0 (17 clicks) | flat |
-| Level 5 | `levels/Level5.txt` | 2 / 2 (40 clicks) | flat |
+| Level 5 | `levels/Level5.txt` | 2 / 2 (42 clicks) | flat |
 | Level 6 | `levels/Level6.txt` | 0 (94 clicks, shortest possible) | flat |
 | Level 7 | `levels/Level7.txt` | 26 | flat |
 | Blue 1 | `levels/Blue1.txt` | 30 | flat |
 | Blue 2 | `levels/Blue2.txt` | 49 / 49 | two flat planes |
 | Blue 3 | `levels/Blue3.txt` | 60 / 60 | 3D cube |
 | Yellow 2 | `levels/Yellow2.txt` | 0 (27 clicks) | 3D cube, reach rule |
-| Yellow 3 | `levels/Yellow3.txt` | 0 (140 clicks) | flat |
+| Yellow 3 | `levels/Yellow3.txt` | 0 (141 clicks) | flat |
 | Red 1 | `levels/Red1.txt` | 0 (10 clicks) | 3D cube, lamps |
 | Red 2 | `levels/Red2.txt` | 0 (19 clicks) | 3D cube, lamps |
 | Red 3 | `levels/Red3.txt` | 0 (44 clicks) | flat, lamps |

@@ -768,13 +768,55 @@ PART 2: Clear the aquas, pink and oranges out of row 4, columns 4-7
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 37. Click the orange block on row 2, column 6 - it is a corner where two orange chains meet, so both move at once: one right and one down.
+ 37. Click the left end of the 2-long aqua chain lying left-right in row 4 (2 clicks): it slides 2 columns left, all the way to the left edge.
+       [click R4C3 x2 (to R4C2)]
+          1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
+       1  .   .   .   .   .   O   R   #   L   .   p   P   .   .   .
+       2  .   .   .   O   o   O   .   #   l   L   .   .   p   .   .
+       3  .   A   PK  pk  PK  .   .   #   L   .   .   .   p   .   .
+       4  .   .  (A)  A   .   .   O   R   R   .   .   .   .   .   .
+       5  .   P   a   r   .   .   o   #   P   .   PK  Y   Y   .   .
+       6  P   P   A   R   .   .   o   #   P   P   pk  .   P   .   .
+       7  .   .   P   L   l   L   O   #   .   P   PK  P   .   .   .
+       8  #   #   #   .   #   #   #   #   #   #   #   R   #   #   .
+       9  R   .   .   L   l   L   O   #   .   .   .   r   .   .   p
+      10  .   .   .   Y   BL  .   .   O   O   .   .   .   A   R   P
+      11  BN  bn  BN  Y   bl  .   .   #   O   PK  pk  PK  A   .   R
+      12  O   .   R   .   bl  .   .   .   .   .   O   .   .   .   .
+      13  o   PK  pk  PK  BL  bl  BL  #   L   L   O   BN  bn  BN  .
+      14  O   .   PK  PK  .   .   .   #   .   .   P   .   .   .   .
+      15  .   .   .   .   .   .   .   #   .   .   P   BL  bl  BL  .
+      16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
+      17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
+
+ 38. Click the top end of the 2-long aqua chain running up-down in column 2: it slides 1 row up.
+       [click R3C2]
+          1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
+       1  .   .   .   .   .   O   R   #   L   .   p   P   .   .   .
+       2  .   .   .   O   o   O   .   #   l   L   .   .   p   .   .
+       3  .  (A)  PK  pk  PK  .   .   #   L   .   .   .   p   .   .
+       4  A   A   .   .   .   .   O   R   R   .   .   .   .   .   .
+       5  .   P   a   r   .   .   o   #   P   .   PK  Y   Y   .   .
+       6  P   P   A   R   .   .   o   #   P   P   pk  .   P   .   .
+       7  .   .   P   L   l   L   O   #   .   P   PK  P   .   .   .
+       8  #   #   #   .   #   #   #   #   #   #   #   R   #   #   .
+       9  R   .   .   L   l   L   O   #   .   .   .   r   .   .   p
+      10  .   .   .   Y   BL  .   .   O   O   .   .   .   A   R   P
+      11  BN  bn  BN  Y   bl  .   .   #   O   PK  pk  PK  A   .   R
+      12  O   .   R   .   bl  .   .   .   .   .   O   .   .   .   .
+      13  o   PK  pk  PK  BL  bl  BL  #   L   L   O   BN  bn  BN  .
+      14  O   .   PK  PK  .   .   .   #   .   .   P   .   .   .   .
+      15  .   .   .   .   .   .   .   #   .   .   P   BL  bl  BL  .
+      16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
+      17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
+
+ 39. Click the orange block on row 2, column 6 - it is a corner where two orange chains meet, so both move at once: one right and one down.
        [click R2C6]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   O   R   #   L   .   p   P   .   .   .
-       2  .   .   .   O   o  (O)  .   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o  (O)  .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   .   .   p   .   .
-       4  .   .   A   A   .   .   O   R   R   .   .   .   .   .   .
+       4  A   .   .   .   .   .   O   R   R   .   .   .   .   .   .
        5  .   P   a   r   .   .   o   #   P   .   PK  Y   Y   .   .
        6  P   P   A   R   .   .   o   #   P   P   pk  .   P   .   .
        7  .   .   P   L   l   L   O   #   .   P   PK  P   .   .   .
@@ -789,13 +831,34 @@ PART 2: Clear the aquas, pink and oranges out of row 4, columns 4-7
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 38. Click the bottom end of the same orange chain: it slides 1 row down.
+ 40. Click the left end of the same orange chain: it slides 1 column left.
+       [click R2C5]
+          1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
+       1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
+       2  .   A   .   .  (O)  o   O   #   l   L   .   .   p   .   .
+       3  .   A   PK  pk  PK  O   .   #   L   .   .   .   p   .   .
+       4  A   .   .   .   .   .   O   R   R   .   .   .   .   .   .
+       5  .   P   a   r   .   .   o   #   P   .   PK  Y   Y   .   .
+       6  P   P   A   R   .   .   o   #   P   P   pk  .   P   .   .
+       7  .   .   P   L   l   L   O   #   .   P   PK  P   .   .   .
+       8  #   #   #   .   #   #   #   #   #   #   #   R   #   #   .
+       9  R   .   .   L   l   L   O   #   .   .   .   r   .   .   p
+      10  .   .   .   Y   BL  .   .   O   O   .   .   .   A   R   P
+      11  BN  bn  BN  Y   bl  .   .   #   O   PK  pk  PK  A   .   R
+      12  O   .   R   .   bl  .   .   .   .   .   O   .   .   .   .
+      13  o   PK  pk  PK  BL  bl  BL  #   L   L   O   BN  bn  BN  .
+      14  O   .   PK  PK  .   .   .   #   .   .   P   .   .   .   .
+      15  .   .   .   .   .   .   .   #   .   .   P   BL  bl  BL  .
+      16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
+      17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
+
+ 41. Click the bottom end of the 2-long orange chain running up-down in column 6: it slides 1 row down.
        [click R3C6]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   .   .   .   O   O   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   O   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK (O)  .   #   L   .   .   .   p   .   .
-       4  .   .   A   A   .   .   O   R   R   .   .   .   .   .   .
+       4  A   .   .   .   .   .   O   R   R   .   .   .   .   .   .
        5  .   P   a   r   .   .   o   #   P   .   PK  Y   Y   .   .
        6  P   P   A   R   .   .   o   #   P   P   pk  .   P   .   .
        7  .   .   P   L   l   L   O   #   .   P   PK  P   .   .   .
@@ -810,53 +873,11 @@ PART 2: Clear the aquas, pink and oranges out of row 4, columns 4-7
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 39. Click the left end of the 2-long aqua chain lying left-right in row 4 (2 clicks): it slides 2 columns left, all the way to the left edge.
-       [click R4C3 x2 (to R4C2)]
-          1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
-       1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   .   .   .   O   .   O   #   l   L   .   .   p   .   .
-       3  .   A   PK  pk  PK  O   .   #   L   .   .   .   p   .   .
-       4  .   .  (A)  A   .   O   O   R   R   .   .   .   .   .   .
-       5  .   P   a   r   .   .   o   #   P   .   PK  Y   Y   .   .
-       6  P   P   A   R   .   .   o   #   P   P   pk  .   P   .   .
-       7  .   .   P   L   l   L   O   #   .   P   PK  P   .   .   .
-       8  #   #   #   .   #   #   #   #   #   #   #   R   #   #   .
-       9  R   .   .   L   l   L   O   #   .   .   .   r   .   .   p
-      10  .   .   .   Y   BL  .   .   O   O   .   .   .   A   R   P
-      11  BN  bn  BN  Y   bl  .   .   #   O   PK  pk  PK  A   .   R
-      12  O   .   R   .   bl  .   .   .   .   .   O   .   .   .   .
-      13  o   PK  pk  PK  BL  bl  BL  #   L   L   O   BN  bn  BN  .
-      14  O   .   PK  PK  .   .   .   #   .   .   P   .   .   .   .
-      15  .   .   .   .   .   .   .   #   .   .   P   BL  bl  BL  .
-      16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
-      17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
-
- 40. Click the top end of the 2-long aqua chain running up-down in column 2: it slides 1 row up.
-       [click R3C2]
-          1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
-       1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   .   .   .   O   .   O   #   l   L   .   .   p   .   .
-       3  .  (A)  PK  pk  PK  O   .   #   L   .   .   .   p   .   .
-       4  A   A   .   .   .   O   O   R   R   .   .   .   .   .   .
-       5  .   P   a   r   .   .   o   #   P   .   PK  Y   Y   .   .
-       6  P   P   A   R   .   .   o   #   P   P   pk  .   P   .   .
-       7  .   .   P   L   l   L   O   #   .   P   PK  P   .   .   .
-       8  #   #   #   .   #   #   #   #   #   #   #   R   #   #   .
-       9  R   .   .   L   l   L   O   #   .   .   .   r   .   .   p
-      10  .   .   .   Y   BL  .   .   O   O   .   .   .   A   R   P
-      11  BN  bn  BN  Y   bl  .   .   #   O   PK  pk  PK  A   .   R
-      12  O   .   R   .   bl  .   .   .   .   .   O   .   .   .   .
-      13  o   PK  pk  PK  BL  bl  BL  #   L   L   O   BN  bn  BN  .
-      14  O   .   PK  PK  .   .   .   #   .   .   P   .   .   .   .
-      15  .   .   .   .   .   .   .   #   .   .   P   BL  bl  BL  .
-      16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
-      17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
-
- 41. Click the orange block on row 4, column 6 - it is a corner where two orange chains meet, so both move at once: one left and one down.
+ 42. Click that same end again - it is now a corner where two orange chains meet, so both move at once: one left and one down.
        [click R4C6]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  O   .   #   L   .   .   .   p   .   .
        4  A   .   .   .   .  (O)  O   R   R   .   .   .   .   .   .
        5  .   P   a   r   .   .   o   #   P   .   PK  Y   Y   .   .
@@ -873,11 +894,11 @@ PART 2: Clear the aquas, pink and oranges out of row 4, columns 4-7
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 42. Click the left end of the same orange chain (3 clicks): it slides 3 columns left.
+ 43. Click the left end of the same orange chain (3 clicks): it slides 3 columns left.
        [click R4C5 x3 (to R4C3)]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   .   .   p   .   .
        4  A   .   .   .  (O)  O   .   R   R   .   .   .   .   .   .
        5  .   P   a   r   .   O   o   #   P   .   PK  Y   Y   .   .
@@ -896,11 +917,11 @@ PART 2: Clear the aquas, pink and oranges out of row 4, columns 4-7
 
 
 PART 3: Red turns down column 4, through the wall gap, to row 12 (clearing the pink and blue below it)
- 43. Click the left end of the red chain you moved in step 29 (4 clicks): it slides 4 columns left.
+ 44. Click the left end of the red chain you moved in step 29 (4 clicks): it slides 4 columns left.
        [click R4C8 x4 (to R4C5)]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   .   .   p   .   .
        4  A   O   O   .   .   .   .  (R)  R   .   .   .   .   .   .
        5  .   P   a   r   .   O   o   #   P   .   PK  Y   Y   .   .
@@ -917,11 +938,11 @@ PART 3: Red turns down column 4, through the wall gap, to row 12 (clearing the p
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 44. Click the bottom end of the 2-long purple chain running up-down in column 2: it slides 1 row down, up against the wall.
+ 45. Click the bottom end of the 2-long purple chain running up-down in column 2: it slides 1 row down, up against the wall.
        [click R6C2]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   .   .   p   .   .
        4  A   O   O   R   R   .   .   .   .   .   .   .   .   .   .
        5  .   P   a   r   .   O   o   #   P   .   PK  Y   Y   .   .
@@ -938,11 +959,11 @@ PART 3: Red turns down column 4, through the wall gap, to row 12 (clearing the p
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 45. Click the left end of the same purple chain: it slides 1 column left, all the way to the left edge.
+ 46. Click the left end of the same purple chain: it slides 1 column left, all the way to the left edge.
        [click R7C2]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   .   .   p   .   .
        4  A   O   O   R   R   .   .   .   .   .   .   .   .   .   .
        5  .   .   a   r   .   O   o   #   P   .   PK  Y   Y   .   .
@@ -959,11 +980,11 @@ PART 3: Red turns down column 4, through the wall gap, to row 12 (clearing the p
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 46. Click the top end of the same purple chain: it slides 1 row up.
+ 47. Click the top end of the same purple chain: it slides 1 row up.
        [click R6C1]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   .   .   p   .   .
        4  A   O   O   R   R   .   .   .   .   .   .   .   .   .   .
        5  .   .   a   r   .   O   o   #   P   .   PK  Y   Y   .   .
@@ -980,11 +1001,11 @@ PART 3: Red turns down column 4, through the wall gap, to row 12 (clearing the p
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 47. Click the top end of the purple chain you moved in step 44: it slides 1 row up.
+ 48. Click the top end of the purple chain you moved in step 45: it slides 1 row up.
        [click R6C2]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   .   .   p   .   .
        4  A   O   O   R   R   .   .   .   .   .   .   .   .   .   .
        5  P   .   a   r   .   O   o   #   P   .   PK  Y   Y   .   .
@@ -1001,11 +1022,11 @@ PART 3: Red turns down column 4, through the wall gap, to row 12 (clearing the p
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 48. Click the left end of the 3-long lime chain lying left-right in row 7 (3 clicks): it slides 3 columns left, all the way to the left edge.
+ 49. Click the left end of the 3-long lime chain lying left-right in row 7 (3 clicks): it slides 3 columns left, all the way to the left edge.
        [click R7C4 x3 (to R7C2)]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   .   .   p   .   .
        4  A   O   O   R   R   .   .   .   .   .   .   .   .   .   .
        5  P   P   a   r   .   O   o   #   P   .   PK  Y   Y   .   .
@@ -1022,11 +1043,11 @@ PART 3: Red turns down column 4, through the wall gap, to row 12 (clearing the p
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 49. Click the bottom end of the red chain you moved in step 43 (2 clicks): it slides 2 rows down.
+ 50. Click the bottom end of the red chain you moved in step 44 (2 clicks): it slides 2 rows down.
        [click R6C4 x2 (to R7C4)]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   .   .   p   .   .
        4  A   O   O   R   R   .   .   .   .   .   .   .   .   .   .
        5  P   P   a   r   .   O   o   #   P   .   PK  Y   Y   .   .
@@ -1043,11 +1064,11 @@ PART 3: Red turns down column 4, through the wall gap, to row 12 (clearing the p
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 50. Click the left end of the 2-long orange chain lying left-right in row 10: it slides 1 column left.
+ 51. Click the left end of the 2-long orange chain lying left-right in row 10: it slides 1 column left.
        [click R10C8]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   .   .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   .   .   .   .   .
        5  P   P   a   .   .   O   o   #   P   .   PK  Y   Y   .   .
@@ -1064,11 +1085,11 @@ PART 3: Red turns down column 4, through the wall gap, to row 12 (clearing the p
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 51. Click that same end again - it is now a corner where two orange chains meet, so both move at once: one left and one down.
+ 52. Click that same end again - it is now a corner where two orange chains meet, so both move at once: one left and one down.
        [click R10C7]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   .   .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   .   .   .   .   .
        5  P   P   a   .   .   O   o   #   P   .   PK  Y   Y   .   .
@@ -1085,11 +1106,11 @@ PART 3: Red turns down column 4, through the wall gap, to row 12 (clearing the p
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 52. Click the right end of the 3-long lime chain lying left-right in row 9: it slides 1 column right, up against the wall.
+ 53. Click the right end of the 3-long lime chain lying left-right in row 9: it slides 1 column right, up against the wall.
        [click R9C6]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   .   .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   .   .   .   .   .
        5  P   P   a   .   .   O   o   #   P   .   PK  Y   Y   .   .
@@ -1106,11 +1127,11 @@ PART 3: Red turns down column 4, through the wall gap, to row 12 (clearing the p
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 53. Click the bottom end of the red chain you moved in step 49: it slides 1 row down.
+ 54. Click the bottom end of the red chain you moved in step 50: it slides 1 row down.
        [click R8C4]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   .   .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   .   .   .   .   .
        5  P   P   a   .   .   O   o   #   P   .   PK  Y   Y   .   .
@@ -1127,11 +1148,11 @@ PART 3: Red turns down column 4, through the wall gap, to row 12 (clearing the p
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 54. Click the bottom end of the 2-long yellow chain running up-down in column 4: it slides 1 row down.
+ 55. Click the bottom end of the 2-long yellow chain running up-down in column 4: it slides 1 row down.
        [click R11C4]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   .   .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   .   .   .   .   .
        5  P   P   a   .   .   O   o   #   P   .   PK  Y   Y   .   .
@@ -1148,11 +1169,11 @@ PART 3: Red turns down column 4, through the wall gap, to row 12 (clearing the p
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 55. Click the bottom end of the red chain you moved in step 53: it slides 1 row down.
+ 56. Click the bottom end of the red chain you moved in step 54: it slides 1 row down.
        [click R9C4]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   .   .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   .   .   .   .   .
        5  P   P   a   .   .   O   o   #   P   .   PK  Y   Y   .   .
@@ -1169,11 +1190,11 @@ PART 3: Red turns down column 4, through the wall gap, to row 12 (clearing the p
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 56. Click the pink block on row 14, column 4 - it is a corner where two pink chains meet, so both move at once: one right and one down.
+ 57. Click the pink block on row 14, column 4 - it is a corner where two pink chains meet, so both move at once: one right and one down.
        [click R14C4]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   .   .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   .   .   .   .   .
        5  P   P   a   .   .   O   o   #   P   .   PK  Y   Y   .   .
@@ -1190,11 +1211,11 @@ PART 3: Red turns down column 4, through the wall gap, to row 12 (clearing the p
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 57. Click the right end of the same pink chain (2 clicks): it slides 2 columns right, up against the wall.
+ 58. Click the right end of the same pink chain (2 clicks): it slides 2 columns right, up against the wall.
        [click R14C5 x2 (to R14C6)]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   .   .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   .   .   .   .   .
        5  P   P   a   .   .   O   o   #   P   .   PK  Y   Y   .   .
@@ -1211,11 +1232,11 @@ PART 3: Red turns down column 4, through the wall gap, to row 12 (clearing the p
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 58. Click the blue block on row 13, column 5 - it is a corner where two blue chains meet, so both move at once: one left and one down.
+ 59. Click the blue block on row 13, column 5 - it is a corner where two blue chains meet, so both move at once: one left and one down.
        [click R13C5]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   .   .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   .   .   .   .   .
        5  P   P   a   .   .   O   o   #   P   .   PK  Y   Y   .   .
@@ -1232,11 +1253,11 @@ PART 3: Red turns down column 4, through the wall gap, to row 12 (clearing the p
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 59. Click the bottom end of the same blue chain: it slides 1 row down, up against the wall.
+ 60. Click the bottom end of the same blue chain: it slides 1 row down, up against the wall.
        [click R14C5]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   .   .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   .   .   .   .   .
        5  P   P   a   .   .   O   o   #   P   .   PK  Y   Y   .   .
@@ -1253,11 +1274,11 @@ PART 3: Red turns down column 4, through the wall gap, to row 12 (clearing the p
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 60. Click the right end of the blue chain you moved in step 58: it slides 1 column right, up against the wall.
+ 61. Click the right end of the blue chain you moved in step 59: it slides 1 column right, up against the wall.
        [click R13C6]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   .   .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   .   .   .   .   .
        5  P   P   a   .   .   O   o   #   P   .   PK  Y   Y   .   .
@@ -1274,11 +1295,11 @@ PART 3: Red turns down column 4, through the wall gap, to row 12 (clearing the p
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 61. Click the bottom end of the yellow chain you moved in step 54: it slides 1 row down.
+ 62. Click the bottom end of the yellow chain you moved in step 55: it slides 1 row down.
        [click R12C4]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   .   .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   .   .   .   .   .
        5  P   P   a   .   .   O   o   #   P   .   PK  Y   Y   .   .
@@ -1295,11 +1316,11 @@ PART 3: Red turns down column 4, through the wall gap, to row 12 (clearing the p
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 62. Click the bottom end of the red chain you moved in step 55: it slides 1 row down.
+ 63. Click the bottom end of the red chain you moved in step 56: it slides 1 row down.
        [click R10C4]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   .   .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   .   .   .   .   .
        5  P   P   a   .   .   O   o   #   P   .   PK  Y   Y   .   .
@@ -1316,11 +1337,11 @@ PART 3: Red turns down column 4, through the wall gap, to row 12 (clearing the p
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 63. Click the top end of the 2-long blue chain running up-down in column 5 (2 clicks): it slides 2 rows up.
+ 64. Click the top end of the 2-long blue chain running up-down in column 5 (2 clicks): it slides 2 rows up.
        [click R12C5 x2 (to R11C5)]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   .   .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   .   .   .   .   .
        5  P   P   a   .   .   O   o   #   P   .   PK  Y   Y   .   .
@@ -1337,11 +1358,11 @@ PART 3: Red turns down column 4, through the wall gap, to row 12 (clearing the p
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 64. Click the bottom end of the yellow chain you moved in step 61: it slides 1 row down.
+ 65. Click the bottom end of the yellow chain you moved in step 62: it slides 1 row down.
        [click R13C4]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   .   .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   .   .   .   .   .
        5  P   P   a   .   .   O   o   #   P   .   PK  Y   Y   .   .
@@ -1358,11 +1379,11 @@ PART 3: Red turns down column 4, through the wall gap, to row 12 (clearing the p
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 65. Click the bottom end of the red chain you moved in step 62: it slides 1 row down.
+ 66. Click the bottom end of the red chain you moved in step 63: it slides 1 row down.
        [click R11C4]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   .   .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   .   .   .   .   .
        5  P   P   a   .   .   O   o   #   P   .   PK  Y   Y   .   .
@@ -1381,11 +1402,11 @@ PART 3: Red turns down column 4, through the wall gap, to row 12 (clearing the p
 
 
 PART 4: Slide the red pair along row 12 to the gap at column 8
- 66. Click the right end of the same red chain (4 clicks): it slides 4 columns right.
+ 67. Click the right end of the same red chain (4 clicks): it slides 4 columns right.
        [click R12C4 x4 (to R12C7)]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   .   .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   .   .   .   .   .
        5  P   P   a   .   .   O   o   #   P   .   PK  Y   Y   .   .
@@ -1404,11 +1425,11 @@ PART 4: Slide the red pair along row 12 to the gap at column 8
 
 
 PART 5: Free the purple at R10C15 (top-right)
- 67. Click the top end of the pink chain you moved in step 28 (2 clicks): it slides 2 rows up.
+ 68. Click the top end of the pink chain you moved in step 28 (2 clicks): it slides 2 rows up.
        [click R5C11 x2 (to R4C11)]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   .   .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   .   .   .   .   .
        5  P   P   a   .   .   O   o   #   P   .  (PK) Y   Y   .   .
@@ -1425,11 +1446,11 @@ PART 5: Free the purple at R10C15 (top-right)
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 68. Click the bottom end of the purple chain you moved in step 25: it slides 1 row down, up against the wall.
+ 69. Click the bottom end of the purple chain you moved in step 25: it slides 1 row down, up against the wall.
        [click R6C9]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   PK  .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   pk  .   .   .   .
        5  P   P   a   .   .   O   o   #   P   .   PK  Y   Y   .   .
@@ -1446,11 +1467,11 @@ PART 5: Free the purple at R10C15 (top-right)
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 69. Click the right end of the same purple chain: it slides 1 column right.
+ 70. Click the right end of the same purple chain: it slides 1 column right.
        [click R7C10]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   PK  .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   pk  .   .   .   .
        5  P   P   a   .   .   O   o   #   .   .   PK  Y   Y   .   .
@@ -1467,11 +1488,11 @@ PART 5: Free the purple at R10C15 (top-right)
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 70. Click the purple block on row 6, column 10 - it is a corner where two purple chains meet, so both move at once: one right and one up.
+ 71. Click the purple block on row 6, column 10 - it is a corner where two purple chains meet, so both move at once: one right and one up.
        [click R6C10]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   PK  .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   pk  .   .   .   .
        5  P   P   a   .   .   O   o   #   .   .   PK  Y   Y   .   .
@@ -1488,11 +1509,11 @@ PART 5: Free the purple at R10C15 (top-right)
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 71. Click the right end of the same purple chain: it slides 1 column right.
+ 72. Click the right end of the same purple chain: it slides 1 column right.
        [click R6C11]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   PK  .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   pk  .   .   .   .
        5  P   P   a   .   .   O   o   #   .   P   PK  Y   Y   .   .
@@ -1509,11 +1530,11 @@ PART 5: Free the purple at R10C15 (top-right)
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 72. Click the right end of the same purple chain (2 clicks): it slides 2 columns right, all the way to the right edge.
+ 73. Click the right end of the same purple chain (2 clicks): it slides 2 columns right, all the way to the right edge.
        [click R6C13 x2 (to R6C14)]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   PK  .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   pk  .   .   .   .
        5  P   P   a   .   .   O   o   #   .   P   PK  Y   Y   .   .
@@ -1530,11 +1551,11 @@ PART 5: Free the purple at R10C15 (top-right)
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 73. Click the right end of the purple chain you moved in step 69 (3 clicks): it slides 3 columns right, all the way to the right edge.
+ 74. Click the right end of the purple chain you moved in step 70 (3 clicks): it slides 3 columns right, all the way to the right edge.
        [click R7C12 x3 (to R7C14)]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   PK  .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   pk  .   .   .   .
        5  P   P   a   .   .   O   o   #   .   P   PK  Y   Y   .   .
@@ -1551,11 +1572,11 @@ PART 5: Free the purple at R10C15 (top-right)
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 74. Click the bottom end of the same purple chain: it slides 1 row down.
+ 75. Click the bottom end of the same purple chain: it slides 1 row down.
        [click R7C15]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   PK  .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   pk  .   .   .   .
        5  P   P   a   .   .   O   o   #   .   P   PK  Y   Y   .   .
@@ -1572,11 +1593,11 @@ PART 5: Free the purple at R10C15 (top-right)
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 75. Click the left end of the purple chain you moved in step 73: it slides 1 column left.
+ 76. Click the left end of the purple chain you moved in step 74: it slides 1 column left.
        [click R7C14]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   PK  .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   pk  .   .   .   .
        5  P   P   a   .   .   O   o   #   .   P   PK  Y   Y   .   .
@@ -1593,11 +1614,11 @@ PART 5: Free the purple at R10C15 (top-right)
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 76. Click the top end of the purple chain you moved in step 74: it slides 1 row up.
+ 77. Click the top end of the purple chain you moved in step 75: it slides 1 row up.
        [click R8C15]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   PK  .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   pk  .   .   .   .
        5  P   P   a   .   .   O   o   #   .   P   PK  Y   Y   .   .
@@ -1616,11 +1637,11 @@ PART 5: Free the purple at R10C15 (top-right)
 
 
 PART 6: Unlock the right-side orange and pink, run the red pair to the right edge of row 12
- 77. Click the right end of the orange chain you moved in step 51 (2 clicks): it slides 2 columns right.
+ 78. Click the right end of the orange chain you moved in step 52 (2 clicks): it slides 2 columns right.
        [click R10C7 x2 (to R10C8)]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   PK  .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   pk  .   .   .   .
        5  P   P   a   .   .   O   o   #   .   P   PK  Y   Y   .   .
@@ -1637,11 +1658,11 @@ PART 6: Unlock the right-side orange and pink, run the red pair to the right edg
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 78. Click that same end again - it is now a corner where two orange chains meet, so both move at once: one right and one up.
+ 79. Click that same end again - it is now a corner where two orange chains meet, so both move at once: one right and one up.
        [click R10C9]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   PK  .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   pk  .   .   .   .
        5  P   P   a   .   .   O   o   #   .   P   PK  Y   Y   .   .
@@ -1658,11 +1679,11 @@ PART 6: Unlock the right-side orange and pink, run the red pair to the right edg
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 79. Click the top end of the 2-long aqua chain running up-down in column 13: it slides 1 row up, up against the wall.
+ 80. Click the top end of the 2-long aqua chain running up-down in column 13: it slides 1 row up, up against the wall.
        [click R10C13]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   PK  .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   pk  .   .   .   .
        5  P   P   a   .   .   O   o   #   .   P   PK  Y   Y   .   .
@@ -1679,11 +1700,11 @@ PART 6: Unlock the right-side orange and pink, run the red pair to the right edg
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 80. Click the right end of the 3-long pink chain lying left-right in row 11 (2 clicks): it slides 2 columns right.
+ 81. Click the right end of the 3-long pink chain lying left-right in row 11 (2 clicks): it slides 2 columns right.
        [click R11C12 x2 (to R11C13)]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   PK  .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   pk  .   .   .   .
        5  P   P   a   .   .   O   o   #   .   P   PK  Y   Y   .   .
@@ -1700,11 +1721,11 @@ PART 6: Unlock the right-side orange and pink, run the red pair to the right edg
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 81. Click the top end of the 2-long orange chain running up-down in column 11 (2 clicks): it slides 2 rows up.
+ 82. Click the top end of the 2-long orange chain running up-down in column 11 (2 clicks): it slides 2 rows up.
        [click R12C11 x2 (to R11C11)]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   PK  .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   pk  .   .   .   .
        5  P   P   a   .   .   O   o   #   .   P   PK  Y   Y   .   .
@@ -1721,11 +1742,11 @@ PART 6: Unlock the right-side orange and pink, run the red pair to the right edg
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 82. Click the right end of the red chain you moved in step 66 (7 clicks): it slides 7 columns right, all the way to the right edge.
+ 83. Click the right end of the red chain you moved in step 67 (7 clicks): it slides 7 columns right, all the way to the right edge.
        [click R12C8 x7 (to R12C14)]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   PK  .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   pk  .   .   .   .
        5  P   P   a   .   .   O   o   #   .   P   PK  Y   Y   .   .
@@ -1744,11 +1765,11 @@ PART 6: Unlock the right-side orange and pink, run the red pair to the right edg
 
 
 PART 7: Red up column 15, left along row 10 into column 12, and down to the lantern
- 83. Click the orange block on row 10, column 11 - it is a corner where two orange chains meet, so both move at once: one right and one up.
+ 84. Click the orange block on row 10, column 11 - it is a corner where two orange chains meet, so both move at once: one right and one up.
        [click R10C11]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   PK  .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   pk  .   .   .   .
        5  P   P   a   .   .   O   o   #   .   P   PK  Y   Y   .   .
@@ -1765,11 +1786,11 @@ PART 7: Red up column 15, left along row 10 into column 12, and down to the lant
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 84. Click the left end of the pink chain you moved in step 80 (2 clicks): it slides 2 columns left.
+ 85. Click the left end of the pink chain you moved in step 81 (2 clicks): it slides 2 columns left.
        [click R11C12 x2 (to R11C11)]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   PK  .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   pk  .   .   .   .
        5  P   P   a   .   .   O   o   #   .   P   PK  Y   Y   .   .
@@ -1786,11 +1807,11 @@ PART 7: Red up column 15, left along row 10 into column 12, and down to the lant
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 85. Click the bottom end of the aqua chain you moved in step 79 (2 clicks): it slides 2 rows down.
+ 86. Click the bottom end of the aqua chain you moved in step 80 (2 clicks): it slides 2 rows down.
        [click R10C13 x2 (to R11C13)]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   PK  .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   pk  .   .   .   .
        5  P   P   a   .   .   O   o   #   .   P   PK  Y   Y   .   .
@@ -1807,11 +1828,11 @@ PART 7: Red up column 15, left along row 10 into column 12, and down to the lant
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 86. Click the top end of the red chain you moved in step 82: it slides 1 row up.
+ 87. Click the top end of the red chain you moved in step 83: it slides 1 row up.
        [click R11C15]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   PK  .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   pk  .   .   .   .
        5  P   P   a   .   .   O   o   #   .   P   PK  Y   Y   .   .
@@ -1828,11 +1849,11 @@ PART 7: Red up column 15, left along row 10 into column 12, and down to the lant
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 87. Click the left end of the orange chain you moved in step 83: it slides 1 column left.
+ 88. Click the left end of the orange chain you moved in step 84: it slides 1 column left.
        [click R10C11]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   PK  .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   pk  .   .   .   .
        5  P   P   a   .   .   O   o   #   .   P   PK  Y   Y   .   .
@@ -1849,11 +1870,11 @@ PART 7: Red up column 15, left along row 10 into column 12, and down to the lant
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 88. Click the left end of the red chain you moved in step 86 (2 clicks): it slides 2 columns left.
+ 89. Click the left end of the red chain you moved in step 87 (2 clicks): it slides 2 columns left.
        [click R10C14 x2 (to R10C13)]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   PK  .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   pk  .   .   .   .
        5  P   P   a   .   .   O   o   #   .   P   PK  Y   Y   .   .
@@ -1870,11 +1891,11 @@ PART 7: Red up column 15, left along row 10 into column 12, and down to the lant
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 89. Click the left end of the pink chain you moved in step 84: it slides 1 column left, up against the wall.
+ 90. Click the left end of the pink chain you moved in step 85: it slides 1 column left, up against the wall.
        [click R11C10]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   PK  .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   pk  .   .   .   .
        5  P   P   a   .   .   O   o   #   .   P   PK  Y   Y   .   .
@@ -1891,11 +1912,11 @@ PART 7: Red up column 15, left along row 10 into column 12, and down to the lant
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 90. Click the bottom end of the red chain you moved in step 88 (2 clicks): it slides 2 rows down.
+ 91. Click the bottom end of the red chain you moved in step 89 (2 clicks): it slides 2 rows down.
        [click R10C12 x2 (to R11C12)]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   PK  .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   pk  .   .   .   .
        5  P   P   a   .   .   O   o   #   .   P   PK  Y   Y   .   .
@@ -1912,11 +1933,11 @@ PART 7: Red up column 15, left along row 10 into column 12, and down to the lant
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 91. Click the right end of the 3-long brown chain lying left-right in row 13: it slides 1 column right, all the way to the right edge.
+ 92. Click the right end of the 3-long brown chain lying left-right in row 13: it slides 1 column right, all the way to the right edge.
        [click R13C14]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   PK  .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   pk  .   .   .   .
        5  P   P   a   .   .   O   o   #   .   P   PK  Y   Y   .   .
@@ -1933,11 +1954,11 @@ PART 7: Red up column 15, left along row 10 into column 12, and down to the lant
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 92. Click the bottom end of the red chain you moved in step 90 (2 clicks): it slides 2 rows down.
+ 93. Click the bottom end of the red chain you moved in step 91 (2 clicks): it slides 2 rows down.
        [click R12C12 x2 (to R13C12)]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   PK  .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   pk  .   .   .   .
        5  P   P   a   .   .   O   o   #   .   P   PK  Y   Y   .   .
@@ -1954,11 +1975,11 @@ PART 7: Red up column 15, left along row 10 into column 12, and down to the lant
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 93. Click the right end of the 3-long blue chain lying left-right in row 15: it slides 1 column right, all the way to the right edge.
+ 94. Click the right end of the 3-long blue chain lying left-right in row 15: it slides 1 column right, all the way to the right edge.
        [click R15C14]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   PK  .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   pk  .   .   .   .
        5  P   P   a   .   .   O   o   #   .   P   PK  Y   Y   .   .
@@ -1975,11 +1996,11 @@ PART 7: Red up column 15, left along row 10 into column 12, and down to the lant
       16  #   #   #   #   #   #   #   #   #   #   #   .   #   #   #
       17  #   #   #   #   #   #   #   #   #   #   #  SEA  #   #   #
 
- 94. Click the bottom end of the red chain you moved in step 92 (2 clicks): it slides 2 rows down, all the way to the bottom.
+ 95. Click the bottom end of the red chain you moved in step 93 (2 clicks): it slides 2 rows down, all the way to the bottom.
        [click R14C12 x2 (to R15C12)]
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   PK  .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   pk  .   .   .   .
        5  P   P   a   .   .   O   o   #   .   P   PK  Y   Y   .   .
@@ -2002,7 +2023,7 @@ Result: WON, 0 bamboo of 0.
 FINAL BOARD - won
           1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
        1  .   .   .   .   .   .   R   #   L   .   p   P   .   .   .
-       2  .   A   .   .   O   .   O   #   l   L   .   .   p   .   .
+       2  .   A   .   O   o   .   .   #   l   L   .   .   p   .   .
        3  .   A   PK  pk  PK  .   .   #   L   .   PK  .   p   .   .
        4  A   O   O   .   R   .   .   .   .   .   pk  .   .   .   .
        5  P   P   a   .   .   O   o   #   .   P   PK  Y   Y   .   .

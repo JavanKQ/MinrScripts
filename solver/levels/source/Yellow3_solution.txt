@@ -1,4 +1,4 @@
-# Yellow 3 solution (0 bamboo, 140 clicks; shortened 2026-12-09 from 176 - no undone moves)
+# Yellow 3 solution (0 bamboo, 141 clicks; re-routed 2026-12-10 for the in-game collision rule - glass beats concrete)
 # == Free the red pair in row 4 and slide it left to column 8
 c R2C14
 c R2C13
@@ -50,11 +50,12 @@ c R2C5
 c R3C5
 c R5C3
 c R3C4
-c R2C6
-c R3C6
 c R4C3
 c R4C2
 c R3C2
+c R2C6
+c R2C5
+c R3C6
 c R4C6
 c R4C5
 c R4C4
