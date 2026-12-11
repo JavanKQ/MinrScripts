@@ -10,20 +10,20 @@ Levels go by their in-game names. The file in `levels/` is the name without the 
 | Level | Walkthrough | Bamboo | Kind |
 |---|---|---|---|
 | Level 2 | `levels/Level2.txt` (your own route) | 0 (54 clicks) | flat |
-| Level 3 | `levels/Level3.txt` | 0 (49 clicks; none shorter than 38 exists) | flat |
+| Level 3 | `levels/Level3.txt` | 0 (47 clicks; none shorter than 38 exists) | flat |
 | Level 4 | `levels/Level4.txt` | 0 (17 clicks) | flat |
 | Level 5 | `levels/Level5.txt` | 2 / 2 (42 clicks) | flat |
 | Level 6 | `levels/Level6.txt` | 0 (94 clicks, shortest possible) | flat |
 | Level 7 | `levels/Level7.txt` | 26 | flat |
 | Blue 1 | `levels/Blue1.txt` | 30 | flat |
 | Blue 2 | `levels/Blue2.txt` | 49 / 49 | two flat planes |
-| Blue 3 | `levels/Blue3.txt` | 60 / 60 | 3D cube |
+| Blue 3 | `levels/Blue3.txt` | 60 / 60 (144 clicks) | 3D cube |
 | Yellow 2 | `levels/Yellow2.txt` | 0 (27 clicks) | 3D cube, reach rule |
 | Yellow 3 | `levels/Yellow3.txt` | 0 (141 clicks) | flat |
 | Red 1 | `levels/Red1.txt` | 0 (10 clicks) | 3D cube, lamps |
 | Red 2 | `levels/Red2.txt` | 0 (19 clicks) | 3D cube, lamps |
-| Red 3 | `levels/Red3.txt` | 0 (44 clicks) | flat, lamps |
-| The Heart | `levels/TheHeart.txt` (134 steps, 14 parts) | 30 / 32 (finished in-game with 3 left) | 3D, lamps, powder |
+| Red 3 | `levels/Red3.txt` | 0 (42 clicks) | flat, lamps |
+| The Heart | `levels/TheHeart.txt` (128 steps, 11 parts) | 29 / 32 (200 clicks; the earlier 30-bamboo route was finished in-game) | 3D, lamps, powder |
 
 Flat levels (Level 2, Level 3, Level 4, Level 5, Level 6, Level 7, Blue 1, Blue 2, Red 3, Yellow 3) have a picture of the board under every step.
 The 3D levels (Blue 3, Red 1, Red 2, Yellow 2, The Heart)
@@ -152,6 +152,15 @@ finally worked, and it is the one to reach for on hard levels.
   a plan; `heart_walkthrough.py LEVEL PLAN OUT` writes the picture walkthrough seen from above.
 - `heart_convert.py` turned the typed layout (the typed map, no longer kept) into the level file;
   its paths and lamp positions are level-9 specific, so copy and adjust it for a new 3D map.
+
+**Speed pass for any finished plan: `reorder.py LEVEL PLAN OUT [--minutes 10]`.** In a speedrun the
+time goes into switching between blocks, not into clicking, so this keeps the same moves but
+regroups them: a click that continues the last one (the same block again, or the block where the
+clicked end just moved to) is pulled forward, and whole switch-free stretches are moved earlier or
+later to join their chain. It also cuts loops (back to an earlier board) and detours (a push and a
+later push back). Every change must still win with no more bamboo, and on 3D levels every click
+must stay as reachable as it was. Cost = (actions, switches, cursor travel), and only
+improvements are kept.
 
 **Walkthroughs for any level:**
 - 3D levels: `walkthrough3d.py LEVEL PLAN OUT` - landmark directions ("the only X on that layer"),

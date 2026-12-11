@@ -10,40 +10,8 @@ the left, column numbers along the top).  Lowercase = glass, UPPERCASE = concret
 # = wall, SEA = sea lantern.  [bl] = use bamboo on this block.  (BL) = click this block.
 
 PART 1: plan   [bamboo used after this part: 26]
-  1. Bamboo all of the clump of 2 white glass on row 10, columns 6-7. Then click the right one: it slides 1 column right.
-       [bamboo R10C6 R10C7; click R10C7]
-          -1  0   1   2   3   4   5   6   7   8   9   10  11
-       1          .   .   .   .   .   .   .   .   .   .   .
-       2          .   y   p   .   r   .   r   .   g   .   .
-       3          .   y   p   .   .   .   y   .   g   .   r
-       4          o   o   o   .   bk  .   .   .   g   l   l
-       5          bn  bn  .   p   bk  .   .   y   .   o   .
-       6          bk  .   .   p   l   l   bl  y   .   o   o
-       7 SEA  .   bk  .   l   p   .   .   bl  y   .   r   .
-       8          bk  l   l   r   .   .   .   y   .   w   w
-       9          .   .   l   .   bl  bl  bl  pk  pk  pk  pk
-      10          bn  bn  .   .   bl [w] [w]  .   .   .   .
-      11          .   y   .   .   bl  r   .   bk  bl  bl  bl
-      12          .   y   .   .   bl  r   .   bk  .   .   .
-
-  2. Bamboo 2 of the clump of 6 blue glass on rows 9-12, columns 5-7: the top one in the left column and the middle one. Then click the top one in the left column: it slides 1 column left.
-       [bamboo R9C5 R9C6; click R9C5]
-          -1  0   1   2   3   4   5   6   7   8   9   10  11
-       1          .   .   .   .   .   .   .   .   .   .   .
-       2          .   y   p   .   r   .   r   .   g   .   .
-       3          .   y   p   .   .   .   y   .   g   .   r
-       4          o   o   o   .   bk  .   .   .   g   l   l
-       5          bn  bn  .   p   bk  .   .   y   .   o   .
-       6          bk  .   .   p   l   l   bl  y   .   o   o
-       7 SEA  .   bk  .   l   p   .   .   bl  y   .   r   .
-       8          bk  l   l   r   .   .   .   y   .   w   w
-       9          .   .   l   .  [bl][bl] bl  pk  pk  pk  pk
-      10          bn  bn  .   .   bl  .   W   W   .   .   .
-      11          .   y   .   .   bl  r   .   bk  bl  bl  bl
-      12          .   y   .   .   bl  r   .   bk  .   .   .
-
-  3. Bamboo 2 of the clump of 3 purple glass on rows 5-7, column 4: the upper one and the lower one. Then click the upper one (2 clicks): it slides 2 rows up.
-       [bamboo R5C4 R7C4; click R5C4 x2 (to R4C4)]
+  1. Bamboo 2 of the clump of 3 purple glass on rows 5-7, column 4: the upper one and the lower one. Then click the upper one (2 clicks): it slides 2 rows up.
+       [bamboo R7C4 R5C4; click R5C4 x2 (to R4C4)]
           -1  0   1   2   3   4   5   6   7   8   9   10  11
        1          .   .   .   .   .   .   .   .   .   .   .
        2          .   y   p   .   r   .   r   .   g   .   .
@@ -53,24 +21,56 @@ PART 1: plan   [bamboo used after this part: 26]
        6          bk  .   .   p   l   l   bl  y   .   o   o
        7 SEA  .   bk  .   l  [p]  .   .   bl  y   .   r   .
        8          bk  l   l   r   .   .   .   y   .   w   w
-       9          .   .   l   BL  BL  .   bl  pk  pk  pk  pk
-      10          bn  bn  .   .   bl  .   W   W   .   .   .
+       9          .   .   l   .   bl  bl  bl  pk  pk  pk  pk
+      10          bn  bn  .   .   bl  w   w   .   .   .   .
       11          .   y   .   .   bl  r   .   bk  bl  bl  bl
       12          .   y   .   .   bl  r   .   bk  .   .   .
 
-  4. Bamboo all of the clump of 2 lime glass on row 6, columns 5-6. Then click the left one (2 clicks): it slides 2 columns left.
-       [bamboo R6C5 R6C6; click R6C5 x2 (to R6C4)]
+  2. Bamboo all of the clump of 2 lime glass on row 6, columns 5-6; and all of the clump of 2 blue glass on rows 6-7, column 7; and 1 of the clump of 4 yellow glass on rows 5-8, column 8: the 3rd-from-top one. Then click the left one of the lime clump (2 clicks): it slides 2 columns left.
+       [bamboo R6C5 R6C6 R6C7 R7C7 R7C8; click R6C5 x2 (to R6C4)]
           -1  0   1   2   3   4   5   6   7   8   9   10  11
        1          .   .   .   .   .   .   .   .   .   .   .
        2          .   y   p   .   r   .   r   .   g   .   .
        3          .   y   p   P   .   .   y   .   g   .   r
        4          o   o   o   p   bk  .   .   .   g   l   l
        5          bn  bn  .   P   bk  .   .   y   .   o   .
-       6          bk  .   .   .  [l] [l]  bl  y   .   o   o
-       7 SEA  .   bk  .   l   .   .   .   bl  y   .   r   .
+       6          bk  .   .   .  [l] [l] [bl] y   .   o   o
+       7 SEA  .   bk  .   l   .   .   .  [bl][y]  .   r   .
+       8          bk  l   l   r   .   .   .   y   .   w   w
+       9          .   .   l   .   bl  bl  bl  pk  pk  pk  pk
+      10          bn  bn  .   .   bl  w   w   .   .   .   .
+      11          .   y   .   .   bl  r   .   bk  bl  bl  bl
+      12          .   y   .   .   bl  r   .   bk  .   .   .
+
+  3. Bamboo 2 of the clump of 6 blue glass on rows 9-12, columns 5-7: the top one in the left column and the middle one. Then click the top one in the left column: it slides 1 column left.
+       [bamboo R9C6 R9C5; click R9C5]
+          -1  0   1   2   3   4   5   6   7   8   9   10  11
+       1          .   .   .   .   .   .   .   .   .   .   .
+       2          .   y   p   .   r   .   r   .   g   .   .
+       3          .   y   p   P   .   .   y   .   g   .   r
+       4          o   o   o   p   bk  .   .   .   g   l   l
+       5          bn  bn  .   P   bk  .   .   y   .   o   .
+       6          bk  .   L   L   .   .   BL  y   .   o   o
+       7 SEA  .   bk  .   l   .   .   .   BL  Y   .   r   .
+       8          bk  l   l   r   .   .   .   y   .   w   w
+       9          .   .   l   .  [bl][bl] bl  pk  pk  pk  pk
+      10          bn  bn  .   .   bl  w   w   .   .   .   .
+      11          .   y   .   .   bl  r   .   bk  bl  bl  bl
+      12          .   y   .   .   bl  r   .   bk  .   .   .
+
+  4. Bamboo all of the clump of 2 white glass on row 10, columns 6-7. Then click the right one: it slides 1 column right.
+       [bamboo R10C6 R10C7; click R10C7]
+          -1  0   1   2   3   4   5   6   7   8   9   10  11
+       1          .   .   .   .   .   .   .   .   .   .   .
+       2          .   y   p   .   r   .   r   .   g   .   .
+       3          .   y   p   P   .   .   y   .   g   .   r
+       4          o   o   o   p   bk  .   .   .   g   l   l
+       5          bn  bn  .   P   bk  .   .   y   .   o   .
+       6          bk  .   L   L   .   .   BL  y   .   o   o
+       7 SEA  .   bk  .   l   .   .   .   BL  Y   .   r   .
        8          bk  l   l   r   .   .   .   y   .   w   w
        9          .   .   l   BL  BL  .   bl  pk  pk  pk  pk
-      10          bn  bn  .   .   bl  .   W   W   .   .   .
+      10          bn  bn  .   .   bl [w] [w]  .   .   .   .
       11          .   y   .   .   bl  r   .   bk  bl  bl  bl
       12          .   y   .   .   bl  r   .   bk  .   .   .
 
@@ -82,8 +82,8 @@ PART 1: plan   [bamboo used after this part: 26]
        3          .   y   p   P   .   .   y   .   g   .   r
        4          o   o   o   p   bk  .   .   .   g   l   l
        5          bn  bn  .   P   bk  .   .   y   .   o   .
-       6          bk  .   L   L   .   .   bl  y   .   o   o
-       7 SEA  .   bk  .   l   .   .   .   bl  y   .   r   .
+       6          bk  .   L   L   .   .   BL  y   .   o   o
+       7 SEA  .   bk  .   l   .   .   .   BL  Y   .   r   .
        8          bk  l   l   r   .   .   .   y   .   w   w
        9          .   .   l   BL  BL  .   bl  pk  pk  pk  pk
       10          bn  bn  .   .   bl  .   W   W   .   .   .
@@ -98,24 +98,24 @@ PART 1: plan   [bamboo used after this part: 26]
        3          .   y   p   P   .   R   y   .   g   .   r
        4          o   o   o   p   bk  .   .   .  [g]  l   l
        5          bn  bn  .   P   bk  .   .   y   .   o   .
-       6          bk  .   L   L   .   .   bl  y   .   o   o
-       7 SEA  .   bk  .   l   .   .   .   bl  y   .   r   .
+       6          bk  .   L   L   .   .   BL  y   .   o   o
+       7 SEA  .   bk  .   l   .   .   .   BL  Y   .   r   .
        8          bk  l   l   r   .   .   .   y   .   w   w
        9          .   .   l   BL  BL  .   bl  pk  pk  pk  pk
       10          bn  bn  .   .   bl  .   W   W   .   .   .
       11          .   y   .   .   bl  .   .   bk  bl  bl  bl
       12          .   y   .   .   bl  .   .   bk  .   .   .
 
-  7. Bamboo all of the clump of 2 lime glass on row 4, columns 10-11. Then click the left one (4 clicks): it slides 4 columns left.
-       [bamboo R4C10 R4C11; click R4C10 x4 (to R4C7)]
+  7. Bamboo all of the clump of 2 lime glass on row 4, columns 10-11; and the lone red glass on row 3, column 11. Then click the left one of the lime clump (4 clicks): it slides 4 columns left.
+       [bamboo R4C10 R4C11 R3C11; click R4C10 x4 (to R4C7)]
           -1  0   1   2   3   4   5   6   7   8   9   10  11
        1          .   .   .   .   .   .   .   .   .   .   .
        2          .   y   p   .   r   R   r   .   .   .   .
-       3          .   y   p   P   .   R   y   .   .   .   r
+       3          .   y   p   P   .   R   y   .   .   .  [r]
        4          o   o   o   p   bk  .   .   .   .  [l] [l]
        5          bn  bn  .   P   bk  .   .   y   G   o   .
-       6          bk  .   L   L   .   .   bl  y   g   o   o
-       7 SEA  .   bk  .   l   .   .   .   bl  y   G   r   .
+       6          bk  .   L   L   .   .   BL  y   g   o   o
+       7 SEA  .   bk  .   l   .   .   .   BL  Y   G   r   .
        8          bk  l   l   r   .   .   .   y   .   w   w
        9          .   .   l   BL  BL  .   bl  pk  pk  pk  pk
       10          bn  bn  .   .   bl  .   W   W   .   .   .
@@ -127,91 +127,91 @@ PART 1: plan   [bamboo used after this part: 26]
           -1  0   1   2   3   4   5   6   7   8   9   10  11
        1          .   .   .   .   .   .   .   .   .   .   .
        2          .   y   p   .   r   R   r   .   .   .   .
-       3          .   y   p   P   .   R   y   .   .   .   r
+       3          .   y   p   P   .   R   y   .   .   .   R
        4          o   o   o   p   bk  L   L   .   .   .   .
        5          bn  bn  .   P   bk  .   .   y  (G)  o   .
-       6          bk  .   L   L   .   .   bl  y   g   o   o
-       7 SEA  .   bk  .   l   .   .   .   bl  y   G   r   .
+       6          bk  .   L   L   .   .   BL  y   g   o   o
+       7 SEA  .   bk  .   l   .   .   .   BL  Y   G   r   .
        8          bk  l   l   r   .   .   .   y   .   w   w
        9          .   .   l   BL  BL  .   bl  pk  pk  pk  pk
       10          bn  bn  .   .   bl  .   W   W   .   .   .
       11          .   y   .   .   bl  .   .   bk  bl  bl  bl
       12          .   y   .   .   bl  .   .   bk  .   .   .
 
-  9. Bamboo the lone red glass 1 up and 2 left from where that chain's end stopped. Then click it (4 clicks): it slides 4 columns right, all the way to the right edge.
+  9. Bamboo 2 of the clump of 3 orange glass on rows 5-6, columns 10-11: the 2 in the lower row; and the lone red glass on row 7, column 10. Then click the lower one in the left column of the orange clump: it slides 1 column left.
+       [bamboo R6C11 R6C10 R7C10; click R6C10]
+          -1  0   1   2   3   4   5   6   7   8   9   10  11
+       1          .   .   .   .   .   .   .   .   .   .   .
+       2          .   y   p   .   r   R   r   .   .   .   .
+       3          .   y   p   P   .   R   y   .   G   .   R
+       4          o   o   o   p   bk  L   L   .   g   .   .
+       5          bn  bn  .   P   bk  .   .   y   G   o   .
+       6          bk  .   L   L   .   .   BL  y   .  [o] [o]
+       7 SEA  .   bk  .   l   .   .   .   BL  Y   .  [r]  .
+       8          bk  l   l   r   .   .   .   y   .   w   w
+       9          .   .   l   BL  BL  .   bl  pk  pk  pk  pk
+      10          bn  bn  .   .   bl  .   W   W   .   .   .
+      11          .   y   .   .   bl  .   .   bk  bl  bl  bl
+      12          .   y   .   .   bl  .   .   bk  .   .   .
+
+ 10. Bamboo the lone red glass on row 2, column 7. Then click it (4 clicks): it slides 4 columns right, all the way to the right edge.
        [bamboo R2C7; click R2C7 x4 (to R2C10)]
           -1  0   1   2   3   4   5   6   7   8   9   10  11
        1          .   .   .   .   .   .   .   .   .   .   .
        2          .   y   p   .   r   R  [r]  .   .   .   .
-       3          .   y   p   P   .   R   y   .   G   .   r
+       3          .   y   p   P   .   R   y   .   G   .   R
        4          o   o   o   p   bk  L   L   .   g   .   .
        5          bn  bn  .   P   bk  .   .   y   G   o   .
-       6          bk  .   L   L   .   .   bl  y   .   o   o
-       7 SEA  .   bk  .   l   .   .   .   bl  y   .   r   .
+       6          bk  .   L   L   .   .   BL  y   O   O   .
+       7 SEA  .   bk  .   l   .   .   .   BL  Y   .   R   .
        8          bk  l   l   r   .   .   .   y   .   w   w
        9          .   .   l   BL  BL  .   bl  pk  pk  pk  pk
       10          bn  bn  .   .   bl  .   W   W   .   .   .
       11          .   y   .   .   bl  .   .   bk  bl  bl  bl
       12          .   y   .   .   bl  .   .   bk  .   .   .
 
- 10. Bamboo 2 of the clump of 3 orange glass on rows 5-6, columns 10-11: the 2 in the lower row. Then click the lower one in the left column: it slides 1 column left.
-       [bamboo R6C10 R6C11; click R6C10]
+ 11. Click the bottom end of the same red chain (4 clicks): it slides 4 rows down.
+       [click R3C11 x4 (to R6C11)]
           -1  0   1   2   3   4   5   6   7   8   9   10  11
        1          .   .   .   .   .   .   .   .   .   .   .
        2          .   y   p   .   r   .   .   .   .   R   R
-       3          .   y   p   P   .   R   y   .   G   .   r
+       3          .   y   p   P   .   R   y   .   G   .  (R)
        4          o   o   o   p   bk  L   L   .   g   .   .
        5          bn  bn  .   P   bk  .   .   y   G   o   .
-       6          bk  .   L   L   .   .   bl  y   .  [o] [o]
-       7 SEA  .   bk  .   l   .   .   .   bl  y   .   r   .
+       6          bk  .   L   L   .   .   BL  y   O   O   .
+       7 SEA  .   bk  .   l   .   .   .   BL  Y   .   R   .
        8          bk  l   l   r   .   .   .   y   .   w   w
        9          .   .   l   BL  BL  .   bl  pk  pk  pk  pk
       10          bn  bn  .   .   bl  .   W   W   .   .   .
       11          .   y   .   .   bl  .   .   bk  bl  bl  bl
       12          .   y   .   .   bl  .   .   bk  .   .   .
 
- 11. Bamboo the lone red glass on row 3, column 11. Then click it (4 clicks): it slides 4 rows down.
-       [bamboo R3C11; click R3C11 x4 (to R6C11)]
-          -1  0   1   2   3   4   5   6   7   8   9   10  11
-       1          .   .   .   .   .   .   .   .   .   .   .
-       2          .   y   p   .   r   .   .   .   .   R   R
-       3          .   y   p   P   .   R   y   .   G   .  [r]
-       4          o   o   o   p   bk  L   L   .   g   .   .
-       5          bn  bn  .   P   bk  .   .   y   G   o   .
-       6          bk  .   L   L   .   .   bl  y   O   O   .
-       7 SEA  .   bk  .   l   .   .   .   bl  y   .   r   .
-       8          bk  l   l   r   .   .   .   y   .   w   w
-       9          .   .   l   BL  BL  .   bl  pk  pk  pk  pk
-      10          bn  bn  .   .   bl  .   W   W   .   .   .
-      11          .   y   .   .   bl  .   .   bk  bl  bl  bl
-      12          .   y   .   .   bl  .   .   bk  .   .   .
-
- 12. Bamboo 2 of the clump of 4 yellow glass on rows 5-8, column 8: the top one and the 3rd-from-top one. Then click the top one: it slides 1 row up.
-       [bamboo R5C8 R7C8; click R5C8]
+ 12. Bamboo 1 of the clump of 2 yellow glass on rows 5-6, column 8: the upper one. Then click the upper one: it slides 1 row up.
+       [bamboo R5C8; click R5C8]
           -1  0   1   2   3   4   5   6   7   8   9   10  11
        1          .   .   .   .   .   .   .   .   .   .   .
        2          .   y   p   .   r   .   .   .   .   R   .
        3          .   y   p   P   .   R   y   .   G   .   .
        4          o   o   o   p   bk  L   L   .   g   .   .
        5          bn  bn  .   P   bk  .   .  [y]  G   o   .
-       6          bk  .   L   L   .   .   bl  y   O   O   R
-       7 SEA  .   bk  .   l   .   .   .   bl [y]  .   r   R
+       6          bk  .   L   L   .   .   BL  y   O   O   R
+       7 SEA  .   bk  .   l   .   .   .   BL  Y   .   R   R
        8          bk  l   l   r   .   .   .   y   .   w   w
        9          .   .   l   BL  BL  .   bl  pk  pk  pk  pk
       10          bn  bn  .   .   bl  .   W   W   .   .   .
       11          .   y   .   .   bl  .   .   bk  bl  bl  bl
       12          .   y   .   .   bl  .   .   bk  .   .   .
 
- 13. Bamboo all of the clump of 2 blue glass on rows 6-7, column 7. Then click the upper one: it slides 1 row up.
-       [bamboo R6C7 R7C7; click R6C7]
+ 13. Click the top end of the 2-long blue chain running up-down in column 7: it slides 1 row up.
+       [click R6C7]
           -1  0   1   2   3   4   5   6   7   8   9   10  11
        1          .   .   .   .   .   .   .   .   .   .   .
        2          .   y   p   .   r   .   .   .   .   R   .
        3          .   y   p   P   .   R   y   .   G   .   .
        4          o   o   o   p   bk  L   L   Y   g   .   .
        5          bn  bn  .   P   bk  .   .   y   G   o   .
-       6          bk  .   L   L   .   .  [bl] Y   O   O   R
-       7 SEA  .   bk  .   l   .   .   .  [bl] .   .   r   R
+       6          bk  .   L   L   .   .  (BL) Y   O   O   R
+       7 SEA  .   bk  .   l   .   .   .   BL  .   .   R   R
        8          bk  l   l   r   .   .   .   y   .   w   w
        9          .   .   l   BL  BL  .   bl  pk  pk  pk  pk
       10          bn  bn  .   .   bl  .   W   W   .   .   .
@@ -227,7 +227,7 @@ PART 1: plan   [bamboo used after this part: 26]
        4          o   o   o   p   bk  L   L   Y   g   .   .
        5          bn  bn  .   P   bk  .   BL  y   G   o   .
        6          bk  .   L   L   .   .   BL  Y   O   O   R
-       7 SEA  .   bk  .   l   .   .   .   .   .   .   r   R
+       7 SEA  .   bk  .   l   .   .   .   .   .   .   R   R
        8          bk  l   l   r   .   .   .   y   .   w   w
        9          .   .  [l]  BL  BL  .   bl  pk  pk  pk  pk
       10          bn  bn  .   .   bl  .   W   W   .   .   .
@@ -243,15 +243,15 @@ PART 1: plan   [bamboo used after this part: 26]
        4          o   o   o   p   bk  L   L   Y   g   .   .
        5          bn  bn  .   P   bk  .   BL  y   G   o   .
        6          bk  .   .   L   .   .   BL  Y   O   O   R
-       7 SEA  .  [bk] .   .   .   .   .   .   .   .   r   R
+       7 SEA  .  [bk] .   .   .   .   .   .   .   .   R   R
        8         [bk] l   .   r   .   .   .   y   .   w   w
        9          .   .   L   BL  BL  .   bl  pk  pk  pk  pk
       10          bn  bn  l   .   bl  .   W   W   .   .   .
       11          .   y   l   .   bl  .   .   bk  bl  bl  bl
       12          .   y   L   .   bl  .   .   bk  .   .   .
 
- 16. Bamboo the lone red glass on row 7, column 10. Then click it (10 clicks): it slides 10 columns left, all the way to the left edge.
-       [bamboo R7C10; click R7C10 x10 (to R7C1)]
+ 16. Click the left end of the red chain you moved in step 11 (10 clicks): it slides 10 columns left, all the way to the left edge.
+       [click R7C10 x10 (to R7C1)]
           -1  0   1   2   3   4   5   6   7   8   9   10  11
        1          .   .   .   .   .   .   .   .   .   .   .
        2          .   y   p   .   r   .   .   .   .   R   .
@@ -259,7 +259,7 @@ PART 1: plan   [bamboo used after this part: 26]
        4          o   o   o   p   bk  L   L   Y   g   .   .
        5          bn  bn  .   P   bk  .   BL  y   G   o   .
        6          bk  .   .   L   .   .   BL  Y   O   O   R
-       7 SEA  .   .   .   .   .   .   .   .   .   .  [r]  R
+       7 SEA  .   .   .   .   .   .   .   .   .   .  (R)  R
        8          BK  l   .   r   .   .   .   y   .   w   w
        9          BK  .   L   BL  BL  .   bl  pk  pk  pk  pk
       10          bn  bn  l   .   bl  .   W   W   .   .   .

@@ -12,6 +12,11 @@ In the page: Right/Left = next/previous click, Shift+Right/Left = next/previous 
 F = focus (fade blocks far from the action), W = walls, C = reset camera, drag = rotate,
 right-drag = pan, wheel = zoom, click a step in the list to jump there.  page.html#12 opens after
 12 actions.
+
+P = practice sandbox: the game rules run in the page (same as cw.py), so any block can be clicked
+(Shift+click = bamboo), with undo/redo.  K = check: on the solution route, a few clicks from it
+(found by a short search, about 2 s at most), or off it (cells that differ from the closest
+point on the route are marked).  H = the same plus the next click back toward the route.
 """
 import glob
 import json
@@ -198,6 +203,12 @@ def build(level, plan_path, walk_path):
 
     title = re.sub(r'(?<=[a-z])(?=[A-Z0-9])', ' ', os.path.basename(level).replace('.txt', ''))
     nb = sum(1 for a in actions if a['a'] == 'b')
+    # practice sandbox: bamboo turns any glass to concrete, powder landing in water turns to concrete
+    for v in list(vals):
+        if cw.is_powder(v):
+            vals.add(cw.enc((v - cw.POWDER) // 2, True))
+        elif v != cw.WATER and not v & 1:
+            vals.add(v | 1)
     data = {
         'title': title,
         'sub': '%d clicks, %d bamboo%s' % (len(actions) - nb, nb, '' if won else ' (plan does not win!)'),
@@ -211,6 +222,12 @@ def build(level, plan_path, walk_path):
         'actions': actions,
         'steps': steps,
         'parts': parts or ['Plan'],
+        # for the practice sandbox (the game rules run in the page)
+        'nb': [list(t) for t in lv.nb],
+        'lamps': lv.lamp_groups,
+        'bamboo': lv.bamboo if lv.bamboo is not None else 999,
+        'powder': lv.has_powder,
+        'collide': cw.COLLIDE,
     }
     return data
 
@@ -257,7 +274,7 @@ ul{list-style:none;padding:0}li{margin:6px 0}</style></head><body>
 <h1>Chainweaver - step-through viewers</h1><ul>
 /*LINKS*/
 </ul><p style="color:#99a">Right/Left arrow = next/previous click &middot; Shift+arrows = whole steps &middot; Space = play &middot;
-P = practice mode &middot; F = focus &middot; W = walls &middot; C = reset camera &middot; drag to rotate, wheel to zoom.</p></body></html>
+P = practice sandbox (K = check, H = hint, U = undo back to the route) &middot; F = focus &middot; W = walls &middot; C = reset camera &middot; drag to rotate, wheel to zoom.</p></body></html>
 """
 
 TEMPLATE = r"""<!DOCTYPE html>
@@ -278,8 +295,10 @@ h1{font-size:19px;margin:0}
 #steptext .res{color:#9fd6a0;font-size:12.5px}
 #next{margin-top:9px;padding:7px 9px;background:#2e3442;border-left:3px solid #fff04a;border-radius:3px;font-size:12.5px}
 #next.b{border-left-color:#4cff6a}
-#btns{margin-top:9px;display:flex;gap:6px;align-items:center}
-#speed{display:flex;align-items:center;gap:4px;font-size:12px;color:#99a;margin-left:4px}#speed input{width:100px}
+#btns{padding:10px 16px 9px;background:#1f232c;border-bottom:1px solid #2f333d}
+#btns .row{display:flex;gap:6px;align-items:center;height:30px}#btns .row+.row{margin-top:6px}
+#speed{font-size:12.5px;color:#99a}#speed input{flex:1}#spdv{min-width:44px;text-align:right;color:#e8e8e8;font-variant-numeric:tabular-nums}
+#btns #pbtns{display:none}.practice #btns #pbtns{display:flex}.practice #btns #speed{display:none}
 button{background:#2e3442;color:#eee;border:1px solid #454c5c;border-radius:4px;padding:5px 10px;cursor:pointer;font:inherit;font-size:13px}
 button:hover{background:#3a4254}button.on{background:#3d5a8c;border-color:#5b7fc0}
 #list{flex:1;overflow:auto;padding:4px 0 10px}
@@ -294,28 +313,30 @@ button:hover{background:#3a4254}button.on{background:#3d5a8c;border-color:#5b7fc
 #legend{position:absolute;right:12px;top:10px;font-size:12px;color:#99a;text-align:right;pointer-events:none}
 #err{position:absolute;left:420px;top:20px;color:#f88;display:none}
 #prac{display:none;margin-top:4px;font-size:12.5px}
-#prac .row{display:flex;gap:6px;margin:7px 0 4px}
 #pstat{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
-#pmsg{min-height:18px;margin-top:4px;color:#ffb0b0}#pmsg.ok{color:#9fd6a0}
-#pbest,#phelp{color:#99a;font-size:12px}
+#pmsg{min-height:18px;margin-top:4px;color:#e8e8e8}#pmsg.ok{color:#9fd6a0}#pmsg.bad{color:#ffb0b0}#pmsg.dim{color:#99a}
+#bret{display:none;margin:4px 0 2px;font-size:12px;padding:3px 8px}
+#pbest,#phelp{color:#99a;font-size:12px;margin-top:4px}
+#bprev,#bnext{min-width:70px}
 .practice #prac{display:block}
-.practice #steptext,.practice #bplay,.practice #speed{display:none}
+.practice #steptext{display:none}.practice #bplay{visibility:hidden}
 .practice .st .tx{filter:blur(4px)}.practice .st:hover .tx{filter:none}
-.st[data-m]::before{content:attr(data-m) '\00d7  ';color:#ff6b6b;font-weight:700}
 </style>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 </head><body>
 <div id="side">
   <div id="head"><h1 id="title"></h1><div id="sub"></div></div>
   <div id="bar"><div id="barin"></div></div>
+  <div id="btns">
+    <div class="row"><button id="bprev">&#9664; Back</button><button id="bnext">Next &#9654;</button><button id="bplay">Play</button><button id="bprac">Practice (P)</button></div>
+    <div class="row" id="speed">Speed <input id="spd" type="range" min="0.4" max="10" step="0.1" value="1.3"><span id="spdv"></span></div>
+    <div class="row" id="pbtns"><button id="bchk">Check (K)</button><button id="bhint">Hint (H)</button><button id="brst">Restart (R)</button></div>
+  </div>
   <div id="now">
     <div id="part"></div><div id="stepno"></div><div id="steptext"></div>
     <div id="next"></div>
-    <div id="prac"><div id="pstat"></div><div id="pmsg"></div>
-      <div class="row"><button id="bhint">Hint (H)</button><button id="brst">Restart (R)</button></div>
+    <div id="prac"><div id="pstat"></div><div id="pmsg"></div><button id="bret">Undo back to the route (U)</button>
       <div id="pbest"></div><div id="phelp"></div></div>
-    <div id="btns"><button id="bprev">&#9664; Back</button><button id="bnext">Next &#9654;</button><button id="bplay">Play</button><button id="bprac">Practice (P)</button>
-      <label id="speed">Speed <input id="spd" type="range" min="0.4" max="10" step="0.1" value="1.3"><span id="spdv"></span></label></div>
   </div>
   <div id="list"></div>
   <div id="ctl">
@@ -414,7 +435,7 @@ $('legend').innerHTML = D.cube ? (D.view === 'above' ? 'Seen from above &middot;
 if (D.view === 'flat') { $('legend').style.top = 'auto'; $('legend').style.bottom = '10px'; }
 
 // ---------------------------------------------------------------- blocks
-let state = D.init.slice(), ai = 0;
+let state = Uint8Array.from(D.init), ai = 0;
 const blocks = new Map(), group = new THREE.Group(); scene.add(group);
 function makeBlock(k, v) {
   const p = D.pal[v], glass = p.k === 'glass', water = p.k === 'water', pw = p.k === 'powder';
@@ -490,9 +511,18 @@ function outline(k, color, s, opacity = 1) {
   e.position.set(...D.cells[k]); e.renderOrder = 998; hl.add(e); return e;
 }
 function showNext() {
+  if (!practice) return drawHL(ai < N ? D.actions[ai] : null);
+  drawHL(pHint);
+  for (const k of pMarks) {
+    outline(k, 0xff3cdc, 1.1);
+    const f = new THREE.Mesh(new THREE.BoxGeometry(1.04, 1.04, 1.04), new THREE.MeshBasicMaterial({color: 0xff3cdc, transparent: true, opacity: 0.22, depthTest: false}));
+    f.position.set(...D.cells[k]); f.renderOrder = 997; hl.add(f);
+  }
+}
+function drawHL(act) {
   clearHL(); focusCells = [];
-  if (ai >= N || (practice && hintAt !== ai)) { applyVis(); return; }
-  const act = D.actions[ai], col = act.a === 'b' ? 0x4cff6a : 0xfff04a;
+  if (!act) { applyVis(); return; }
+  const col = act.a === 'b' ? 0x4cff6a : 0xfff04a;
   const box = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.1, 1.1), new THREE.MeshBasicMaterial({color: col, transparent: true, opacity: 0.3, depthTest: false}));
   box.position.set(...D.cells[act.x]); box.renderOrder = 999; hl.add(box); glow.push(box);
   outline(act.x, col, 1.14);
@@ -517,16 +547,18 @@ function next() {
   ANIM = timer ? Math.min(450, secs * 350) : 260;     // slower slide while playing
   if (ai >= N) return;
   const act = D.actions[ai];
-  if (act.a === 'c' && act.mv.length) {
-    const movers = [];
-    for (const [path, d] of act.mv) for (const q of path) { const m = blocks.get(q); if (m) movers.push([m, DIRS[d]]); }
-    clearHL(); anim = {t0: performance.now(), movers, act};
-  } else { setState(act, 1); ai++; sync(); refresh(); }
+  slide(act.a === 'c' ? act.mv : [], () => { setState(act, 1); ai++; sync(); refresh(); });
+}
+function slide(mv, then) {      // animate the moving chains one cell, then run then()
+  if (!mv.length) return then();
+  const movers = [];
+  for (const [path, d] of mv) for (const q of path) { const m = blocks.get(q); if (m) movers.push([m, DIRS[d]]); }
+  clearHL(); anim = {t0: performance.now(), movers, then};
 }
 function finishAnim() {
   const a = anim; anim = null;
   for (const [m] of a.movers) m.position.set(...D.cells[m.userData.k]);
-  setState(a.act, 1); ai++; sync(); refresh();
+  a.then();
 }
 function prev() { if (anim) finishAnim(); if (ai === 0) return; ai--; setState(D.actions[ai], -1); sync(); refresh(); }
 function jump(t) {
@@ -547,11 +579,16 @@ D.steps.forEach((s, i) => {
   const r = document.createElement('div'); r.className = 'st';
   r.append(Object.assign(document.createElement('span'), {className: 'tx', textContent: (i + 1) + '. ' + s.t[0]}));
   r.title = s.t.join('\n');
-  r.onclick = () => { jump(s.a); if (practice) { pStart = s.a; resetRun(); refresh(); } }; list.append(r); rows.push(r);
+  r.onclick = () => practice ? pBegin(s.a) : jump(s.a); list.append(r); rows.push(r);
 });
 function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
 let curRow = -1;
+function markRows(s, done) {
+  rows.forEach((r, i) => { r.classList.toggle('cur', i === s && !done); r.classList.toggle('done', i < s || done); });
+  if (s !== curRow && s >= 0) { curRow = s; rows[s]?.scrollIntoView({block: 'nearest'}); }
+}
 function refresh() {
+  if (practice) return practiceView();
   const done = ai >= N, s = stepOf[Math.min(ai, N - 1)], st = D.steps[s];
   $('barin').style.width = (100 * ai / N) + '%';
   $('part').textContent = done ? 'Finished' : 'Part ' + (st.p + 1) + ' of ' + D.parts.length + ': ' + D.parts[st.p];
@@ -567,9 +604,7 @@ function refresh() {
     $('next').style.display = ''; $('next').className = act.a === 'b' ? 'b' : '';
     $('next').textContent = 'Next (' + (ai + 1) + ' of ' + N + '): ' + act.d;
   }
-  if (practice) practiceView(done);
-  rows.forEach((r, i) => { r.classList.toggle('cur', i === s && !done); r.classList.toggle('done', i < s || done); });
-  if (s !== curRow) { curRow = s; rows[s]?.scrollIntoView({block: 'nearest'}); }
+  markRows(s, done);
   showNext();
 }
 
@@ -588,11 +623,30 @@ function play() {
 }
 function setFocus(v) { focusOn = v; $('bfocus').classList.toggle('on', v); applyVis(); }
 function setWalls(v) { wallsOn = v; wallMesh.visible = v; $('bwalls').classList.toggle('on', v); }
-$('bnext').onclick = () => { if (practice) pSkip = true; next(); }; $('bprev').onclick = () => { if (practice) pSkip = true; prev(); }; $('bplay').onclick = play;
+$('bnext').onclick = () => practice ? redo() : next(); $('bprev').onclick = () => practice ? undo() : prev(); $('bplay').onclick = play;
 $('bfocus').onclick = () => setFocus(!focusOn); $('bwalls').onclick = () => setWalls(!wallsOn); $('bcam').onclick = resetCam;
 setFocus(focusOn); setWalls(wallsOn);
 addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT') return;
+  const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  if (practice && !(e.ctrlKey || e.metaKey || e.altKey)) {
+    if (k === 'ArrowRight' || k === 'd') redo();
+    else if (k === 'ArrowLeft' || k === 'a') undo();
+    else if (k === 'k') check(false);
+    else if (k === 'h') check(true);
+    else if (k === 'u') backToRoute();
+    else if (k === 'r') restart();
+    else if (k === 'p') setPractice(false);
+    else if (k === 'f') setFocus(!focusOn);
+    else if (k === 'w') setWalls(!wallsOn);
+    else if (k === 'c') resetCam();
+    else return;
+    e.preventDefault(); return;
+  }
+  if (practice) {     // Ctrl+Z / Ctrl+Y
+    if (e.ctrlKey && k === 'z') undo(); else if (e.ctrlKey && k === 'y') redo(); else return;
+    e.preventDefault(); return;
+  }
   if (e.key === 'ArrowRight' || e.key === 'd') { e.shiftKey ? nextStep() : next(); }
   else if (e.key === 'ArrowLeft' || e.key === 'a') { e.shiftKey ? prevStep() : prev(); }
   else if (e.key === ' ') play();
@@ -601,11 +655,8 @@ addEventListener('keydown', e => {
   else if (e.key === 'f' || e.key === 'F') setFocus(!focusOn);
   else if (e.key === 'w' || e.key === 'W') setWalls(!wallsOn);
   else if (e.key === 'c' || e.key === 'C') resetCam();
-  else if (e.key === 'p' || e.key === 'P') setPractice(!practice);
-  else if ((e.key === 'h' || e.key === 'H') && practice) giveHint();
-  else if ((e.key === 'r' || e.key === 'R') && practice) restart();
+  else if (e.key === 'p' || e.key === 'P') setPractice(true);
   else return;
-  if (practice && /^Arrow|^Home$|^End$|^[ad]$/.test(e.key)) pSkip = true;
   e.preventDefault();
 });
 
@@ -623,51 +674,249 @@ renderer.domElement.addEventListener('mousemove', e => {
 });
 renderer.domElement.addEventListener('mouseleave', () => tip.style.display = 'none');
 
-// ---------------------------------------------------------------- practice mode
-// The highlight and step text are hidden; click the block you would click in-game.  Right = it plays,
-// wrong = red flash and a miss.  Two misses on the same click (or H) shows the answer.
-let practice = false, pStart = 0, pT0 = 0, pMiss = 0, pSkip = false, pAt = -1, pHere = 0, hintAt = -1, pDone = null;
-const rowMiss = new Array(D.steps.length).fill(0);
-const BEST = 'cwBest:' + D.title, hasBamboo = D.actions.some(a => a.a === 'b');
+// ---------------------------------------------------------------- game rules (the same as cw.py)
+const NBR = D.nb, NC = D.cells.length, WATER = 100, POWDER = 64, RED_C = 13, CY = D.cells.map(c => c[1]);
+const Z1 = new Uint32Array(NC * 128), Z2 = new Uint32Array(NC * 128);
+{ let s = 0x9e3779b9; const r = () => { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return s >>> 0; };
+  for (let i = 0; i < Z1.length; i++) { Z1[i] = r(); Z2[i] = r(); } }
+let H1 = 0, H2 = 0;                                  // hash of the state being changed by put()
+const hkey = () => (H1 >>> 0) * 2097152 + (H2 >>> 11);
+function rehash(st) { H1 = 0; H2 = 0; for (let k = 0; k < NC; k++) if (st[k]) { H1 ^= Z1[k * 128 + st[k]]; H2 ^= Z2[k * 128 + st[k]]; } return hkey(); }
+function put(st, k, v) {
+  const o = st[k]; if (o === v) return;
+  if (o) { H1 ^= Z1[k * 128 + o]; H2 ^= Z2[k * 128 + o]; }
+  if (v) { H1 ^= Z1[k * 128 + v]; H2 ^= Z2[k * 128 + v]; }
+  st[k] = v;
+}
+function set(st, k, v, undo) { if (st[k] !== v) { undo.push(k, st[k]); put(st, k, v); } }
+function revert(st, undo, mark) { for (let i = undo.length - 2; i >= mark; i -= 2) put(st, undo[i], undo[i + 1]); undo.length = mark; }
+function moving(st, x) {             // chains that slide toward x when x is clicked: [[cells from x outward], dir]
+  const v = st[x], out = [];
+  if (!(v & 1) || v >= POWDER) return out;
+  const glass = v - 1;
+  for (let d = 0; d < 6; d++) {
+    const path = [x]; let p = NBR[x][d];
+    while (p >= 0 && st[p] === glass) { path.push(p); p = NBR[p][d]; }
+    if (p >= 0 && st[p] === v) { path.push(p); const t = NBR[x][d ^ 1]; if (t >= 0 && st[t] === 0) out.push([path, d ^ 1]); }
+  }
+  return out;
+}
+function settle(st, undo) {          // concrete powder falls; into water it becomes concrete
+  const pw = [];
+  for (let k = 0; k < NC; k++) if (st[k] >= POWDER && st[k] < WATER) pw.push(k);
+  pw.sort((a, b) => CY[a] - CY[b]);
+  for (const k of pw) {
+    let b = NBR[k][3];
+    if (b < 0 || (st[b] !== 0 && st[b] !== WATER)) continue;
+    let v = st[k], p = k; set(st, k, 0, undo);
+    for (;;) {
+      b = NBR[p][3];
+      if (b >= 0 && st[b] === 0) { p = b; continue; }
+      if (b >= 0 && st[b] === WATER) { p = b; v = ((v - POWDER) / 2 + 1) * 2 + 1; }
+      break;
+    }
+    set(st, p, v, undo);
+  }
+}
+function act(st, a, x, undo, mv) {   // do click/bamboo a on x in place (changes logged in undo); false if nothing happens
+  if (a === 'b') { const v = st[x]; if (!v || (v & 1) || v >= POWDER) return false; set(st, x, v | 1, undo); return true; }
+  mv = mv || moving(st, x);
+  if (!mv.length) return false;
+  const w = new Map();
+  for (const [p, d] of mv) for (const q of p) {
+    const t = NBR[q][d], old = w.get(t);
+    if (old !== undefined && old !== st[q]) {
+      if (D.collide === 'refuse') return false;
+      if (!(old & 1) && (st[q] & 1)) continue;      // glass already moving in beats concrete
+    }
+    w.set(t, st[q]);
+  }
+  const ch = new Map();
+  for (const [p] of mv) for (const q of p) ch.set(q, 0);
+  for (const [t, v] of w) ch.set(t, v);
+  for (const [k, v] of ch) set(st, k, v, undo);
+  if (D.powder) settle(st, undo);
+  return true;
+}
+const won = st => D.lamps.length ? D.lamps.every(g => g.some(t => st[t] === RED_C)) : D.targets.some(t => st[t] === RED_C);
+
+// the solution route: every position along it, looked up by hash
+const route = [Uint8Array.from(D.init)];
+for (const a of D.actions) { const s = Uint8Array.from(route[route.length - 1]); for (const [k, , n] of a.df) s[k] = n; route.push(s); }
+const onRoute = new Map(); route.forEach((s, i) => onRoute.set(rehash(s), i));     // later index wins
+const routeBamboo = [...new Set(D.actions.filter(a => a.a === 'b').map(a => a.x))];
+
+// Search from st for the fewest clicks back onto the route (or to a win).  Iterative deepening with a
+// transposition table; stops at maxNodes / maxMs.  -> {path, ri, win, depth searched}
+function rejoin(start, bambooLeft, maxNodes = 400000, maxMs = 1800) {
+  const st = Uint8Array.from(start), undo = [], path = [], tt = new Map(), t0 = performance.now();
+  let nodes = 0, best = null, depth = 0;
+  const STOP = {};
+  function dfs(rem, bl) {
+    const key = hkey();
+    if (path.length) {
+      const ri = onRoute.get(key), w = won(st);
+      if (ri !== undefined || w) {
+        const r = w ? N + 1 : ri;
+        if (!best || r > best.r) best = {path: path.slice(), ri: w ? N : ri, win: w, r};
+        return;
+      }
+    }
+    if (!rem) return;
+    const seen = tt.get(key);
+    if (seen !== undefined && seen >= rem) return;
+    tt.set(key, rem);
+    if (++nodes > maxNodes || ((nodes & 2047) === 0 && performance.now() - t0 > maxMs)) throw STOP;
+    for (let x = 0; x < NC; x++) {
+      const v = st[x];
+      if (!(v & 1) || v >= POWDER) continue;
+      const mark = undo.length;
+      if (!act(st, 'c', x, undo)) continue;
+      path.push(['c', x]); dfs(rem - 1, bl); path.pop(); revert(st, undo, mark);
+    }
+    if (bl > 0) for (const x of routeBamboo) {
+      const mark = undo.length;
+      if (!act(st, 'b', x, undo)) continue;
+      path.push(['b', x]); dfs(rem - 1, bl - 1); path.pop(); revert(st, undo, mark);
+    }
+  }
+  for (let L = 1; L <= 30; L++) {
+    tt.clear(); rehash(st);
+    try { dfs(L, bambooLeft); } catch (e) { if (e !== STOP) throw e; break; }
+    depth = L;
+    if (best) break;
+  }
+  return {best, depth, nodes, ms: performance.now() - t0};
+}
+
+// ---------------------------------------------------------------- practice sandbox
+// Play freely with the real rules.  Check (K) says whether you are still on the solution route, a few
+// clicks off it, or lost; Hint (H) shows the next click back toward it.  Undo / redo at will.
+let practice = false, hist = [], pos = 0, pT0 = 0, pDone = null, pChecks = 0, pHint = null, pMarks = [], pFrom = 0;
+const BEST = 'cwSandbox:' + D.title;
 const fx = new THREE.Group(); scene.add(fx);
 const fmt = ms => { const t = Math.floor(ms / 1000); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
-const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 'es');
+const cnt = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+const clickNo = i => 'click ' + (i + 1) + ' of ' + N;
 function bestText() {
   const b = JSON.parse(localStorage.getItem(BEST) || 'null');
-  return b ? 'Best full run: ' + fmt(b.t) + ', ' + plural(b.m, 'miss') + '  (' + b.n + ' full run' + (b.n === 1 ? '' : 's') + ')'
-           : 'No full runs yet - start from click 1 without skipping to record one.';
+  return b ? 'Best full run: ' + fmt(b.t) + ' (' + cnt(b.m, 'move') + ', ' + cnt(b.c, 'check') + ')  ·  ' + cnt(b.n, 'win')
+           : 'No full runs yet - solve it from the start to record one.';
 }
-$('phelp').textContent = 'Click the block you would click in-game' + (hasBamboo ? ' (Shift+click = use bamboo on it)' : '') +
-  '. Drag to look around. Click a step in the list to drill from there.';
-function resetRun() { pT0 = 0; pMiss = 0; pSkip = false; pAt = -1; pHere = 0; hintAt = -1; pDone = null; $('pmsg').textContent = ''; }
+$('phelp').textContent = 'Click any block as you would in-game' + (D.bamboo ? ', Shift+click = bamboo' : '') +
+  '. Back/Next (or arrows, Ctrl+Z) = undo/redo. K = check, H = hint, U = undo back to the route, R = restart. Click a step in the list to start from there.';
+function say(t, cls = '') { $('pmsg').textContent = t; $('pmsg').className = cls; }
+function lastOn() { for (let j = pos; j >= 0; j--) if (hist[j].ri >= 0) return j; return -1; }
+function pBegin(i) {           // start the sandbox at route position i
+  if (anim) finishAnim();
+  state.set(route[i]); pFrom = i;
+  hist = [{st: Uint8Array.from(route[i]), ri: i, b: D.actions.slice(0, i).filter(a => a.a === 'b').length, mv: 0}]; pos = 0;
+  pT0 = 0; pDone = null; pChecks = 0; pHint = null; pMarks = []; say('');
+  sync(); refresh();
+}
 function setPractice(v) {
   if (timer) play();
+  if (anim) finishAnim();
+  if (v === practice) return;
   practice = v; document.body.classList.toggle('practice', v); $('bprac').classList.toggle('on', v);
-  if (v) { if (ai >= N) jump(0); pStart = ai; resetRun(); }
+  $('bprev').innerHTML = v ? '&#8630; Undo' : '&#9664; Back'; $('bnext').innerHTML = v ? 'Redo &#8631;' : 'Next &#9654;';
+  if (v) return pBegin(ai >= N ? 0 : ai);
+  const j = lastOn(); ai = j >= 0 ? hist[j].ri : pFrom;     // back to the walkthrough where you left the route
+  state.set(route[ai]); sync(); refresh();
+}
+function restart() { pBegin(pFrom); }
+function show(j) { pos = j; state.set(hist[pos].st); pHint = null; pMarks = []; say(''); sync(); refresh(); }
+function undo() { if (anim) finishAnim(); if (pos > 0) show(pos - 1); }
+function redo() { if (anim) finishAnim(); if (pos < hist.length - 1) show(pos + 1); }
+function backToRoute() { const j = lastOn(); if (j >= 0 && j < pos) { show(j); say('Back on the route (' + hist[j].ri + ' of ' + N + ' solution clicks done).', 'ok'); } }
+function move(a, x) {
+  if (anim) finishAnim();
+  if (pDone) return;
+  const h = hist[pos];
+  if (a === 'b' && h.b >= D.bamboo) { flash(x, 0x888888); return say('No bamboo left (' + D.bamboo + ' in this level).', 'bad'); }
+  const st = Uint8Array.from(state), mv = a === 'c' ? moving(st, x) : [];
+  if (!act(st, a, x, [], mv)) { flash(x, 0x888888); return say(a === 'b' ? 'Bamboo only works on glass.' : 'Nothing moves.', 'dim'); }
+  if (!pT0) pT0 = performance.now();
+  hist.length = pos + 1;
+  const ri = onRoute.get(rehash(st));
+  hist.push({st, ri: ri === undefined ? -1 : ri, b: h.b + (a === 'b'), mv: h.mv + 1}); pos++;
+  pHint = null; pMarks = []; say('');
+  slide(mv, () => {
+    state.set(st); sync();
+    if (won(st) && !pDone) finish();
+    refresh();
+  });
+}
+function finish() {
+  pDone = {t: performance.now() - pT0};
+  const moves = hist[pos].mv;
+  let msg = 'Solved in ' + fmt(pDone.t) + ' - ' + cnt(moves, 'move') + ', ' + cnt(pChecks, 'check') + '.';
+  if (pFrom === 0) {
+    const b = JSON.parse(localStorage.getItem(BEST) || 'null');
+    const better = !b || pDone.t < b.t;
+    localStorage.setItem(BEST, JSON.stringify(better ? {t: pDone.t, m: moves, c: pChecks, n: (b ? b.n : 0) + 1} : {...b, n: b.n + 1}));
+    if (better) msg += '  New best!';
+  } else msg += '  (started at ' + clickNo(pFrom) + ', not a full run)';
+  say(msg + '  R = again.', 'ok');
+}
+// K: where am I?   H: the same, plus the next click to make
+function check(hint) {
+  if (anim) finishAnim();
+  const h = hist[pos];
+  pChecks++; pHint = null; pMarks = [];
+  if (won(state)) { say('Solved!', 'ok'); return refresh(); }
+  if (h.ri >= 0) {
+    say('✔ On the solution route (' + h.ri + ' of ' + N + ' solution clicks done).', 'ok');
+    if (hint) pHint = D.actions[h.ri];
+    return refresh();
+  }
+  if (!h.chk) {
+    say('Checking...', 'dim'); refresh();
+    return setTimeout(() => { h.chk = rejoin(h.st, D.bamboo - h.b); if (hist[pos] === h) report(h, hint); }, 30);
+  }
+  report(h, hint);
+}
+function report(h, hint) {
+  const r = h.chk, b = r.best;
+  if (b) {
+    const d = b.path.length, j = lastOn(), left = j >= 0 ? hist[j].ri : -1;
+    say(b.win ? '✔ Off the solution route, but you can win from here in ' + cnt(d, 'click') + '.'
+              : '✔ Close: ' + cnt(d, 'click') + ' get' + (d === 1 ? 's' : '') + ' you back onto the route, '
+                + (b.ri < left ? 'but behind where you left it (' + b.ri + ' solution clicks done instead of ' + left + ').'
+                   : b.ri > left ? 'ahead of where you left it (' + b.ri + ' of ' + N + ' solution clicks done).'
+                   : 'where you left it.') + (hint ? '' : '  H shows how.'), b.ri < left ? '' : 'ok');
+    if (hint) { const [a, x] = b.path[0]; pHint = {a, x, mv: a === 'c' ? moving(state, x) : []}; }
+  } else {
+    // closest route position by number of differing cells; outline the differences
+    let bi = 0, bd = 1e9;
+    route.forEach((s, i) => { let d = 0; for (let k = 0; k < NC; k++) if (s[k] !== state[k]) d++; if (d <= bd) { bd = d; bi = i; } });
+    for (let k = 0; k < NC; k++) if (route[bi][k] !== state[k]) pMarks.push(k);
+    const j = lastOn();
+    say('✘ Off the route - no way back onto it within ' + cnt(r.depth, 'click') + '.' +
+        (j >= 0 ? '  You left it ' + cnt(pos - j, 'move') + ' ago (U = undo to there).' : '') +
+        '  Pink: ' + cnt(pMarks.length, 'cell') + ' different from the closest point on the route (' + bi + ' of ' + N + ' solution clicks done).', 'bad');
+  }
   refresh();
 }
-function restart() { jump(pStart); resetRun(); refresh(); }
-function pStatText() {
-  const t = pDone ? pDone.t : pT0 ? performance.now() - pT0 : 0;
-  return (pDone ? 'Finished  ' : 'Click ' + (ai + 1) + ' of ' + N + '  ') + '\u00b7  ' + fmt(t) + '  \u00b7  ' + plural(pMiss, 'miss');
+function practiceView() {
+  const h = hist[pos], j = lastOn(), ri = j >= 0 ? hist[j].ri : pFrom;
+  $('barin').style.width = (100 * ri / N) + '%';
+  $('part').textContent = 'Practice sandbox';
+  $('stepno').textContent = pDone ? 'Solved' : won(state) ? 'Solved' : 'Practice - play it your way';
+  $('pstat').textContent = statText();
+  $('pbest').textContent = bestText();
+  $('bret').style.display = j >= 0 && j < pos && h.ri < 0 ? 'inline-block' : 'none';
+  if (pHint) {
+    $('next').style.display = ''; $('next').className = pHint.a === 'b' ? 'b' : '';
+    $('next').textContent = (pHint.a === 'b' ? 'Bamboo ' : 'Click ') + D.names[pHint.x] + ' (' + D.pal[state[pHint.x]].n + ')';
+  } else $('next').style.display = 'none';
+  markRows(h.ri >= 0 && h.ri < N ? stepOf[h.ri] : -1, false);
+  showNext();
 }
-function practiceView(done) {
-  if (done && !pDone) {
-    pDone = {t: pT0 ? performance.now() - pT0 : 0, m: pMiss};
-    const full = pStart === 0 && !pSkip;
-    let msg = 'Done in ' + fmt(pDone.t) + ' with ' + plural(pMiss, 'miss') + '.';
-    if (full) {
-      const b = JSON.parse(localStorage.getItem(BEST) || 'null');
-      const better = !b || pMiss < b.m || (pMiss === b.m && pDone.t < b.t);
-      const nb = better ? {t: pDone.t, m: pMiss, n: (b ? b.n : 0) + 1} : {...b, n: b.n + 1};
-      localStorage.setItem(BEST, JSON.stringify(nb));
-      if (better) msg += '  New best!';
-    } else msg += pSkip ? '  (skipped ahead, not counted as a full run)' : '  (partial run from click ' + (pStart + 1) + ')';
-    $('pmsg').textContent = msg + '  R = again.'; $('pmsg').className = 'ok';
-  }
-  $('stepno').textContent = 'Practice mode';
-  $('pstat').textContent = pStatText(); $('pbest').textContent = bestText();
-  $('next').style.display = !done && hintAt === ai ? '' : 'none';
+function statText() {
+  const h = hist[pos], t = pDone ? pDone.t : pT0 ? performance.now() - pT0 : 0;
+  return fmt(t) + '  ·  ' + cnt(h.mv, 'move') + (D.bamboo && D.bamboo < 999 ? '  ·  bamboo ' + h.b + '/' + D.bamboo : '') +
+         '  ·  ' + cnt(pChecks, 'check');
 }
 function flash(k, color) {
   const e = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.16, 1.16, 1.16)),
@@ -675,18 +924,7 @@ function flash(k, color) {
   const box = new THREE.Mesh(new THREE.BoxGeometry(1.08, 1.08, 1.08), new THREE.MeshBasicMaterial({color, transparent: true, opacity: 0.35, depthTest: false}));
   e.add(box); e.position.set(...D.cells[k]); e.renderOrder = 1001; e.userData.t0 = performance.now(); fx.add(e);
 }
-function giveHint() {
-  if (ai >= N || hintAt === ai) return;
-  pMiss++; missMark(); hintAt = ai; refresh();
-}
-function missMark() {
-  const s = stepOf[ai]; rowMiss[s]++; rows[s].dataset.m = rowMiss[s];
-  if (pAt !== ai) { pAt = ai; pHere = 0; }
-  if (++pHere >= 2) hintAt = ai;
-}
 function pick(e) {
-  if (anim) finishAnim();
-  if (ai >= N) return;
   const r = renderer.domElement.getBoundingClientRect();
   mouse.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
   ray.setFromCamera(mouse, camera); scene.updateMatrixWorld();     // blocks made since the last frame
@@ -698,15 +936,8 @@ function pick(e) {
   }
   const hits = seen.filter(o => !o.userData.fixed);
   if (!hits.length) return;
-  const act = D.actions[ai], bamboo = e.shiftKey, mine = hits.find(o => o.userData.k === act.x);
-  const k = mine ? act.x : hits[hits.length - 1].userData.k;
-  if (!pT0) pT0 = performance.now();
-  if (mine && bamboo === (act.a === 'b')) { $('pmsg').textContent = ''; next(); return; }
-  pMiss++; missMark(); flash(k, 0xff3b3b);
-  $('pmsg').className = '';
-  $('pmsg').textContent = k === act.x ? (act.a === 'b' ? 'Right block - but use bamboo on it (Shift+click).' : 'Right block - but click it, no bamboo.')
-                                      : 'Miss' + (hintAt === ai ? ' - the answer is highlighted.' : '.');
-  refresh();
+  if (e.shiftKey) { const g = hits.find(o => D.pal[o.userData.v].k === 'glass'); move('b', (g || hits[0]).userData.k); }
+  else move('c', hits[hits.length - 1].userData.k);
 }
 let down = null;
 renderer.domElement.addEventListener('pointerdown', e => { down = e.button === 0 ? [e.clientX, e.clientY] : null; });
@@ -715,12 +946,13 @@ renderer.domElement.addEventListener('pointerup', e => {
   const moved = Math.hypot(e.clientX - down[0], e.clientY - down[1]); down = null;
   if (moved < 6) pick(e);
 });
-$('bprac').onclick = () => setPractice(!practice); $('bhint').onclick = giveHint; $('brst').onclick = restart;
+$('bprac').onclick = () => setPractice(!practice); $('bhint').onclick = () => check(true); $('bchk').onclick = () => check(false);
+$('brst').onclick = restart; $('bret').onclick = backToRoute;
 
 // ---------------------------------------------------------------- loop
 sync(); refresh();
 const h0 = parseInt(location.hash.slice(1)); if (h0 > 0) jump(h0);     // page.html#12 opens after 12 actions
-addEventListener('hashchange', () => { const h = parseInt(location.hash.slice(1)); if (h >= 0) jump(h); });
+addEventListener('hashchange', () => { const h = parseInt(location.hash.slice(1)); if (h >= 0 && !practice) jump(h); });
 renderer.setAnimationLoop(now => {
   if (anim) {
     const t = Math.min(1, (now - anim.t0) / ANIM), e = t * t * (3 - 2 * t);
@@ -730,7 +962,7 @@ renderer.setAnimationLoop(now => {
   const pulse = 0.22 + 0.16 * Math.sin(now / 180);
   for (const g of glow) g.material.opacity = pulse;
   for (const f of [...fx.children]) { const t = (now - f.userData.t0) / 700; if (t >= 1) fx.remove(f); else { f.material.opacity = 1 - t; f.children[0].material.opacity = 0.35 * (1 - t); } }
-  if (practice && pT0 && !pDone) { const txt = pStatText(); if ($('pstat').textContent !== txt) $('pstat').textContent = txt; }
+  if (practice && pT0 && !pDone) { const txt = statText(); if ($('pstat').textContent !== txt) $('pstat').textContent = txt; }
   controls.update(); renderer.render(scene, camera);
 });
 </script>

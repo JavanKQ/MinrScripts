@@ -16,7 +16,7 @@ How to read it
   them all.
 
 ==============================================================================
-PART 1: Free the red pair and walk it 3 toward the sea lantern wall
+PART 1: Near the red (1-3 toward the wall): clear its right side and underneath
 ==============================================================================
 STEP 1   (1 click)   bamboo used: 0 of 0
   Click the white block where 2 white chains meet: 1 right and 1 toward the wall from the front red
@@ -33,19 +33,8 @@ STEP 1   (1 click)   bamboo used: 0 of 0
       11  #   #   #   #   R   #   #   #   #   #         11  #   #   #   #   R   #   #   #   #   #
 
 STEP 2   (1 click)   bamboo used: 0 of 0
-  Click the wall-side end of the red pair.
-      (exact: layer 6, row 10, column 5)
-    -> the pair moves 1 toward the wall.
-  Layer 6  (rows 8-11 of 11)
-    BEFORE                                            AFTER
-          1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
-       8  W   .   W   .   w   W   W   .   .   .          8  W   .   W   .   w   W   W   .   .   .
-       9  .   .   .   .   .   W   W   .   .   W          9  .   .   .   .   R   W   W   .   .   W
-      10  .   W   .   w  (R)  .   .   .   .   .         10  .   W   .   w   R   .   .   .   .   .
-      11  #   #   #   #   R   #   #   #   #   #         11  #   #   #   #   .   #   #   #   #   #
-
-STEP 3   (1 click)   bamboo used: 0 of 0
-  Click the white block where 3 white chains meet: 2 right from the front red block (layer 6).
+  Click the white block where 3 white chains meet: 2 right and 1 toward the wall from the front red
+    block (layer 6).
       (exact: layer 6, row 9, column 7)
     -> 3 chains move at once: one right, one down, one toward you.
   Layer 4  (rows 8-10 of 10)
@@ -65,9 +54,9 @@ STEP 3   (1 click)   bamboo used: 0 of 0
           1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
        7  .   W   W   .   .   W   .   W   W   W          7  .   W   W   .   .   W   .   W   W   W
        8  W   .   W   .   w   W   W   .   .   .          8  W   .   W   .   w   W   .   .   .   .
-       9  .   .   .   .  {R}  W  (W)  .   .   W          9  .   .   .   .   R   .   W   W   .   W
-      10  .   W   .   w   R   .   .   .   .   .         10  .   W   .   w   R   .   W   .   .   .
-      11  #   #   #   #   .   #   #   #   #   #         11  #   #   #   #   .   #   #   #   #   #
+       9  .   .   .   .   .   W  (W)  .   .   W          9  .   .   .   .   .   .   w   W   .   W
+      10  .   W   .   w  {R}  .   .   .   .   .         10  .   W   .   w   R   .   W   .   .   .
+      11  #   #   #   #   R   #   #   #   #   #         11  #   #   #   #   R   #   #   #   #   #
   Layer 7  (rows 8-10 of 10)
     BEFORE                                            AFTER
           1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
@@ -75,8 +64,8 @@ STEP 3   (1 click)   bamboo used: 0 of 0
        9  .   .   .   W   w   .   .   .   .   .          9  .   .   .   W   w   .   W   .   .   .
       10  .   .   W   .   W   .   .   .   W   .         10  .   .   W   .   W   .   .   .   W   .
 
-STEP 4   (1 click)   bamboo used: 0 of 0
-  Click the white block where 3 white chains meet: 1 down and 1 toward the wall from the front red
+STEP 3   (1 click)   bamboo used: 0 of 0
+  Click the white block where 3 white chains meet: 1 down and 2 toward the wall from the front red
     block (layer 7).
       (exact: layer 7, row 8, column 5)
     -> 3 chains move at once: one right, one down, one toward the wall.
@@ -86,13 +75,14 @@ STEP 4   (1 click)   bamboo used: 0 of 0
        7  .   .   w   W   W   .   .   .   W   .          7  .   .   w   W   W   .   .   .   W   .
        8  .   .   W   w   W   .   .   .   .   .          8  .   .   W   w   .   .   .   .   .   .
        9  .   .   W   .   W   .   W   .   .   .          9  .   .   W   .   W   .   W   .   .   .
-  Layer 6  (rows 7-10 of 11)
+  Layer 6  (rows 7-11 of 11)
     BEFORE                                            AFTER
           1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
        7  .   W   W   .   .   W   .   W   W   W          7  .   W   W   .   .   W   .   W   W   W
        8  W   .   W   .   w   W   .   .   .   .          8  W   .   W   .   W   W   .   .   .   .
-       9  .   .   .   .  {R}  .   W   W   .   W          9  .   .   .   .   R   .   W   W   .   W
-      10  .   W   .   w   R   .   W   .   .   .         10  .   W   .   w   R   .   W   .   .   .
+       9  .   .   .   .   .   .   w   W   .   W          9  .   .   .   .   .   .   w   W   .   W
+      10  .   W   .   w  {R}  .   W   .   .   .         10  .   W   .   w   R   .   W   .   .   .
+      11  #   #   #   #   R   #   #   #   #   #         11  #   #   #   #   R   #   #   #   #   #
   Layer 7  (rows 6-10 of 10)
     BEFORE                                            AFTER
           1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
@@ -108,8 +98,29 @@ STEP 4   (1 click)   bamboo used: 0 of 0
        8  .   W   .   w   .   w   .   .   .   .          8  .   W   .   w   W   w   .   .   .   .
        9  .   .   .   .   .   W   .   .   W   .          9  .   .   .   .   .   W   .   .   W   .
 
+STEP 4   (1 click)   bamboo used: 0 of 0
+  Click the white block where 2 white chains meet: 1 down and 3 toward the wall from the front red
+    block (layer 7).
+      (exact: layer 7, row 7, column 5)
+    -> 2 chains move at once: one right, one toward the wall.
+  Layer 6  (rows 9-11 of 11)
+    BEFORE                                            AFTER
+          1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
+       9  .   .   .   .   .   .   w   W   .   W          9  .   .   .   .   .   .   w   W   .   W
+      10  .   W   .   w  {R}  .   W   .   .   .         10  .   W   .   w   R   .   W   .   .   .
+      11  #   #   #   #   R   #   #   #   #   #         11  #   #   #   #   R   #   #   #   #   #
+  Layer 7  (rows 5-10 of 10)
+    BEFORE                                            AFTER
+          1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
+       5  .   .   w   .   W   .   .   .   .   .          5  .   .   w   .   W   .   .   .   .   .
+       6  .   .   .   w   .   W   .   .   .   .          6  .   .   .   w   W   W   .   .   .   .
+       7  .   .   W   w  (W)  .   .   W   .   .          7  .   .   .   W   w   W   .   W   .   .
+       8  .   .   W   .   w   W   W   .   .   .          8  .   .   W   .   W   W   W   .   .   .
+       9  .   .   .   W   W   .   W   .   .   .          9  .   .   .   W   .   .   W   .   .   .
+      10  .   .   W   .   .   .   .   .   W   .         10  .   .   W   .   .   .   .   .   W   .
+
 STEP 5   (1 click)   bamboo used: 0 of 0
-  Click the white block where 3 white chains meet: 1 right and 1 toward the wall from the front red
+  Click the white block where 3 white chains meet: 1 right and 2 toward the wall from the front red
     block (layer 6).
       (exact: layer 6, row 8, column 6)
     -> 3 chains move at once: one right, one up, one toward you.
@@ -119,43 +130,48 @@ STEP 5   (1 click)   bamboo used: 0 of 0
        7  .   .   w   W   W   .   .   .   W   .          7  .   .   w   W   W   .   .   .   W   .
        8  .   .   W   w   .   .   .   .   .   .          8  .   .   W   w   .   W   .   .   .   .
        9  .   .   W   .   W   .   W   .   .   .          9  .   .   W   .   W   .   W   .   .   .
-  Layer 6  (rows 6-10 of 11)
+  Layer 6  (rows 6-11 of 11)
     BEFORE                                            AFTER
           1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
        6  W   .   W   w   w   w   .   .   .   .          6  W   .   W   w   w   w   .   .   .   .
        7  .   W   W   .   .   W   .   W   W   W          7  .   W   W   .   .   .   .   W   W   W
        8  W   .   W   .   W  (W)  .   .   .   .          8  W   .   W   .   .   W   W   .   .   .
-       9  .   .   .   .  {R}  .   W   W   .   W          9  .   .   .   .   R   W   W   W   .   W
-      10  .   W   .   w   R   .   W   .   .   .         10  .   W   .   w   R   .   W   .   .   .
+       9  .   .   .   .   .   .   w   W   .   W          9  .   .   .   .   .   W   w   W   .   W
+      10  .   W   .   w  {R}  .   W   .   .   .         10  .   W   .   w   R   .   W   .   .   .
+      11  #   #   #   #   R   #   #   #   #   #         11  #   #   #   #   R   #   #   #   #   #
   Layer 7  (rows 7-9 of 10)
     BEFORE                                            AFTER
           1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
-       7  .   .   W   w   W   .   .   W   .   .          7  .   .   W   w   W   .   .   W   .   .
-       8  .   .   W   .   w   W   W   .   .   .          8  .   .   W   .   w   .   W   .   .   .
-       9  .   .   .   W   W   .   W   .   .   .          9  .   .   .   W   W   .   W   .   .   .
-
-STEP 6   (2 clicks)   bamboo used: 0 of 0
-  Click 2x: the wall-side end of the red pair.
-      (exact: layer 6, row 9, column 5)
-    -> the pair moves 2 toward the wall.
-  Layer 6  (rows 6-11 of 11)
-    BEFORE                                            AFTER
-          1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
-       6  W   .   W   w   w   w   .   .   .   .          6  W   .   W   w   w   w   .   .   .   .
-       7  .   W   W   .   .   .   .   W   W   W          7  .   W   W   .   R   .   .   W   W   W
-       8  W   .   W   .   .   W   W   .   .   .          8  W   .   W   .   R   W   W   .   .   .
-       9  .   .   .   .  (R)  W   W   W   .   W          9  .   .   .   .   .   W   W   W   .   W
-      10  .   W   .   w   R   .   W   .   .   .         10  .   W   .   w   .   .   W   .   .   .
-      11  #   #   #   #   .   #   #   #   #   #         11  #   #   #   #   .   #   #   #   #   #
+       7  .   .   .   W   w   W   .   W   .   .          7  .   .   .   W   w   W   .   W   .   .
+       8  .   .   W   .   W   W   W   .   .   .          8  .   .   W   .   W   .   W   .   .   .
+       9  .   .   .   W   .   .   W   .   .   .          9  .   .   .   W   .   .   W   .   .   .
 
 ------------------------------------------------------------------------------
 END OF PART 1.  Bamboo used: 0 of 0.
 
 ==============================================================================
-PART 2: Clear the next 2 blocks in the red's path and walk it 2 more
+PART 2: Middle (4-5 toward the wall): push 2 chains left, lift 1 pair, clear 1 junction above
 ==============================================================================
+STEP 6   (1 click)   bamboo used: 0 of 0
+  Click the left end of the white chain of 4 running left-right: 2 up, 2 left and 4 toward the wall
+    from the front red block (layer 4).
+      (exact: layer 4, row 6, column 3)
+    -> the chain moves 1 left.
+  Layer 4  (rows 5-7 of 10)
+    BEFORE                                            AFTER
+          1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
+       5  .   .   W   .   .   .   W   .   .   .          5  .   .   W   .   .   .   W   .   .   .
+       6  .   .  (W)  w   w   W   .   .   W   .          6  .   W   w   w   W   .   .   .   W   .
+       7  .   .   W   W   .   W   .   .   .   .          7  .   .   W   W   .   W   .   .   .   .
+  Layer 6  (rows 9-11 of 11)
+    BEFORE                                            AFTER
+          1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
+       9  .   .   .   .   .   W   w   W   .   W          9  .   .   .   .   .   W   w   W   .   W
+      10  .   W   .   w  {R}  .   W   .   .   .         10  .   W   .   w   R   .   W   .   .   .
+      11  #   #   #   #   R   #   #   #   #   #         11  #   #   #   #   R   #   #   #   #   #
+
 STEP 7   (1 click)   bamboo used: 0 of 0
-  Click the top end of the white pair standing upright: 1 up and 2 toward the wall from the front
+  Click the top end of the white pair standing upright: 1 up and 5 toward the wall from the front
     red block (layer 5).
       (exact: layer 5, row 5, column 5)
     -> the pair moves 1 up.
@@ -164,62 +180,27 @@ STEP 7   (1 click)   bamboo used: 0 of 0
           1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
        4  .   .   .   W   .   W   w   W   W   .          4  .   .   .   W   .   W   w   W   W   .
        5  .   .   W   .   .   .   W   .   .   .          5  .   .   W   .   W   .   W   .   .   .
-       6  .   .   W   w   w   W   .   .   W   .          6  .   .   W   w   w   W   .   .   W   .
+       6  .   W   w   w   W   .   .   .   W   .          6  .   W   w   w   W   .   .   .   W   .
   Layer 5  (rows 4-6 of 10)
     BEFORE                                            AFTER
           1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
        4  .   .   .   .   w   W   w   W   .   .          4  .   .   .   .   w   W   w   W   .   .
        5  W   .   W   .  (W)  .   .   .   .   W          5  W   .   W   .   W   .   .   .   .   W
        6  .   .   .   .   w   .   W   .   .   W          6  .   .   .   .   w   .   W   .   .   W
-  Layer 6  (rows 4-8 of 11)
+  Layer 6  (rows 4-11 of 11)
     BEFORE                                            AFTER
           1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
        4  W   .   .   W   W   w   W   .   .   .          4  W   .   .   W   W   w   W   .   .   .
        5  .   .   W   w   W   W   w   .   .   .          5  .   .   W   w   .   W   w   .   .   .
        6  W   .   W   w   w   w   .   .   .   .          6  W   .   W   w   w   w   .   .   .   .
-       7  .   W   W   .  {R}  .   .   W   W   W          7  .   W   W   .   R   .   .   W   W   W
-       8  W   .   W   .   R   W   W   .   .   .          8  W   .   W   .   R   W   W   .   .   .
+       7  .   W   W   .   .   .   .   W   W   W          7  .   W   W   .   .   .   .   W   W   W
+       8  W   .   W   .   .   W   W   .   .   .          8  W   .   W   .   .   W   W   .   .   .
+       9  .   .   .   .   .   W   w   W   .   W          9  .   .   .   .   .   W   w   W   .   W
+      10  .   W   .   w  {R}  .   W   .   .   .         10  .   W   .   w   R   .   W   .   .   .
+      11  #   #   #   #   R   #   #   #   #   #         11  #   #   #   #   R   #   #   #   #   #
 
 STEP 8   (1 click)   bamboo used: 0 of 0
-  Click the left end of the white chain of 4 running left-right: 2 up, 2 left and 1 toward the wall
-    from the front red block (layer 4).
-      (exact: layer 4, row 6, column 3)
-    -> the chain moves 1 left.
-  Layer 4  (rows 5-7 of 10)
-    BEFORE                                            AFTER
-          1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
-       5  .   .   W   .   W   .   W   .   .   .          5  .   .   W   .   W   .   W   .   .   .
-       6  .   .  (W)  w   w   W   .   .   W   .          6  .   W   w   w   W   .   .   .   W   .
-       7  .   .   W   W   .   W   .   .   .   .          7  .   .   W   W   .   W   .   .   .   .
-  Layer 6  (rows 6-8 of 11)
-    BEFORE                                            AFTER
-          1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
-       6  W   .   W   w   w   w   .   .   .   .          6  W   .   W   w   w   w   .   .   .   .
-       7  .   W   W   .  {R}  .   .   W   W   W          7  .   W   W   .   R   .   .   W   W   W
-       8  W   .   W   .   R   W   W   .   .   .          8  W   .   W   .   R   W   W   .   .   .
-
-STEP 9   (1 click)   bamboo used: 0 of 0
-  Click the white block where 2 white chains meet: 1 down from the front red block (layer 7).
-      (exact: layer 7, row 7, column 5)
-    -> 2 chains move at once: one right, one toward the wall.
-  Layer 6  (rows 6-8 of 11)
-    BEFORE                                            AFTER
-          1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
-       6  W   .   W   w   w   w   .   .   .   .          6  W   .   W   w   w   w   .   .   .   .
-       7  .   W   W   .  {R}  .   .   W   W   W          7  .   W   W   .   R   .   .   W   W   W
-       8  W   .   W   .   R   W   W   .   .   .          8  W   .   W   .   R   W   W   .   .   .
-  Layer 7  (rows 5-10 of 10)
-    BEFORE                                            AFTER
-          1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
-       5  .   .   w   .   W   .   .   .   .   .          5  .   .   w   .   W   .   .   .   .   .
-       6  .   .   .   w   .   W   .   .   .   .          6  .   .   .   w   W   W   .   .   .   .
-       7  .   .   W   w  (W)  .   .   W   .   .          7  .   .   .   W   w   W   .   W   .   .
-       8  .   .   W   .   w   .   W   .   .   .          8  .   .   W   .   W   .   W   .   .   .
-       9  .   .   .   W   W   .   W   .   .   .          9  .   .   .   W   .   .   W   .   .   .
-      10  .   .   W   .   .   .   .   .   W   .         10  .   .   W   .   .   .   .   .   W   .
-
-STEP 10   (1 click)   bamboo used: 0 of 0
-  Click the white block where 3 white chains meet: 2 up and 1 toward the wall from the front red
+  Click the white block where 3 white chains meet: 2 up and 4 toward the wall from the front red
     block (layer 4).
       (exact: layer 4, row 6, column 5)
     -> 3 chains move at once: one right, one up, one toward you.
@@ -234,16 +215,19 @@ STEP 10   (1 click)   bamboo used: 0 of 0
           1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
        4  .   .   .   W   .   W   w   W   W   .          4  .   .   .   W   .   W   w   W   W   .
        5  .   .   W   .   W   .   W   .   .   .          5  .   .   W   .   .   .   W   .   .   .
-       6  .   W   w   w  (W)  .   .   .   W   .          6  .   .   W   w   W   W   .   .   W   .
+       6  .   W   w   w  (W)  .   .   .   W   .          6  .   .   W   w   w   W   .   .   W   .
        7  .   .   W   W   .   W   .   .   .   .          7  .   .   W   W   W   W   .   .   .   .
        8  W   .   W   .   w   .   W   .   .   .          8  W   .   W   .   w   .   W   .   .   .
-  Layer 6  (rows 5-8 of 11)
+  Layer 6  (rows 5-11 of 11)
     BEFORE                                            AFTER
           1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
        5  .   .   W   w   .   W   w   .   .   .          5  .   .   W   w   .   W   w   .   .   .
        6  W   .   W   w   w   w   .   .   .   .          6  W   .   W   w   W   w   .   .   .   .
-       7  .   W   W   .  {R}  .   .   W   W   W          7  .   W   W   .   R   .   .   W   W   W
-       8  W   .   W   .   R   W   W   .   .   .          8  W   .   W   .   R   W   W   .   .   .
+       7  .   W   W   .   .   .   .   W   W   W          7  .   W   W   .   .   .   .   W   W   W
+       8  W   .   W   .   .   W   W   .   .   .          8  W   .   W   .   .   W   W   .   .   .
+       9  .   .   .   .   .   W   w   W   .   W          9  .   .   .   .   .   W   w   W   .   W
+      10  .   W   .   w  {R}  .   W   .   .   .         10  .   W   .   w   R   .   W   .   .   .
+      11  #   #   #   #   R   #   #   #   #   #         11  #   #   #   #   R   #   #   #   #   #
   Layer 7  (rows 5-7 of 10)
     BEFORE                                            AFTER
           1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
@@ -251,34 +235,30 @@ STEP 10   (1 click)   bamboo used: 0 of 0
        6  .   .   .   w   W   W   .   .   .   .          6  .   .   .   w   .   W   .   .   .   .
        7  .   .   .   W   w   W   .   W   .   .          7  .   .   .   W   w   W   .   W   .   .
 
-STEP 11   (1 click)   bamboo used: 0 of 0
-  Click the left end of the white chain of 3 running left-right: 2 left and 1 toward the wall from
+STEP 9   (1 click)   bamboo used: 0 of 0
+  Click the left end of the white chain of 3 running left-right: 2 left and 4 toward the wall from
     the front red block (layer 6).
       (exact: layer 6, row 6, column 3)
     -> the chain moves 1 left.
-  Layer 6  (rows 5-8 of 11)
+  Layer 6  (rows 5-11 of 11)
     BEFORE                                            AFTER
           1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
        5  .   .   W   w   .   W   w   .   .   .          5  .   .   W   w   .   W   w   .   .   .
        6  W   .  (W)  w   W   w   .   .   .   .          6  W   W   w   W   .   w   .   .   .   .
-       7  .   W   W   .  {R}  .   .   W   W   W          7  .   W   W   .   R   .   .   W   W   W
-       8  W   .   W   .   R   W   W   .   .   .          8  W   .   W   .   R   W   W   .   .   .
+       7  .   W   W   .   .   .   .   W   W   W          7  .   W   W   .   .   .   .   W   W   W
+       8  W   .   W   .   .   W   W   .   .   .          8  W   .   W   .   .   W   W   .   .   .
+       9  .   .   .   .   .   W   w   W   .   W          9  .   .   .   .   .   W   w   W   .   W
+      10  .   W   .   w  {R}  .   W   .   .   .         10  .   W   .   w   R   .   W   .   .   .
+      11  #   #   #   #   R   #   #   #   #   #         11  #   #   #   #   R   #   #   #   #   #
 
-STEP 12   (1 click)   bamboo used: 0 of 0
-  Click the wall-side end of the red pair.
-      (exact: layer 6, row 7, column 5)
-    -> the pair moves 1 toward the wall.
-  Layer 6  (rows 5-9 of 11)
-    BEFORE                                            AFTER
-          1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
-       5  .   .   W   w   .   W   w   .   .   .          5  .   .   W   w   .   W   w   .   .   .
-       6  W   W   w   W   .   w   .   .   .   .          6  W   W   w   W   R   w   .   .   .   .
-       7  .   W   W   .  (R)  .   .   W   W   W          7  .   W   W   .   R   .   .   W   W   W
-       8  W   .   W   .   R   W   W   .   .   .          8  W   .   W   .   .   W   W   .   .   .
-       9  .   .   .   .   .   W   W   W   .   W          9  .   .   .   .   .   W   W   W   .   W
+------------------------------------------------------------------------------
+END OF PART 2.  Bamboo used: 0 of 0.
 
-STEP 13   (1 click)   bamboo used: 0 of 0
-  Click the white block where 2 white chains meet: 1 up and 3 toward the wall from the front red
+==============================================================================
+PART 3: Far end (7-9 toward the wall): clear the pile above and beside the end of the tunnel
+==============================================================================
+STEP 10   (1 click)   bamboo used: 0 of 0
+  Click the white block where 2 white chains meet: 1 up and 7 toward the wall from the front red
     block (layer 5).
       (exact: layer 5, row 3, column 5)
     -> 2 chains move at once: one right, one toward the wall.
@@ -291,67 +271,22 @@ STEP 13   (1 click)   bamboo used: 0 of 0
        4  .   .   .   .   w   W   w   W   .   .          4  .   .   .   .   W   W   w   W   .   .
        5  W   .   W   .   W   .   .   .   .   W          5  W   .   W   .   .   .   .   .   .   W
        6  .   .   .   .   w   .   W   .   .   W          6  .   .   .   .   w   .   W   .   .   W
-  Layer 6  (rows 5-7 of 11)
+  Layer 6  (rows 9-11 of 11)
     BEFORE                                            AFTER
           1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
-       5  .   .   W   w   .   W   w   .   .   .          5  .   .   W   w   .   W   w   .   .   .
-       6  W   W   w   W  {R}  w   .   .   .   .          6  W   W   w   W   R   w   .   .   .   .
-       7  .   W   W   .   R   .   .   W   W   W          7  .   W   W   .   R   .   .   W   W   W
+       9  .   .   .   .   .   W   w   W   .   W          9  .   .   .   .   .   W   w   W   .   W
+      10  .   W   .   w  {R}  .   W   .   .   .         10  .   W   .   w   R   .   W   .   .   .
+      11  #   #   #   #   R   #   #   #   #   #         11  #   #   #   #   R   #   #   #   #   #
 
-STEP 14   (1 click)   bamboo used: 0 of 0
-  Click the wall-side end of the red pair.
-      (exact: layer 6, row 6, column 5)
-    -> the pair moves 1 toward the wall.
-  Layer 6  (rows 4-8 of 11)
-    BEFORE                                            AFTER
-          1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
-       4  W   .   .   W   W   w   W   .   .   .          4  W   .   .   W   W   w   W   .   .   .
-       5  .   .   W   w   .   W   w   .   .   .          5  .   .   W   w   R   W   w   .   .   .
-       6  W   W   w   W  (R)  w   .   .   .   .          6  W   W   w   W   R   w   .   .   .   .
-       7  .   W   W   .   R   .   .   W   W   W          7  .   W   W   .   .   .   .   W   W   W
-       8  W   .   W   .   .   W   W   .   .   .          8  W   .   W   .   .   W   W   .   .   .
-
-------------------------------------------------------------------------------
-END OF PART 2.  Bamboo used: 0 of 0.
-
-==============================================================================
-PART 3: Clear 2 more and walk it 2 more
-==============================================================================
-STEP 15   (1 click)   bamboo used: 0 of 0
-  Click the top end of the white pair standing upright: 1 up and 4 toward the wall from the front
-    red block (layer 5).
-      (exact: layer 5, row 1, column 5)
-    -> the pair moves 1 up.
-  Layer 4  (rows 1-2 of 10)
-    BEFORE                                            AFTER
-          1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
-       1  .   .   .   .   .   W   .   .   W   .          1  .   .   .   .   W   W   .   .   W   .
-       2  .   .   .   .   .   .   .   .   .   .          2  .   .   .   .   .   .   .   .   .   .
-  Layer 5  (rows 1-2 of 10)
-    BEFORE                                            AFTER
-          1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
-       1  .   .   W   W  (W)  W   W   W   .   .          1  .   .   W   W   W   W   W   W   .   .
-       2  .   .   w   .   W   W   w   .   .   .          2  .   .   w   .   W   W   w   .   .   .
-  Layer 6  (rows 1-6 of 11)
-    BEFORE                                            AFTER
-          1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
-          #   #   #   #  SEA  #   #   #   #   #             #   #   #   #  SEA  #   #   #   #   #
-       1  .   .   W   .   W   w   w   .   .   W          1  .   .   W   .   .   w   w   .   .   W
-       2  .   W   .   w   w   W   w   .   .   .          2  .   W   .   w   w   W   w   .   .   .
-       3  .   .   .   W   w   .   .   .   .   W          3  .   .   .   W   w   .   .   .   .   W
-       4  W   .   .   W   W   w   W   .   .   .          4  W   .   .   W   W   w   W   .   .   .
-       5  .   .   W   w  {R}  W   w   .   .   .          5  .   .   W   w   R   W   w   .   .   .
-       6  W   W   w   W   R   w   .   .   .   .          6  W   W   w   W   R   w   .   .   .   .
-
-STEP 16   (1 click)   bamboo used: 0 of 0
-  Click the white block where 2 white chains meet: 1 up and 3 toward the wall from the front red
+STEP 11   (1 click)   bamboo used: 0 of 0
+  Click the white block where 2 white chains meet: 1 up and 8 toward the wall from the front red
     block (layer 5).
       (exact: layer 5, row 2, column 5)
     -> 2 chains move at once: one left, one up.
   Layer 4  (rows 1-3 of 10)
     BEFORE                                            AFTER
           1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
-       1  .   .   .   .   W   W   .   .   W   .          1  .   .   .   .   W   W   .   .   W   .
+       1  .   .   .   .   .   W   .   .   W   .          1  .   .   .   .   .   W   .   .   W   .
        2  .   .   .   .   .   .   .   .   .   .          2  .   .   .   .   W   .   .   .   .   .
        3  .   .   W   W   w   w   .   .   .   .          3  .   .   W   W   w   w   .   .   .   .
   Layer 5  (rows 1-3 of 10)
@@ -360,15 +295,20 @@ STEP 16   (1 click)   bamboo used: 0 of 0
        1  .   .   W   W   W   W   W   W   .   .          1  .   .   W   W   W   W   W   W   .   .
        2  .   .   w   .  (W)  W   w   .   .   .          2  .   .   w   W   w   .   w   .   .   .
        3  .   .   .   .   w   W   W   W   .   .          3  .   .   .   .   w   W   W   W   .   .
-  Layer 6  (rows 1-6 of 11)
+  Layer 6  (rows 1-11 of 11)
     BEFORE                                            AFTER
           1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
-       1  .   .   W   .   .   w   w   .   .   W          1  .   .   W   .   .   w   w   .   .   W
+       1  .   .   W   .   W   w   w   .   .   W          1  .   .   W   .   W   w   w   .   .   W
        2  .   W   .   w   w   W   w   .   .   .          2  .   W   .   w   W   W   w   .   .   .
        3  .   .   .   W   w   .   .   .   .   W          3  .   .   .   W   w   .   .   .   .   W
        4  W   .   .   W   W   w   W   .   .   .          4  W   .   .   W   W   w   W   .   .   .
-       5  .   .   W   w  {R}  W   w   .   .   .          5  .   .   W   w   R   W   w   .   .   .
-       6  W   W   w   W   R   w   .   .   .   .          6  W   W   w   W   R   w   .   .   .   .
+       5  .   .   W   w   .   W   w   .   .   .          5  .   .   W   w   .   W   w   .   .   .
+       6  W   W   w   W   .   w   .   .   .   .          6  W   W   w   W   .   w   .   .   .   .
+       7  .   W   W   .   .   .   .   W   W   W          7  .   W   W   .   .   .   .   W   W   W
+       8  W   .   W   .   .   W   W   .   .   .          8  W   .   W   .   .   W   W   .   .   .
+       9  .   .   .   .   .   W   w   W   .   W          9  .   .   .   .   .   W   w   W   .   W
+      10  .   W   .   w  {R}  .   W   .   .   .         10  .   W   .   w   R   .   W   .   .   .
+      11  #   #   #   #   R   #   #   #   #   #         11  #   #   #   #   R   #   #   #   #   #
   Layer 7  (rows 1-3 of 10)
     BEFORE                                            AFTER
           1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
@@ -376,8 +316,39 @@ STEP 16   (1 click)   bamboo used: 0 of 0
        2  .   .   .   .   W   w   .   .   .   .          2  .   .   .   .   .   w   .   .   .   .
        3  .   .   .   W   .   .   .   .   .   .          3  .   .   .   W   .   .   .   .   .   .
 
-STEP 17   (1 click)   bamboo used: 0 of 0
-  Click the white block where 2 white chains meet: 3 toward the wall from the front red block (layer
+STEP 12   (1 click)   bamboo used: 0 of 0
+  Click the top end of the white pair standing upright: 1 up and 9 toward the wall from the front
+    red block (layer 5).
+      (exact: layer 5, row 1, column 5)
+    -> the pair moves 1 up.
+  Layer 4  (rows 1-2 of 10)
+    BEFORE                                            AFTER
+          1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
+       1  .   .   .   .   .   W   .   .   W   .          1  .   .   .   .   W   W   .   .   W   .
+       2  .   .   .   .   W   .   .   .   .   .          2  .   .   .   .   W   .   .   .   .   .
+  Layer 5  (rows 1-2 of 10)
+    BEFORE                                            AFTER
+          1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
+       1  .   .   W   W  (W)  W   W   W   .   .          1  .   .   W   W   W   W   W   W   .   .
+       2  .   .   w   W   w   .   w   .   .   .          2  .   .   w   W   w   .   w   .   .   .
+  Layer 6  (rows 1-11 of 11)
+    BEFORE                                            AFTER
+          1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
+          #   #   #   #  SEA  #   #   #   #   #             #   #   #   #  SEA  #   #   #   #   #
+       1  .   .   W   .   W   w   w   .   .   W          1  .   .   W   .   .   w   w   .   .   W
+       2  .   W   .   w   W   W   w   .   .   .          2  .   W   .   w   W   W   w   .   .   .
+       3  .   .   .   W   w   .   .   .   .   W          3  .   .   .   W   w   .   .   .   .   W
+       4  W   .   .   W   W   w   W   .   .   .          4  W   .   .   W   W   w   W   .   .   .
+       5  .   .   W   w   .   W   w   .   .   .          5  .   .   W   w   .   W   w   .   .   .
+       6  W   W   w   W   .   w   .   .   .   .          6  W   W   w   W   .   w   .   .   .   .
+       7  .   W   W   .   .   .   .   W   W   W          7  .   W   W   .   .   .   .   W   W   W
+       8  W   .   W   .   .   W   W   .   .   .          8  W   .   W   .   .   W   W   .   .   .
+       9  .   .   .   .   .   W   w   W   .   W          9  .   .   .   .   .   W   w   W   .   W
+      10  .   W   .   w  {R}  .   W   .   .   .         10  .   W   .   w   R   .   W   .   .   .
+      11  #   #   #   #   R   #   #   #   #   #         11  #   #   #   #   R   #   #   #   #   #
+
+STEP 13   (1 click)   bamboo used: 0 of 0
+  Click the white block where 2 white chains meet: 8 toward the wall from the front red block (layer
     6).
       (exact: layer 6, row 2, column 5)
     -> 2 chains move at once: one down, one toward the wall.
@@ -393,7 +364,7 @@ STEP 17   (1 click)   bamboo used: 0 of 0
        1  .   .   W   W   W   W   W   W   .   .          1  .   .   W   W   W   W   W   W   .   .
        2  .   .   w   W   w   .   w   .   .   .          2  .   .   w   W   W   .   w   .   .   .
        3  .   .   .   .   w   W   W   W   .   .          3  .   .   .   .   w   W   W   W   .   .
-  Layer 6  (rows 1-6 of 11)
+  Layer 6  (rows 1-11 of 11)
     BEFORE                                            AFTER
           1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
           #   #   #   #  SEA  #   #   #   #   #             #   #   #   #  SEA  #   #   #   #   #
@@ -401,8 +372,13 @@ STEP 17   (1 click)   bamboo used: 0 of 0
        2  .   W   .   w  (W)  W   w   .   .   .          2  .   W   .   w   w   W   w   .   .   .
        3  .   .   .   W   w   .   .   .   .   W          3  .   .   .   W   W   .   .   .   .   W
        4  W   .   .   W   W   w   W   .   .   .          4  W   .   .   W   .   w   W   .   .   .
-       5  .   .   W   w  {R}  W   w   .   .   .          5  .   .   W   w   R   W   w   .   .   .
-       6  W   W   w   W   R   w   .   .   .   .          6  W   W   w   W   R   w   .   .   .   .
+       5  .   .   W   w   .   W   w   .   .   .          5  .   .   W   w   .   W   w   .   .   .
+       6  W   W   w   W   .   w   .   .   .   .          6  W   W   w   W   .   w   .   .   .   .
+       7  .   W   W   .   .   .   .   W   W   W          7  .   W   W   .   .   .   .   W   W   W
+       8  W   .   W   .   .   W   W   .   .   .          8  W   .   W   .   .   W   W   .   .   .
+       9  .   .   .   .   .   W   w   W   .   W          9  .   .   .   .   .   W   w   W   .   W
+      10  .   W   .   w  {R}  .   W   .   .   .         10  .   W   .   w   R   .   W   .   .   .
+      11  #   #   #   #   R   #   #   #   #   #         11  #   #   #   #   R   #   #   #   #   #
   Layer 7  (rows 1-3 of 10)
     BEFORE                                            AFTER
           1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
@@ -410,8 +386,8 @@ STEP 17   (1 click)   bamboo used: 0 of 0
        2  .   .   .   .   .   w   .   .   .   .          2  .   .   .   .   W   w   .   .   .   .
        3  .   .   .   W   .   .   .   .   .   .          3  .   .   .   W   .   .   .   .   .   .
 
-STEP 18   (1 click)   bamboo used: 0 of 0
-  Click the white block where 2 white chains meet: 1 left and 2 toward the wall from the front red
+STEP 14   (1 click)   bamboo used: 0 of 0
+  Click the white block where 2 white chains meet: 1 left and 7 toward the wall from the front red
     block (layer 6).
       (exact: layer 6, row 3, column 4)
     -> 2 chains move at once: one left, one up.
@@ -421,14 +397,19 @@ STEP 18   (1 click)   bamboo used: 0 of 0
        2  .   .   w   W   W   .   w   .   .   .          2  .   .   w   W   W   .   w   .   .   .
        3  .   .   .   .   w   W   W   W   .   .          3  .   .   .   W   w   W   W   W   .   .
        4  .   .   .   .   W   W   w   W   .   .          4  .   .   .   .   W   W   w   W   .   .
-  Layer 6  (rows 2-6 of 11)
+  Layer 6  (rows 2-11 of 11)
     BEFORE                                            AFTER
           1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
        2  .   W   .   w   w   W   w   .   .   .          2  .   W   .   w   w   W   w   .   .   .
        3  .   .   .  (W)  W   .   .   .   .   W          3  .   .   W   W   .   .   .   .   .   W
        4  W   .   .   W   .   w   W   .   .   .          4  W   .   .   W   .   w   W   .   .   .
-       5  .   .   W   w  {R}  W   w   .   .   .          5  .   .   W   w   R   W   w   .   .   .
-       6  W   W   w   W   R   w   .   .   .   .          6  W   W   w   W   R   w   .   .   .   .
+       5  .   .   W   w   .   W   w   .   .   .          5  .   .   W   w   .   W   w   .   .   .
+       6  W   W   w   W   .   w   .   .   .   .          6  W   W   w   W   .   w   .   .   .   .
+       7  .   W   W   .   .   .   .   W   W   W          7  .   W   W   .   .   .   .   W   W   W
+       8  W   .   W   .   .   W   W   .   .   .          8  W   .   W   .   .   W   W   .   .   .
+       9  .   .   .   .   .   W   w   W   .   W          9  .   .   .   .   .   W   w   W   .   W
+      10  .   W   .   w  {R}  .   W   .   .   .         10  .   W   .   w   R   .   W   .   .   .
+      11  #   #   #   #   R   #   #   #   #   #         11  #   #   #   #   R   #   #   #   #   #
   Layer 7  (rows 2-4 of 10)
     BEFORE                                            AFTER
           1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
@@ -436,28 +417,8 @@ STEP 18   (1 click)   bamboo used: 0 of 0
        3  .   .   .   W   .   .   .   .   .   .          3  .   .   .   .   .   .   .   .   .   .
        4  .   .   .   W   .   W   W   .   W   .          4  .   .   .   W   .   W   W   .   W   .
 
-STEP 19   (2 clicks)   bamboo used: 0 of 0
-  Click 2x: the wall-side end of the red pair.
-      (exact: layer 6, row 5, column 5)
-    -> the pair moves 2 toward the wall.
-  Layer 6  (rows 2-7 of 11)
-    BEFORE                                            AFTER
-          1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
-       2  .   W   .   w   w   W   w   .   .   .          2  .   W   .   w   w   W   w   .   .   .
-       3  .   .   W   W   .   .   .   .   .   W          3  .   .   W   W   R   .   .   .   .   W
-       4  W   .   .   W   .   w   W   .   .   .          4  W   .   .   W   R   w   W   .   .   .
-       5  .   .   W   w  (R)  W   w   .   .   .          5  .   .   W   w   .   W   w   .   .   .
-       6  W   W   w   W   R   w   .   .   .   .          6  W   W   w   W   .   w   .   .   .   .
-       7  .   W   W   .   .   .   .   W   W   W          7  .   W   W   .   .   .   .   W   W   W
-
-------------------------------------------------------------------------------
-END OF PART 3.  Bamboo used: 0 of 0.
-
-==============================================================================
-PART 4: Clear the last 2 and walk the red into the sea lantern's spot
-==============================================================================
-STEP 20   (1 click)   bamboo used: 0 of 0
-  Click the white block where 2 white chains meet: 1 up and 1 toward the wall from the front red
+STEP 15   (1 click)   bamboo used: 0 of 0
+  Click the white block where 2 white chains meet: 1 up and 8 toward the wall from the front red
     block (layer 5).
       (exact: layer 5, row 2, column 5)
     -> 2 chains move at once: one right, one up.
@@ -473,13 +434,20 @@ STEP 20   (1 click)   bamboo used: 0 of 0
        1  .   .   W   W   W   W   W   W   .   .          1  .   .   W   W   W   W   W   W   .   .
        2  .   .   w   W  (W)  .   w   .   .   .          2  .   .   w   .   w   W   w   .   .   .
        3  .   .   .   W   w   W   W   W   .   .          3  .   .   .   W   w   W   W   W   .   .
-  Layer 6  (rows 1-4 of 11)
+  Layer 6  (rows 1-11 of 11)
     BEFORE                                            AFTER
           1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
        1  .   .   W   .   W   w   w   .   .   W          1  .   .   W   .   W   w   w   .   .   W
        2  .   W   .   w   w   W   w   .   .   .          2  .   W   .   w   W   W   w   .   .   .
-       3  .   .   W   W  {R}  .   .   .   .   W          3  .   .   W   W   R   .   .   .   .   W
-       4  W   .   .   W   R   w   W   .   .   .          4  W   .   .   W   R   w   W   .   .   .
+       3  .   .   W   W   .   .   .   .   .   W          3  .   .   W   W   .   .   .   .   .   W
+       4  W   .   .   W   .   w   W   .   .   .          4  W   .   .   W   .   w   W   .   .   .
+       5  .   .   W   w   .   W   w   .   .   .          5  .   .   W   w   .   W   w   .   .   .
+       6  W   W   w   W   .   w   .   .   .   .          6  W   W   w   W   .   w   .   .   .   .
+       7  .   W   W   .   .   .   .   W   W   W          7  .   W   W   .   .   .   .   W   W   W
+       8  W   .   W   .   .   W   W   .   .   .          8  W   .   W   .   .   W   W   .   .   .
+       9  .   .   .   .   .   W   w   W   .   W          9  .   .   .   .   .   W   w   W   .   W
+      10  .   W   .   w  {R}  .   W   .   .   .         10  .   W   .   w   R   .   W   .   .   .
+      11  #   #   #   #   R   #   #   #   #   #         11  #   #   #   #   R   #   #   #   #   #
   Layer 7  (rows 1-3 of 10)
     BEFORE                                            AFTER
           1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
@@ -487,8 +455,8 @@ STEP 20   (1 click)   bamboo used: 0 of 0
        2  .   .   .   .   W   w   .   .   .   .          2  .   .   .   .   .   w   .   .   .   .
        3  .   .   .   .   .   .   .   .   .   .          3  .   .   .   .   .   .   .   .   .   .
 
-STEP 21   (1 click)   bamboo used: 0 of 0
-  Click the top end of the white chain of 3 standing upright: 2 up and 1 toward the wall from the
+STEP 16   (1 click)   bamboo used: 0 of 0
+  Click the top end of the white chain of 3 standing upright: 2 up and 8 toward the wall from the
     front red block (layer 4).
       (exact: layer 4, row 2, column 5)
     -> the chain moves 1 up.
@@ -510,29 +478,23 @@ STEP 21   (1 click)   bamboo used: 0 of 0
        1  .   .   W   W   W   W   W   W   .   .          1  .   .   W   W   W   W   W   W   .   .
        2  .   .   w   .   w   W   w   .   .   .          2  .   .   w   .   W   W   w   .   .   .
        3  .   .   .   W   w   W   W   W   .   .          3  .   .   .   W   w   W   W   W   .   .
-  Layer 6  (rows 1-4 of 11)
+  Layer 6  (rows 1-11 of 11)
     BEFORE                                            AFTER
           1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
        1  .   .   W   .   W   w   w   .   .   W          1  .   .   W   .   W   w   w   .   .   W
        2  .   W   .   w   W   W   w   .   .   .          2  .   W   .   w   .   W   w   .   .   .
-       3  .   .   W   W  {R}  .   .   .   .   W          3  .   .   W   W   R   .   .   .   .   W
-       4  W   .   .   W   R   w   W   .   .   .          4  W   .   .   W   R   w   W   .   .   .
-
-STEP 22   (1 click)   bamboo used: 0 of 0
-  Click the wall-side end of the red pair.
-      (exact: layer 6, row 3, column 5)
-    -> the pair moves 1 toward the wall.
-  Layer 6  (rows 1-5 of 11)
-    BEFORE                                            AFTER
-          1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
-       1  .   .   W   .   W   w   w   .   .   W          1  .   .   W   .   W   w   w   .   .   W
-       2  .   W   .   w   .   W   w   .   .   .          2  .   W   .   w   R   W   w   .   .   .
-       3  .   .   W   W  (R)  .   .   .   .   W          3  .   .   W   W   R   .   .   .   .   W
-       4  W   .   .   W   R   w   W   .   .   .          4  W   .   .   W   .   w   W   .   .   .
+       3  .   .   W   W   .   .   .   .   .   W          3  .   .   W   W   .   .   .   .   .   W
+       4  W   .   .   W   .   w   W   .   .   .          4  W   .   .   W   .   w   W   .   .   .
        5  .   .   W   w   .   W   w   .   .   .          5  .   .   W   w   .   W   w   .   .   .
+       6  W   W   w   W   .   w   .   .   .   .          6  W   W   w   W   .   w   .   .   .   .
+       7  .   W   W   .   .   .   .   W   W   W          7  .   W   W   .   .   .   .   W   W   W
+       8  W   .   W   .   .   W   W   .   .   .          8  W   .   W   .   .   W   W   .   .   .
+       9  .   .   .   .   .   W   w   W   .   W          9  .   .   .   .   .   W   w   W   .   W
+      10  .   W   .   w  {R}  .   W   .   .   .         10  .   W   .   w   R   .   W   .   .   .
+      11  #   #   #   #   R   #   #   #   #   #         11  #   #   #   #   R   #   #   #   #   #
 
-STEP 23   (1 click)   bamboo used: 0 of 0
-  Click the white block where 2 white chains meet: 2 up, 1 right and 1 toward the wall from the
+STEP 17   (1 click)   bamboo used: 0 of 0
+  Click the white block where 2 white chains meet: 2 up, 1 right and 9 toward the wall from the
     front red block (layer 4).
       (exact: layer 4, row 1, column 6)
     -> 2 chains move at once: one right, one up.
@@ -551,15 +513,15 @@ STEP 23   (1 click)   bamboo used: 0 of 0
           1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
        1  .   .   W   W   W   W   W   W   .   .          1  .   .   W   W   W   .   W   W   .   .
        2  .   .   w   .   W   W   w   .   .   .          2  .   .   w   .   W   W   w   .   .   .
-  Layer 6  (rows 1-3 of 11)
+  Layer 6  (rows 9-11 of 11)
     BEFORE                                            AFTER
           1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
-       1  .   .   W   .   W   w   w   .   .   W          1  .   .   W   .   W   w   w   .   .   W
-       2  .   W   .   w  {R}  W   w   .   .   .          2  .   W   .   w   R   W   w   .   .   .
-       3  .   .   W   W   R   .   .   .   .   W          3  .   .   W   W   R   .   .   .   .   W
+       9  .   .   .   .   .   W   w   W   .   W          9  .   .   .   .   .   W   w   W   .   W
+      10  .   W   .   w  {R}  .   W   .   .   .         10  .   W   .   w   R   .   W   .   .   .
+      11  #   #   #   #   R   #   #   #   #   #         11  #   #   #   #   R   #   #   #   #   #
 
-STEP 24   (1 click)   bamboo used: 0 of 0
-  Click the white block where 2 white chains meet: 1 up and 1 toward the wall from the front red
+STEP 18   (1 click)   bamboo used: 0 of 0
+  Click the white block where 2 white chains meet: 1 up and 9 toward the wall from the front red
     block (layer 5).
       (exact: layer 5, row 1, column 5)
     -> 2 chains move at once: one right, one up.
@@ -573,26 +535,47 @@ STEP 24   (1 click)   bamboo used: 0 of 0
           1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
        1  .   .   W   W  (W)  .   W   W   .   .          1  .   .   W   .   W   W   W   W   .   .
        2  .   .   w   .   W   W   w   .   .   .          2  .   .   w   .   W   W   w   .   .   .
-  Layer 6  (rows 1-3 of 11)
+  Layer 6  (rows 1-11 of 11)
     BEFORE                                            AFTER
           1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
           #   #   #   #  SEA  #   #   #   #   #             #   #   #   #  SEA  #   #   #   #   #
        1  .   .   W   .   W   w   w   .   .   W          1  .   .   W   .   .   w   w   .   .   W
-       2  .   W   .   w  {R}  W   w   .   .   .          2  .   W   .   w   R   W   w   .   .   .
-       3  .   .   W   W   R   .   .   .   .   W          3  .   .   W   W   R   .   .   .   .   W
+       2  .   W   .   w   .   W   w   .   .   .          2  .   W   .   w   .   W   w   .   .   .
+       3  .   .   W   W   .   .   .   .   .   W          3  .   .   W   W   .   .   .   .   .   W
+       4  W   .   .   W   .   w   W   .   .   .          4  W   .   .   W   .   w   W   .   .   .
+       5  .   .   W   w   .   W   w   .   .   .          5  .   .   W   w   .   W   w   .   .   .
+       6  W   W   w   W   .   w   .   .   .   .          6  W   W   w   W   .   w   .   .   .   .
+       7  .   W   W   .   .   .   .   W   W   W          7  .   W   W   .   .   .   .   W   W   W
+       8  W   .   W   .   .   W   W   .   .   .          8  W   .   W   .   .   W   W   .   .   .
+       9  .   .   .   .   .   W   w   W   .   W          9  .   .   .   .   .   W   w   W   .   W
+      10  .   W   .   w  {R}  .   W   .   .   .         10  .   W   .   w   R   .   W   .   .   .
+      11  #   #   #   #   R   #   #   #   #   #         11  #   #   #   #   R   #   #   #   #   #
 
-STEP 25   (1 click)   bamboo used: 0 of 0
-  Click the wall-side end of the red pair.
-      (exact: layer 6, row 2, column 5)
-    -> the pair moves 1 toward the wall.
-  Layer 6  (rows 1-4 of 11)
+------------------------------------------------------------------------------
+END OF PART 3.  Bamboo used: 0 of 0.
+
+==============================================================================
+PART 4: Walk the red pair 9 toward the wall into the sea lantern's spot
+==============================================================================
+STEP 19   (9 clicks)   bamboo used: 0 of 0
+  Click 9x: the wall-side end of the red pair.
+      (exact: layer 6, row 10, column 5)
+    -> the pair moves 9 toward the wall.
+  Layer 6  (rows 1-11 of 11)
     BEFORE                                            AFTER
           1   2   3   4   5   6   7   8   9   10            1   2   3   4   5   6   7   8   9   10
           #   #   #   #  SEA  #   #   #   #   #             #   #   #   #  SEA  #   #   #   #   #
        1  .   .   W   .   .   w   w   .   .   W          1  .   .   W   .   R   w   w   .   .   W
-       2  .   W   .   w  (R)  W   w   .   .   .          2  .   W   .   w   R   W   w   .   .   .
-       3  .   .   W   W   R   .   .   .   .   W          3  .   .   W   W   .   .   .   .   .   W
+       2  .   W   .   w   .   W   w   .   .   .          2  .   W   .   w   R   W   w   .   .   .
+       3  .   .   W   W   .   .   .   .   .   W          3  .   .   W   W   .   .   .   .   .   W
        4  W   .   .   W   .   w   W   .   .   .          4  W   .   .   W   .   w   W   .   .   .
+       5  .   .   W   w   .   W   w   .   .   .          5  .   .   W   w   .   W   w   .   .   .
+       6  W   W   w   W   .   w   .   .   .   .          6  W   W   w   W   .   w   .   .   .   .
+       7  .   W   W   .   .   .   .   W   W   W          7  .   W   W   .   .   .   .   W   W   W
+       8  W   .   W   .   .   W   W   .   .   .          8  W   .   W   .   .   W   W   .   .   .
+       9  .   .   .   .   .   W   w   W   .   W          9  .   .   .   .   .   W   w   W   .   W
+      10  .   W   .   w  (R)  .   W   .   .   .         10  .   W   .   w   .   .   W   .   .   .
+      11  #   #   #   #   R   #   #   #   #   #         11  #   #   #   #   .   #   #   #   #   #
 
 ------------------------------------------------------------------------------
 END OF PART 4.  Bamboo used: 0 of 0.
@@ -643,7 +626,7 @@ FINISH - every lamp lit / goal reached.  Press check answer.
        3  .   .   W   W   w   w   .   .   .   .
        4  .   .   .   W   .   W   w   W   W   .
        5  .   .   W   .   .   .   W   .   .   .
-       6  .   .   W   w   W   W   .   .   W   .
+       6  .   .   W   w   w   W   .   .   W   .
        7  .   .   W   W   W   W   .   .   .   .
        8  W   .   W   .   w   .   W   .   .   .
        9  W   .   w   .   .   W   .   .   W   .
@@ -671,7 +654,7 @@ FINISH - every lamp lit / goal reached.  Press check answer.
        6  W   W   w   W   .   w   .   .   .   .
        7  .   W   W   .   .   .   .   W   W   W
        8  W   .   W   .   .   W   W   .   .   .
-       9  .   .   .   .   .   W   W   W   .   W
+       9  .   .   .   .   .   W   w   W   .   W
       10  .   W   .   w   .   .   W   .   .   .
       11  #   #   #   #   .   #   #   #   #   #
   Layer 7

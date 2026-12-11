@@ -16,8 +16,10 @@ h1{font-size:19px;margin:0}
 #steptext .res{color:#9fd6a0;font-size:12.5px}
 #next{margin-top:9px;padding:7px 9px;background:#2e3442;border-left:3px solid #fff04a;border-radius:3px;font-size:12.5px}
 #next.b{border-left-color:#4cff6a}
-#btns{margin-top:9px;display:flex;gap:6px;align-items:center}
-#speed{display:flex;align-items:center;gap:4px;font-size:12px;color:#99a;margin-left:4px}#speed input{width:100px}
+#btns{padding:10px 16px 9px;background:#1f232c;border-bottom:1px solid #2f333d}
+#btns .row{display:flex;gap:6px;align-items:center;height:30px}#btns .row+.row{margin-top:6px}
+#speed{font-size:12.5px;color:#99a}#speed input{flex:1}#spdv{min-width:44px;text-align:right;color:#e8e8e8;font-variant-numeric:tabular-nums}
+#btns #pbtns{display:none}.practice #btns #pbtns{display:flex}.practice #btns #speed{display:none}
 button{background:#2e3442;color:#eee;border:1px solid #454c5c;border-radius:4px;padding:5px 10px;cursor:pointer;font:inherit;font-size:13px}
 button:hover{background:#3a4254}button.on{background:#3d5a8c;border-color:#5b7fc0}
 #list{flex:1;overflow:auto;padding:4px 0 10px}
@@ -32,28 +34,30 @@ button:hover{background:#3a4254}button.on{background:#3d5a8c;border-color:#5b7fc
 #legend{position:absolute;right:12px;top:10px;font-size:12px;color:#99a;text-align:right;pointer-events:none}
 #err{position:absolute;left:420px;top:20px;color:#f88;display:none}
 #prac{display:none;margin-top:4px;font-size:12.5px}
-#prac .row{display:flex;gap:6px;margin:7px 0 4px}
 #pstat{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
-#pmsg{min-height:18px;margin-top:4px;color:#ffb0b0}#pmsg.ok{color:#9fd6a0}
-#pbest,#phelp{color:#99a;font-size:12px}
+#pmsg{min-height:18px;margin-top:4px;color:#e8e8e8}#pmsg.ok{color:#9fd6a0}#pmsg.bad{color:#ffb0b0}#pmsg.dim{color:#99a}
+#bret{display:none;margin:4px 0 2px;font-size:12px;padding:3px 8px}
+#pbest,#phelp{color:#99a;font-size:12px;margin-top:4px}
+#bprev,#bnext{min-width:70px}
 .practice #prac{display:block}
-.practice #steptext,.practice #bplay,.practice #speed{display:none}
+.practice #steptext{display:none}.practice #bplay{visibility:hidden}
 .practice .st .tx{filter:blur(4px)}.practice .st:hover .tx{filter:none}
-.st[data-m]::before{content:attr(data-m) '\00d7  ';color:#ff6b6b;font-weight:700}
 </style>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 </head><body>
 <div id="side">
   <div id="head"><h1 id="title"></h1><div id="sub"></div></div>
   <div id="bar"><div id="barin"></div></div>
+  <div id="btns">
+    <div class="row"><button id="bprev">&#9664; Back</button><button id="bnext">Next &#9654;</button><button id="bplay">Play</button><button id="bprac">Practice (P)</button></div>
+    <div class="row" id="speed">Speed <input id="spd" type="range" min="0.4" max="10" step="0.1" value="1.3"><span id="spdv"></span></div>
+    <div class="row" id="pbtns"><button id="bchk">Check (K)</button><button id="bhint">Hint (H)</button><button id="brst">Restart (R)</button></div>
+  </div>
   <div id="now">
     <div id="part"></div><div id="stepno"></div><div id="steptext"></div>
     <div id="next"></div>
-    <div id="prac"><div id="pstat"></div><div id="pmsg"></div>
-      <div class="row"><button id="bhint">Hint (H)</button><button id="brst">Restart (R)</button></div>
+    <div id="prac"><div id="pstat"></div><div id="pmsg"></div><button id="bret">Undo back to the route (U)</button>
       <div id="pbest"></div><div id="phelp"></div></div>
-    <div id="btns"><button id="bprev">&#9664; Back</button><button id="bnext">Next &#9654;</button><button id="bplay">Play</button><button id="bprac">Practice (P)</button>
-      <label id="speed">Speed <input id="spd" type="range" min="0.4" max="10" step="0.1" value="1.3"><span id="spdv"></span></label></div>
   </div>
   <div id="list"></div>
   <div id="ctl">
@@ -65,7 +69,7 @@ button:hover{background:#3a4254}button.on{background:#3d5a8c;border-color:#5b7fc
 <div id="view"></div><div id="tip"></div>
 <div id="legend"></div>
 <div id="err">Could not load three.js (needs an internet connection the first time).</div>
-<script id="data" type="application/json">{"title":"Level 7","sub":"49 clicks, 26 bamboo","view":"flat","cube":false,"cells":[[1,-1,0],[2,-1,0],[3,-1,0],[4,-1,0],[5,-1,0],[6,-1,0],[7,-1,0],[8,-1,0],[9,-1,0],[10,-1,0],[11,-1,0],[1,-2,0],[2,-2,0],[3,-2,0],[4,-2,0],[5,-2,0],[6,-2,0],[7,-2,0],[8,-2,0],[9,-2,0],[10,-2,0],[11,-2,0],[1,-3,0],[2,-3,0],[3,-3,0],[4,-3,0],[5,-3,0],[6,-3,0],[7,-3,0],[8,-3,0],[9,-3,0],[10,-3,0],[11,-3,0],[1,-4,0],[2,-4,0],[3,-4,0],[4,-4,0],[5,-4,0],[6,-4,0],[7,-4,0],[8,-4,0],[9,-4,0],[10,-4,0],[11,-4,0],[1,-5,0],[2,-5,0],[3,-5,0],[4,-5,0],[5,-5,0],[6,-5,0],[7,-5,0],[8,-5,0],[9,-5,0],[10,-5,0],[11,-5,0],[1,-6,0],[2,-6,0],[3,-6,0],[4,-6,0],[5,-6,0],[6,-6,0],[7,-6,0],[8,-6,0],[9,-6,0],[10,-6,0],[11,-6,0],[0,-7,0],[1,-7,0],[2,-7,0],[3,-7,0],[4,-7,0],[5,-7,0],[6,-7,0],[7,-7,0],[8,-7,0],[9,-7,0],[10,-7,0],[11,-7,0],[1,-8,0],[2,-8,0],[3,-8,0],[4,-8,0],[5,-8,0],[6,-8,0],[7,-8,0],[8,-8,0],[9,-8,0],[10,-8,0],[11,-8,0],[1,-9,0],[2,-9,0],[3,-9,0],[4,-9,0],[5,-9,0],[6,-9,0],[7,-9,0],[8,-9,0],[9,-9,0],[10,-9,0],[11,-9,0],[1,-10,0],[2,-10,0],[3,-10,0],[4,-10,0],[5,-10,0],[6,-10,0],[7,-10,0],[8,-10,0],[9,-10,0],[10,-10,0],[11,-10,0],[1,-11,0],[2,-11,0],[3,-11,0],[4,-11,0],[5,-11,0],[6,-11,0],[7,-11,0],[8,-11,0],[9,-11,0],[10,-11,0],[11,-11,0],[1,-12,0],[2,-12,0],[3,-12,0],[4,-12,0],[5,-12,0],[6,-12,0],[7,-12,0],[8,-12,0],[9,-12,0],[10,-12,0],[11,-12,0]],"names":["row 1, column 1","row 1, column 2","row 1, column 3","row 1, column 4","row 1, column 5","row 1, column 6","row 1, column 7","row 1, column 8","row 1, column 9","row 1, column 10","row 1, column 11","row 2, column 1","row 2, column 2","row 2, column 3","row 2, column 4","row 2, column 5","row 2, column 6","row 2, column 7","row 2, column 8","row 2, column 9","row 2, column 10","row 2, column 11","row 3, column 1","row 3, column 2","row 3, column 3","row 3, column 4","row 3, column 5","row 3, column 6","row 3, column 7","row 3, column 8","row 3, column 9","row 3, column 10","row 3, column 11","row 4, column 1","row 4, column 2","row 4, column 3","row 4, column 4","row 4, column 5","row 4, column 6","row 4, column 7","row 4, column 8","row 4, column 9","row 4, column 10","row 4, column 11","row 5, column 1","row 5, column 2","row 5, column 3","row 5, column 4","row 5, column 5","row 5, column 6","row 5, column 7","row 5, column 8","row 5, column 9","row 5, column 10","row 5, column 11","row 6, column 1","row 6, column 2","row 6, column 3","row 6, column 4","row 6, column 5","row 6, column 6","row 6, column 7","row 6, column 8","row 6, column 9","row 6, column 10","row 6, column 11","row 7, column 0","row 7, column 1","row 7, column 2","row 7, column 3","row 7, column 4","row 7, column 5","row 7, column 6","row 7, column 7","row 7, column 8","row 7, column 9","row 7, column 10","row 7, column 11","row 8, column 1","row 8, column 2","row 8, column 3","row 8, column 4","row 8, column 5","row 8, column 6","row 8, column 7","row 8, column 8","row 8, column 9","row 8, column 10","row 8, column 11","row 9, column 1","row 9, column 2","row 9, column 3","row 9, column 4","row 9, column 5","row 9, column 6","row 9, column 7","row 9, column 8","row 9, column 9","row 9, column 10","row 9, column 11","row 10, column 1","row 10, column 2","row 10, column 3","row 10, column 4","row 10, column 5","row 10, column 6","row 10, column 7","row 10, column 8","row 10, column 9","row 10, column 10","row 10, column 11","row 11, column 1","row 11, column 2","row 11, column 3","row 11, column 4","row 11, column 5","row 11, column 6","row 11, column 7","row 11, column 8","row 11, column 9","row 11, column 10","row 11, column 11","row 12, column 1","row 12, column 2","row 12, column 3","row 12, column 4","row 12, column 5","row 12, column 6","row 12, column 7","row 12, column 8","row 12, column 9","row 12, column 10","row 12, column 11"],"fixed":[[-1,-7,0,"SEA"]],"targets":[66],"pal":{"2":{"c":"#26262b","k":"glass","n":"black glass"},"3":{"c":"#26262b","k":"conc","n":"black concrete"},"4":{"c":"#835432","k":"glass","n":"brown glass"},"6":{"c":"#3c44aa","k":"glass","n":"blue glass"},"7":{"c":"#3c44aa","k":"conc","n":"blue concrete"},"8":{"c":"#f38baa","k":"glass","n":"pink glass"},"10":{"c":"#80c71f","k":"glass","n":"lime glass"},"11":{"c":"#80c71f","k":"conc","n":"lime concrete"},"12":{"c":"#c0302a","k":"glass","n":"red glass"},"13":{"c":"#c0302a","k":"conc","n":"red concrete"},"14":{"c":"#8932b8","k":"glass","n":"purple glass"},"15":{"c":"#8932b8","k":"conc","n":"purple concrete"},"16":{"c":"#f9801d","k":"glass","n":"orange glass"},"17":{"c":"#f9801d","k":"conc","n":"orange concrete"},"18":{"c":"#fed83d","k":"glass","n":"yellow glass"},"19":{"c":"#fed83d","k":"conc","n":"yellow concrete"},"20":{"c":"#5e7c16","k":"glass","n":"green glass"},"21":{"c":"#5e7c16","k":"conc","n":"green concrete"},"22":{"c":"#ececec","k":"glass","n":"white glass"},"23":{"c":"#ececec","k":"conc","n":"white concrete"}},"init":[0,0,0,0,0,0,0,0,0,0,0,0,18,14,0,12,0,12,0,20,0,0,0,18,14,0,0,0,18,0,20,0,12,16,16,16,0,2,0,0,0,20,10,10,4,4,0,14,2,0,0,18,0,16,0,2,0,0,14,10,10,6,18,0,16,16,0,2,0,10,14,0,0,6,18,0,12,0,2,10,10,12,0,0,0,18,0,22,22,0,0,10,0,6,6,6,8,8,8,8,4,4,0,0,6,22,22,0,0,0,0,0,18,0,0,6,12,0,2,6,6,6,0,18,0,0,6,12,0,2,0,0,0],"actions":[{"a":"b","x":105,"df":[[105,22,23]],"mv":[],"p":0,"d":"Bamboo row 10, column 6 (white glass)"},{"a":"b","x":106,"df":[[106,22,23]],"mv":[],"p":0,"d":"Bamboo row 10, column 7 (white glass)"},{"a":"c","x":106,"df":[[105,23,0],[107,0,23]],"mv":[[[106,105],0]],"p":0,"d":"Click row 10, column 7 (white concrete) - the pair moves 1 right"},{"a":"b","x":93,"df":[[93,6,7]],"mv":[],"p":0,"d":"Bamboo row 9, column 5 (blue glass)"},{"a":"b","x":94,"df":[[94,6,7]],"mv":[],"p":0,"d":"Bamboo row 9, column 6 (blue glass)"},{"a":"c","x":93,"df":[[92,0,7],[94,7,0]],"mv":[[[93,94],1]],"p":0,"d":"Click row 9, column 5 (blue concrete) - the pair moves 1 left"},{"a":"b","x":47,"df":[[47,14,15]],"mv":[],"p":0,"d":"Bamboo row 5, column 4 (purple glass)"},{"a":"b","x":70,"df":[[70,14,15]],"mv":[],"p":0,"d":"Bamboo row 7, column 4 (purple glass)"},{"a":"c","x":47,"df":[[36,0,15],[47,15,14],[58,14,15],[70,15,0]],"mv":[[[47,58,70],2]],"p":0,"d":"Click row 5, column 4 (purple concrete) - the chain of 3 moves 1 up"},{"a":"c","x":36,"df":[[25,0,15],[36,15,14],[47,14,15],[58,15,0]],"mv":[[[36,47,58],2]],"p":0,"d":"Click row 4, column 4 (purple concrete) - the chain of 3 moves 1 up"},{"a":"b","x":59,"df":[[59,10,11]],"mv":[],"p":0,"d":"Bamboo row 6, column 5 (lime glass)"},{"a":"b","x":60,"df":[[60,10,11]],"mv":[],"p":0,"d":"Bamboo row 6, column 6 (lime glass)"},{"a":"c","x":59,"df":[[58,0,11],[60,11,0]],"mv":[[[59,60],1]],"p":0,"d":"Click row 6, column 5 (lime concrete) - the pair moves 1 left"},{"a":"c","x":58,"df":[[57,0,11],[59,11,0]],"mv":[[[58,59],1]],"p":0,"d":"Click row 6, column 4 (lime concrete) - the pair moves 1 left"},{"a":"b","x":116,"df":[[116,12,13]],"mv":[],"p":0,"d":"Bamboo row 11, column 6 (red glass)"},{"a":"b","x":127,"df":[[127,12,13]],"mv":[],"p":0,"d":"Bamboo row 12, column 6 (red glass)"},{"a":"c","x":116,"df":[[105,0,13],[127,13,0]],"mv":[[[116,127],2]],"p":0,"d":"Click row 11, column 6 (red concrete) - the pair moves 1 up"},{"a":"c","x":105,"df":[[94,0,13],[116,13,0]],"mv":[[[105,116],2]],"p":0,"d":"Click row 10, column 6 (red concrete) - the pair moves 1 up"},{"a":"c","x":94,"df":[[83,0,13],[105,13,0]],"mv":[[[94,105],2]],"p":0,"d":"Click row 9, column 6 (red concrete) - the pair moves 1 up"},{"a":"c","x":83,"df":[[72,0,13],[94,13,0]],"mv":[[[83,94],2]],"p":0,"d":"Click row 8, column 6 (red concrete) - the pair moves 1 up"},{"a":"c","x":72,"df":[[60,0,13],[83,13,0]],"mv":[[[72,83],2]],"p":0,"d":"Click row 7, column 6 (red concrete) - the pair moves 1 up"},{"a":"c","x":60,"df":[[49,0,13],[72,13,0]],"mv":[[[60,72],2]],"p":0,"d":"Click row 6, column 6 (red concrete) - the pair moves 1 up"},{"a":"c","x":49,"df":[[38,0,13],[60,13,0]],"mv":[[[49,60],2]],"p":0,"d":"Click row 5, column 6 (red concrete) - the pair moves 1 up"},{"a":"c","x":38,"df":[[27,0,13],[49,13,0]],"mv":[[[38,49],2]],"p":0,"d":"Click row 4, column 6 (red concrete) - the pair moves 1 up"},{"a":"c","x":27,"df":[[16,0,13],[38,13,0]],"mv":[[[27,38],2]],"p":0,"d":"Click row 3, column 6 (red concrete) - the pair moves 1 up"},{"a":"b","x":19,"df":[[19,20,21]],"mv":[],"p":0,"d":"Bamboo row 2, column 9 (green glass)"},{"a":"b","x":41,"df":[[41,20,21]],"mv":[],"p":0,"d":"Bamboo row 4, column 9 (green glass)"},{"a":"c","x":41,"df":[[19,21,0],[30,20,21],[41,21,20],[52,0,21]],"mv":[[[41,30,19],3]],"p":0,"d":"Click row 4, column 9 (green concrete) - the chain of 3 moves 1 down"},{"a":"c","x":52,"df":[[30,21,0],[41,20,21],[52,21,20],[63,0,21]],"mv":[[[52,41,30],3]],"p":0,"d":"Click row 5, column 9 (green concrete) - the chain of 3 moves 1 down"},{"a":"c","x":63,"df":[[41,21,0],[52,20,21],[63,21,20],[75,0,21]],"mv":[[[63,52,41],3]],"p":0,"d":"Click row 6, column 9 (green concrete) - the chain of 3 moves 1 down"},{"a":"b","x":42,"df":[[42,10,11]],"mv":[],"p":0,"d":"Bamboo row 4, column 10 (lime glass)"},{"a":"b","x":43,"df":[[43,10,11]],"mv":[],"p":0,"d":"Bamboo row 4, column 11 (lime glass)"},{"a":"c","x":42,"df":[[41,0,11],[43,11,0]],"mv":[[[42,43],1]],"p":0,"d":"Click row 4, column 10 (lime concrete) - the pair moves 1 left"},{"a":"c","x":41,"df":[[40,0,11],[42,11,0]],"mv":[[[41,42],1]],"p":0,"d":"Click row 4, column 9 (lime concrete) - the pair moves 1 left"},{"a":"c","x":40,"df":[[39,0,11],[41,11,0]],"mv":[[[40,41],1]],"p":0,"d":"Click row 4, column 8 (lime concrete) - the pair moves 1 left"},{"a":"c","x":39,"df":[[38,0,11],[40,11,0]],"mv":[[[39,40],1]],"p":0,"d":"Click row 4, column 7 (lime concrete) - the pair moves 1 left"},{"a":"c","x":52,"df":[[41,0,21],[52,21,20],[63,20,21],[75,21,0]],"mv":[[[52,63,75],2]],"p":0,"d":"Click row 5, column 9 (green concrete) - the chain of 3 moves 1 up"},{"a":"c","x":41,"df":[[30,0,21],[41,21,20],[52,20,21],[63,21,0]],"mv":[[[41,52,63],2]],"p":0,"d":"Click row 4, column 9 (green concrete) - the chain of 3 moves 1 up"},{"a":"b","x":17,"df":[[17,12,13]],"mv":[],"p":0,"d":"Bamboo row 2, column 7 (red glass)"},{"a":"c","x":17,"df":[[16,13,0],[18,0,13]],"mv":[[[17,16],0]],"p":0,"d":"Click row 2, column 7 (red concrete) - the pair moves 1 right"},{"a":"c","x":18,"df":[[17,13,0],[19,0,13]],"mv":[[[18,17],0]],"p":0,"d":"Click row 2, column 8 (red concrete) - the pair moves 1 right"},{"a":"c","x":19,"df":[[18,13,0],[20,0,13]],"mv":[[[19,18],0]],"p":0,"d":"Click row 2, column 9 (red concrete) - the pair moves 1 right"},{"a":"c","x":20,"df":[[19,13,0],[21,0,13]],"mv":[[[20,19],0]],"p":0,"d":"Click row 2, column 10 (red concrete) - the pair moves 1 right"},{"a":"b","x":64,"df":[[64,16,17]],"mv":[],"p":0,"d":"Bamboo row 6, column 10 (orange glass)"},{"a":"b","x":65,"df":[[65,16,17]],"mv":[],"p":0,"d":"Bamboo row 6, column 11 (orange glass)"},{"a":"c","x":64,"df":[[63,0,17],[65,17,0]],"mv":[[[64,65],1]],"p":0,"d":"Click row 6, column 10 (orange concrete) - the pair moves 1 left"},{"a":"b","x":32,"df":[[32,12,13]],"mv":[],"p":0,"d":"Bamboo row 3, column 11 (red glass)"},{"a":"c","x":32,"df":[[21,13,0],[43,0,13]],"mv":[[[32,21],3]],"p":0,"d":"Click row 3, column 11 (red concrete) - the pair moves 1 down"},{"a":"c","x":43,"df":[[32,13,0],[54,0,13]],"mv":[[[43,32],3]],"p":0,"d":"Click row 4, column 11 (red concrete) - the pair moves 1 down"},{"a":"c","x":54,"df":[[43,13,0],[65,0,13]],"mv":[[[54,43],3]],"p":0,"d":"Click row 5, column 11 (red concrete) - the pair moves 1 down"},{"a":"c","x":65,"df":[[54,13,0],[77,0,13]],"mv":[[[65,54],3]],"p":0,"d":"Click row 6, column 11 (red concrete) - the pair moves 1 down"},{"a":"b","x":51,"df":[[51,18,19]],"mv":[],"p":0,"d":"Bamboo row 5, column 8 (yellow glass)"},{"a":"b","x":74,"df":[[74,18,19]],"mv":[],"p":0,"d":"Bamboo row 7, column 8 (yellow glass)"},{"a":"c","x":51,"df":[[40,0,19],[51,19,18],[62,18,19],[74,19,0]],"mv":[[[51,62,74],2]],"p":0,"d":"Click row 5, column 8 (yellow concrete) - the chain of 3 moves 1 up"},{"a":"b","x":61,"df":[[61,6,7]],"mv":[],"p":0,"d":"Bamboo row 6, column 7 (blue glass)"},{"a":"b","x":73,"df":[[73,6,7]],"mv":[],"p":0,"d":"Bamboo row 7, column 7 (blue glass)"},{"a":"c","x":61,"df":[[50,0,7],[73,7,0]],"mv":[[[61,73],2]],"p":0,"d":"Click row 6, column 7 (blue concrete) - the pair moves 1 up"},{"a":"b","x":91,"df":[[91,10,11]],"mv":[],"p":0,"d":"Bamboo row 9, column 3 (lime glass)"},{"a":"c","x":91,"df":[[57,11,0],[69,10,11],[91,11,10],[102,0,11]],"mv":[[[91,80,69,57],3]],"p":0,"d":"Click row 9, column 3 (lime concrete) - the chain of 4 moves 1 down"},{"a":"c","x":102,"df":[[69,11,0],[80,10,11],[102,11,10],[113,0,11]],"mv":[[[102,91,80,69],3]],"p":0,"d":"Click row 10, column 3 (lime concrete) - the chain of 4 moves 1 down"},{"a":"c","x":113,"df":[[80,11,0],[91,10,11],[113,11,10],[124,0,11]],"mv":[[[113,102,91,80],3]],"p":0,"d":"Click row 11, column 3 (lime concrete) - the chain of 4 moves 1 down"},{"a":"b","x":67,"df":[[67,2,3]],"mv":[],"p":0,"d":"Bamboo row 7, column 1 (black glass)"},{"a":"b","x":78,"df":[[78,2,3]],"mv":[],"p":0,"d":"Bamboo row 8, column 1 (black glass)"},{"a":"c","x":78,"df":[[67,3,0],[89,0,3]],"mv":[[[78,67],3]],"p":0,"d":"Click row 8, column 1 (black concrete) - the pair moves 1 down"},{"a":"b","x":76,"df":[[76,12,13]],"mv":[],"p":0,"d":"Bamboo row 7, column 10 (red glass)"},{"a":"c","x":76,"df":[[75,0,13],[77,13,0]],"mv":[[[76,77],1]],"p":0,"d":"Click row 7, column 10 (red concrete) - the pair moves 1 left"},{"a":"c","x":75,"df":[[74,0,13],[76,13,0]],"mv":[[[75,76],1]],"p":0,"d":"Click row 7, column 9 (red concrete) - the pair moves 1 left"},{"a":"c","x":74,"df":[[73,0,13],[75,13,0]],"mv":[[[74,75],1]],"p":0,"d":"Click row 7, column 8 (red concrete) - the pair moves 1 left"},{"a":"c","x":73,"df":[[72,0,13],[74,13,0]],"mv":[[[73,74],1]],"p":0,"d":"Click row 7, column 7 (red concrete) - the pair moves 1 left"},{"a":"c","x":72,"df":[[71,0,13],[73,13,0]],"mv":[[[72,73],1]],"p":0,"d":"Click row 7, column 6 (red concrete) - the pair moves 1 left"},{"a":"c","x":71,"df":[[70,0,13],[72,13,0]],"mv":[[[71,72],1]],"p":0,"d":"Click row 7, column 5 (red concrete) - the pair moves 1 left"},{"a":"c","x":70,"df":[[69,0,13],[71,13,0]],"mv":[[[70,71],1]],"p":0,"d":"Click row 7, column 4 (red concrete) - the pair moves 1 left"},{"a":"c","x":69,"df":[[68,0,13],[70,13,0]],"mv":[[[69,70],1]],"p":0,"d":"Click row 7, column 3 (red concrete) - the pair moves 1 left"},{"a":"c","x":68,"df":[[67,0,13],[69,13,0]],"mv":[[[68,69],1]],"p":0,"d":"Click row 7, column 2 (red concrete) - the pair moves 1 left"},{"a":"c","x":67,"df":[[66,0,13],[68,13,0]],"mv":[[[67,68],1]],"p":0,"d":"Click row 7, column 1 (red concrete) - the pair moves 1 left"}],"steps":[{"t":["Bamboo all of the clump of 2 white glass on row 10, columns 6-7. Then click the right one: it slides 1 column right."],"a":0,"n":3,"p":0},{"t":["Bamboo 2 of the clump of 6 blue glass on rows 9-12, columns 5-7: the top one in the left column and the middle one. Then click the top one in the left column: it slides 1 column left."],"a":3,"n":3,"p":0},{"t":["Bamboo 2 of the clump of 3 purple glass on rows 5-7, column 4: the upper one and the lower one. Then click the upper one (2 clicks): it slides 2 rows up."],"a":6,"n":4,"p":0},{"t":["Bamboo all of the clump of 2 lime glass on row 6, columns 5-6. Then click the left one (2 clicks): it slides 2 columns left."],"a":10,"n":4,"p":0},{"t":["Bamboo all of the clump of 2 red glass on rows 11-12, column 6. Then click the upper one (9 clicks): it slides 9 rows up."],"a":14,"n":11,"p":0},{"t":["Bamboo 2 of the clump of 3 green glass on rows 2-4, column 9: the upper one and the lower one. Then click the lower one (3 clicks): it slides 3 rows down."],"a":25,"n":5,"p":0},{"t":["Bamboo all of the clump of 2 lime glass on row 4, columns 10-11. Then click the left one (4 clicks): it slides 4 columns left."],"a":30,"n":6,"p":0},{"t":["Click the top end of the green chain you moved in step 6 (2 clicks): it slides 2 rows up."],"a":36,"n":2,"p":0},{"t":["Bamboo the lone red glass 1 up and 2 left from where that chain's end stopped. Then click it (4 clicks): it slides 4 columns right, all the way to the right edge."],"a":38,"n":5,"p":0},{"t":["Bamboo 2 of the clump of 3 orange glass on rows 5-6, columns 10-11: the 2 in the lower row. Then click the lower one in the left column: it slides 1 column left."],"a":43,"n":3,"p":0},{"t":["Bamboo the lone red glass on row 3, column 11. Then click it (4 clicks): it slides 4 rows down."],"a":46,"n":5,"p":0},{"t":["Bamboo 2 of the clump of 4 yellow glass on rows 5-8, column 8: the top one and the 3rd-from-top one. Then click the top one: it slides 1 row up."],"a":51,"n":3,"p":0},{"t":["Bamboo all of the clump of 2 blue glass on rows 6-7, column 7. Then click the upper one: it slides 1 row up."],"a":54,"n":3,"p":0},{"t":["Bamboo 1 of the clump of 4 lime glass on rows 7-9, columns 2-3: the lower one. Then click the lower one (3 clicks): it slides 3 rows down, all the way to the bottom."],"a":57,"n":4,"p":0},{"t":["Bamboo 2 of the clump of 3 black glass on rows 6-8, column 1: the middle one and the lower one. Then click the lower one: it slides 1 row down."],"a":61,"n":3,"p":0},{"t":["Bamboo the lone red glass on row 7, column 10. Then click it (10 clicks): it slides 10 columns left, all the way to the left edge."],"a":64,"n":11,"p":0}],"parts":["Plan"]}</script>
+<script id="data" type="application/json">{"title":"Level 7","sub":"49 clicks, 26 bamboo","view":"flat","cube":false,"cells":[[1,-1,0],[2,-1,0],[3,-1,0],[4,-1,0],[5,-1,0],[6,-1,0],[7,-1,0],[8,-1,0],[9,-1,0],[10,-1,0],[11,-1,0],[1,-2,0],[2,-2,0],[3,-2,0],[4,-2,0],[5,-2,0],[6,-2,0],[7,-2,0],[8,-2,0],[9,-2,0],[10,-2,0],[11,-2,0],[1,-3,0],[2,-3,0],[3,-3,0],[4,-3,0],[5,-3,0],[6,-3,0],[7,-3,0],[8,-3,0],[9,-3,0],[10,-3,0],[11,-3,0],[1,-4,0],[2,-4,0],[3,-4,0],[4,-4,0],[5,-4,0],[6,-4,0],[7,-4,0],[8,-4,0],[9,-4,0],[10,-4,0],[11,-4,0],[1,-5,0],[2,-5,0],[3,-5,0],[4,-5,0],[5,-5,0],[6,-5,0],[7,-5,0],[8,-5,0],[9,-5,0],[10,-5,0],[11,-5,0],[1,-6,0],[2,-6,0],[3,-6,0],[4,-6,0],[5,-6,0],[6,-6,0],[7,-6,0],[8,-6,0],[9,-6,0],[10,-6,0],[11,-6,0],[0,-7,0],[1,-7,0],[2,-7,0],[3,-7,0],[4,-7,0],[5,-7,0],[6,-7,0],[7,-7,0],[8,-7,0],[9,-7,0],[10,-7,0],[11,-7,0],[1,-8,0],[2,-8,0],[3,-8,0],[4,-8,0],[5,-8,0],[6,-8,0],[7,-8,0],[8,-8,0],[9,-8,0],[10,-8,0],[11,-8,0],[1,-9,0],[2,-9,0],[3,-9,0],[4,-9,0],[5,-9,0],[6,-9,0],[7,-9,0],[8,-9,0],[9,-9,0],[10,-9,0],[11,-9,0],[1,-10,0],[2,-10,0],[3,-10,0],[4,-10,0],[5,-10,0],[6,-10,0],[7,-10,0],[8,-10,0],[9,-10,0],[10,-10,0],[11,-10,0],[1,-11,0],[2,-11,0],[3,-11,0],[4,-11,0],[5,-11,0],[6,-11,0],[7,-11,0],[8,-11,0],[9,-11,0],[10,-11,0],[11,-11,0],[1,-12,0],[2,-12,0],[3,-12,0],[4,-12,0],[5,-12,0],[6,-12,0],[7,-12,0],[8,-12,0],[9,-12,0],[10,-12,0],[11,-12,0]],"names":["row 1, column 1","row 1, column 2","row 1, column 3","row 1, column 4","row 1, column 5","row 1, column 6","row 1, column 7","row 1, column 8","row 1, column 9","row 1, column 10","row 1, column 11","row 2, column 1","row 2, column 2","row 2, column 3","row 2, column 4","row 2, column 5","row 2, column 6","row 2, column 7","row 2, column 8","row 2, column 9","row 2, column 10","row 2, column 11","row 3, column 1","row 3, column 2","row 3, column 3","row 3, column 4","row 3, column 5","row 3, column 6","row 3, column 7","row 3, column 8","row 3, column 9","row 3, column 10","row 3, column 11","row 4, column 1","row 4, column 2","row 4, column 3","row 4, column 4","row 4, column 5","row 4, column 6","row 4, column 7","row 4, column 8","row 4, column 9","row 4, column 10","row 4, column 11","row 5, column 1","row 5, column 2","row 5, column 3","row 5, column 4","row 5, column 5","row 5, column 6","row 5, column 7","row 5, column 8","row 5, column 9","row 5, column 10","row 5, column 11","row 6, column 1","row 6, column 2","row 6, column 3","row 6, column 4","row 6, column 5","row 6, column 6","row 6, column 7","row 6, column 8","row 6, column 9","row 6, column 10","row 6, column 11","row 7, column 0","row 7, column 1","row 7, column 2","row 7, column 3","row 7, column 4","row 7, column 5","row 7, column 6","row 7, column 7","row 7, column 8","row 7, column 9","row 7, column 10","row 7, column 11","row 8, column 1","row 8, column 2","row 8, column 3","row 8, column 4","row 8, column 5","row 8, column 6","row 8, column 7","row 8, column 8","row 8, column 9","row 8, column 10","row 8, column 11","row 9, column 1","row 9, column 2","row 9, column 3","row 9, column 4","row 9, column 5","row 9, column 6","row 9, column 7","row 9, column 8","row 9, column 9","row 9, column 10","row 9, column 11","row 10, column 1","row 10, column 2","row 10, column 3","row 10, column 4","row 10, column 5","row 10, column 6","row 10, column 7","row 10, column 8","row 10, column 9","row 10, column 10","row 10, column 11","row 11, column 1","row 11, column 2","row 11, column 3","row 11, column 4","row 11, column 5","row 11, column 6","row 11, column 7","row 11, column 8","row 11, column 9","row 11, column 10","row 11, column 11","row 12, column 1","row 12, column 2","row 12, column 3","row 12, column 4","row 12, column 5","row 12, column 6","row 12, column 7","row 12, column 8","row 12, column 9","row 12, column 10","row 12, column 11"],"fixed":[[-1,-7,0,"SEA"]],"targets":[66],"pal":{"2":{"c":"#26262b","k":"glass","n":"black glass"},"3":{"c":"#26262b","k":"conc","n":"black concrete"},"4":{"c":"#835432","k":"glass","n":"brown glass"},"5":{"c":"#835432","k":"conc","n":"brown concrete"},"6":{"c":"#3c44aa","k":"glass","n":"blue glass"},"7":{"c":"#3c44aa","k":"conc","n":"blue concrete"},"8":{"c":"#f38baa","k":"glass","n":"pink glass"},"9":{"c":"#f38baa","k":"conc","n":"pink concrete"},"10":{"c":"#80c71f","k":"glass","n":"lime glass"},"11":{"c":"#80c71f","k":"conc","n":"lime concrete"},"12":{"c":"#c0302a","k":"glass","n":"red glass"},"13":{"c":"#c0302a","k":"conc","n":"red concrete"},"14":{"c":"#8932b8","k":"glass","n":"purple glass"},"15":{"c":"#8932b8","k":"conc","n":"purple concrete"},"16":{"c":"#f9801d","k":"glass","n":"orange glass"},"17":{"c":"#f9801d","k":"conc","n":"orange concrete"},"18":{"c":"#fed83d","k":"glass","n":"yellow glass"},"19":{"c":"#fed83d","k":"conc","n":"yellow concrete"},"20":{"c":"#5e7c16","k":"glass","n":"green glass"},"21":{"c":"#5e7c16","k":"conc","n":"green concrete"},"22":{"c":"#ececec","k":"glass","n":"white glass"},"23":{"c":"#ececec","k":"conc","n":"white concrete"}},"init":[0,0,0,0,0,0,0,0,0,0,0,0,18,14,0,12,0,12,0,20,0,0,0,18,14,0,0,0,18,0,20,0,12,16,16,16,0,2,0,0,0,20,10,10,4,4,0,14,2,0,0,18,0,16,0,2,0,0,14,10,10,6,18,0,16,16,0,2,0,10,14,0,0,6,18,0,12,0,2,10,10,12,0,0,0,18,0,22,22,0,0,10,0,6,6,6,8,8,8,8,4,4,0,0,6,22,22,0,0,0,0,0,18,0,0,6,12,0,2,6,6,6,0,18,0,0,6,12,0,2,0,0,0],"actions":[{"a":"b","x":70,"df":[[70,14,15]],"mv":[],"p":0,"d":"Bamboo row 7, column 4 (purple glass)"},{"a":"b","x":47,"df":[[47,14,15]],"mv":[],"p":0,"d":"Bamboo row 5, column 4 (purple glass)"},{"a":"c","x":47,"df":[[36,0,15],[47,15,14],[58,14,15],[70,15,0]],"mv":[[[47,58,70],2]],"p":0,"d":"Click row 5, column 4 (purple concrete) - the chain of 3 moves 1 up"},{"a":"c","x":36,"df":[[25,0,15],[36,15,14],[47,14,15],[58,15,0]],"mv":[[[36,47,58],2]],"p":0,"d":"Click row 4, column 4 (purple concrete) - the chain of 3 moves 1 up"},{"a":"b","x":59,"df":[[59,10,11]],"mv":[],"p":0,"d":"Bamboo row 6, column 5 (lime glass)"},{"a":"b","x":60,"df":[[60,10,11]],"mv":[],"p":0,"d":"Bamboo row 6, column 6 (lime glass)"},{"a":"b","x":61,"df":[[61,6,7]],"mv":[],"p":0,"d":"Bamboo row 6, column 7 (blue glass)"},{"a":"b","x":73,"df":[[73,6,7]],"mv":[],"p":0,"d":"Bamboo row 7, column 7 (blue glass)"},{"a":"b","x":74,"df":[[74,18,19]],"mv":[],"p":0,"d":"Bamboo row 7, column 8 (yellow glass)"},{"a":"c","x":59,"df":[[58,0,11],[60,11,0]],"mv":[[[59,60],1]],"p":0,"d":"Click row 6, column 5 (lime concrete) - the pair moves 1 left"},{"a":"c","x":58,"df":[[57,0,11],[59,11,0]],"mv":[[[58,59],1]],"p":0,"d":"Click row 6, column 4 (lime concrete) - the pair moves 1 left"},{"a":"b","x":94,"df":[[94,6,7]],"mv":[],"p":0,"d":"Bamboo row 9, column 6 (blue glass)"},{"a":"b","x":93,"df":[[93,6,7]],"mv":[],"p":0,"d":"Bamboo row 9, column 5 (blue glass)"},{"a":"c","x":93,"df":[[92,0,7],[94,7,0]],"mv":[[[93,94],1]],"p":0,"d":"Click row 9, column 5 (blue concrete) - the pair moves 1 left"},{"a":"b","x":105,"df":[[105,22,23]],"mv":[],"p":0,"d":"Bamboo row 10, column 6 (white glass)"},{"a":"b","x":106,"df":[[106,22,23]],"mv":[],"p":0,"d":"Bamboo row 10, column 7 (white glass)"},{"a":"c","x":106,"df":[[105,23,0],[107,0,23]],"mv":[[[106,105],0]],"p":0,"d":"Click row 10, column 7 (white concrete) - the pair moves 1 right"},{"a":"b","x":116,"df":[[116,12,13]],"mv":[],"p":0,"d":"Bamboo row 11, column 6 (red glass)"},{"a":"b","x":127,"df":[[127,12,13]],"mv":[],"p":0,"d":"Bamboo row 12, column 6 (red glass)"},{"a":"c","x":116,"df":[[105,0,13],[127,13,0]],"mv":[[[116,127],2]],"p":0,"d":"Click row 11, column 6 (red concrete) - the pair moves 1 up"},{"a":"c","x":105,"df":[[94,0,13],[116,13,0]],"mv":[[[105,116],2]],"p":0,"d":"Click row 10, column 6 (red concrete) - the pair moves 1 up"},{"a":"c","x":94,"df":[[83,0,13],[105,13,0]],"mv":[[[94,105],2]],"p":0,"d":"Click row 9, column 6 (red concrete) - the pair moves 1 up"},{"a":"c","x":83,"df":[[72,0,13],[94,13,0]],"mv":[[[83,94],2]],"p":0,"d":"Click row 8, column 6 (red concrete) - the pair moves 1 up"},{"a":"c","x":72,"df":[[60,0,13],[83,13,0]],"mv":[[[72,83],2]],"p":0,"d":"Click row 7, column 6 (red concrete) - the pair moves 1 up"},{"a":"c","x":60,"df":[[49,0,13],[72,13,0]],"mv":[[[60,72],2]],"p":0,"d":"Click row 6, column 6 (red concrete) - the pair moves 1 up"},{"a":"c","x":49,"df":[[38,0,13],[60,13,0]],"mv":[[[49,60],2]],"p":0,"d":"Click row 5, column 6 (red concrete) - the pair moves 1 up"},{"a":"c","x":38,"df":[[27,0,13],[49,13,0]],"mv":[[[38,49],2]],"p":0,"d":"Click row 4, column 6 (red concrete) - the pair moves 1 up"},{"a":"c","x":27,"df":[[16,0,13],[38,13,0]],"mv":[[[27,38],2]],"p":0,"d":"Click row 3, column 6 (red concrete) - the pair moves 1 up"},{"a":"b","x":19,"df":[[19,20,21]],"mv":[],"p":0,"d":"Bamboo row 2, column 9 (green glass)"},{"a":"b","x":41,"df":[[41,20,21]],"mv":[],"p":0,"d":"Bamboo row 4, column 9 (green glass)"},{"a":"c","x":41,"df":[[19,21,0],[30,20,21],[41,21,20],[52,0,21]],"mv":[[[41,30,19],3]],"p":0,"d":"Click row 4, column 9 (green concrete) - the chain of 3 moves 1 down"},{"a":"c","x":52,"df":[[30,21,0],[41,20,21],[52,21,20],[63,0,21]],"mv":[[[52,41,30],3]],"p":0,"d":"Click row 5, column 9 (green concrete) - the chain of 3 moves 1 down"},{"a":"c","x":63,"df":[[41,21,0],[52,20,21],[63,21,20],[75,0,21]],"mv":[[[63,52,41],3]],"p":0,"d":"Click row 6, column 9 (green concrete) - the chain of 3 moves 1 down"},{"a":"b","x":42,"df":[[42,10,11]],"mv":[],"p":0,"d":"Bamboo row 4, column 10 (lime glass)"},{"a":"b","x":43,"df":[[43,10,11]],"mv":[],"p":0,"d":"Bamboo row 4, column 11 (lime glass)"},{"a":"b","x":32,"df":[[32,12,13]],"mv":[],"p":0,"d":"Bamboo row 3, column 11 (red glass)"},{"a":"c","x":42,"df":[[41,0,11],[43,11,0]],"mv":[[[42,43],1]],"p":0,"d":"Click row 4, column 10 (lime concrete) - the pair moves 1 left"},{"a":"c","x":41,"df":[[40,0,11],[42,11,0]],"mv":[[[41,42],1]],"p":0,"d":"Click row 4, column 9 (lime concrete) - the pair moves 1 left"},{"a":"c","x":40,"df":[[39,0,11],[41,11,0]],"mv":[[[40,41],1]],"p":0,"d":"Click row 4, column 8 (lime concrete) - the pair moves 1 left"},{"a":"c","x":39,"df":[[38,0,11],[40,11,0]],"mv":[[[39,40],1]],"p":0,"d":"Click row 4, column 7 (lime concrete) - the pair moves 1 left"},{"a":"c","x":52,"df":[[41,0,21],[52,21,20],[63,20,21],[75,21,0]],"mv":[[[52,63,75],2]],"p":0,"d":"Click row 5, column 9 (green concrete) - the chain of 3 moves 1 up"},{"a":"c","x":41,"df":[[30,0,21],[41,21,20],[52,20,21],[63,21,0]],"mv":[[[41,52,63],2]],"p":0,"d":"Click row 4, column 9 (green concrete) - the chain of 3 moves 1 up"},{"a":"b","x":65,"df":[[65,16,17]],"mv":[],"p":0,"d":"Bamboo row 6, column 11 (orange glass)"},{"a":"b","x":64,"df":[[64,16,17]],"mv":[],"p":0,"d":"Bamboo row 6, column 10 (orange glass)"},{"a":"b","x":76,"df":[[76,12,13]],"mv":[],"p":0,"d":"Bamboo row 7, column 10 (red glass)"},{"a":"c","x":64,"df":[[63,0,17],[65,17,0]],"mv":[[[64,65],1]],"p":0,"d":"Click row 6, column 10 (orange concrete) - the pair moves 1 left"},{"a":"b","x":17,"df":[[17,12,13]],"mv":[],"p":0,"d":"Bamboo row 2, column 7 (red glass)"},{"a":"c","x":17,"df":[[16,13,0],[18,0,13]],"mv":[[[17,16],0]],"p":0,"d":"Click row 2, column 7 (red concrete) - the pair moves 1 right"},{"a":"c","x":18,"df":[[17,13,0],[19,0,13]],"mv":[[[18,17],0]],"p":0,"d":"Click row 2, column 8 (red concrete) - the pair moves 1 right"},{"a":"c","x":19,"df":[[18,13,0],[20,0,13]],"mv":[[[19,18],0]],"p":0,"d":"Click row 2, column 9 (red concrete) - the pair moves 1 right"},{"a":"c","x":20,"df":[[19,13,0],[21,0,13]],"mv":[[[20,19],0]],"p":0,"d":"Click row 2, column 10 (red concrete) - the pair moves 1 right"},{"a":"c","x":32,"df":[[21,13,0],[43,0,13]],"mv":[[[32,21],3]],"p":0,"d":"Click row 3, column 11 (red concrete) - the pair moves 1 down"},{"a":"c","x":43,"df":[[32,13,0],[54,0,13]],"mv":[[[43,32],3]],"p":0,"d":"Click row 4, column 11 (red concrete) - the pair moves 1 down"},{"a":"c","x":54,"df":[[43,13,0],[65,0,13]],"mv":[[[54,43],3]],"p":0,"d":"Click row 5, column 11 (red concrete) - the pair moves 1 down"},{"a":"c","x":65,"df":[[54,13,0],[77,0,13]],"mv":[[[65,54],3]],"p":0,"d":"Click row 6, column 11 (red concrete) - the pair moves 1 down"},{"a":"b","x":51,"df":[[51,18,19]],"mv":[],"p":0,"d":"Bamboo row 5, column 8 (yellow glass)"},{"a":"c","x":51,"df":[[40,0,19],[51,19,18],[62,18,19],[74,19,0]],"mv":[[[51,62,74],2]],"p":0,"d":"Click row 5, column 8 (yellow concrete) - the chain of 3 moves 1 up"},{"a":"c","x":61,"df":[[50,0,7],[73,7,0]],"mv":[[[61,73],2]],"p":0,"d":"Click row 6, column 7 (blue concrete) - the pair moves 1 up"},{"a":"b","x":91,"df":[[91,10,11]],"mv":[],"p":0,"d":"Bamboo row 9, column 3 (lime glass)"},{"a":"c","x":91,"df":[[57,11,0],[69,10,11],[91,11,10],[102,0,11]],"mv":[[[91,80,69,57],3]],"p":0,"d":"Click row 9, column 3 (lime concrete) - the chain of 4 moves 1 down"},{"a":"c","x":102,"df":[[69,11,0],[80,10,11],[102,11,10],[113,0,11]],"mv":[[[102,91,80,69],3]],"p":0,"d":"Click row 10, column 3 (lime concrete) - the chain of 4 moves 1 down"},{"a":"c","x":113,"df":[[80,11,0],[91,10,11],[113,11,10],[124,0,11]],"mv":[[[113,102,91,80],3]],"p":0,"d":"Click row 11, column 3 (lime concrete) - the chain of 4 moves 1 down"},{"a":"b","x":67,"df":[[67,2,3]],"mv":[],"p":0,"d":"Bamboo row 7, column 1 (black glass)"},{"a":"b","x":78,"df":[[78,2,3]],"mv":[],"p":0,"d":"Bamboo row 8, column 1 (black glass)"},{"a":"c","x":78,"df":[[67,3,0],[89,0,3]],"mv":[[[78,67],3]],"p":0,"d":"Click row 8, column 1 (black concrete) - the pair moves 1 down"},{"a":"c","x":76,"df":[[75,0,13],[77,13,0]],"mv":[[[76,77],1]],"p":0,"d":"Click row 7, column 10 (red concrete) - the pair moves 1 left"},{"a":"c","x":75,"df":[[74,0,13],[76,13,0]],"mv":[[[75,76],1]],"p":0,"d":"Click row 7, column 9 (red concrete) - the pair moves 1 left"},{"a":"c","x":74,"df":[[73,0,13],[75,13,0]],"mv":[[[74,75],1]],"p":0,"d":"Click row 7, column 8 (red concrete) - the pair moves 1 left"},{"a":"c","x":73,"df":[[72,0,13],[74,13,0]],"mv":[[[73,74],1]],"p":0,"d":"Click row 7, column 7 (red concrete) - the pair moves 1 left"},{"a":"c","x":72,"df":[[71,0,13],[73,13,0]],"mv":[[[72,73],1]],"p":0,"d":"Click row 7, column 6 (red concrete) - the pair moves 1 left"},{"a":"c","x":71,"df":[[70,0,13],[72,13,0]],"mv":[[[71,72],1]],"p":0,"d":"Click row 7, column 5 (red concrete) - the pair moves 1 left"},{"a":"c","x":70,"df":[[69,0,13],[71,13,0]],"mv":[[[70,71],1]],"p":0,"d":"Click row 7, column 4 (red concrete) - the pair moves 1 left"},{"a":"c","x":69,"df":[[68,0,13],[70,13,0]],"mv":[[[69,70],1]],"p":0,"d":"Click row 7, column 3 (red concrete) - the pair moves 1 left"},{"a":"c","x":68,"df":[[67,0,13],[69,13,0]],"mv":[[[68,69],1]],"p":0,"d":"Click row 7, column 2 (red concrete) - the pair moves 1 left"},{"a":"c","x":67,"df":[[66,0,13],[68,13,0]],"mv":[[[67,68],1]],"p":0,"d":"Click row 7, column 1 (red concrete) - the pair moves 1 left"}],"steps":[{"t":["Bamboo 2 of the clump of 3 purple glass on rows 5-7, column 4: the upper one and the lower one. Then click the upper one (2 clicks): it slides 2 rows up."],"a":0,"n":4,"p":0},{"t":["Bamboo all of the clump of 2 lime glass on row 6, columns 5-6; and all of the clump of 2 blue glass on rows 6-7, column 7; and 1 of the clump of 4 yellow glass on rows 5-8, column 8: the 3rd-from-top one. Then click the left one of the lime clump (2 clicks): it slides 2 columns left."],"a":4,"n":7,"p":0},{"t":["Bamboo 2 of the clump of 6 blue glass on rows 9-12, columns 5-7: the top one in the left column and the middle one. Then click the top one in the left column: it slides 1 column left."],"a":11,"n":3,"p":0},{"t":["Bamboo all of the clump of 2 white glass on row 10, columns 6-7. Then click the right one: it slides 1 column right."],"a":14,"n":3,"p":0},{"t":["Bamboo all of the clump of 2 red glass on rows 11-12, column 6. Then click the upper one (9 clicks): it slides 9 rows up."],"a":17,"n":11,"p":0},{"t":["Bamboo 2 of the clump of 3 green glass on rows 2-4, column 9: the upper one and the lower one. Then click the lower one (3 clicks): it slides 3 rows down."],"a":28,"n":5,"p":0},{"t":["Bamboo all of the clump of 2 lime glass on row 4, columns 10-11; and the lone red glass on row 3, column 11. Then click the left one of the lime clump (4 clicks): it slides 4 columns left."],"a":33,"n":7,"p":0},{"t":["Click the top end of the green chain you moved in step 6 (2 clicks): it slides 2 rows up."],"a":40,"n":2,"p":0},{"t":["Bamboo 2 of the clump of 3 orange glass on rows 5-6, columns 10-11: the 2 in the lower row; and the lone red glass on row 7, column 10. Then click the lower one in the left column of the orange clump: it slides 1 column left."],"a":42,"n":4,"p":0},{"t":["Bamboo the lone red glass on row 2, column 7. Then click it (4 clicks): it slides 4 columns right, all the way to the right edge."],"a":46,"n":5,"p":0},{"t":["Click the bottom end of the same red chain (4 clicks): it slides 4 rows down."],"a":51,"n":4,"p":0},{"t":["Bamboo 1 of the clump of 2 yellow glass on rows 5-6, column 8: the upper one. Then click the upper one: it slides 1 row up."],"a":55,"n":2,"p":0},{"t":["Click the top end of the 2-long blue chain running up-down in column 7: it slides 1 row up."],"a":57,"n":1,"p":0},{"t":["Bamboo 1 of the clump of 4 lime glass on rows 7-9, columns 2-3: the lower one. Then click the lower one (3 clicks): it slides 3 rows down, all the way to the bottom."],"a":58,"n":4,"p":0},{"t":["Bamboo 2 of the clump of 3 black glass on rows 6-8, column 1: the middle one and the lower one. Then click the lower one: it slides 1 row down."],"a":62,"n":3,"p":0},{"t":["Click the left end of the red chain you moved in step 11 (10 clicks): it slides 10 columns left, all the way to the left edge."],"a":65,"n":10,"p":0}],"parts":["Plan"],"nb":[[1,-1,-1,11,-1,-1],[2,0,-1,12,-1,-1],[3,1,-1,13,-1,-1],[4,2,-1,14,-1,-1],[5,3,-1,15,-1,-1],[6,4,-1,16,-1,-1],[7,5,-1,17,-1,-1],[8,6,-1,18,-1,-1],[9,7,-1,19,-1,-1],[10,8,-1,20,-1,-1],[-1,9,-1,21,-1,-1],[12,-1,0,22,-1,-1],[13,11,1,23,-1,-1],[14,12,2,24,-1,-1],[15,13,3,25,-1,-1],[16,14,4,26,-1,-1],[17,15,5,27,-1,-1],[18,16,6,28,-1,-1],[19,17,7,29,-1,-1],[20,18,8,30,-1,-1],[21,19,9,31,-1,-1],[-1,20,10,32,-1,-1],[23,-1,11,33,-1,-1],[24,22,12,34,-1,-1],[25,23,13,35,-1,-1],[26,24,14,36,-1,-1],[27,25,15,37,-1,-1],[28,26,16,38,-1,-1],[29,27,17,39,-1,-1],[30,28,18,40,-1,-1],[31,29,19,41,-1,-1],[32,30,20,42,-1,-1],[-1,31,21,43,-1,-1],[34,-1,22,44,-1,-1],[35,33,23,45,-1,-1],[36,34,24,46,-1,-1],[37,35,25,47,-1,-1],[38,36,26,48,-1,-1],[39,37,27,49,-1,-1],[40,38,28,50,-1,-1],[41,39,29,51,-1,-1],[42,40,30,52,-1,-1],[43,41,31,53,-1,-1],[-1,42,32,54,-1,-1],[45,-1,33,55,-1,-1],[46,44,34,56,-1,-1],[47,45,35,57,-1,-1],[48,46,36,58,-1,-1],[49,47,37,59,-1,-1],[50,48,38,60,-1,-1],[51,49,39,61,-1,-1],[52,50,40,62,-1,-1],[53,51,41,63,-1,-1],[54,52,42,64,-1,-1],[-1,53,43,65,-1,-1],[56,-1,44,67,-1,-1],[57,55,45,68,-1,-1],[58,56,46,69,-1,-1],[59,57,47,70,-1,-1],[60,58,48,71,-1,-1],[61,59,49,72,-1,-1],[62,60,50,73,-1,-1],[63,61,51,74,-1,-1],[64,62,52,75,-1,-1],[65,63,53,76,-1,-1],[-1,64,54,77,-1,-1],[67,-1,-1,-1,-1,-1],[68,66,55,78,-1,-1],[69,67,56,79,-1,-1],[70,68,57,80,-1,-1],[71,69,58,81,-1,-1],[72,70,59,82,-1,-1],[73,71,60,83,-1,-1],[74,72,61,84,-1,-1],[75,73,62,85,-1,-1],[76,74,63,86,-1,-1],[77,75,64,87,-1,-1],[-1,76,65,88,-1,-1],[79,-1,67,89,-1,-1],[80,78,68,90,-1,-1],[81,79,69,91,-1,-1],[82,80,70,92,-1,-1],[83,81,71,93,-1,-1],[84,82,72,94,-1,-1],[85,83,73,95,-1,-1],[86,84,74,96,-1,-1],[87,85,75,97,-1,-1],[88,86,76,98,-1,-1],[-1,87,77,99,-1,-1],[90,-1,78,100,-1,-1],[91,89,79,101,-1,-1],[92,90,80,102,-1,-1],[93,91,81,103,-1,-1],[94,92,82,104,-1,-1],[95,93,83,105,-1,-1],[96,94,84,106,-1,-1],[97,95,85,107,-1,-1],[98,96,86,108,-1,-1],[99,97,87,109,-1,-1],[-1,98,88,110,-1,-1],[101,-1,89,111,-1,-1],[102,100,90,112,-1,-1],[103,101,91,113,-1,-1],[104,102,92,114,-1,-1],[105,103,93,115,-1,-1],[106,104,94,116,-1,-1],[107,105,95,117,-1,-1],[108,106,96,118,-1,-1],[109,107,97,119,-1,-1],[110,108,98,120,-1,-1],[-1,109,99,121,-1,-1],[112,-1,100,122,-1,-1],[113,111,101,123,-1,-1],[114,112,102,124,-1,-1],[115,113,103,125,-1,-1],[116,114,104,126,-1,-1],[117,115,105,127,-1,-1],[118,116,106,128,-1,-1],[119,117,107,129,-1,-1],[120,118,108,130,-1,-1],[121,119,109,131,-1,-1],[-1,120,110,132,-1,-1],[123,-1,111,-1,-1,-1],[124,122,112,-1,-1,-1],[125,123,113,-1,-1,-1],[126,124,114,-1,-1,-1],[127,125,115,-1,-1,-1],[128,126,116,-1,-1,-1],[129,127,117,-1,-1,-1],[130,128,118,-1,-1,-1],[131,129,119,-1,-1,-1],[132,130,120,-1,-1,-1],[-1,131,121,-1,-1,-1]],"lamps":[],"bamboo":26,"powder":false,"collide":"overwrite"}</script>
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -152,7 +156,7 @@ $('legend').innerHTML = D.cube ? (D.view === 'above' ? 'Seen from above &middot;
 if (D.view === 'flat') { $('legend').style.top = 'auto'; $('legend').style.bottom = '10px'; }
 
 // ---------------------------------------------------------------- blocks
-let state = D.init.slice(), ai = 0;
+let state = Uint8Array.from(D.init), ai = 0;
 const blocks = new Map(), group = new THREE.Group(); scene.add(group);
 function makeBlock(k, v) {
   const p = D.pal[v], glass = p.k === 'glass', water = p.k === 'water', pw = p.k === 'powder';
@@ -228,9 +232,18 @@ function outline(k, color, s, opacity = 1) {
   e.position.set(...D.cells[k]); e.renderOrder = 998; hl.add(e); return e;
 }
 function showNext() {
+  if (!practice) return drawHL(ai < N ? D.actions[ai] : null);
+  drawHL(pHint);
+  for (const k of pMarks) {
+    outline(k, 0xff3cdc, 1.1);
+    const f = new THREE.Mesh(new THREE.BoxGeometry(1.04, 1.04, 1.04), new THREE.MeshBasicMaterial({color: 0xff3cdc, transparent: true, opacity: 0.22, depthTest: false}));
+    f.position.set(...D.cells[k]); f.renderOrder = 997; hl.add(f);
+  }
+}
+function drawHL(act) {
   clearHL(); focusCells = [];
-  if (ai >= N || (practice && hintAt !== ai)) { applyVis(); return; }
-  const act = D.actions[ai], col = act.a === 'b' ? 0x4cff6a : 0xfff04a;
+  if (!act) { applyVis(); return; }
+  const col = act.a === 'b' ? 0x4cff6a : 0xfff04a;
   const box = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.1, 1.1), new THREE.MeshBasicMaterial({color: col, transparent: true, opacity: 0.3, depthTest: false}));
   box.position.set(...D.cells[act.x]); box.renderOrder = 999; hl.add(box); glow.push(box);
   outline(act.x, col, 1.14);
@@ -255,16 +268,18 @@ function next() {
   ANIM = timer ? Math.min(450, secs * 350) : 260;     // slower slide while playing
   if (ai >= N) return;
   const act = D.actions[ai];
-  if (act.a === 'c' && act.mv.length) {
-    const movers = [];
-    for (const [path, d] of act.mv) for (const q of path) { const m = blocks.get(q); if (m) movers.push([m, DIRS[d]]); }
-    clearHL(); anim = {t0: performance.now(), movers, act};
-  } else { setState(act, 1); ai++; sync(); refresh(); }
+  slide(act.a === 'c' ? act.mv : [], () => { setState(act, 1); ai++; sync(); refresh(); });
+}
+function slide(mv, then) {      // animate the moving chains one cell, then run then()
+  if (!mv.length) return then();
+  const movers = [];
+  for (const [path, d] of mv) for (const q of path) { const m = blocks.get(q); if (m) movers.push([m, DIRS[d]]); }
+  clearHL(); anim = {t0: performance.now(), movers, then};
 }
 function finishAnim() {
   const a = anim; anim = null;
   for (const [m] of a.movers) m.position.set(...D.cells[m.userData.k]);
-  setState(a.act, 1); ai++; sync(); refresh();
+  a.then();
 }
 function prev() { if (anim) finishAnim(); if (ai === 0) return; ai--; setState(D.actions[ai], -1); sync(); refresh(); }
 function jump(t) {
@@ -285,11 +300,16 @@ D.steps.forEach((s, i) => {
   const r = document.createElement('div'); r.className = 'st';
   r.append(Object.assign(document.createElement('span'), {className: 'tx', textContent: (i + 1) + '. ' + s.t[0]}));
   r.title = s.t.join('\n');
-  r.onclick = () => { jump(s.a); if (practice) { pStart = s.a; resetRun(); refresh(); } }; list.append(r); rows.push(r);
+  r.onclick = () => practice ? pBegin(s.a) : jump(s.a); list.append(r); rows.push(r);
 });
 function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
 let curRow = -1;
+function markRows(s, done) {
+  rows.forEach((r, i) => { r.classList.toggle('cur', i === s && !done); r.classList.toggle('done', i < s || done); });
+  if (s !== curRow && s >= 0) { curRow = s; rows[s]?.scrollIntoView({block: 'nearest'}); }
+}
 function refresh() {
+  if (practice) return practiceView();
   const done = ai >= N, s = stepOf[Math.min(ai, N - 1)], st = D.steps[s];
   $('barin').style.width = (100 * ai / N) + '%';
   $('part').textContent = done ? 'Finished' : 'Part ' + (st.p + 1) + ' of ' + D.parts.length + ': ' + D.parts[st.p];
@@ -305,9 +325,7 @@ function refresh() {
     $('next').style.display = ''; $('next').className = act.a === 'b' ? 'b' : '';
     $('next').textContent = 'Next (' + (ai + 1) + ' of ' + N + '): ' + act.d;
   }
-  if (practice) practiceView(done);
-  rows.forEach((r, i) => { r.classList.toggle('cur', i === s && !done); r.classList.toggle('done', i < s || done); });
-  if (s !== curRow) { curRow = s; rows[s]?.scrollIntoView({block: 'nearest'}); }
+  markRows(s, done);
   showNext();
 }
 
@@ -326,11 +344,30 @@ function play() {
 }
 function setFocus(v) { focusOn = v; $('bfocus').classList.toggle('on', v); applyVis(); }
 function setWalls(v) { wallsOn = v; wallMesh.visible = v; $('bwalls').classList.toggle('on', v); }
-$('bnext').onclick = () => { if (practice) pSkip = true; next(); }; $('bprev').onclick = () => { if (practice) pSkip = true; prev(); }; $('bplay').onclick = play;
+$('bnext').onclick = () => practice ? redo() : next(); $('bprev').onclick = () => practice ? undo() : prev(); $('bplay').onclick = play;
 $('bfocus').onclick = () => setFocus(!focusOn); $('bwalls').onclick = () => setWalls(!wallsOn); $('bcam').onclick = resetCam;
 setFocus(focusOn); setWalls(wallsOn);
 addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT') return;
+  const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  if (practice && !(e.ctrlKey || e.metaKey || e.altKey)) {
+    if (k === 'ArrowRight' || k === 'd') redo();
+    else if (k === 'ArrowLeft' || k === 'a') undo();
+    else if (k === 'k') check(false);
+    else if (k === 'h') check(true);
+    else if (k === 'u') backToRoute();
+    else if (k === 'r') restart();
+    else if (k === 'p') setPractice(false);
+    else if (k === 'f') setFocus(!focusOn);
+    else if (k === 'w') setWalls(!wallsOn);
+    else if (k === 'c') resetCam();
+    else return;
+    e.preventDefault(); return;
+  }
+  if (practice) {     // Ctrl+Z / Ctrl+Y
+    if (e.ctrlKey && k === 'z') undo(); else if (e.ctrlKey && k === 'y') redo(); else return;
+    e.preventDefault(); return;
+  }
   if (e.key === 'ArrowRight' || e.key === 'd') { e.shiftKey ? nextStep() : next(); }
   else if (e.key === 'ArrowLeft' || e.key === 'a') { e.shiftKey ? prevStep() : prev(); }
   else if (e.key === ' ') play();
@@ -339,11 +376,8 @@ addEventListener('keydown', e => {
   else if (e.key === 'f' || e.key === 'F') setFocus(!focusOn);
   else if (e.key === 'w' || e.key === 'W') setWalls(!wallsOn);
   else if (e.key === 'c' || e.key === 'C') resetCam();
-  else if (e.key === 'p' || e.key === 'P') setPractice(!practice);
-  else if ((e.key === 'h' || e.key === 'H') && practice) giveHint();
-  else if ((e.key === 'r' || e.key === 'R') && practice) restart();
+  else if (e.key === 'p' || e.key === 'P') setPractice(true);
   else return;
-  if (practice && /^Arrow|^Home$|^End$|^[ad]$/.test(e.key)) pSkip = true;
   e.preventDefault();
 });
 
@@ -361,51 +395,249 @@ renderer.domElement.addEventListener('mousemove', e => {
 });
 renderer.domElement.addEventListener('mouseleave', () => tip.style.display = 'none');
 
-// ---------------------------------------------------------------- practice mode
-// The highlight and step text are hidden; click the block you would click in-game.  Right = it plays,
-// wrong = red flash and a miss.  Two misses on the same click (or H) shows the answer.
-let practice = false, pStart = 0, pT0 = 0, pMiss = 0, pSkip = false, pAt = -1, pHere = 0, hintAt = -1, pDone = null;
-const rowMiss = new Array(D.steps.length).fill(0);
-const BEST = 'cwBest:' + D.title, hasBamboo = D.actions.some(a => a.a === 'b');
+// ---------------------------------------------------------------- game rules (the same as cw.py)
+const NBR = D.nb, NC = D.cells.length, WATER = 100, POWDER = 64, RED_C = 13, CY = D.cells.map(c => c[1]);
+const Z1 = new Uint32Array(NC * 128), Z2 = new Uint32Array(NC * 128);
+{ let s = 0x9e3779b9; const r = () => { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return s >>> 0; };
+  for (let i = 0; i < Z1.length; i++) { Z1[i] = r(); Z2[i] = r(); } }
+let H1 = 0, H2 = 0;                                  // hash of the state being changed by put()
+const hkey = () => (H1 >>> 0) * 2097152 + (H2 >>> 11);
+function rehash(st) { H1 = 0; H2 = 0; for (let k = 0; k < NC; k++) if (st[k]) { H1 ^= Z1[k * 128 + st[k]]; H2 ^= Z2[k * 128 + st[k]]; } return hkey(); }
+function put(st, k, v) {
+  const o = st[k]; if (o === v) return;
+  if (o) { H1 ^= Z1[k * 128 + o]; H2 ^= Z2[k * 128 + o]; }
+  if (v) { H1 ^= Z1[k * 128 + v]; H2 ^= Z2[k * 128 + v]; }
+  st[k] = v;
+}
+function set(st, k, v, undo) { if (st[k] !== v) { undo.push(k, st[k]); put(st, k, v); } }
+function revert(st, undo, mark) { for (let i = undo.length - 2; i >= mark; i -= 2) put(st, undo[i], undo[i + 1]); undo.length = mark; }
+function moving(st, x) {             // chains that slide toward x when x is clicked: [[cells from x outward], dir]
+  const v = st[x], out = [];
+  if (!(v & 1) || v >= POWDER) return out;
+  const glass = v - 1;
+  for (let d = 0; d < 6; d++) {
+    const path = [x]; let p = NBR[x][d];
+    while (p >= 0 && st[p] === glass) { path.push(p); p = NBR[p][d]; }
+    if (p >= 0 && st[p] === v) { path.push(p); const t = NBR[x][d ^ 1]; if (t >= 0 && st[t] === 0) out.push([path, d ^ 1]); }
+  }
+  return out;
+}
+function settle(st, undo) {          // concrete powder falls; into water it becomes concrete
+  const pw = [];
+  for (let k = 0; k < NC; k++) if (st[k] >= POWDER && st[k] < WATER) pw.push(k);
+  pw.sort((a, b) => CY[a] - CY[b]);
+  for (const k of pw) {
+    let b = NBR[k][3];
+    if (b < 0 || (st[b] !== 0 && st[b] !== WATER)) continue;
+    let v = st[k], p = k; set(st, k, 0, undo);
+    for (;;) {
+      b = NBR[p][3];
+      if (b >= 0 && st[b] === 0) { p = b; continue; }
+      if (b >= 0 && st[b] === WATER) { p = b; v = ((v - POWDER) / 2 + 1) * 2 + 1; }
+      break;
+    }
+    set(st, p, v, undo);
+  }
+}
+function act(st, a, x, undo, mv) {   // do click/bamboo a on x in place (changes logged in undo); false if nothing happens
+  if (a === 'b') { const v = st[x]; if (!v || (v & 1) || v >= POWDER) return false; set(st, x, v | 1, undo); return true; }
+  mv = mv || moving(st, x);
+  if (!mv.length) return false;
+  const w = new Map();
+  for (const [p, d] of mv) for (const q of p) {
+    const t = NBR[q][d], old = w.get(t);
+    if (old !== undefined && old !== st[q]) {
+      if (D.collide === 'refuse') return false;
+      if (!(old & 1) && (st[q] & 1)) continue;      // glass already moving in beats concrete
+    }
+    w.set(t, st[q]);
+  }
+  const ch = new Map();
+  for (const [p] of mv) for (const q of p) ch.set(q, 0);
+  for (const [t, v] of w) ch.set(t, v);
+  for (const [k, v] of ch) set(st, k, v, undo);
+  if (D.powder) settle(st, undo);
+  return true;
+}
+const won = st => D.lamps.length ? D.lamps.every(g => g.some(t => st[t] === RED_C)) : D.targets.some(t => st[t] === RED_C);
+
+// the solution route: every position along it, looked up by hash
+const route = [Uint8Array.from(D.init)];
+for (const a of D.actions) { const s = Uint8Array.from(route[route.length - 1]); for (const [k, , n] of a.df) s[k] = n; route.push(s); }
+const onRoute = new Map(); route.forEach((s, i) => onRoute.set(rehash(s), i));     // later index wins
+const routeBamboo = [...new Set(D.actions.filter(a => a.a === 'b').map(a => a.x))];
+
+// Search from st for the fewest clicks back onto the route (or to a win).  Iterative deepening with a
+// transposition table; stops at maxNodes / maxMs.  -> {path, ri, win, depth searched}
+function rejoin(start, bambooLeft, maxNodes = 400000, maxMs = 1800) {
+  const st = Uint8Array.from(start), undo = [], path = [], tt = new Map(), t0 = performance.now();
+  let nodes = 0, best = null, depth = 0;
+  const STOP = {};
+  function dfs(rem, bl) {
+    const key = hkey();
+    if (path.length) {
+      const ri = onRoute.get(key), w = won(st);
+      if (ri !== undefined || w) {
+        const r = w ? N + 1 : ri;
+        if (!best || r > best.r) best = {path: path.slice(), ri: w ? N : ri, win: w, r};
+        return;
+      }
+    }
+    if (!rem) return;
+    const seen = tt.get(key);
+    if (seen !== undefined && seen >= rem) return;
+    tt.set(key, rem);
+    if (++nodes > maxNodes || ((nodes & 2047) === 0 && performance.now() - t0 > maxMs)) throw STOP;
+    for (let x = 0; x < NC; x++) {
+      const v = st[x];
+      if (!(v & 1) || v >= POWDER) continue;
+      const mark = undo.length;
+      if (!act(st, 'c', x, undo)) continue;
+      path.push(['c', x]); dfs(rem - 1, bl); path.pop(); revert(st, undo, mark);
+    }
+    if (bl > 0) for (const x of routeBamboo) {
+      const mark = undo.length;
+      if (!act(st, 'b', x, undo)) continue;
+      path.push(['b', x]); dfs(rem - 1, bl - 1); path.pop(); revert(st, undo, mark);
+    }
+  }
+  for (let L = 1; L <= 30; L++) {
+    tt.clear(); rehash(st);
+    try { dfs(L, bambooLeft); } catch (e) { if (e !== STOP) throw e; break; }
+    depth = L;
+    if (best) break;
+  }
+  return {best, depth, nodes, ms: performance.now() - t0};
+}
+
+// ---------------------------------------------------------------- practice sandbox
+// Play freely with the real rules.  Check (K) says whether you are still on the solution route, a few
+// clicks off it, or lost; Hint (H) shows the next click back toward it.  Undo / redo at will.
+let practice = false, hist = [], pos = 0, pT0 = 0, pDone = null, pChecks = 0, pHint = null, pMarks = [], pFrom = 0;
+const BEST = 'cwSandbox:' + D.title;
 const fx = new THREE.Group(); scene.add(fx);
 const fmt = ms => { const t = Math.floor(ms / 1000); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
-const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 'es');
+const cnt = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+const clickNo = i => 'click ' + (i + 1) + ' of ' + N;
 function bestText() {
   const b = JSON.parse(localStorage.getItem(BEST) || 'null');
-  return b ? 'Best full run: ' + fmt(b.t) + ', ' + plural(b.m, 'miss') + '  (' + b.n + ' full run' + (b.n === 1 ? '' : 's') + ')'
-           : 'No full runs yet - start from click 1 without skipping to record one.';
+  return b ? 'Best full run: ' + fmt(b.t) + ' (' + cnt(b.m, 'move') + ', ' + cnt(b.c, 'check') + ')  ·  ' + cnt(b.n, 'win')
+           : 'No full runs yet - solve it from the start to record one.';
 }
-$('phelp').textContent = 'Click the block you would click in-game' + (hasBamboo ? ' (Shift+click = use bamboo on it)' : '') +
-  '. Drag to look around. Click a step in the list to drill from there.';
-function resetRun() { pT0 = 0; pMiss = 0; pSkip = false; pAt = -1; pHere = 0; hintAt = -1; pDone = null; $('pmsg').textContent = ''; }
+$('phelp').textContent = 'Click any block as you would in-game' + (D.bamboo ? ', Shift+click = bamboo' : '') +
+  '. Back/Next (or arrows, Ctrl+Z) = undo/redo. K = check, H = hint, U = undo back to the route, R = restart. Click a step in the list to start from there.';
+function say(t, cls = '') { $('pmsg').textContent = t; $('pmsg').className = cls; }
+function lastOn() { for (let j = pos; j >= 0; j--) if (hist[j].ri >= 0) return j; return -1; }
+function pBegin(i) {           // start the sandbox at route position i
+  if (anim) finishAnim();
+  state.set(route[i]); pFrom = i;
+  hist = [{st: Uint8Array.from(route[i]), ri: i, b: D.actions.slice(0, i).filter(a => a.a === 'b').length, mv: 0}]; pos = 0;
+  pT0 = 0; pDone = null; pChecks = 0; pHint = null; pMarks = []; say('');
+  sync(); refresh();
+}
 function setPractice(v) {
   if (timer) play();
+  if (anim) finishAnim();
+  if (v === practice) return;
   practice = v; document.body.classList.toggle('practice', v); $('bprac').classList.toggle('on', v);
-  if (v) { if (ai >= N) jump(0); pStart = ai; resetRun(); }
+  $('bprev').innerHTML = v ? '&#8630; Undo' : '&#9664; Back'; $('bnext').innerHTML = v ? 'Redo &#8631;' : 'Next &#9654;';
+  if (v) return pBegin(ai >= N ? 0 : ai);
+  const j = lastOn(); ai = j >= 0 ? hist[j].ri : pFrom;     // back to the walkthrough where you left the route
+  state.set(route[ai]); sync(); refresh();
+}
+function restart() { pBegin(pFrom); }
+function show(j) { pos = j; state.set(hist[pos].st); pHint = null; pMarks = []; say(''); sync(); refresh(); }
+function undo() { if (anim) finishAnim(); if (pos > 0) show(pos - 1); }
+function redo() { if (anim) finishAnim(); if (pos < hist.length - 1) show(pos + 1); }
+function backToRoute() { const j = lastOn(); if (j >= 0 && j < pos) { show(j); say('Back on the route (' + hist[j].ri + ' of ' + N + ' solution clicks done).', 'ok'); } }
+function move(a, x) {
+  if (anim) finishAnim();
+  if (pDone) return;
+  const h = hist[pos];
+  if (a === 'b' && h.b >= D.bamboo) { flash(x, 0x888888); return say('No bamboo left (' + D.bamboo + ' in this level).', 'bad'); }
+  const st = Uint8Array.from(state), mv = a === 'c' ? moving(st, x) : [];
+  if (!act(st, a, x, [], mv)) { flash(x, 0x888888); return say(a === 'b' ? 'Bamboo only works on glass.' : 'Nothing moves.', 'dim'); }
+  if (!pT0) pT0 = performance.now();
+  hist.length = pos + 1;
+  const ri = onRoute.get(rehash(st));
+  hist.push({st, ri: ri === undefined ? -1 : ri, b: h.b + (a === 'b'), mv: h.mv + 1}); pos++;
+  pHint = null; pMarks = []; say('');
+  slide(mv, () => {
+    state.set(st); sync();
+    if (won(st) && !pDone) finish();
+    refresh();
+  });
+}
+function finish() {
+  pDone = {t: performance.now() - pT0};
+  const moves = hist[pos].mv;
+  let msg = 'Solved in ' + fmt(pDone.t) + ' - ' + cnt(moves, 'move') + ', ' + cnt(pChecks, 'check') + '.';
+  if (pFrom === 0) {
+    const b = JSON.parse(localStorage.getItem(BEST) || 'null');
+    const better = !b || pDone.t < b.t;
+    localStorage.setItem(BEST, JSON.stringify(better ? {t: pDone.t, m: moves, c: pChecks, n: (b ? b.n : 0) + 1} : {...b, n: b.n + 1}));
+    if (better) msg += '  New best!';
+  } else msg += '  (started at ' + clickNo(pFrom) + ', not a full run)';
+  say(msg + '  R = again.', 'ok');
+}
+// K: where am I?   H: the same, plus the next click to make
+function check(hint) {
+  if (anim) finishAnim();
+  const h = hist[pos];
+  pChecks++; pHint = null; pMarks = [];
+  if (won(state)) { say('Solved!', 'ok'); return refresh(); }
+  if (h.ri >= 0) {
+    say('✔ On the solution route (' + h.ri + ' of ' + N + ' solution clicks done).', 'ok');
+    if (hint) pHint = D.actions[h.ri];
+    return refresh();
+  }
+  if (!h.chk) {
+    say('Checking...', 'dim'); refresh();
+    return setTimeout(() => { h.chk = rejoin(h.st, D.bamboo - h.b); if (hist[pos] === h) report(h, hint); }, 30);
+  }
+  report(h, hint);
+}
+function report(h, hint) {
+  const r = h.chk, b = r.best;
+  if (b) {
+    const d = b.path.length, j = lastOn(), left = j >= 0 ? hist[j].ri : -1;
+    say(b.win ? '✔ Off the solution route, but you can win from here in ' + cnt(d, 'click') + '.'
+              : '✔ Close: ' + cnt(d, 'click') + ' get' + (d === 1 ? 's' : '') + ' you back onto the route, '
+                + (b.ri < left ? 'but behind where you left it (' + b.ri + ' solution clicks done instead of ' + left + ').'
+                   : b.ri > left ? 'ahead of where you left it (' + b.ri + ' of ' + N + ' solution clicks done).'
+                   : 'where you left it.') + (hint ? '' : '  H shows how.'), b.ri < left ? '' : 'ok');
+    if (hint) { const [a, x] = b.path[0]; pHint = {a, x, mv: a === 'c' ? moving(state, x) : []}; }
+  } else {
+    // closest route position by number of differing cells; outline the differences
+    let bi = 0, bd = 1e9;
+    route.forEach((s, i) => { let d = 0; for (let k = 0; k < NC; k++) if (s[k] !== state[k]) d++; if (d <= bd) { bd = d; bi = i; } });
+    for (let k = 0; k < NC; k++) if (route[bi][k] !== state[k]) pMarks.push(k);
+    const j = lastOn();
+    say('✘ Off the route - no way back onto it within ' + cnt(r.depth, 'click') + '.' +
+        (j >= 0 ? '  You left it ' + cnt(pos - j, 'move') + ' ago (U = undo to there).' : '') +
+        '  Pink: ' + cnt(pMarks.length, 'cell') + ' different from the closest point on the route (' + bi + ' of ' + N + ' solution clicks done).', 'bad');
+  }
   refresh();
 }
-function restart() { jump(pStart); resetRun(); refresh(); }
-function pStatText() {
-  const t = pDone ? pDone.t : pT0 ? performance.now() - pT0 : 0;
-  return (pDone ? 'Finished  ' : 'Click ' + (ai + 1) + ' of ' + N + '  ') + '\u00b7  ' + fmt(t) + '  \u00b7  ' + plural(pMiss, 'miss');
+function practiceView() {
+  const h = hist[pos], j = lastOn(), ri = j >= 0 ? hist[j].ri : pFrom;
+  $('barin').style.width = (100 * ri / N) + '%';
+  $('part').textContent = 'Practice sandbox';
+  $('stepno').textContent = pDone ? 'Solved' : won(state) ? 'Solved' : 'Practice - play it your way';
+  $('pstat').textContent = statText();
+  $('pbest').textContent = bestText();
+  $('bret').style.display = j >= 0 && j < pos && h.ri < 0 ? 'inline-block' : 'none';
+  if (pHint) {
+    $('next').style.display = ''; $('next').className = pHint.a === 'b' ? 'b' : '';
+    $('next').textContent = (pHint.a === 'b' ? 'Bamboo ' : 'Click ') + D.names[pHint.x] + ' (' + D.pal[state[pHint.x]].n + ')';
+  } else $('next').style.display = 'none';
+  markRows(h.ri >= 0 && h.ri < N ? stepOf[h.ri] : -1, false);
+  showNext();
 }
-function practiceView(done) {
-  if (done && !pDone) {
-    pDone = {t: pT0 ? performance.now() - pT0 : 0, m: pMiss};
-    const full = pStart === 0 && !pSkip;
-    let msg = 'Done in ' + fmt(pDone.t) + ' with ' + plural(pMiss, 'miss') + '.';
-    if (full) {
-      const b = JSON.parse(localStorage.getItem(BEST) || 'null');
-      const better = !b || pMiss < b.m || (pMiss === b.m && pDone.t < b.t);
-      const nb = better ? {t: pDone.t, m: pMiss, n: (b ? b.n : 0) + 1} : {...b, n: b.n + 1};
-      localStorage.setItem(BEST, JSON.stringify(nb));
-      if (better) msg += '  New best!';
-    } else msg += pSkip ? '  (skipped ahead, not counted as a full run)' : '  (partial run from click ' + (pStart + 1) + ')';
-    $('pmsg').textContent = msg + '  R = again.'; $('pmsg').className = 'ok';
-  }
-  $('stepno').textContent = 'Practice mode';
-  $('pstat').textContent = pStatText(); $('pbest').textContent = bestText();
-  $('next').style.display = !done && hintAt === ai ? '' : 'none';
+function statText() {
+  const h = hist[pos], t = pDone ? pDone.t : pT0 ? performance.now() - pT0 : 0;
+  return fmt(t) + '  ·  ' + cnt(h.mv, 'move') + (D.bamboo && D.bamboo < 999 ? '  ·  bamboo ' + h.b + '/' + D.bamboo : '') +
+         '  ·  ' + cnt(pChecks, 'check');
 }
 function flash(k, color) {
   const e = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.16, 1.16, 1.16)),
@@ -413,18 +645,7 @@ function flash(k, color) {
   const box = new THREE.Mesh(new THREE.BoxGeometry(1.08, 1.08, 1.08), new THREE.MeshBasicMaterial({color, transparent: true, opacity: 0.35, depthTest: false}));
   e.add(box); e.position.set(...D.cells[k]); e.renderOrder = 1001; e.userData.t0 = performance.now(); fx.add(e);
 }
-function giveHint() {
-  if (ai >= N || hintAt === ai) return;
-  pMiss++; missMark(); hintAt = ai; refresh();
-}
-function missMark() {
-  const s = stepOf[ai]; rowMiss[s]++; rows[s].dataset.m = rowMiss[s];
-  if (pAt !== ai) { pAt = ai; pHere = 0; }
-  if (++pHere >= 2) hintAt = ai;
-}
 function pick(e) {
-  if (anim) finishAnim();
-  if (ai >= N) return;
   const r = renderer.domElement.getBoundingClientRect();
   mouse.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
   ray.setFromCamera(mouse, camera); scene.updateMatrixWorld();     // blocks made since the last frame
@@ -436,15 +657,8 @@ function pick(e) {
   }
   const hits = seen.filter(o => !o.userData.fixed);
   if (!hits.length) return;
-  const act = D.actions[ai], bamboo = e.shiftKey, mine = hits.find(o => o.userData.k === act.x);
-  const k = mine ? act.x : hits[hits.length - 1].userData.k;
-  if (!pT0) pT0 = performance.now();
-  if (mine && bamboo === (act.a === 'b')) { $('pmsg').textContent = ''; next(); return; }
-  pMiss++; missMark(); flash(k, 0xff3b3b);
-  $('pmsg').className = '';
-  $('pmsg').textContent = k === act.x ? (act.a === 'b' ? 'Right block - but use bamboo on it (Shift+click).' : 'Right block - but click it, no bamboo.')
-                                      : 'Miss' + (hintAt === ai ? ' - the answer is highlighted.' : '.');
-  refresh();
+  if (e.shiftKey) { const g = hits.find(o => D.pal[o.userData.v].k === 'glass'); move('b', (g || hits[0]).userData.k); }
+  else move('c', hits[hits.length - 1].userData.k);
 }
 let down = null;
 renderer.domElement.addEventListener('pointerdown', e => { down = e.button === 0 ? [e.clientX, e.clientY] : null; });
@@ -453,12 +667,13 @@ renderer.domElement.addEventListener('pointerup', e => {
   const moved = Math.hypot(e.clientX - down[0], e.clientY - down[1]); down = null;
   if (moved < 6) pick(e);
 });
-$('bprac').onclick = () => setPractice(!practice); $('bhint').onclick = giveHint; $('brst').onclick = restart;
+$('bprac').onclick = () => setPractice(!practice); $('bhint').onclick = () => check(true); $('bchk').onclick = () => check(false);
+$('brst').onclick = restart; $('bret').onclick = backToRoute;
 
 // ---------------------------------------------------------------- loop
 sync(); refresh();
 const h0 = parseInt(location.hash.slice(1)); if (h0 > 0) jump(h0);     // page.html#12 opens after 12 actions
-addEventListener('hashchange', () => { const h = parseInt(location.hash.slice(1)); if (h >= 0) jump(h); });
+addEventListener('hashchange', () => { const h = parseInt(location.hash.slice(1)); if (h >= 0 && !practice) jump(h); });
 renderer.setAnimationLoop(now => {
   if (anim) {
     const t = Math.min(1, (now - anim.t0) / ANIM), e = t * t * (3 - 2 * t);
@@ -468,7 +683,7 @@ renderer.setAnimationLoop(now => {
   const pulse = 0.22 + 0.16 * Math.sin(now / 180);
   for (const g of glow) g.material.opacity = pulse;
   for (const f of [...fx.children]) { const t = (now - f.userData.t0) / 700; if (t >= 1) fx.remove(f); else { f.material.opacity = 1 - t; f.children[0].material.opacity = 0.35 * (1 - t); } }
-  if (practice && pT0 && !pDone) { const txt = pStatText(); if ($('pstat').textContent !== txt) $('pstat').textContent = txt; }
+  if (practice && pT0 && !pDone) { const txt = statText(); if ($('pstat').textContent !== txt) $('pstat').textContent = txt; }
   controls.update(); renderer.render(scene, camera);
 });
 </script>

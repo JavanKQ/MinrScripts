@@ -1,5 +1,5 @@
 Blue 3 - speedrun walkthrough
-149 clicks and 60 bamboo (of 60).
+144 clicks and 60 bamboo (of 60).
 
 How to read it
   You stand facing the wall.  Layer 1 is the top layer.  In the pictures the wall is at the top
@@ -17,32 +17,15 @@ How to read it
 ==============================================================================
 PART 1: Move 2 purple blocks off the red's path (12 bamboo)
 ==============================================================================
-STEP 1   (5 bamboo, 6 clicks)   bamboo used: 5 of 60
-  Bamboo the purple glass block on layer 1, 1 left and 2 toward you from the only blue glass block
-    on that layer.
-      (exact: layer 1, row 5, column 2)
-  Bamboo the purple glass block on layer 1, 1 toward the wall from the only brown glass block on
-    that layer.
-      (exact: layer 1, row 5, column 4)
+STEP 1   (3 bamboo, 6 clicks)   bamboo used: 3 of 60
   Bamboo the purple glass pair running left-right on layer 7, part of the only clump of 3 purple
     glass on that layer.
       (exact: layer 7, row 5, column 1; layer 7, row 5, column 2)
   Bamboo the purple glass block on layer 8, part of the only line of 3 purple glass running left-
     right on that layer.
       (exact: layer 8, row 5, column 1)
-  Then click the right end of the layer-7 purple glass pair running left-right 6 times.
+  Then click the right end 6 times.
     -> the pair moves 6 right.
-  Layer 1
-    BEFORE                                   AFTER
-          1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
-       2  .   .   .   .   .   .   .   .         2  .   .   .   .   .   .   .   .
-       3  .   .  {bl} p   r   .   .   .         3  .   .   bl  p   r   .   .   .
-       4  .   .   .   .   p   .   .   .         4  .   .   .   .   p   .   .   .
-       5  .  [p]  .  [p]  .   .   .   .         5  .   P   .   P   .   .   .   .
-       6  .   .   .  {bn} .   .   .   .         6  .   .   .   bn  .   .   .   .
-       7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
-       8  .   .   .   r   .   .   .   .         8  .   .   .   r   .   .   .   .
-       9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
   Layer 7
     BEFORE                                   AFTER
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
@@ -67,7 +50,7 @@ STEP 1   (5 bamboo, 6 clicks)   bamboo used: 5 of 60
        8  .   .   .   .   .   .   .   .         8  .   .   .   .   .   .   .   .
        9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
 
-STEP 2   (1 bamboo, 2 clicks)   bamboo used: 6 of 60
+STEP 2   (1 bamboo, 2 clicks)   bamboo used: 4 of 60
   Bamboo the purple glass block on layer 7, part of the only clump of 3 purple on that layer.
       (exact: layer 7, row 4, column 8)
   Then click the wall-side end 2 times.
@@ -85,7 +68,7 @@ STEP 2   (1 bamboo, 2 clicks)   bamboo used: 6 of 60
        8  .   r   .   a   .   .   .   .          8  .   r   .   a   .   .   .   .
        9  .   .   .   .   .   .   .   .          9  .   .   .   .   .   .   .   .
 
-STEP 3   (1 bamboo, 2 clicks)   bamboo used: 7 of 60
+STEP 3   (1 bamboo, 2 clicks)   bamboo used: 5 of 60
   Bamboo the purple glass block on layer 6, in the row against the wall, the right end.
       (exact: layer 6, row 2, column 8)
   Then click the top end 2 times.
@@ -136,16 +119,16 @@ STEP 3   (1 bamboo, 2 clicks)   bamboo used: 7 of 60
        8  .   r   .   a   .   .   .   .         8  .   r   .   a   .   .   .   .
        9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
 
-STEP 4   (1 bamboo, 3 clicks)   bamboo used: 8 of 60
+STEP 4   (1 bamboo, 4 clicks)   bamboo used: 6 of 60
   Bamboo the purple glass block on layer 4, part of the only purple pair running left-right on that
     layer.
       (exact: layer 4, row 2, column 7)
-  Then click the left end 3 times.
-    -> the pair moves 3 left.
+  Then click the left end 4 times.
+    -> the pair moves 4 left.
   Layer 4
     BEFORE                                    AFTER
           1   2   3   4   5   6   7   8             1   2   3   4   5   6   7   8
-       2  .   .   .   .   .   .  [p]  P          2  .   .   .   P   P   .   .   .
+       2  .   .   .   .   .   .  [p]  P          2  .   .   P   P   .   .   .   .
        3  .   .   g   .   .   .   .   .          3  .   .   g   .   .   .   .   .
        4  .   .   .   g   .   .   .   .          4  .   .   .   g   .   .   .   .
        5  .   .   .   .   .   p   .   .          5  .   .   .   .   .   p   .   .
@@ -154,12 +137,14 @@ STEP 4   (1 bamboo, 3 clicks)   bamboo used: 8 of 60
        8  .   .   .   a   .   .   .   .          8  .   .   .   a   .   .   .   .
        9  .   .   .   r   .   .   .   .          9  .   .   .   r   .   .   .   .
 
-STEP 5   (1 bamboo, 1 click)   bamboo used: 9 of 60
+STEP 5   (1 bamboo, 1 click)   bamboo used: 7 of 60
   Bamboo the purple glass block on layer 5, 1 toward the wall from the only red glass pair running
     from the wall toward you on that layer.
       (exact: layer 5, row 2, column 4)
-  Click the same purple end you clicked in the last step, again.
-    -> 2 chains move at once: one left, one up.
+  Click the purple block where 2 purple chains meet on layer 4, part of the only purple concrete
+    pair running left-right on that layer.
+      (exact: layer 4, row 2, column 4)
+    -> 2 chains move at once: one right, one up.
   Layer 3
     BEFORE                                   AFTER
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
@@ -174,7 +159,7 @@ STEP 5   (1 bamboo, 1 click)   bamboo used: 9 of 60
   Layer 4
     BEFORE                                    AFTER
           1   2   3   4   5   6   7   8             1   2   3   4   5   6   7   8
-       2  .   .   .  (P)  P   .   .   .          2  .   .   P   P   .   .   .   .
+       2  .   .   P  (P)  .   .   .   .          2  .   .   .   P   P   .   .   .
        3  .   .   g   .   .   .   .   .          3  .   .   g   .   .   .   .   .
        4  .   .   .   g   .   .   .   .          4  .   .   .   g   .   .   .   .
        5  .   .   .   .   .   p   .   .          5  .   .   .   .   .   p   .   .
@@ -194,71 +179,15 @@ STEP 5   (1 bamboo, 1 click)   bamboo used: 9 of 60
        8  .   .   .   a   r   .   .   .          8  .   .   .   a   r   .   .   .
        9  .   .   .   .   .   .   .   .          9  .   .   .   .   .   .   .   .
 
-STEP 6   (1 bamboo, 1 click)   bamboo used: 10 of 60
-  Bamboo the purple glass block on layer 2, 4 toward the wall from the only brown glass block on
-    that layer.
-      (exact: layer 2, row 2, column 4)
-  Then click the top end.
-    -> the pair moves 1 up.
-  Layer 1
-    BEFORE                                   AFTER
-          1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
-       2  .   .   .   .   .   .   .   .         2  .   .   .   P   .   .   .   .
-       3  .   .   bl  p   r   .   .   .         3  .   .   bl  p   r   .   .   .
-       4  .   .   .   .   p   .   .   .         4  .   .   .   .   p   .   .   .
-       5  .   P   .   P   .   .   .   .         5  .   P   .   P   .   .   .   .
-       6  .   .   .   bn  .   .   .   .         6  .   .   .   bn  .   .   .   .
-       7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
-       8  .   .   .   r   .   .   .   .         8  .   .   .   r   .   .   .   .
-       9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
-  Layer 2
-    BEFORE                                   AFTER
-          1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
-       2  .   .   .  [p]  .   .   .   .         2  .   .   .   P   .   .   .   .
-       3  .   .   .   .   .   .   r   .         3  .   .   .   .   .   .   r   .
-       4  .   .   .   .   .   .   .   .         4  .   .   .   .   .   .   .   .
-       5  .   .   .   .   .   p   .   .         5  .   .   .   .   .   p   .   .
-       6  .   g   .  {bn} .   .   .   .         6  .   g   .   bn  .   .   .   .
-       7  .   .   .   .   .   g   g   .         7  .   .   .   .   .   g   g   .
-       8  .   .   .   a   .   .   .   .         8  .   .   .   a   .   .   .   .
-       9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
-  Layer 3
-    BEFORE                                   AFTER
-          1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
-       2  .   g   .   P   .   .   .   .         2  .   g   .   .   .   .   .   .
-       3  .   .   .   .   .   .   bl  .         3  .   .   .   .   .   .   bl  .
-       4  bl  .   .   .   .   .   .   .         4  bl  .   .   .   .   .   .   .
-       5  .   .   .   .   .   .   .   .         5  .   .   .   .   .   .   .   .
-       6  .   .   .   bn  .   .   o   .         6  .   .   .   bn  .   .   o   .
-       7  o   .   .   .   .   .   .   .         7  o   .   .   .   .   .   .   .
-       8  .   .   .   a   .   .   .   .         8  .   .   .   a   .   .   .   .
-       9  .   o   .   o   .   .   .   .         9  .   o   .   o   .   .   .   .
-
-STEP 7   (1 bamboo)   bamboo used: 11 of 60
-  Bamboo the purple glass block on layer 1, part of the only purple pair running from the wall
-    toward you on that layer.
-      (exact: layer 1, row 3, column 4)
-  Layer 1
-    BEFORE                                   AFTER
-          1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
-       2  .   .   .   P   .   .   .   .         2  .   .   .   P   .   .   .   .
-       3  .   .   bl [p]  r   .   .   .         3  .   .   bl  P   r   .   .   .
-       4  .   .   .   .   p   .   .   .         4  .   .   .   .   p   .   .   .
-       5  .   P   .   P   .   .   .   .         5  .   P   .   P   .   .   .   .
-       6  .   .   .   bn  .   .   .   .         6  .   .   .   bn  .   .   .   .
-       7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
-       8  .   .   .   r   .   .   .   .         8  .   .   .   r   .   .   .   .
-       9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
-
-STEP 8   (4 clicks)   bamboo used: 11 of 60
-  Click 4x: the right end of the purple pair running left-right on layer 4, part of the only purple
+STEP 6   (3 clicks)   bamboo used: 7 of 60
+  Click 3x: the right end of the purple pair running left-right on layer 4, part of the only purple
     concrete pair running left-right on that layer.
-      (exact: layer 4, row 2, column 4)
-    -> the pair moves 4 right.
+      (exact: layer 4, row 2, column 5)
+    -> the pair moves 3 right.
   Layer 4
     BEFORE                                    AFTER
           1   2   3   4   5   6   7   8             1   2   3   4   5   6   7   8
-       2  .   .   P  (P)  .   .   .   .          2  .   .   .   .   .   .   P   P
+       2  .   .   .   P  (P)  .   .   .          2  .   .   .   .   .   .   P   P
        3  .   .   g   .   .   .   .   .          3  .   .   g   .   .   .   .   .
        4  .   .   .   g   .   .   .   .          4  .   .   .   g   .   .   .   .
        5  .   .   .   .   .   p   .   .          5  .   .   .   .   .   p   .   .
@@ -267,7 +196,7 @@ STEP 8   (4 clicks)   bamboo used: 11 of 60
        8  .   .   .   a   .   .   .   .          8  .   .   .   a   .   .   .   .
        9  .   .   .   r   .   .   .   .          9  .   .   .   r   .   .   .   .
 
-STEP 9   (3 clicks)   bamboo used: 11 of 60
+STEP 7   (3 clicks)   bamboo used: 7 of 60
   Click 3x: the bottom end of the purple pair standing upright on layer 5, the only purple concrete
     block on that layer.
       (exact: layer 5, row 2, column 8)
@@ -318,7 +247,7 @@ STEP 9   (3 clicks)   bamboo used: 11 of 60
        8  .   .   .   .   .   .   .   .         8  .   .   .   .   .   .   .   .
        9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
 
-STEP 10   (2 clicks)   bamboo used: 11 of 60
+STEP 8   (2 clicks)   bamboo used: 7 of 60
   Click 2x: the near end of the purple pair running from the wall toward you on layer 7, part of the
     only purple concrete pair running from the wall toward you on that layer.
       (exact: layer 7, row 3, column 8)
@@ -336,7 +265,7 @@ STEP 10   (2 clicks)   bamboo used: 11 of 60
        8  .   r   .   a   .   .   .   .          8  .   r   .   a   .   .   .   .
        9  .   .   .   .   .   .   .   .          9  .   .   .   .   .   .   .   .
 
-STEP 11   (6 clicks)   bamboo used: 11 of 60
+STEP 9   (6 clicks)   bamboo used: 7 of 60
   Click 6x: the left end of the purple pair running left-right on layer 7, part of the only clump of
     3 purple concrete on that layer.
       (exact: layer 7, row 5, column 7)
@@ -354,16 +283,16 @@ STEP 11   (6 clicks)   bamboo used: 11 of 60
        8  .   r   .   a   .   .   .   .         8  .   r   .   a   .   .   .   .
        9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
 
-STEP 12   (6 clicks)   bamboo used: 11 of 60
+STEP 10   (6 clicks)   bamboo used: 7 of 60
   Click 6x: the same purple end you clicked in the last step, again.
     -> the pair moves 6 up.
   Layer 1
     BEFORE                                   AFTER
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
-       2  .   .   .   P   .   .   .   .         2  .   .   .   P   .   .   .   .
-       3  .   .   bl  P   r   .   .   .         3  .   .   bl  P   r   .   .   .
+       2  .   .   .   .   .   .   .   .         2  .   .   .   .   .   .   .   .
+       3  .   .   bl  p   r   .   .   .         3  .   .   bl  p   r   .   .   .
        4  .   .   .   .   p   .   .   .         4  .   .   .   .   p   .   .   .
-       5  .   P   .   P   .   .   .   .         5  P   P   .   P   .   .   .   .
+       5  .   p   .   p   .   .   .   .         5  P   p   .   p   .   .   .   .
        6  .   .   .   bn  .   .   .   .         6  .   .   .   bn  .   .   .   .
        7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
        8  .   .   .   r   .   .   .   .         8  .   .   .   r   .   .   .   .
@@ -371,7 +300,7 @@ STEP 12   (6 clicks)   bamboo used: 11 of 60
   Layer 2
     BEFORE                                   AFTER
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
-       2  .   .   .   P   .   .   .   .         2  .   .   .   P   .   .   .   .
+       2  .   .   .   p   .   .   .   .         2  .   .   .   p   .   .   .   .
        3  .   .   .   .   .   .   r   .         3  .   .   .   .   .   .   r   .
        4  .   .   .   .   .   .   .   .         4  .   .   .   .   .   .   .   .
        5  .   .   .   .   .   p   .   .         5  P   .   .   .   .   p   .   .
@@ -403,60 +332,109 @@ STEP 12   (6 clicks)   bamboo used: 11 of 60
        8  .   .   .   .   .   .   .   .         8  .   .   .   .   .   .   .   .
        9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
 
-STEP 13   (1 click)   bamboo used: 11 of 60
-  Click the right end of the purple pair running left-right on layer 1, 1 left and 2 toward you from
-    the only blue glass block on that layer.
+STEP 11   (1 bamboo, 1 click)   bamboo used: 8 of 60
+  Bamboo the purple glass block on layer 1, part of the only purple pair running left-right on that
+    layer.
       (exact: layer 1, row 5, column 2)
+  Then click the right end.
     -> the pair moves 1 right.
   Layer 1
     BEFORE                                   AFTER
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
-       2  .   .   .   P   .   .   .   .         2  .   .   .   P   .   .   .   .
-       3  .   .  {bl} P   r   .   .   .         3  .   .   bl  P   r   .   .   .
+       2  .   .   .   .   .   .   .   .         2  .   .   .   .   .   .   .   .
+       3  .   .   bl  p   r   .   .   .         3  .   .   bl  p   r   .   .   .
        4  .   .   .   .   p   .   .   .         4  .   .   .   .   p   .   .   .
-       5  P  (P)  .   P   .   .   .   .         5  .   P   P   P   .   .   .   .
+       5  P  [p]  .   p   .   .   .   .         5  .   P   P   p   .   .   .   .
        6  .   .   .   bn  .   .   .   .         6  .   .   .   bn  .   .   .   .
        7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
        8  .   .   .   r   .   .   .   .         8  .   .   .   r   .   .   .   .
        9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
 
-STEP 14   (2 clicks)   bamboo used: 11 of 60
-  Click 2x: the right end of the purple pair running left-right on layer 1, part of the only line of
-    3 purple concrete running left-right on that layer.
-      (exact: layer 1, row 5, column 4)
+------------------------------------------------------------------------------
+END OF PART 1.  Bamboo used: 8 of 60.
+
+==============================================================================
+PART 2: Move 2 brown blocks off the red's path (8 bamboo)
+==============================================================================
+STEP 12   (2 bamboo, 2 clicks)   bamboo used: 10 of 60
+  Bamboo the brown glass pair running from the wall toward you on layer 1, 1 right and 2 toward you
+    from the only blue glass block on that layer.
+      (exact: layer 1, row 6, column 4; layer 1, row 5, column 4)
+  Then click the right end 2 times.
     -> the pair moves 2 right.
   Layer 1
     BEFORE                                   AFTER
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
-       2  .   .   .   P   .   .   .   .         2  .   .   .   P   .   .   .   .
-       3  .   .   bl  P   r   .   .   .         3  .   .   bl  P   r   .   .   .
+       2  .   .   .   .   .   .   .   .         2  .   .   .   .   .   .   .   .
+       3  .   .  {bl} p   r   .   .   .         3  .   .   bl  p   r   .   .   .
        4  .   .   .   .   p   .   .   .         4  .   .   .   .   p   .   .   .
-       5  .   P   P  (P)  .   .   .   .         5  .   P   .   .   P   P   .   .
-       6  .   .   .   bn  .   .   .   .         6  .   .   .   bn  .   .   .   .
+       5  .   P   P  [p]  .   .   .   .         5  .   P   .   .   P   P   .   .
+       6  .   .   .  [bn] .   .   .   .         6  .   .   .   BN  .   .   .   .
        7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
        8  .   .   .   r   .   .   .   .         8  .   .   .   r   .   .   .   .
        9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
 
-STEP 15   (1 click)   bamboo used: 11 of 60
-  Click the near end of the purple pair running from the wall toward you on layer 1, part of the
-    only purple concrete pair running from the wall toward you on that layer.
+STEP 13   (2 bamboo, 1 click)   bamboo used: 12 of 60
+  Bamboo the purple glass block on layer 1, part of the only clump of 3 purple on that layer.
+      (exact: layer 1, row 4, column 5)
+  Bamboo the purple glass block on layer 2, 4 toward the wall from the only brown glass block on
+    that layer.
+      (exact: layer 2, row 2, column 4)
+  Then click the top end of the layer-2 purple glass.
+    -> the pair moves 1 up.
+  Layer 1
+    BEFORE                                   AFTER
+          1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
+       2  .   .   .   .   .   .   .   .         2  .   .   .   P   .   .   .   .
+       3  .   .   bl  p   r   .   .   .         3  .   .   bl  p   r   .   .   .
+       4  .   .   .   .  [p]  .   .   .         4  .   .   .   .   P   .   .   .
+       5  .   P   .   .   P   P   .   .         5  .   P   .   .   P   P   .   .
+       6  .   .   .   BN  .   .   .   .         6  .   .   .   BN  .   .   .   .
+       7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
+       8  .   .   .   r   .   .   .   .         8  .   .   .   r   .   .   .   .
+       9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
+  Layer 2
+    BEFORE                                   AFTER
+          1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
+       2  .   .   .  [p]  .   .   .   .         2  .   .   .   P   .   .   .   .
+       3  .   .   .   .   .   .   r   .         3  .   .   .   .   .   .   r   .
+       4  .   .   .   .   .   .   .   .         4  .   .   .   .   .   .   .   .
+       5  P   .   .   .   .   p   .   .         5  P   .   .   .   .   p   .   .
+       6  .   g   .  {bn} .   .   .   .         6  .   g   .   bn  .   .   .   .
+       7  .   .   .   .   .   g   g   .         7  .   .   .   .   .   g   g   .
+       8  .   .   .   a   .   .   .   .         8  .   .   .   a   .   .   .   .
+       9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
+  Layer 3
+    BEFORE                                   AFTER
+          1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
+       2  .   g   .   P   .   .   .   .         2  .   g   .   .   .   .   .   .
+       3  .   .   .   .   .   .   bl  .         3  .   .   .   .   .   .   bl  .
+       4  bl  .   .   .   .   .   .   .         4  bl  .   .   .   .   .   .   .
+       5  .   .   .   .   .   .   .   .         5  .   .   .   .   .   .   .   .
+       6  .   .   .   bn  .   .   o   .         6  .   .   .   bn  .   .   o   .
+       7  o   .   .   .   .   .   .   .         7  o   .   .   .   .   .   .   .
+       8  .   .   .   a   .   .   .   .         8  .   .   .   a   .   .   .   .
+       9  .   o   .   o   .   .   .   .         9  .   o   .   o   .   .   .   .
+
+STEP 14   (1 bamboo, 1 click)   bamboo used: 13 of 60
+  Bamboo the purple glass block on layer 1, part of the only purple pair running from the wall
+    toward you on that layer.
       (exact: layer 1, row 3, column 4)
+  Then click the near end.
     -> the pair moves 1 toward you.
   Layer 1
     BEFORE                                   AFTER
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
        2  .   .   .   P   .   .   .   .         2  .   .   .   .   .   .   .   .
-       3  .   .   bl (P)  r   .   .   .         3  .   .   bl  P   r   .   .   .
-       4  .   .   .   .   p   .   .   .         4  .   .   .   P   p   .   .   .
+       3  .   .   bl [p]  r   .   .   .         3  .   .   bl  P   r   .   .   .
+       4  .   .   .   .   P   .   .   .         4  .   .   .   P   P   .   .   .
        5  .   P   .   .   P   P   .   .         5  .   P   .   .   P   P   .   .
-       6  .   .   .   bn  .   .   .   .         6  .   .   .   bn  .   .   .   .
+       6  .   .   .   BN  .   .   .   .         6  .   .   .   BN  .   .   .   .
        7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
        8  .   .   .   r   .   .   .   .         8  .   .   .   r   .   .   .   .
        9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
 
-STEP 16   (1 bamboo, 1 click)   bamboo used: 12 of 60
-  Bamboo the purple glass block on layer 1, part of the only clump of 5 purple on that layer.
-      (exact: layer 1, row 4, column 5)
+STEP 15   (1 click)   bamboo used: 13 of 60
   Click the same purple end you clicked in the last step, again.
     -> 2 chains move at once: one left, one toward you.
   Layer 1
@@ -464,14 +442,14 @@ STEP 16   (1 bamboo, 1 click)   bamboo used: 12 of 60
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
        2  .   .   .   .   .   .   .   .         2  .   .   .   .   .   .   .   .
        3  .   .   bl  P   r   .   .   .         3  .   .   bl  .   r   .   .   .
-       4  .   .   .  (P) [p]  .   .   .         4  .   .   P   P   .   .   .   .
+       4  .   .   .  (P)  P   .   .   .         4  .   .   P   P   .   .   .   .
        5  .   P   .   .   P   P   .   .         5  .   P   .   P   P   P   .   .
-       6  .   .   .   bn  .   .   .   .         6  .   .   .   bn  .   .   .   .
+       6  .   .   .   BN  .   .   .   .         6  .   .   .   BN  .   .   .   .
        7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
        8  .   .   .   r   .   .   .   .         8  .   .   .   r   .   .   .   .
        9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
 
-STEP 17   (1 click)   bamboo used: 12 of 60
+STEP 16   (1 click)   bamboo used: 13 of 60
   Click the left end of the purple pair running left-right on layer 1, part of the only clump of 5
     purple concrete on that layer.
       (exact: layer 1, row 4, column 3)
@@ -483,12 +461,12 @@ STEP 17   (1 click)   bamboo used: 12 of 60
        3  .   .   bl  .   r   .   .   .         3  .   .   bl  .   r   .   .   .
        4  .   .  (P)  P   .   .   .   .         4  .   P   P   .   .   .   .   .
        5  .   P   .   P   P   P   .   .         5  .   P   .   P   P   P   .   .
-       6  .   .   .   bn  .   .   .   .         6  .   .   .   bn  .   .   .   .
+       6  .   .   .   BN  .   .   .   .         6  .   .   .   BN  .   .   .   .
        7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
        8  .   .   .   r   .   .   .   .         8  .   .   .   r   .   .   .   .
        9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
 
-STEP 18   (1 click)   bamboo used: 12 of 60
+STEP 17   (1 click)   bamboo used: 13 of 60
   Click the same purple end you clicked in the last step, again.
     -> 2 chains move at once: one left, one toward the wall.
   Layer 1
@@ -498,14 +476,14 @@ STEP 18   (1 click)   bamboo used: 12 of 60
        3  .   .   bl  .   r   .   .   .         3  .   P   bl  .   r   .   .   .
        4  .  (P)  P   .   .   .   .   .         4  P   P   .   .   .   .   .   .
        5  .   P   .   P   P   P   .   .         5  .   .   .   P   P   P   .   .
-       6  .   .   .   bn  .   .   .   .         6  .   .   .   bn  .   .   .   .
+       6  .   .   .   BN  .   .   .   .         6  .   .   .   BN  .   .   .   .
        7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
        8  .   .   .   r   .   .   .   .         8  .   .   .   r   .   .   .   .
        9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
 
-STEP 19   (2 clicks)   bamboo used: 12 of 60
+STEP 18   (2 clicks)   bamboo used: 13 of 60
   Click 2x: the left end of the purple pair running left-right on layer 1, 1 toward the wall from
-    the only brown glass block on that layer.
+    the only brown concrete block on that layer.
       (exact: layer 1, row 5, column 4)
     -> the pair moves 2 left.
   Layer 1
@@ -515,23 +493,40 @@ STEP 19   (2 clicks)   bamboo used: 12 of 60
        3  .   P   bl  .   r   .   .   .         3  .   P   bl  .   r   .   .   .
        4  P   P   .   .   .   .   .   .         4  P   P   .   .   .   .   .   .
        5  .   .   .  (P)  P   P   .   .         5  .   P   P   .   .   P   .   .
-       6  .   .   .  {bn} .   .   .   .         6  .   .   .   bn  .   .   .   .
+       6  .   .   .  {BN} .   .   .   .         6  .   .   .   BN  .   .   .   .
+       7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
+       8  .   .   .   r   .   .   .   .         8  .   .   .   r   .   .   .   .
+       9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
+
+STEP 19   (1 click)   bamboo used: 13 of 60
+  Click the same purple end you clicked in the last step, again.
+    -> 2 chains move at once: one left, one toward you.
+  Layer 1
+    BEFORE                                   AFTER
+          1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
+       2  .   .   .   .   .   .   .   .         2  .   .   .   .   .   .   .   .
+       3  .   P   bl  .   r   .   .   .         3  .   P   bl  .   r   .   .   .
+       4  P   P   .   .   .   .   .   .         4  P   .   .   .   .   .   .   .
+       5  .  (P)  P   .   .   P   .   .         5  P   P   .   .   .   P   .   .
+       6  .   .   .   BN  .   .   .   .         6  .   P   .   BN  .   .   .   .
        7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
        8  .   .   .   r   .   .   .   .         8  .   .   .   r   .   .   .   .
        9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
 
 ------------------------------------------------------------------------------
-END OF PART 1.  Bamboo used: 12 of 60.
+END OF PART 2.  Bamboo used: 13 of 60.
 
 ==============================================================================
-PART 2: Move 2 green blocks off the red's path (7 bamboo)
+PART 3: The red route (11 bamboo)
 ==============================================================================
-STEP 20   (2 bamboo, 1 click)   bamboo used: 14 of 60
+STEP 20   (3 bamboo, 1 click)   bamboo used: 16 of 60
+  Bamboo the red glass block on layer 6, 4 right from the only aqua glass block on that layer.
+      (exact: layer 6, row 8, column 8)
   Bamboo the only green glass block on layer 5.
       (exact: layer 5, row 7, column 7)
   Bamboo the only green glass block on layer 6.
       (exact: layer 6, row 7, column 7)
-  Then click the top end.
+  Then click the top end of the layer-5 green glass.
     -> the pair moves 1 up.
   Layer 4
     BEFORE                                    AFTER
@@ -556,18 +551,18 @@ STEP 20   (2 bamboo, 1 click)   bamboo used: 14 of 60
        8  .   .   .   a   r   .   .   .          8  .   .   .   a   r   .   .   .
        9  .   .   .   .   .   .   .   .          9  .   .   .   .   .   .   .   .
   Layer 6
-    BEFORE                                   AFTER
-          1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
-       2  .   .   .   .   .   .   .   .         2  .   .   .   .   .   .   .   .
-       3  bl  .   .   bl  .   .   .   .         3  bl  .   .   bl  .   .   .   .
-       4  .   p   .   .   .   .   r   .         4  .   p   .   .   .   .   r   .
-       5  .   .   .   .   .   bl  .   .         5  .   .   .   .   .   bl  .   .
-       6  .   bl  .   bl  .   .   .   .         6  .   bl  .   bl  .   .   .   .
-       7  .   .   .   .   .   .  [g]  .         7  .   .   .   .   .   .   .   .
-       8  .   .   .   a   .   .   .   r         8  .   .   .   a   .   .   .   r
-       9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
+    BEFORE                                    AFTER
+          1   2   3   4   5   6   7   8             1   2   3   4   5   6   7   8
+       2  .   .   .   .   .   .   .   .          2  .   .   .   .   .   .   .   .
+       3  bl  .   .   bl  .   .   .   .          3  bl  .   .   bl  .   .   .   .
+       4  .   p   .   .   .   .   r   .          4  .   p   .   .   .   .   r   .
+       5  .   .   .   .   .   bl  .   .          5  .   .   .   .   .   bl  .   .
+       6  .   bl  .   bl  .   .   .   .          6  .   bl  .   bl  .   .   .   .
+       7  .   .   .   .   .   .  [g]  .          7  .   .   .   .   .   .   .   .
+       8  .   .   .  {a}  .   .   .  [r]         8  .   .   .   a   .   .   .   R
+       9  .   .   .   .   .   .   .   .          9  .   .   .   .   .   .   .   .
 
-STEP 21   (1 bamboo, 5 clicks)   bamboo used: 15 of 60
+STEP 21   (1 bamboo, 5 clicks)   bamboo used: 17 of 60
   Bamboo the green glass block on layer 4, part of the only green pair running left-right on that
     layer.
       (exact: layer 4, row 7, column 6)
@@ -585,9 +580,10 @@ STEP 21   (1 bamboo, 5 clicks)   bamboo used: 15 of 60
        8  .   .   .   a   .   .   .   .          8  .   .   .   a   .   .   .   .
        9  .   .   .   r   .   .   .   .          9  .   .   .   r   .   .   .   .
 
-STEP 22   (1 bamboo, 4 clicks)   bamboo used: 16 of 60
-  Bamboo the green glass block on layer 4, part of the only clump of 3 green on that layer.
-      (exact: layer 4, row 6, column 2)
+STEP 22   (2 bamboo, 4 clicks)   bamboo used: 19 of 60
+  Bamboo the green glass pair running left-right on layer 4, 2 left from the only brown glass block
+    on that layer.
+      (exact: layer 4, row 6, column 2; layer 4, row 6, column 1)
   Then click the wall-side end 4 times.
     -> the pair moves 4 toward the wall.
   Layer 4
@@ -597,16 +593,29 @@ STEP 22   (1 bamboo, 4 clicks)   bamboo used: 16 of 60
        3  .   .   g   .   .   .   .   .          3  .   G   g   .   .   .   .   .
        4  .   .   .   g   .   .   .   .          4  .   .   .   g   .   .   .   .
        5  .   .   .   .   .   p   .   .          5  .   .   .   .   .   p   .   .
-       6  bl [g]  .   bn  g   .   .   o          6  bl  .   .   bn  g   .   .   o
+       6 [bl][g]  .  {bn} g   .   .   o          6  BL  .   .   bn  g   .   .   o
        7  G   G   .   .   .   .   .   pk         7  G   .   .   .   .   .   .   pk
        8  .   .   .   a   .   .   .   .          8  .   .   .   a   .   .   .   .
        9  .   .   .   r   .   .   .   .          9  .   .   .   r   .   .   .   .
 
-STEP 23   (1 bamboo, 1 click)   bamboo used: 17 of 60
+STEP 23   (2 bamboo, 1 click)   bamboo used: 21 of 60
+  Bamboo the only green glass block on layer 3.
+      (exact: layer 3, row 2, column 2)
   Bamboo the green glass block on layer 4, part of the only clump of 3 green on that layer.
       (exact: layer 4, row 3, column 3)
-  Then click the right end.
+  Then click the right end of the layer-4 green glass.
     -> the pair moves 1 right.
+  Layer 3
+    BEFORE                                   AFTER
+          1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
+       2  .  [g]  .   .   .   .   .   .         2  .   G   .   .   .   .   .   .
+       3  .   .   .   .   .   .   bl  .         3  .   .   .   .   .   .   bl  .
+       4  bl  .   .   .   .   .   .   .         4  bl  .   .   .   .   .   .   .
+       5  .   .   .   .   .   .   .   .         5  .   .   .   .   .   .   .   .
+       6  .   .   .   bn  .   .   o   .         6  .   .   .   bn  .   .   o   .
+       7  o   .   .   .   .   .   .   .         7  o   .   .   .   .   .   .   .
+       8  .   .   .   a   .   .   .   .         8  .   .   .   a   .   .   .   .
+       9  .   o   .   o   .   .   .   .         9  .   o   .   o   .   .   .   .
   Layer 4
     BEFORE                                    AFTER
           1   2   3   4   5   6   7   8             1   2   3   4   5   6   7   8
@@ -614,12 +623,12 @@ STEP 23   (1 bamboo, 1 click)   bamboo used: 17 of 60
        3  .   G  [g]  .   .   .   .   .          3  .   .   G   G   .   .   .   .
        4  .   .   .   g   .   .   .   .          4  .   .   .   g   .   .   .   .
        5  .   .   .   .   .   p   .   .          5  .   .   .   .   .   p   .   .
-       6  bl  .   .   bn  g   .   .   o          6  bl  .   .   bn  g   .   .   o
+       6  BL  .   .   bn  g   .   .   o          6  BL  .   .   bn  g   .   .   o
        7  G   .   .   .   .   .   .   pk         7  G   .   .   .   .   .   .   pk
        8  .   .   .   a   .   .   .   .          8  .   .   .   a   .   .   .   .
        9  .   .   .   r   .   .   .   .          9  .   .   .   r   .   .   .   .
 
-STEP 24   (1 bamboo, 1 click)   bamboo used: 18 of 60
+STEP 24   (1 bamboo, 1 click)   bamboo used: 22 of 60
   Bamboo the green glass block on layer 4, part of the only clump of 3 green on that layer.
       (exact: layer 4, row 4, column 4)
   Then click the near end.
@@ -631,105 +640,48 @@ STEP 24   (1 bamboo, 1 click)   bamboo used: 18 of 60
        3  .   .   G   G   .   .   .   .          3  .   .   G   .   .   .   .   .
        4  .   .   .  [g]  .   .   .   .          4  .   .   .   G   .   .   .   .
        5  .   .   .   .   .   p   .   .          5  .   .   .   G   .   p   .   .
-       6  bl  .   .   bn  g   .   .   o          6  bl  .   .   bn  g   .   .   o
+       6  BL  .   .   bn  g   .   .   o          6  BL  .   .   bn  g   .   .   o
        7  G   .   .   .   .   .   .   pk         7  G   .   .   .   .   .   .   pk
        8  .   .   .   a   .   .   .   .          8  .   .   .   a   .   .   .   .
        9  .   .   .   r   .   .   .   .          9  .   .   .   r   .   .   .   .
 
-STEP 25   (1 bamboo, 2 clicks)   bamboo used: 19 of 60
-  Bamboo the green glass block on layer 5, part of the only green glass pair running left-right on
-    that layer.
-      (exact: layer 5, row 5, column 4)
-  Then click the bottom end 2 times.
-    -> the pair moves 2 down.
-  Layer 4
-    BEFORE                                    AFTER
-          1   2   3   4   5   6   7   8             1   2   3   4   5   6   7   8
-       2  .   G   .   .   .   .   P   .          2  .   G   .   .   .   .   P   .
-       3  .   .   G   .   .   .   .   .          3  .   .   G   .   .   .   .   .
-       4  .   .   .   G   .   .   .   .          4  .   .   .   G   .   .   .   .
-       5  .   .   .   G   .   p   .   .          5  .   .   .   .   .   p   .   .
-       6  bl  .   .   bn  g   .   .   o          6  bl  .   .   bn  g   .   .   o
-       7  G   .   .   .   .   .   .   pk         7  G   .   .   .   .   .   .   pk
-       8  .   .   .   a   .   .   .   .          8  .   .   .   a   .   .   .   .
-       9  .   .   .   r   .   .   .   .          9  .   .   .   r   .   .   .   .
-  Layer 5
-    BEFORE                                    AFTER
-          1   2   3   4   5   6   7   8             1   2   3   4   5   6   7   8
-       2  .   .   .   .   .   .   .   .          2  .   .   .   .   .   .   .   .
-       3  .   .   .   r   .   bl  .   .          3  .   .   .   r   .   bl  .   .
-       4  .   .   .   r   .   .   .   .          4  .   .   .   r   .   .   .   .
-       5  .   bl  g  [g]  bl  .   .   o          5  .   bl  g   .   bl  .   .   o
-       6  .   .   .   bn  .   .   .   o          6  .   .   .   bn  .   .   .   o
-       7  .   pk  pk  pk  pk  pk  G   pk         7  .   pk  pk  pk  pk  pk  G   pk
-       8  .   .   .   a   r   .   .   .          8  .   .   .   a   r   .   .   .
-       9  .   .   .   .   .   .   .   .          9  .   .   .   .   .   .   .   .
+STEP 25   (5 bamboo, 2 clicks)   bamboo used: 27 of 60
+  Bamboo the blue glass block on layer 6, 1 left and 1 toward the wall from the only purple glass
+    block on that layer.
+      (exact: layer 6, row 3, column 1)
+  Bamboo the clump of 4 blue glass on layer 7, 2 toward the wall from the only purple pair running
+    from the wall toward you on that layer.
+      (exact: layer 7, row 3, column 1; layer 7, row 3, column 2; layer 7, row 2, column 2; layer 7, row 2, column 3)
+  Then click the right end 2 times.
+    -> the pair moves 2 right.
   Layer 6
     BEFORE                                   AFTER
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
        2  .   .   .   .   .   .   .   .         2  .   .   .   .   .   .   .   .
-       3  bl  .   .   bl  .   .   .   .         3  bl  .   .   bl  .   .   .   .
-       4  .   p   .   .   .   .   r   .         4  .   p   .   .   .   .   r   .
-       5  .   .   .   .   .   bl  .   .         5  .   .   .   G   .   bl  .   .
+       3 [bl] .   .   bl  .   .   .   .         3  BL  .   .   bl  .   .   .   .
+       4  .  {p}  .   .   .   .   r   .         4  .   p   .   .   .   .   r   .
+       5  .   .   .   .   .   bl  .   .         5  .   .   .   .   .   bl  .   .
        6  .   bl  .   bl  .   .   .   .         6  .   bl  .   bl  .   .   .   .
        7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
-       8  .   .   .   a   .   .   .   r         8  .   .   .   a   .   .   .   r
+       8  .   .   .   a   .   .   .   R         8  .   .   .   a   .   .   .   R
        9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
   Layer 7
     BEFORE                                   AFTER
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
           #   #   #   #   #  SEA  #   #            #   #   #   #   #  SEA  #   #
-       2  .   p   g   .   .   g   .   .         2  .   p   g   .   .   g   .   .
-       3  bl  bl  .   .   .   r   .   .         3  bl  bl  .   .   .   r   .   .
-       4  r   .   .   .   .   .   .   P         4  r   .   .   .   .   .   .   P
-       5  .   P   .   .   .   .   .   .         5  .   P   .   G   .   .   .   .
-       6  .   p   .   .   .   .   .   .         6  .   p   .   .   .   .   .   .
-       7  .   .   .   .   .   r   .   .         7  .   .   .   .   .   r   .   .
-       8  .   r   .   a   .   .   .   .         8  .   r   .   a   .   .   .   .
-       9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
-
-------------------------------------------------------------------------------
-END OF PART 2.  Bamboo used: 19 of 60.
-
-==============================================================================
-PART 3: Move 1 green block off the red's path (8 bamboo)
-==============================================================================
-STEP 26   (2 bamboo, 2 clicks)   bamboo used: 21 of 60
-  Bamboo the only blue glass pair running left-right on layer 7.
-      (exact: layer 7, row 3, column 1; layer 7, row 3, column 2)
-  Then click the right end 2 times.
-    -> the pair moves 2 right.
-  Layer 7
-    BEFORE                                   AFTER
-          1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
-          #   #   #   #   #  SEA  #   #            #   #   #   #   #  SEA  #   #
-       2  .   p   g   .   .   g   .   .         2  .   p   g   .   .   g   .   .
+       2  .  [p] [g]  .   .   g   .   .         2  .   P   G   .   .   g   .   .
        3 [bl][bl] .   .   .   r   .   .         3  .   .   BL  BL  .   r   .   .
        4  r   .   .   .   .   .   .   P         4  r   .   .   .   .   .   .   P
-       5  .   P   .   G   .   .   .   .         5  .   P   .   G   .   .   .   .
-       6  .   p   .   .   .   .   .   .         6  .   p   .   .   .   .   .   .
+       5  .  {P}  .   .   .   .   .   .         5  .   P   .   .   .   .   .   .
+       6  .  {p}  .   .   .   .   .   .         6  .   p   .   .   .   .   .   .
        7  .   .   .   .   .   r   .   .         7  .   .   .   .   .   r   .   .
        8  .   r   .   a   .   .   .   .         8  .   r   .   a   .   .   .   .
        9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
 
-STEP 27   (1 click)   bamboo used: 21 of 60
-  Click the purple block where 2 purple chains meet on layer 1, part of the only clump of 5 purple
-    concrete on that layer.
-      (exact: layer 1, row 5, column 2)
-    -> 2 chains move at once: one left, one toward you.
-  Layer 1
-    BEFORE                                   AFTER
-          1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
-       2  .   .   .   .   .   .   .   .         2  .   .   .   .   .   .   .   .
-       3  .   P   bl  .   r   .   .   .         3  .   P   bl  .   r   .   .   .
-       4  P   P   .   .   .   .   .   .         4  P   .   .   .   .   .   .   .
-       5  .  (P)  P   .   .   P   .   .         5  P   P   .   .   .   P   .   .
-       6  .   .   .   bn  .   .   .   .         6  .   P   .   bn  .   .   .   .
-       7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
-       8  .   .   .   r   .   .   .   .         8  .   .   .   r   .   .   .   .
-       9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
-
-STEP 28   (1 bamboo, 2 clicks)   bamboo used: 22 of 60
+STEP 26   (2 bamboo, 2 clicks)   bamboo used: 29 of 60
+  Bamboo the blue glass block on layer 6, 2 toward you from the only purple glass block on that
+    layer.
+      (exact: layer 6, row 6, column 2)
   Bamboo the purple glass block on layer 7, part of the only purple pair running from the wall
     toward you on that layer.
       (exact: layer 7, row 6, column 2)
@@ -737,119 +689,110 @@ STEP 28   (1 bamboo, 2 clicks)   bamboo used: 22 of 60
     of the only purple concrete pair running from the wall toward you on that layer.
       (exact: layer 7, row 5, column 2)
     -> the pair moves 2 toward the wall.
+  Layer 6
+    BEFORE                                   AFTER
+          1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
+       2  .   .   .   .   .   .   .   .         2  .   .   .   .   .   .   .   .
+       3  BL  .   .   bl  .   .   .   .         3  BL  .   .   bl  .   .   .   .
+       4  .  {p}  .   .   .   .   r   .         4  .   p   .   .   .   .   r   .
+       5  .   .   .   .   .   bl  .   .         5  .   .   .   .   .   bl  .   .
+       6  .  [bl] .   bl  .   .   .   .         6  .   BL  .   bl  .   .   .   .
+       7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
+       8  .   .   .   a   .   .   .   R         8  .   .   .   a   .   .   .   R
+       9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
   Layer 7
     BEFORE                                   AFTER
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
           #   #   #   #   #  SEA  #   #            #   #   #   #   #  SEA  #   #
-       2  .   p   g   .   .   g   .   .         2  .   p   g   .   .   g   .   .
+       2  .   P   G   .   .   g   .   .         2  .   P   G   .   .   g   .   .
        3  .   .   BL  BL  .   r   .   .         3  .   P   BL  BL  .   r   .   .
        4  r   .   .   .   .   .   .   P         4  r   P   .   .   .   .   .   P
-       5  .  (P)  .   G   .   .   .   .         5  .   .   .   G   .   .   .   .
+       5  .  (P)  .   .   .   .   .   .         5  .   .   .   .   .   .   .   .
        6  .  [p]  .   .   .   .   .   .         6  .   .   .   .   .   .   .   .
        7  .   .   .   .   .   r   .   .         7  .   .   .   .   .   r   .   .
        8  .   r   .   a   .   .   .   .         8  .   r   .   a   .   .   .   .
        9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
 
-STEP 29   (1 bamboo, 5 clicks)   bamboo used: 23 of 60
+STEP 27   (1 bamboo, 3 clicks)   bamboo used: 30 of 60
   Bamboo the only purple glass block on layer 6.
       (exact: layer 6, row 4, column 2)
-  Then click the top end 5 times.
-    -> the pair moves 5 up.
-  Layer 1
+  Then click the top end 3 times.
+    -> the pair moves 3 up.
+  Layer 3
     BEFORE                                   AFTER
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
-       2  .   .   .   .   .   .   .   .         2  .   .   .   .   .   .   .   .
-       3  .   P   bl  .   r   .   .   .         3  .   P   bl  .   r   .   .   .
-       4  P   .   .   .   .   .   .   .         4  P   P   .   .   .   .   .   .
-       5  P   P   .   .   .   P   .   .         5  P   P   .   .   .   P   .   .
-       6  .   P   .   bn  .   .   .   .         6  .   P   .   bn  .   .   .   .
-       7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
-       8  .   .   .   r   .   .   .   .         8  .   .   .   r   .   .   .   .
-       9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
-  Layer 2
-    BEFORE                                   AFTER
-          1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
-       2  .   .   .   P   .   .   .   .         2  .   .   .   P   .   .   .   .
-       3  .   .   .   .   .   .   r   .         3  .   .   .   .   .   .   r   .
-       4  .   .   .   .   .   .   .   .         4  .   P   .   .   .   .   .   .
-       5  P   .   .   .   .   p   .   .         5  P   .   .   .   .   p   .   .
-       6  .   g   .   bn  .   .   .   .         6  .   g   .   bn  .   .   .   .
-       7  .   .   .   .   .   g   g   .         7  .   .   .   .   .   g   g   .
+       2  .   G   .   .   .   .   .   .         2  .   G   .   .   .   .   .   .
+       3  .   .   .   .   .   .   bl  .         3  .   .   .   .   .   .   bl  .
+       4  bl  .   .   .   .   .   .   .         4  bl  P   .   .   .   .   .   .
+       5  .   .   .   .   .   .   .   .         5  .   .   .   .   .   .   .   .
+       6  .   .   .   bn  .   .   o   .         6  .   .   .   bn  .   .   o   .
+       7  o   .   .   .   .   .   .   .         7  o   .   .   .   .   .   .   .
        8  .   .   .   a   .   .   .   .         8  .   .   .   a   .   .   .   .
-       9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
+       9  .   o   .   o   .   .   .   .         9  .   o   .   o   .   .   .   .
+  Layer 4
+    BEFORE                                    AFTER
+          1   2   3   4   5   6   7   8             1   2   3   4   5   6   7   8
+       2  .   G   .   .   .   .   P   .          2  .   G   .   .   .   .   P   .
+       3  .   .   G   .   .   .   .   .          3  .   .   G   .   .   .   .   .
+       4  .   .   .   G   .   .   .   .          4  .   P   .   G   .   .   .   .
+       5  .   .   .   G   .   p   .   .          5  .   .   .   G   .   p   .   .
+       6  BL  .   .   bn  g   .   .   o          6  BL  .   .   bn  g   .   .   o
+       7  G   .   .   .   .   .   .   pk         7  G   .   .   .   .   .   .   pk
+       8  .   .   .   a   .   .   .   .          8  .   .   .   a   .   .   .   .
+       9  .   .   .   r   .   .   .   .          9  .   .   .   r   .   .   .   .
   Layer 6
     BEFORE                                   AFTER
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
        2  .   .   .   .   .   .   .   .         2  .   .   .   .   .   .   .   .
-       3  bl  .   .   bl  .   .   .   .         3  bl  .   .   bl  .   .   .   .
+       3  BL  .   .   bl  .   .   .   .         3  BL  .   .   bl  .   .   .   .
        4  .  [p]  .   .   .   .   r   .         4  .   .   .   .   .   .   r   .
-       5  .   .   .   G   .   bl  .   .         5  .   .   .   G   .   bl  .   .
-       6  .   bl  .   bl  .   .   .   .         6  .   bl  .   bl  .   .   .   .
+       5  .   .   .   .   .   bl  .   .         5  .   .   .   .   .   bl  .   .
+       6  .   BL  .   bl  .   .   .   .         6  .   BL  .   bl  .   .   .   .
        7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
-       8  .   .   .   a   .   .   .   r         8  .   .   .   a   .   .   .   r
+       8  .   .   .   a   .   .   .   R         8  .   .   .   a   .   .   .   R
        9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
   Layer 7
     BEFORE                                   AFTER
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
           #   #   #   #   #  SEA  #   #            #   #   #   #   #  SEA  #   #
-       2  .   p   g   .   .   g   .   .         2  .   p   g   .   .   g   .   .
+       2  .   P   G   .   .   g   .   .         2  .   P   G   .   .   g   .   .
        3  .   P   BL  BL  .   r   .   .         3  .   P   BL  BL  .   r   .   .
        4  r   P   .   .   .   .   .   P         4  r   .   .   .   .   .   .   P
-       5  .   .   .   G   .   .   .   .         5  .   .   .   G   .   .   .   .
+       5  .   .   .   .   .   .   .   .         5  .   .   .   .   .   .   .   .
        6  .   .   .   .   .   .   .   .         6  .   .   .   .   .   .   .   .
        7  .   .   .   .   .   r   .   .         7  .   .   .   .   .   r   .   .
        8  .   r   .   a   .   .   .   .         8  .   r   .   a   .   .   .   .
        9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
 
-STEP 30   (1 click)   bamboo used: 23 of 60
-  Click the same purple end you clicked in the last step, again.
-    -> the pair moves 1 right.
-  Layer 1
-    BEFORE                                   AFTER
-          1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
-       2  .   .   .   .   .   .   .   .         2  .   .   .   .   .   .   .   .
-       3  .   P   bl  .   r   .   .   .         3  .   P   bl  .   r   .   .   .
-       4  P  (P)  .   .   .   .   .   .         4  .   P   P   .   .   .   .   .
-       5  P   P   .   .   .   P   .   .         5  P   P   .   .   .   P   .   .
-       6  .   P   .   bn  .   .   .   .         6  .   P   .   bn  .   .   .   .
-       7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
-       8  .   .   .   r   .   .   .   .         8  .   .   .   r   .   .   .   .
-       9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
-
-STEP 31   (1 bamboo, 1 click)   bamboo used: 24 of 60
-  Bamboo the purple glass block on layer 7, part of the only purple pair running from the wall
-    toward you on that layer.
-      (exact: layer 7, row 2, column 2)
-  Click the near end of the purple pair running from the wall toward you on layer 7, part of the
+STEP 28   (2 clicks)   bamboo used: 30 of 60
+  Click 2x: the near end of the purple pair running from the wall toward you on layer 7, part of the
     only purple concrete pair running from the wall toward you on that layer.
       (exact: layer 7, row 3, column 2)
-    -> the pair moves 1 toward you.
+    -> the pair moves 2 toward you.
   Layer 7
     BEFORE                                   AFTER
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
           #   #   #   #   #  SEA  #   #            #   #   #   #   #  SEA  #   #
-       2  .  [p]  g   .   .   g   .   .         2  .   .   g   .   .   g   .   .
-       3  .  (P)  BL  BL  .   r   .   .         3  .   P   BL  BL  .   r   .   .
+       2  .   P   G   .   .   g   .   .         2  .   .   G   .   .   g   .   .
+       3  .  (P)  BL  BL  .   r   .   .         3  .   .   BL  BL  .   r   .   .
        4  r   .   .   .   .   .   .   P         4  r   P   .   .   .   .   .   P
-       5  .   .   .   G   .   .   .   .         5  .   .   .   G   .   .   .   .
+       5  .   .   .   .   .   .   .   .         5  .   P   .   .   .   .   .   .
        6  .   .   .   .   .   .   .   .         6  .   .   .   .   .   .   .   .
        7  .   .   .   .   .   r   .   .         7  .   .   .   .   .   r   .   .
        8  .   r   .   a   .   .   .   .         8  .   r   .   a   .   .   .   .
        9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
 
-STEP 32   (1 bamboo, 3 clicks)   bamboo used: 25 of 60
-  Bamboo the only green glass block on layer 3.
-      (exact: layer 3, row 2, column 2)
-  Click 3x: the bottom end of the green pair standing upright on layer 4, 1 right and 4 toward the
-    wall from the only blue glass block on that layer.
+STEP 29   (3 clicks)   bamboo used: 30 of 60
+  Click 3x: the bottom end of the green pair standing upright on layer 4, 2 left and 2 toward the
+    wall from the only green concrete pair running from the wall toward you on that layer.
       (exact: layer 4, row 2, column 2)
     -> the pair moves 3 down.
   Layer 3
     BEFORE                                   AFTER
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
-       2  .  [g]  .   .   .   .   .   .         2  .   .   .   .   .   .   .   .
+       2  .   G   .   .   .   .   .   .         2  .   .   .   .   .   .   .   .
        3  .   .   .   .   .   .   bl  .         3  .   .   .   .   .   .   bl  .
-       4  bl  .   .   .   .   .   .   .         4  bl  .   .   .   .   .   .   .
+       4  bl  P   .   .   .   .   .   .         4  bl  P   .   .   .   .   .   .
        5  .   .   .   .   .   .   .   .         5  .   .   .   .   .   .   .   .
        6  .   .   .   bn  .   .   o   .         6  .   .   .   bn  .   .   o   .
        7  o   .   .   .   .   .   .   .         7  o   .   .   .   .   .   .   .
@@ -860,9 +803,9 @@ STEP 32   (1 bamboo, 3 clicks)   bamboo used: 25 of 60
           1   2   3   4   5   6   7   8             1   2   3   4   5   6   7   8
        2  .  (G)  .   .   .   .   P   .          2  .   .   .   .   .   .   P   .
        3  .   .   G   .   .   .   .   .          3  .   .   G   .   .   .   .   .
-       4  .   .   .   G   .   .   .   .          4  .   .   .   G   .   .   .   .
-       5  .   .   .   .   .   p   .   .          5  .   .   .   .   .   p   .   .
-       6 {bl} .   .   bn  g   .   .   o          6  bl  .   .   bn  g   .   .   o
+       4  .   P   .  {G}  .   .   .   .          4  .   P   .   G   .   .   .   .
+       5  .   .   .  {G}  .   p   .   .          5  .   .   .   G   .   p   .   .
+       6  BL  .   .   bn  g   .   .   o          6  BL  .   .   bn  g   .   .   o
        7  G   .   .   .   .   .   .   pk         7  G   .   .   .   .   .   .   pk
        8  .   .   .   a   .   .   .   .          8  .   .   .   a   .   .   .   .
        9  .   .   .   r   .   .   .   .          9  .   .   .   r   .   .   .   .
@@ -870,89 +813,45 @@ STEP 32   (1 bamboo, 3 clicks)   bamboo used: 25 of 60
     BEFORE                                   AFTER
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
        2  .   .   .   .   .   .   .   .         2  .   G   .   .   .   .   .   .
-       3  bl  .   .   bl  .   .   .   .         3  bl  .   .   bl  .   .   .   .
+       3  BL  .   .   bl  .   .   .   .         3  BL  .   .   bl  .   .   .   .
        4  .   .   .   .   .   .   r   .         4  .   .   .   .   .   .   r   .
-       5  .   .   .   G   .   bl  .   .         5  .   .   .   G   .   bl  .   .
-       6  .   bl  .   bl  .   .   .   .         6  .   bl  .   bl  .   .   .   .
+       5  .   .   .   .   .   bl  .   .         5  .   .   .   .   .   bl  .   .
+       6  .   BL  .   bl  .   .   .   .         6  .   BL  .   bl  .   .   .   .
        7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
-       8  .   .   .   a   .   .   .   r         8  .   .   .   a   .   .   .   r
+       8  .   .   .   a   .   .   .   R         8  .   .   .   a   .   .   .   R
        9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
   Layer 7
     BEFORE                                   AFTER
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
           #   #   #   #   #  SEA  #   #            #   #   #   #   #  SEA  #   #
-       2  .   .   g   .   .   g   .   .         2  .   G   g   .   .   g   .   .
-       3  .   P   BL  BL  .   r   .   .         3  .   P   BL  BL  .   r   .   .
+       2  .   .   G   .   .   g   .   .         2  .   G   G   .   .   g   .   .
+       3  .   .   BL  BL  .   r   .   .         3  .   .   BL  BL  .   r   .   .
        4  r   P   .   .   .   .   .   P         4  r   P   .   .   .   .   .   P
-       5  .   .   .   G   .   .   .   .         5  .   .   .   G   .   .   .   .
+       5  .   P   .   .   .   .   .   .         5  .   P   .   .   .   .   .   .
        6  .   .   .   .   .   .   .   .         6  .   .   .   .   .   .   .   .
        7  .   .   .   .   .   r   .   .         7  .   .   .   .   .   r   .   .
        8  .   r   .   a   .   .   .   .         8  .   r   .   a   .   .   .   .
        9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
 
-STEP 33   (1 bamboo, 2 clicks)   bamboo used: 26 of 60
-  Bamboo the green glass block on layer 7, part of the only green pair running left-right on that
-    layer.
+STEP 30   (2 clicks)   bamboo used: 30 of 60
+  Click 2x: the right end of the green pair running left-right on layer 7, part of the only green
+    concrete pair running left-right on that layer.
       (exact: layer 7, row 2, column 3)
-  Then click the right end 2 times.
     -> the pair moves 2 right.
   Layer 7
     BEFORE                                   AFTER
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
           #   #   #   #   #  SEA  #   #            #   #   #   #   #  SEA  #   #
-       2  .   G  [g]  .   .   g   .   .         2  .   .   .   G   G   g   .   .
-       3  .   P   BL  BL  .   r   .   .         3  .   P   BL  BL  .   r   .   .
+       2  .   G  (G)  .   .   g   .   .         2  .   .   .   G   G   g   .   .
+       3  .   .   BL  BL  .   r   .   .         3  .   .   BL  BL  .   r   .   .
        4  r   P   .   .   .   .   .   P         4  r   P   .   .   .   .   .   P
-       5  .   .   .   G   .   .   .   .         5  .   .   .   G   .   .   .   .
+       5  .   P   .   .   .   .   .   .         5  .   P   .   .   .   .   .   .
        6  .   .   .   .   .   .   .   .         6  .   .   .   .   .   .   .   .
        7  .   .   .   .   .   r   .   .         7  .   .   .   .   .   r   .   .
        8  .   r   .   a   .   .   .   .         8  .   r   .   a   .   .   .   .
        9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
 
-STEP 34   (1 bamboo, 2 clicks)   bamboo used: 27 of 60
-  Bamboo the green glass block on layer 7, part of the only line of 3 green running left-right on
-    that layer.
-      (exact: layer 7, row 2, column 6)
-  Then click the right end 2 times.
-    -> the pair moves 2 right.
-  Layer 7
-    BEFORE                                   AFTER
-          1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
-          #   #   #   #   #  SEA  #   #            #   #   #   #   #  SEA  #   #
-       2  .   .   .   G   G  [g]  .   .         2  .   .   .   G   .   .   G   G
-       3  .   P   BL  BL  .   r   .   .         3  .   P   BL  BL  .   r   .   .
-       4  r   P   .   .   .   .   .   P         4  r   P   .   .   .   .   .   P
-       5  .   .   .   G   .   .   .   .         5  .   .   .   G   .   .   .   .
-       6  .   .   .   .   .   .   .   .         6  .   .   .   .   .   .   .   .
-       7  .   .   .   .   .   r   .   .         7  .   .   .   .   .   r   .   .
-       8  .   r   .   a   .   .   .   .         8  .   r   .   a   .   .   .   .
-       9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
-
-------------------------------------------------------------------------------
-END OF PART 3.  Bamboo used: 27 of 60.
-
-==============================================================================
-PART 4: Move 2 brown blocks off the red's path (8 bamboo)
-==============================================================================
-STEP 35   (1 click)   bamboo used: 27 of 60
-  Click the near end of the purple pair running from the wall toward you on layer 7, part of the
-    only purple concrete pair running from the wall toward you on that layer.
-      (exact: layer 7, row 4, column 2)
-    -> the pair moves 1 toward you.
-  Layer 7
-    BEFORE                                   AFTER
-          1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
-          #   #   #   #   #  SEA  #   #            #   #   #   #   #  SEA  #   #
-       2  .   .   .   G   .   .   G   G         2  .   .   .   G   .   .   G   G
-       3  .   P   BL  BL  .   r   .   .         3  .   .   BL  BL  .   r   .   .
-       4  r  (P)  .   .   .   .   .   P         4  r   P   .   .   .   .   .   P
-       5  .   .   .   G   .   .   .   .         5  .   P   .   G   .   .   .   .
-       6  .   .   .   .   .   .   .   .         6  .   .   .   .   .   .   .   .
-       7  .   .   .   .   .   r   .   .         7  .   .   .   .   .   r   .   .
-       8  .   r   .   a   .   .   .   .         8  .   r   .   a   .   .   .   .
-       9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
-
-STEP 36   (2 clicks)   bamboo used: 27 of 60
+STEP 31   (2 clicks)   bamboo used: 30 of 60
   Click 2x: the left end of the blue pair running left-right on layer 7, part of the only blue
     concrete pair running left-right on that layer.
       (exact: layer 7, row 3, column 3)
@@ -961,67 +860,67 @@ STEP 36   (2 clicks)   bamboo used: 27 of 60
     BEFORE                                   AFTER
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
           #   #   #   #   #  SEA  #   #            #   #   #   #   #  SEA  #   #
-       2  .   .   .   G   .   .   G   G         2  .   .   .   G   .   .   G   G
+       2  .   .   .   G   G   g   .   .         2  .   .   .   G   G   g   .   .
        3  .   .  (BL) BL  .   r   .   .         3  BL  BL  .   .   .   r   .   .
        4  r   P   .   .   .   .   .   P         4  r   P   .   .   .   .   .   P
-       5  .   P   .   G   .   .   .   .         5  .   P   .   G   .   .   .   .
+       5  .   P   .   .   .   .   .   .         5  .   P   .   .   .   .   .   .
        6  .   .   .   .   .   .   .   .         6  .   .   .   .   .   .   .   .
        7  .   .   .   .   .   r   .   .         7  .   .   .   .   .   r   .   .
        8  .   r   .   a   .   .   .   .         8  .   r   .   a   .   .   .   .
        9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
 
-STEP 37   (1 bamboo, 4 clicks)   bamboo used: 28 of 60
-  Bamboo the blue glass block on layer 6, in the 2nd row from the wall, the left end.
+STEP 32   (3 clicks)   bamboo used: 30 of 60
+  Click 3x: the top end of the blue pair standing upright on layer 6, 1 left and 1 toward you from
+    the only green concrete block on that layer.
       (exact: layer 6, row 3, column 1)
-  Then click the top end 4 times.
-    -> the pair moves 4 up.
-  Layer 2
-    BEFORE                                   AFTER
-          1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
-       2  .   .   .   P   .   .   .   .         2  .   .   .   P   .   .   .   .
-       3  .   .   .   .   .   .   r   .         3  BL  .   .   .   .   .   r   .
-       4  .   P   .   .   .   .   .   .         4  .   P   .   .   .   .   .   .
-       5  P   .   .   .   .   p   .   .         5  P   .   .   .   .   p   .   .
-       6  .   g   .   bn  .   .   .   .         6  .   g   .   bn  .   .   .   .
-       7  .   .   .   .   .   g   g   .         7  .   .   .   .   .   g   g   .
-       8  .   .   .   a   .   .   .   .         8  .   .   .   a   .   .   .   .
-       9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
+    -> the pair moves 3 up.
   Layer 3
     BEFORE                                   AFTER
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
        2  .   .   .   .   .   .   .   .         2  .   .   .   .   .   .   .   .
        3  .   .   .   .   .   .   bl  .         3  BL  .   .   .   .   .   bl  .
-       4  bl  .   .   .   .   .   .   .         4  bl  .   .   .   .   .   .   .
+       4  bl  P   .   .   .   .   .   .         4  bl  P   .   .   .   .   .   .
        5  .   .   .   .   .   .   .   .         5  .   .   .   .   .   .   .   .
        6  .   .   .   bn  .   .   o   .         6  .   .   .   bn  .   .   o   .
        7  o   .   .   .   .   .   .   .         7  o   .   .   .   .   .   .   .
        8  .   .   .   a   .   .   .   .         8  .   .   .   a   .   .   .   .
        9  .   o   .   o   .   .   .   .         9  .   o   .   o   .   .   .   .
+  Layer 4
+    BEFORE                                    AFTER
+          1   2   3   4   5   6   7   8             1   2   3   4   5   6   7   8
+       2  .   .   .   .   .   .   P   .          2  .   .   .   .   .   .   P   .
+       3  .   .   G   .   .   .   .   .          3  BL  .   G   .   .   .   .   .
+       4  .   P   .   G   .   .   .   .          4  .   P   .   G   .   .   .   .
+       5  .   .   .   G   .   p   .   .          5  .   .   .   G   .   p   .   .
+       6  BL  .   .   bn  g   .   .   o          6  BL  .   .   bn  g   .   .   o
+       7  G   .   .   .   .   .   .   pk         7  G   .   .   .   .   .   .   pk
+       8  .   .   .   a   .   .   .   .          8  .   .   .   a   .   .   .   .
+       9  .   .   .   r   .   .   .   .          9  .   .   .   r   .   .   .   .
   Layer 6
     BEFORE                                   AFTER
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
-       2  .   G   .   .   .   .   .   .         2  .   G   .   .   .   .   .   .
-       3 [bl] .   .   bl  .   .   .   .         3  .   .   .   bl  .   .   .   .
+       2  .  {G}  .   .   .   .   .   .         2  .   G   .   .   .   .   .   .
+       3 (BL) .   .   bl  .   .   .   .         3  .   .   .   bl  .   .   .   .
        4  .   .   .   .   .   .   r   .         4  .   .   .   .   .   .   r   .
-       5  .   .   .   G   .   bl  .   .         5  .   .   .   G   .   bl  .   .
-       6  .   bl  .   bl  .   .   .   .         6  .   bl  .   bl  .   .   .   .
+       5  .   .   .   .   .   bl  .   .         5  .   .   .   .   .   bl  .   .
+       6  .   BL  .   bl  .   .   .   .         6  .   BL  .   bl  .   .   .   .
        7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
-       8  .   .   .   a   .   .   .   r         8  .   .   .   a   .   .   .   r
+       8  .   .   .   a   .   .   .   R         8  .   .   .   a   .   .   .   R
        9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
   Layer 7
     BEFORE                                   AFTER
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
           #   #   #   #   #  SEA  #   #            #   #   #   #   #  SEA  #   #
-       2  .   .   .   G   .   .   G   G         2  .   .   .   G   .   .   G   G
+       2  .   .   .   G   G   g   .   .         2  .   .   .   G   G   g   .   .
        3  BL  BL  .   .   .   r   .   .         3  .   BL  .   .   .   r   .   .
        4  r   P   .   .   .   .   .   P         4  r   P   .   .   .   .   .   P
-       5  .   P   .   G   .   .   .   .         5  .   P   .   G   .   .   .   .
+       5  .   P   .   .   .   .   .   .         5  .   P   .   .   .   .   .   .
        6  .   .   .   .   .   .   .   .         6  .   .   .   .   .   .   .   .
        7  .   .   .   .   .   r   .   .         7  .   .   .   .   .   r   .   .
        8  .   r   .   a   .   .   .   .         8  .   r   .   a   .   .   .   .
        9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
 
-STEP 38   (1 bamboo, 2 clicks)   bamboo used: 29 of 60
+STEP 33   (1 bamboo, 2 clicks)   bamboo used: 31 of 60
   Bamboo the blue glass block on layer 3, part of the only blue pair running from the wall toward
     you on that layer.
       (exact: layer 3, row 4, column 1)
@@ -1032,24 +931,24 @@ STEP 38   (1 bamboo, 2 clicks)   bamboo used: 29 of 60
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
        2  .   .   .   .   .   .   .   .         2  .   .   .   .   .   .   .   .
        3  BL  .   .   .   .   .   bl  .         3  .   .   .   .   .   .   bl  .
-       4 [bl] .   .   .   .   .   .   .         4  .   .   .   .   .   .   .   .
+       4 [bl] P   .   .   .   .   .   .         4  .   P   .   .   .   .   .   .
        5  .   .   .   .   .   .   .   .         5  BL  .   .   .   .   .   .   .
        6  .   .   .   bn  .   .   o   .         6  BL  .   .   bn  .   .   o   .
        7  o   .   .   .   .   .   .   .         7  o   .   .   .   .   .   .   .
        8  .   .   .   a   .   .   .   .         8  .   .   .   a   .   .   .   .
        9  .   o   .   o   .   .   .   .         9  .   o   .   o   .   .   .   .
 
-STEP 39   (1 bamboo, 2 clicks)   bamboo used: 30 of 60
-  Bamboo the only blue glass block on layer 4.
+STEP 34   (2 clicks)   bamboo used: 31 of 60
+  Click 2x: the bottom end of the blue pair standing upright on layer 4, 3 left from the only brown
+    glass block on that layer.
       (exact: layer 4, row 6, column 1)
-  Then click the bottom end 2 times.
     -> the pair moves 2 down.
   Layer 3
     BEFORE                                   AFTER
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
        2  .   .   .   .   .   .   .   .         2  .   .   .   .   .   .   .   .
        3  .   .   .   .   .   .   bl  .         3  .   .   .   .   .   .   bl  .
-       4  .   .   .   .   .   .   .   .         4  .   .   .   .   .   .   .   .
+       4  .   P   .   .   .   .   .   .         4  .   P   .   .   .   .   .   .
        5  BL  .   .   .   .   .   .   .         5  BL  .   .   .   .   .   .   .
        6  BL  .   .   bn  .   .   o   .         6  .   .   .   bn  .   .   o   .
        7  o   .   .   .   .   .   .   .         7  o   .   .   .   .   .   .   .
@@ -1059,10 +958,10 @@ STEP 39   (1 bamboo, 2 clicks)   bamboo used: 30 of 60
     BEFORE                                    AFTER
           1   2   3   4   5   6   7   8             1   2   3   4   5   6   7   8
        2  .   .   .   .   .   .   P   .          2  .   .   .   .   .   .   P   .
-       3  .   .   G   .   .   .   .   .          3  .   .   G   .   .   .   .   .
-       4  .   .   .   G   .   .   .   .          4  .   .   .   G   .   .   .   .
-       5  .   .   .   .   .   p   .   .          5  .   .   .   .   .   p   .   .
-       6 [bl] .   .   bn  g   .   .   o          6  .   .   .   bn  g   .   .   o
+       3  BL  .   G   .   .   .   .   .          3  BL  .   G   .   .   .   .   .
+       4  .   P   .   G   .   .   .   .          4  .   P   .   G   .   .   .   .
+       5  .   .   .   G   .   p   .   .          5  .   .   .   G   .   p   .   .
+       6 (BL) .   .  {bn} g   .   .   o          6  .   .   .   bn  g   .   .   o
        7  G   .   .   .   .   .   .   pk         7  G   .   .   .   .   .   .   pk
        8  .   .   .   a   .   .   .   .          8  .   .   .   a   .   .   .   .
        9  .   .   .   r   .   .   .   .          9  .   .   .   r   .   .   .   .
@@ -1072,7 +971,7 @@ STEP 39   (1 bamboo, 2 clicks)   bamboo used: 30 of 60
        2  .   .   .   .   .   .   .   .          2  .   .   .   .   .   .   .   .
        3  .   .   .   r   .   bl  .   .          3  .   .   .   r   .   bl  .   .
        4  .   .   .   r   .   .   .   .          4  .   .   .   r   .   .   .   .
-       5  .   bl  g   .   bl  .   .   o          5  .   bl  g   .   bl  .   .   o
+       5  .   bl  g   g   bl  .   .   o          5  .   bl  g   g   bl  .   .   o
        6  .   .   .   bn  .   .   .   o          6  BL  .   .   bn  .   .   .   o
        7  .   pk  pk  pk  pk  pk  G   pk         7  .   pk  pk  pk  pk  pk  G   pk
        8  .   .   .   a   r   .   .   .          8  .   .   .   a   r   .   .   .
@@ -1083,17 +982,16 @@ STEP 39   (1 bamboo, 2 clicks)   bamboo used: 30 of 60
        2  .   G   .   .   .   .   .   .         2  .   G   .   .   .   .   .   .
        3  .   .   .   bl  .   .   .   .         3  .   .   .   bl  .   .   .   .
        4  .   .   .   .   .   .   r   .         4  .   .   .   .   .   .   r   .
-       5  .   .   .   G   .   bl  .   .         5  .   .   .   G   .   bl  .   .
-       6  .   bl  .   bl  .   .   .   .         6  BL  bl  .   bl  .   .   .   .
+       5  .   .   .   .   .   bl  .   .         5  .   .   .   .   .   bl  .   .
+       6  .   BL  .   bl  .   .   .   .         6  BL  BL  .   bl  .   .   .   .
        7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
-       8  .   .   .   a   .   .   .   r         8  .   .   .   a   .   .   .   r
+       8  .   .   .   a   .   .   .   R         8  .   .   .   a   .   .   .   R
        9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
 
-STEP 40   (1 bamboo, 1 click)   bamboo used: 31 of 60
-  Bamboo the blue glass block on layer 6, part of the only blue pair running left-right on that
-    layer.
+STEP 35   (1 click)   bamboo used: 31 of 60
+  Click the right end of the blue pair running left-right on layer 6, part of the only blue concrete
+    pair running left-right on that layer.
       (exact: layer 6, row 6, column 2)
-  Then click the right end.
     -> the pair moves 1 right.
   Layer 6
     BEFORE                                   AFTER
@@ -1101,45 +999,56 @@ STEP 40   (1 bamboo, 1 click)   bamboo used: 31 of 60
        2  .   G   .   .   .   .   .   .         2  .   G   .   .   .   .   .   .
        3  .   .   .   bl  .   .   .   .         3  .   .   .   bl  .   .   .   .
        4  .   .   .   .   .   .   r   .         4  .   .   .   .   .   .   r   .
-       5  .   .   .   G   .   bl  .   .         5  .   .   .   G   .   bl  .   .
-       6  BL [bl] .   bl  .   .   .   .         6  .   BL  BL  bl  .   .   .   .
+       5  .   .   .   .   .   bl  .   .         5  .   .   .   .   .   bl  .   .
+       6  BL (BL) .   bl  .   .   .   .         6  .   BL  BL  bl  .   .   .   .
        7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
-       8  .   .   .   a   .   .   .   r         8  .   .   .   a   .   .   .   r
+       8  .   .   .   a   .   .   .   R         8  .   .   .   a   .   .   .   R
        9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
 
-STEP 41   (1 bamboo, 2 clicks)   bamboo used: 32 of 60
+STEP 36   (2 bamboo, 2 clicks)   bamboo used: 33 of 60
+  Bamboo the only brown glass block on layer 5.
+      (exact: layer 5, row 6, column 4)
   Bamboo the blue glass block on layer 6, part of the only line of 3 blue running left-right on that
     layer.
       (exact: layer 6, row 6, column 4)
   Then click the right end 2 times.
     -> the pair moves 2 right.
+  Layer 5
+    BEFORE                                    AFTER
+          1   2   3   4   5   6   7   8             1   2   3   4   5   6   7   8
+       2  .   .   .   .   .   .   .   .          2  .   .   .   .   .   .   .   .
+       3  .   .   .   r   .   bl  .   .          3  .   .   .   r   .   bl  .   .
+       4  .   .   .   r   .   .   .   .          4  .   .   .   r   .   .   .   .
+       5  .   bl  g   g   bl  .   .   o          5  .   bl  g   g   bl  .   .   o
+       6  BL  .   .  [bn] .   .   .   o          6  BL  .   .   BN  .   .   .   o
+       7  .   pk  pk  pk  pk  pk  G   pk         7  .   pk  pk  pk  pk  pk  G   pk
+       8  .   .   .   a   r   .   .   .          8  .   .   .   a   r   .   .   .
+       9  .   .   .   .   .   .   .   .          9  .   .   .   .   .   .   .   .
   Layer 6
     BEFORE                                   AFTER
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
        2  .   G   .   .   .   .   .   .         2  .   G   .   .   .   .   .   .
        3  .   .   .   bl  .   .   .   .         3  .   .   .   bl  .   .   .   .
        4  .   .   .   .   .   .   r   .         4  .   .   .   .   .   .   r   .
-       5  .   .   .   G   .   bl  .   .         5  .   .   .   G   .   bl  .   .
+       5  .   .   .   .   .   bl  .   .         5  .   .   .   .   .   bl  .   .
        6  .   BL  BL [bl] .   .   .   .         6  .   BL  .   .   BL  BL  .   .
        7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
-       8  .   .   .   a   .   .   .   r         8  .   .   .   a   .   .   .   r
+       8  .   .   .   a   .   .   .   R         8  .   .   .   a   .   .   .   R
        9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
 
-STEP 42   (2 bamboo, 2 clicks)   bamboo used: 34 of 60
-  Bamboo the only brown glass block on layer 5.
+STEP 37   (2 clicks)   bamboo used: 33 of 60
+  Click 2x: the bottom end of the brown chain of 5 standing upright on layer 5, the only brown
+    concrete block on that layer.
       (exact: layer 5, row 6, column 4)
-  Bamboo the only brown glass block on layer 1.
-      (exact: layer 1, row 6, column 4)
-  Then click the bottom end of the layer-5 brown glass 2 times.
     -> the chain moves 2 down.
   Layer 1
     BEFORE                                   AFTER
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
        2  .   .   .   .   .   .   .   .         2  .   .   .   .   .   .   .   .
        3  .   P   bl  .   r   .   .   .         3  .   P   bl  .   r   .   .   .
-       4  .   P   P   .   .   .   .   .         4  .   P   P   .   .   .   .   .
+       4  P   .   .   .   .   .   .   .         4  P   .   .   .   .   .   .   .
        5  P   P   .   .   .   P   .   .         5  P   P   .   .   .   P   .   .
-       6  .   P   .  [bn] .   .   .   .         6  .   P   .   .   .   .   .   .
+       6  .   P   .   BN  .   .   .   .         6  .   P   .   .   .   .   .   .
        7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
        8  .   .   .   r   .   .   .   .         8  .   .   .   r   .   .   .   .
        9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
@@ -1147,8 +1056,8 @@ STEP 42   (2 bamboo, 2 clicks)   bamboo used: 34 of 60
     BEFORE                                   AFTER
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
        2  .   .   .   P   .   .   .   .         2  .   .   .   P   .   .   .   .
-       3  BL  .   .   .   .   .   r   .         3  BL  .   .   .   .   .   r   .
-       4  .   P   .   .   .   .   .   .         4  .   P   .   .   .   .   .   .
+       3  .   .   .   .   .   .   r   .         3  .   .   .   .   .   .   r   .
+       4  .   .   .   .   .   .   .   .         4  .   .   .   .   .   .   .   .
        5  P   .   .   .   .   p   .   .         5  P   .   .   .   .   p   .   .
        6  .   g   .   bn  .   .   .   .         6  .   g   .   .   .   .   .   .
        7  .   .   .   .   .   g   g   .         7  .   .   .   .   .   g   g   .
@@ -1159,7 +1068,7 @@ STEP 42   (2 bamboo, 2 clicks)   bamboo used: 34 of 60
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
        2  .   .   .   .   .   .   .   .         2  .   .   .   .   .   .   .   .
        3  .   .   .   .   .   .   bl  .         3  .   .   .   .   .   .   bl  .
-       4  .   .   .   .   .   .   .   .         4  .   .   .   .   .   .   .   .
+       4  .   P   .   .   .   .   .   .         4  .   P   .   .   .   .   .   .
        5  BL  .   .   .   .   .   .   .         5  BL  .   .   .   .   .   .   .
        6  .   .   .   bn  .   .   o   .         6  .   .   .   BN  .   .   o   .
        7  o   .   .   .   .   .   .   .         7  o   .   .   .   .   .   .   .
@@ -1171,8 +1080,8 @@ STEP 42   (2 bamboo, 2 clicks)   bamboo used: 34 of 60
        2  .   .   .   .   .   .   .   .          2  .   .   .   .   .   .   .   .
        3  .   .   .   r   .   bl  .   .          3  .   .   .   r   .   bl  .   .
        4  .   .   .   r   .   .   .   .          4  .   .   .   r   .   .   .   .
-       5  .   bl  g   .   bl  .   .   o          5  .   bl  g   .   bl  .   .   o
-       6  BL  .   .  [bn] .   .   .   o          6  BL  .   .   bn  .   .   .   o
+       5  .   bl  g   g   bl  .   .   o          5  .   bl  g   g   bl  .   .   o
+       6  BL  .   .  (BN) .   .   .   o          6  BL  .   .   bn  .   .   .   o
        7  .   pk  pk  pk  pk  pk  G   pk         7  .   pk  pk  pk  pk  pk  G   pk
        8  .   .   .   a   r   .   .   .          8  .   .   .   a   r   .   .   .
        9  .   .   .   .   .   .   .   .          9  .   .   .   .   .   .   .   .
@@ -1182,40 +1091,41 @@ STEP 42   (2 bamboo, 2 clicks)   bamboo used: 34 of 60
        2  .   G   .   .   .   .   .   .         2  .   G   .   .   .   .   .   .
        3  .   .   .   bl  .   .   .   .         3  .   .   .   bl  .   .   .   .
        4  .   .   .   .   .   .   r   .         4  .   .   .   .   .   .   r   .
-       5  .   .   .   G   .   bl  .   .         5  .   .   .   G   .   bl  .   .
+       5  .   .   .   .   .   bl  .   .         5  .   .   .   .   .   bl  .   .
        6  .   BL  .   .   BL  BL  .   .         6  .   BL  .   bn  BL  BL  .   .
        7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
-       8  .   .   .   a   .   .   .   r         8  .   .   .   a   .   .   .   r
+       8  .   .   .   a   .   .   .   R         8  .   .   .   a   .   .   .   R
        9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
   Layer 7
     BEFORE                                   AFTER
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
           #   #   #   #   #  SEA  #   #            #   #   #   #   #  SEA  #   #
-       2  .   .   .   G   .   .   G   G         2  .   .   .   G   .   .   G   G
+       2  .   .   .   G   G   g   .   .         2  .   .   .   G   G   g   .   .
        3  .   BL  .   .   .   r   .   .         3  .   BL  .   .   .   r   .   .
        4  r   P   .   .   .   .   .   P         4  r   P   .   .   .   .   .   P
-       5  .   P   .   G   .   .   .   .         5  .   P   .   G   .   .   .   .
+       5  .   P   .   .   .   .   .   .         5  .   P   .   .   .   .   .   .
        6  .   .   .   .   .   .   .   .         6  .   .   .   BN  .   .   .   .
        7  .   .   .   .   .   r   .   .         7  .   .   .   .   .   r   .   .
        8  .   r   .   a   .   .   .   .         8  .   r   .   a   .   .   .   .
        9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
 
-STEP 43   (1 bamboo)   bamboo used: 35 of 60
-  Bamboo the only brown glass block on layer 5.
-      (exact: layer 5, row 6, column 4)
+STEP 38   (3 bamboo)   bamboo used: 36 of 60
+  Bamboo the line of 3 brown glass running from the wall toward you on layer 5, 1 toward you from
+    the only green glass pair running left-right on that layer.
+      (exact: layer 5, row 6, column 4; layer 5, row 7, column 4; layer 5, row 8, column 4)
   Layer 5
     BEFORE                                    AFTER
           1   2   3   4   5   6   7   8             1   2   3   4   5   6   7   8
        2  .   .   .   .   .   .   .   .          2  .   .   .   .   .   .   .   .
        3  .   .   .   r   .   bl  .   .          3  .   .   .   r   .   bl  .   .
        4  .   .   .   r   .   .   .   .          4  .   .   .   r   .   .   .   .
-       5  .   bl  g   .   bl  .   .   o          5  .   bl  g   .   bl  .   .   o
+       5  .   bl {g} {g}  bl  .   .   o          5  .   bl  g   g   bl  .   .   o
        6  BL  .   .  [bn] .   .   .   o          6  BL  .   .   BN  .   .   .   o
-       7  .   pk  pk  pk  pk  pk  G   pk         7  .   pk  pk  pk  pk  pk  G   pk
-       8  .   .   .   a   r   .   .   .          8  .   .   .   a   r   .   .   .
+       7  .   pk  pk [pk] pk  pk  G   pk         7  .   pk  pk  PK  pk  pk  G   pk
+       8  .   .   .  [a]  r   .   .   .          8  .   .   .   A   r   .   .   .
        9  .   .   .   .   .   .   .   .          9  .   .   .   .   .   .   .   .
 
-STEP 44   (1 click)   bamboo used: 35 of 60
+STEP 39   (1 click)   bamboo used: 36 of 60
   Click the top end of the brown chain of 3 standing upright on layer 3, the only brown concrete
     block on that layer.
       (exact: layer 3, row 6, column 4)
@@ -1224,8 +1134,8 @@ STEP 44   (1 click)   bamboo used: 35 of 60
     BEFORE                                   AFTER
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
        2  .   .   .   P   .   .   .   .         2  .   .   .   P   .   .   .   .
-       3  BL  .   .   .   .   .   r   .         3  BL  .   .   .   .   .   r   .
-       4  .   P   .   .   .   .   .   .         4  .   P   .   .   .   .   .   .
+       3  .   .   .   .   .   .   r   .         3  .   .   .   .   .   .   r   .
+       4  .   .   .   .   .   .   .   .         4  .   .   .   .   .   .   .   .
        5  P   .   .   .   .   p   .   .         5  P   .   .   .   .   p   .   .
        6  .   g   .   .   .   .   .   .         6  .   g   .   BN  .   .   .   .
        7  .   .   .   .   .   g   g   .         7  .   .   .   .   .   g   g   .
@@ -1236,7 +1146,7 @@ STEP 44   (1 click)   bamboo used: 35 of 60
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
        2  .   .   .   .   .   .   .   .         2  .   .   .   .   .   .   .   .
        3  .   .   .   .   .   .   bl  .         3  .   .   .   .   .   .   bl  .
-       4  .   .   .   .   .   .   .   .         4  .   .   .   .   .   .   .   .
+       4  .   P   .   .   .   .   .   .         4  .   P   .   .   .   .   .   .
        5  BL  .   .   .   .   .   .   .         5  BL  .   .   .   .   .   .   .
        6  .   .   .  (BN) .   .   o   .         6  .   .   .   bn  .   .   o   .
        7  o   .   .   .   .   .   .   .         7  o   .   .   .   .   .   .   .
@@ -1246,9 +1156,9 @@ STEP 44   (1 click)   bamboo used: 35 of 60
     BEFORE                                    AFTER
           1   2   3   4   5   6   7   8             1   2   3   4   5   6   7   8
        2  .   .   .   .   .   .   P   .          2  .   .   .   .   .   .   P   .
-       3  .   .   G   .   .   .   .   .          3  .   .   G   .   .   .   .   .
-       4  .   .   .   G   .   .   .   .          4  .   .   .   G   .   .   .   .
-       5  .   .   .   .   .   p   .   .          5  .   .   .   .   .   p   .   .
+       3  BL  .   G   .   .   .   .   .          3  BL  .   G   .   .   .   .   .
+       4  .   P   .   G   .   .   .   .          4  .   P   .   G   .   .   .   .
+       5  .   .   .   G   .   p   .   .          5  .   .   .   G   .   p   .   .
        6  .   .   .   bn  g   .   .   o          6  .   .   .   BN  g   .   .   o
        7  G   .   .   .   .   .   .   pk         7  G   .   .   .   .   .   .   pk
        8  .   .   .   a   .   .   .   .          8  .   .   .   a   .   .   .   .
@@ -1259,19 +1169,13 @@ STEP 44   (1 click)   bamboo used: 35 of 60
        2  .   .   .   .   .   .   .   .          2  .   .   .   .   .   .   .   .
        3  .   .   .   r   .   bl  .   .          3  .   .   .   r   .   bl  .   .
        4  .   .   .   r   .   .   .   .          4  .   .   .   r   .   .   .   .
-       5  .   bl  g   .   bl  .   .   o          5  .   bl  g   .   bl  .   .   o
+       5  .   bl  g   g   bl  .   .   o          5  .   bl  g   g   bl  .   .   o
        6  BL  .   .   BN  .   .   .   o          6  BL  .   .   .   .   .   .   o
-       7  .   pk  pk  pk  pk  pk  G   pk         7  .   pk  pk  pk  pk  pk  G   pk
-       8  .   .   .   a   r   .   .   .          8  .   .   .   a   r   .   .   .
+       7  .   pk  pk  PK  pk  pk  G   pk         7  .   pk  pk  PK  pk  pk  G   pk
+       8  .   .   .   A   r   .   .   .          8  .   .   .   A   r   .   .   .
        9  .   .   .   .   .   .   .   .          9  .   .   .   .   .   .   .   .
 
-------------------------------------------------------------------------------
-END OF PART 4.  Bamboo used: 35 of 60.
-
-==============================================================================
-PART 5: Move 1 orange block off the red's path (7 bamboo)
-==============================================================================
-STEP 45   (1 bamboo, 1 click)   bamboo used: 36 of 60
+STEP 40   (1 bamboo, 1 click)   bamboo used: 37 of 60
   Bamboo the only brown glass block on layer 3.
       (exact: layer 3, row 6, column 4)
   Click the bottom end of the brown pair standing upright on layer 4, the only brown concrete block
@@ -1283,7 +1187,7 @@ STEP 45   (1 bamboo, 1 click)   bamboo used: 36 of 60
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
        2  .   .   .   .   .   .   .   .         2  .   .   .   .   .   .   .   .
        3  .   .   .   .   .   .   bl  .         3  .   .   .   .   .   .   bl  .
-       4  .   .   .   .   .   .   .   .         4  .   .   .   .   .   .   .   .
+       4  .   P   .   .   .   .   .   .         4  .   P   .   .   .   .   .   .
        5  BL  .   .   .   .   .   .   .         5  BL  .   .   .   .   .   .   .
        6  .   .   .  [bn] .   .   o   .         6  .   .   .   .   .   .   o   .
        7  o   .   .   .   .   .   .   .         7  o   .   .   .   .   .   .   .
@@ -1293,9 +1197,9 @@ STEP 45   (1 bamboo, 1 click)   bamboo used: 36 of 60
     BEFORE                                    AFTER
           1   2   3   4   5   6   7   8             1   2   3   4   5   6   7   8
        2  .   .   .   .   .   .   P   .          2  .   .   .   .   .   .   P   .
-       3  .   .   G   .   .   .   .   .          3  .   .   G   .   .   .   .   .
-       4  .   .   .   G   .   .   .   .          4  .   .   .   G   .   .   .   .
-       5  .   .   .   .   .   p   .   .          5  .   .   .   .   .   p   .   .
+       3  BL  .   G   .   .   .   .   .          3  BL  .   G   .   .   .   .   .
+       4  .   P   .   G   .   .   .   .          4  .   P   .   G   .   .   .   .
+       5  .   .   .   G   .   p   .   .          5  .   .   .   G   .   p   .   .
        6  .   .   .  (BN) g   .   .   o          6  .   .   .   BN  g   .   .   o
        7  G   .   .   .   .   .   .   pk         7  G   .   .   .   .   .   .   pk
        8  .   .   .   a   .   .   .   .          8  .   .   .   a   .   .   .   .
@@ -1306,13 +1210,65 @@ STEP 45   (1 bamboo, 1 click)   bamboo used: 36 of 60
        2  .   .   .   .   .   .   .   .          2  .   .   .   .   .   .   .   .
        3  .   .   .   r   .   bl  .   .          3  .   .   .   r   .   bl  .   .
        4  .   .   .   r   .   .   .   .          4  .   .   .   r   .   .   .   .
-       5  .   bl  g   .   bl  .   .   o          5  .   bl  g   .   bl  .   .   o
+       5  .   bl  g   g   bl  .   .   o          5  .   bl  g   g   bl  .   .   o
        6  BL  .   .   .   .   .   .   o          6  BL  .   .   BN  .   .   .   o
-       7  .   pk  pk  pk  pk  pk  G   pk         7  .   pk  pk  pk  pk  pk  G   pk
-       8  .   .   .   a   r   .   .   .          8  .   .   .   a   r   .   .   .
+       7  .   pk  pk  PK  pk  pk  G   pk         7  .   pk  pk  PK  pk  pk  G   pk
+       8  .   .   .   A   r   .   .   .          8  .   .   .   A   r   .   .   .
        9  .   .   .   .   .   .   .   .          9  .   .   .   .   .   .   .   .
 
-STEP 46   (1 click)   bamboo used: 36 of 60
+STEP 41   (1 bamboo, 2 clicks)   bamboo used: 38 of 60
+  Bamboo the green glass block on layer 5, part of the only green glass pair running left-right on
+    that layer.
+      (exact: layer 5, row 5, column 4)
+  Then click the bottom end 2 times.
+    -> the pair moves 2 down.
+  Layer 4
+    BEFORE                                    AFTER
+          1   2   3   4   5   6   7   8             1   2   3   4   5   6   7   8
+       2  .   .   .   .   .   .   P   .          2  .   .   .   .   .   .   P   .
+       3  BL  .   G   .   .   .   .   .          3  BL  .   G   .   .   .   .   .
+       4  .   P   .   G   .   .   .   .          4  .   P   .   G   .   .   .   .
+       5  .   .   .   G   .   p   .   .          5  .   .   .   .   .   p   .   .
+       6  .   .   .   BN  g   .   .   o          6  .   .   .   BN  g   .   .   o
+       7  G   .   .   .   .   .   .   pk         7  G   .   .   .   .   .   .   pk
+       8  .   .   .   a   .   .   .   .          8  .   .   .   a   .   .   .   .
+       9  .   .   .   r   .   .   .   .          9  .   .   .   r   .   .   .   .
+  Layer 5
+    BEFORE                                    AFTER
+          1   2   3   4   5   6   7   8             1   2   3   4   5   6   7   8
+       2  .   .   .   .   .   .   .   .          2  .   .   .   .   .   .   .   .
+       3  .   .   .   r   .   bl  .   .          3  .   .   .   r   .   bl  .   .
+       4  .   .   .   r   .   .   .   .          4  .   .   .   r   .   .   .   .
+       5  .   bl  g  [g]  bl  .   .   o          5  .   bl  g   .   bl  .   .   o
+       6  BL  .   .   BN  .   .   .   o          6  BL  .   .   BN  .   .   .   o
+       7  .   pk  pk  PK  pk  pk  G   pk         7  .   pk  pk  PK  pk  pk  G   pk
+       8  .   .   .   A   r   .   .   .          8  .   .   .   A   r   .   .   .
+       9  .   .   .   .   .   .   .   .          9  .   .   .   .   .   .   .   .
+  Layer 6
+    BEFORE                                   AFTER
+          1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
+       2  .   G   .   .   .   .   .   .         2  .   G   .   .   .   .   .   .
+       3  .   .   .   bl  .   .   .   .         3  .   .   .   bl  .   .   .   .
+       4  .   .   .   .   .   .   r   .         4  .   .   .   .   .   .   r   .
+       5  .   .   .   .   .   bl  .   .         5  .   .   .   G   .   bl  .   .
+       6  .   BL  .   bn  BL  BL  .   .         6  .   BL  .   bn  BL  BL  .   .
+       7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
+       8  .   .   .   a   .   .   .   R         8  .   .   .   a   .   .   .   R
+       9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
+  Layer 7
+    BEFORE                                   AFTER
+          1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
+          #   #   #   #   #  SEA  #   #            #   #   #   #   #  SEA  #   #
+       2  .   .   .   G   G   g   .   .         2  .   .   .   G   G   g   .   .
+       3  .   BL  .   .   .   r   .   .         3  .   BL  .   .   .   r   .   .
+       4  r   P   .   .   .   .   .   P         4  r   P   .   .   .   .   .   P
+       5  .   P   .   .   .   .   .   .         5  .   P   .   G   .   .   .   .
+       6  .   .   .   BN  .   .   .   .         6  .   .   .   BN  .   .   .   .
+       7  .   .   .   .   .   r   .   .         7  .   .   .   .   .   r   .   .
+       8  .   r   .   a   .   .   .   .         8  .   r   .   a   .   .   .   .
+       9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
+
+STEP 42   (1 click)   bamboo used: 38 of 60
   Click the bottom end of the brown chain of 3 standing upright on layer 7, the only brown concrete
     block on that layer.
       (exact: layer 7, row 6, column 4)
@@ -1325,8 +1281,8 @@ STEP 46   (1 click)   bamboo used: 36 of 60
        4  .   .   .   r   .   .   .   .          4  .   .   .   r   .   .   .   .
        5  .   bl  g   .   bl  .   .   o          5  .   bl  g   .   bl  .   .   o
        6  BL  .   .   BN  .   .   .   o          6  BL  .   .   .   .   .   .   o
-       7  .   pk  pk  pk  pk  pk  G   pk         7  .   pk  pk  pk  pk  pk  G   pk
-       8  .   .   .   a   r   .   .   .          8  .   .   .   a   r   .   .   .
+       7  .   pk  pk  PK  pk  pk  G   pk         7  .   pk  pk  PK  pk  pk  G   pk
+       8  .   .   .   A   r   .   .   .          8  .   .   .   A   r   .   .   .
        9  .   .   .   .   .   .   .   .          9  .   .   .   .   .   .   .   .
   Layer 6
     BEFORE                                   AFTER
@@ -1337,13 +1293,13 @@ STEP 46   (1 click)   bamboo used: 36 of 60
        5  .   .   .   G   .   bl  .   .         5  .   .   .   G   .   bl  .   .
        6  .   BL  .   bn  BL  BL  .   .         6  .   BL  .   BN  BL  BL  .   .
        7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
-       8  .   .   .   a   .   .   .   r         8  .   .   .   a   .   .   .   r
+       8  .   .   .   a   .   .   .   R         8  .   .   .   a   .   .   .   R
        9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
   Layer 7
     BEFORE                                   AFTER
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
           #   #   #   #   #  SEA  #   #            #   #   #   #   #  SEA  #   #
-       2  .   .   .   G   .   .   G   G         2  .   .   .   G   .   .   G   G
+       2  .   .   .   G   G   g   .   .         2  .   .   .   G   G   g   .   .
        3  .   BL  .   .   .   r   .   .         3  .   BL  .   .   .   r   .   .
        4  r   P   .   .   .   .   .   P         4  r   P   .   .   .   .   .   P
        5  .   P   .   G   .   .   .   .         5  .   P   .   G   .   .   .   .
@@ -1363,7 +1319,7 @@ STEP 46   (1 click)   bamboo used: 36 of 60
        8  .   .   .   .   .   .   .   .         8  .   .   .   .   .   .   .   .
        9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
 
-STEP 47   (2 bamboo, 2 clicks)   bamboo used: 38 of 60
+STEP 43   (2 bamboo, 2 clicks)   bamboo used: 40 of 60
   Bamboo the only orange glass block on layer 4.
       (exact: layer 4, row 6, column 8)
   Bamboo the orange glass block on layer 5, part of the only orange glass pair running from the wall
@@ -1375,8 +1331,8 @@ STEP 47   (2 bamboo, 2 clicks)   bamboo used: 38 of 60
     BEFORE                                   AFTER
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
        2  .   .   .   P   .   .   .   .         2  .   .   .   P   .   .   .   .
-       3  BL  .   .   .   .   .   r   .         3  BL  .   .   .   .   .   r   .
-       4  .   P   .   .   .   .   .   .         4  .   P   .   .   .   .   .   .
+       3  .   .   .   .   .   .   r   .         3  .   .   .   .   .   .   r   .
+       4  .   .   .   .   .   .   .   .         4  .   .   .   .   .   .   .   .
        5  P   .   .   .   .   p   .   .         5  P   .   .   .   .   p   .   .
        6  .   g   .   BN  .   .   .   .         6  .   g   .   BN  .   .   .   O
        7  .   .   .   .   .   g   g   .         7  .   .   .   .   .   g   g   .
@@ -1387,7 +1343,7 @@ STEP 47   (2 bamboo, 2 clicks)   bamboo used: 38 of 60
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
        2  .   .   .   .   .   .   .   .         2  .   .   .   .   .   .   .   .
        3  .   .   .   .   .   .   bl  .         3  .   .   .   .   .   .   bl  .
-       4  .   .   .   .   .   .   .   .         4  .   .   .   .   .   .   .   .
+       4  .   P   .   .   .   .   .   .         4  .   P   .   .   .   .   .   .
        5  BL  .   .   .   .   .   .   .         5  BL  .   .   .   .   .   .   .
        6  .   .   .   .   .   .   o   .         6  .   .   .   .   .   .   o   O
        7  o   .   .   .   .   .   .   .         7  o   .   .   .   .   .   .   .
@@ -1397,8 +1353,8 @@ STEP 47   (2 bamboo, 2 clicks)   bamboo used: 38 of 60
     BEFORE                                    AFTER
           1   2   3   4   5   6   7   8             1   2   3   4   5   6   7   8
        2  .   .   .   .   .   .   P   .          2  .   .   .   .   .   .   P   .
-       3  .   .   G   .   .   .   .   .          3  .   .   G   .   .   .   .   .
-       4  .   .   .   G   .   .   .   .          4  .   .   .   G   .   .   .   .
+       3  BL  .   G   .   .   .   .   .          3  BL  .   G   .   .   .   .   .
+       4  .   P   .   G   .   .   .   .          4  .   P   .   G   .   .   .   .
        5  .   .   .   .   .   p   .   .          5  .   .   .   .   .   p   .   .
        6  .   .   .   BN  g   .   .  [o]         6  .   .   .   BN  g   .   .   .
        7  G   .   .   .   .   .   .   pk         7  G   .   .   .   .   .   .   pk
@@ -1412,11 +1368,11 @@ STEP 47   (2 bamboo, 2 clicks)   bamboo used: 38 of 60
        4  .   .   .   r   .   .   .   .          4  .   .   .   r   .   .   .   .
        5  .   bl  g   .   bl  .   .   o          5  .   bl  g   .   bl  .   .   o
        6  BL  .   .   .   .   .   .  [o]         6  BL  .   .   .   .   .   .   .
-       7  .   pk  pk  pk  pk  pk  G   pk         7  .   pk  pk  pk  pk  pk  G   pk
-       8  .   .   .   a   r   .   .   .          8  .   .   .   a   r   .   .   .
+       7  .   pk  pk  PK  pk  pk  G   pk         7  .   pk  pk  PK  pk  pk  G   pk
+       8  .   .   .   A   r   .   .   .          8  .   .   .   A   r   .   .   .
        9  .   .   .   .   .   .   .   .          9  .   .   .   .   .   .   .   .
 
-STEP 48   (1 bamboo, 6 clicks)   bamboo used: 39 of 60
+STEP 44   (1 bamboo, 6 clicks)   bamboo used: 41 of 60
   Bamboo the orange glass block on layer 3, part of the only orange pair running left-right on that
     layer.
       (exact: layer 3, row 6, column 7)
@@ -1427,14 +1383,14 @@ STEP 48   (1 bamboo, 6 clicks)   bamboo used: 39 of 60
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
        2  .   .   .   .   .   .   .   .         2  .   .   .   .   .   .   .   .
        3  .   .   .   .   .   .   bl  .         3  .   .   .   .   .   .   bl  .
-       4  .   .   .   .   .   .   .   .         4  .   .   .   .   .   .   .   .
+       4  .   P   .   .   .   .   .   .         4  .   P   .   .   .   .   .   .
        5  BL  .   .   .   .   .   .   .         5  BL  .   .   .   .   .   .   .
        6  .   .   .   .   .   .  [o]  O         6  O   O   .   .   .   .   .   .
        7  o   .   .   .   .   .   .   .         7  o   .   .   .   .   .   .   .
        8  .   .   .   a   .   .   .   .         8  .   .   .   a   .   .   .   .
        9  .   o   .   o   .   .   .   .         9  .   o   .   o   .   .   .   .
 
-STEP 49   (1 bamboo, 2 clicks)   bamboo used: 40 of 60
+STEP 45   (1 bamboo, 2 clicks)   bamboo used: 42 of 60
   Bamboo the orange glass block on layer 3, part of the only clump of 3 orange on that layer.
       (exact: layer 3, row 7, column 1)
   Then click the near end 2 times.
@@ -1444,14 +1400,14 @@ STEP 49   (1 bamboo, 2 clicks)   bamboo used: 40 of 60
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
        2  .   .   .   .   .   .   .   .         2  .   .   .   .   .   .   .   .
        3  .   .   .   .   .   .   bl  .         3  .   .   .   .   .   .   bl  .
-       4  .   .   .   .   .   .   .   .         4  .   .   .   .   .   .   .   .
+       4  .   P   .   .   .   .   .   .         4  .   P   .   .   .   .   .   .
        5  BL  .   .   .   .   .   .   .         5  BL  .   .   .   .   .   .   .
        6  O   O   .   .   .   .   .   .         6  .   O   .   .   .   .   .   .
        7 [o]  .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
        8  .   .   .   a   .   .   .   .         8  O   .   .   a   .   .   .   .
        9  .   o   .   o   .   .   .   .         9  O   o   .   o   .   .   .   .
 
-STEP 50   (1 bamboo, 1 click)   bamboo used: 41 of 60
+STEP 46   (1 bamboo, 1 click)   bamboo used: 43 of 60
   Bamboo the orange glass block on layer 3, part of the only clump of 3 orange on that layer.
       (exact: layer 3, row 9, column 2)
   Then click the right end.
@@ -1461,38 +1417,14 @@ STEP 50   (1 bamboo, 1 click)   bamboo used: 41 of 60
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
        2  .   .   .   .   .   .   .   .         2  .   .   .   .   .   .   .   .
        3  .   .   .   .   .   .   bl  .         3  .   .   .   .   .   .   bl  .
-       4  .   .   .   .   .   .   .   .         4  .   .   .   .   .   .   .   .
+       4  .   P   .   .   .   .   .   .         4  .   P   .   .   .   .   .   .
        5  BL  .   .   .   .   .   .   .         5  BL  .   .   .   .   .   .   .
        6  .   O   .   .   .   .   .   .         6  .   O   .   .   .   .   .   .
        7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
        8  O   .   .   a   .   .   .   .         8  O   .   .   a   .   .   .   .
        9  O  [o]  .   o   .   .   .   .         9  .   O   O   o   .   .   .   .
 
-STEP 51   (1 bamboo, 2 clicks)   bamboo used: 42 of 60
-  Bamboo the orange glass block on layer 3, part of the only line of 3 orange running left-right on
-    that layer.
-      (exact: layer 3, row 9, column 4)
-  Then click the right end 2 times.
-    -> the pair moves 2 right.
-  Layer 3
-    BEFORE                                   AFTER
-          1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
-       2  .   .   .   .   .   .   .   .         2  .   .   .   .   .   .   .   .
-       3  .   .   .   .   .   .   bl  .         3  .   .   .   .   .   .   bl  .
-       4  .   .   .   .   .   .   .   .         4  .   .   .   .   .   .   .   .
-       5  BL  .   .   .   .   .   .   .         5  BL  .   .   .   .   .   .   .
-       6  .   O   .   .   .   .   .   .         6  .   O   .   .   .   .   .   .
-       7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
-       8  O   .   .   a   .   .   .   .         8  O   .   .   a   .   .   .   .
-       9  .   O   O  [o]  .   .   .   .         9  .   O   .   .   O   O   .   .
-
-------------------------------------------------------------------------------
-END OF PART 5.  Bamboo used: 42 of 60.
-
-==============================================================================
-PART 6: Move 1 blue block off the red's path (3 bamboo)
-==============================================================================
-STEP 52   (1 bamboo, 2 clicks)   bamboo used: 43 of 60
+STEP 47   (1 bamboo, 2 clicks)   bamboo used: 44 of 60
   Bamboo the blue glass block on layer 6, part of the only clump of 3 blue on that layer.
       (exact: layer 6, row 5, column 6)
   Then click the wall-side end 2 times.
@@ -1506,10 +1438,10 @@ STEP 52   (1 bamboo, 2 clicks)   bamboo used: 43 of 60
        5  .   .   .   G   .  [bl] .   .         5  .   .   .   G   .   .   .   .
        6  .   BL  .   BN  BL  BL  .   .         6  .   BL  .   BN  BL  .   .   .
        7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
-       8  .   .   .   a   .   .   .   r         8  .   .   .   a   .   .   .   r
+       8  .   .   .   a   .   .   .   R         8  .   .   .   a   .   .   .   R
        9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
 
-STEP 53   (1 bamboo, 3 clicks)   bamboo used: 44 of 60
+STEP 48   (1 bamboo, 3 clicks)   bamboo used: 45 of 60
   Bamboo the blue glass block on layer 5, 2 right from the only red glass pair running from the wall
     toward you on that layer.
       (exact: layer 5, row 3, column 6)
@@ -1519,8 +1451,8 @@ STEP 53   (1 bamboo, 3 clicks)   bamboo used: 44 of 60
     BEFORE                                   AFTER
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
        2  .   .   .   P   .   .   .   .         2  .   .   .   P   .   .   .   .
-       3  BL  .   .   .   .   .   r   .         3  BL  .   .   .   .   BL  r   .
-       4  .   P   .   .   .   .   .   .         4  .   P   .   .   .   .   .   .
+       3  .   .   .   .   .   .   r   .         3  .   .   .   .   .   BL  r   .
+       4  .   .   .   .   .   .   .   .         4  .   .   .   .   .   .   .   .
        5  P   .   .   .   .   p   .   .         5  P   .   .   .   .   p   .   .
        6  .   g   .   BN  .   .   .   O         6  .   g   .   BN  .   .   .   O
        7  .   .   .   .   .   g   g   .         7  .   .   .   .   .   g   g   .
@@ -1531,12 +1463,12 @@ STEP 53   (1 bamboo, 3 clicks)   bamboo used: 44 of 60
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
        2  .   .   .   .   .   .   .   .         2  .   .   .   .   .   .   .   .
        3  .   .   .   .   .   .   bl  .         3  .   .   .   .   .   BL  bl  .
-       4  .   .   .   .   .   .   .   .         4  .   .   .   .   .   .   .   .
+       4  .   P   .   .   .   .   .   .         4  .   P   .   .   .   .   .   .
        5  BL  .   .   .   .   .   .   .         5  BL  .   .   .   .   .   .   .
        6  .   O   .   .   .   .   .   .         6  .   O   .   .   .   .   .   .
        7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
        8  O   .   .   a   .   .   .   .         8  O   .   .   a   .   .   .   .
-       9  .   O   .   .   O   O   .   .         9  .   O   .   .   O   O   .   .
+       9  .   O   O   o   .   .   .   .         9  .   O   O   o   .   .   .   .
   Layer 5
     BEFORE                                    AFTER
           1   2   3   4   5   6   7   8             1   2   3   4   5   6   7   8
@@ -1545,8 +1477,8 @@ STEP 53   (1 bamboo, 3 clicks)   bamboo used: 44 of 60
        4  .   .   .  {r}  .   .   .   .          4  .   .   .   r   .   .   .   .
        5  .   bl  g   .   bl  .   .   o          5  .   bl  g   .   bl  .   .   o
        6  BL  .   .   .   .   .   .   .          6  BL  .   .   .   .   .   .   .
-       7  .   pk  pk  pk  pk  pk  G   pk         7  .   pk  pk  pk  pk  pk  G   pk
-       8  .   .   .   a   r   .   .   .          8  .   .   .   a   r   .   .   .
+       7  .   pk  pk  PK  pk  pk  G   pk         7  .   pk  pk  PK  pk  pk  G   pk
+       8  .   .   .   A   r   .   .   .          8  .   .   .   A   r   .   .   .
        9  .   .   .   .   .   .   .   .          9  .   .   .   .   .   .   .   .
   Layer 6
     BEFORE                                   AFTER
@@ -1557,10 +1489,12 @@ STEP 53   (1 bamboo, 3 clicks)   bamboo used: 44 of 60
        5  .   .   .   G   .   .   .   .         5  .   .   .   G   .   .   .   .
        6  .   BL  .   BN  BL  .   .   .         6  .   BL  .   BN  BL  .   .   .
        7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
-       8  .   .   .   a   .   .   .   r         8  .   .   .   a   .   .   .   r
+       8  .   .   .   a   .   .   .   R         8  .   .   .   a   .   .   .   R
        9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
 
-STEP 54   (1 bamboo, 1 click)   bamboo used: 45 of 60
+STEP 49   (2 bamboo, 1 click)   bamboo used: 47 of 60
+  Bamboo the only red glass block on layer 2.
+      (exact: layer 2, row 3, column 7)
   Bamboo the blue glass block on layer 3, part of the only blue pair running left-right on that
     layer.
       (exact: layer 3, row 3, column 7)
@@ -1572,8 +1506,8 @@ STEP 54   (1 bamboo, 1 click)   bamboo used: 45 of 60
     BEFORE                                   AFTER
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
        2  .   .   .   P   .   .   .   .         2  .   .   .   P   .   .   .   .
-       3  BL  .   .   .   .   BL  r   .         3  BL  .   .   .   .   .   r   .
-       4  .   P   .   .   .   .   .   .         4  .   P   .   .   .   .   .   .
+       3  .   .   .   .   .   BL [r]  .         3  .   .   .   .   .   .   R   .
+       4  .   .   .   .   .   .   .   .         4  .   .   .   .   .   .   .   .
        5  P   .   .   .   .   p   .   .         5  P   .   .   .   .   p   .   .
        6  .   g   .   BN  .   .   .   O         6  .   g   .   BN  .   .   .   O
        7  .   .   .   .   .   g   g   .         7  .   .   .   .   .   g   g   .
@@ -1584,38 +1518,29 @@ STEP 54   (1 bamboo, 1 click)   bamboo used: 45 of 60
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
        2  .   .   .   .   .   .   .   .         2  .   .   .   .   .   .   .   .
        3  .   .   .   .   .  (BL)[bl] .         3  .   .   .   .   BL  BL  .   .
-       4  .   .   .   .   .   .   .   .         4  .   .   .   .   .   .   .   .
+       4  .   P   .   .   .   .   .   .         4  .   P   .   .   .   .   .   .
        5  BL  .   .   .   .   .   .   .         5  BL  .   .   .   .   .   .   .
        6  .   O   .   .   .   .   .   .         6  .   O   .   .   .   .   .   .
        7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
        8  O   .   .   a   .   .   .   .         8  O   .   .   a   .   .   .   .
-       9  .   O   .   .   O   O   .   .         9  .   O   .   .   O   O   .   .
+       9  .   O   O   o   .   .   .   .         9  .   O   O   o   .   .   .   .
   Layer 4
     BEFORE                                    AFTER
           1   2   3   4   5   6   7   8             1   2   3   4   5   6   7   8
        2  .   .   .   .   .   .   P   .          2  .   .   .   .   .   .   P   .
-       3  .   .   G   .   .   .   .   .          3  .   .   G   .   .   BL  .   .
-       4  .   .   .   G   .   .   .   .          4  .   .   .   G   .   .   .   .
+       3  BL  .   G   .   .   .   .   .          3  BL  .   G   .   .   BL  .   .
+       4  .   P   .   G   .   .   .   .          4  .   P   .   G   .   .   .   .
        5  .   .   .   .   .   p   .   .          5  .   .   .   .   .   p   .   .
        6  .   .   .   BN  g   .   .   .          6  .   .   .   BN  g   .   .   .
        7  G   .   .   .   .   .   .   pk         7  G   .   .   .   .   .   .   pk
        8  .   .   .   a   .   .   .   .          8  .   .   .   a   .   .   .   .
        9  .   .   .   r   .   .   .   .          9  .   .   .   r   .   .   .   .
 
-------------------------------------------------------------------------------
-END OF PART 6.  Bamboo used: 45 of 60.
-
-==============================================================================
-PART 7: Move 1 pink block off the red's path (2 bamboo)
-==============================================================================
-STEP 55   (2 bamboo, 1 click)   bamboo used: 47 of 60
-  Bamboo the pink glass block on layer 5, part of the only line of 5 pink glass running left-right
-    on that layer.
+STEP 50   (1 bamboo, 1 click)   bamboo used: 48 of 60
+  Bamboo the pink glass block on layer 5, part of the only line of 5 pink running left-right on that
+    layer.
       (exact: layer 5, row 7, column 2)
-  Bamboo the pink glass block on layer 5, part of the only line of 5 pink glass running left-right
-    on that layer.
-      (exact: layer 5, row 7, column 4)
-  Then click the left end of the layer-5 pink glass.
+  Then click the left end.
     -> the chain moves 1 left.
   Layer 5
     BEFORE                                    AFTER
@@ -1625,22 +1550,14 @@ STEP 55   (2 bamboo, 1 click)   bamboo used: 47 of 60
        4  .   .   .   r   .   .   .   .          4  .   .   .   r   .   .   .   .
        5  .   bl  g   .   bl  .   .   o          5  .   bl  g   .   bl  .   .   o
        6  BL  .   .   .   .   .   .   .          6  BL  .   .   .   .   .   .   .
-       7  .  [pk] pk [pk] pk  pk  G   pk         7  PK  pk  PK  .   pk  pk  G   pk
-       8  .   .   .   a   r   .   .   .          8  .   .   .   a   r   .   .   .
+       7  .  [pk] pk  PK  pk  pk  G   pk         7  PK  pk  PK  .   pk  pk  G   pk
+       8  .   .   .   A   r   .   .   .          8  .   .   .   A   r   .   .   .
        9  .   .   .   .   .   .   .   .          9  .   .   .   .   .   .   .   .
 
-------------------------------------------------------------------------------
-END OF PART 7.  Bamboo used: 47 of 60.
-
-==============================================================================
-PART 8: Move 1 aqua block off the red's path (2 bamboo)
-==============================================================================
-STEP 56   (2 bamboo, 1 click)   bamboo used: 49 of 60
+STEP 51   (1 bamboo, 1 click)   bamboo used: 49 of 60
   Bamboo the only aqua glass block on layer 7.
       (exact: layer 7, row 8, column 4)
-  Bamboo the only aqua glass block on layer 5.
-      (exact: layer 5, row 8, column 4)
-  Then click the bottom end of the layer-7 aqua glass.
+  Then click the bottom end.
     -> the chain moves 1 down.
   Layer 5
     BEFORE                                    AFTER
@@ -1651,7 +1568,7 @@ STEP 56   (2 bamboo, 1 click)   bamboo used: 49 of 60
        5  .   bl  g   .   bl  .   .   o          5  .   bl  g   .   bl  .   .   o
        6  BL  .   .   .   .   .   .   .          6  BL  .   .   .   .   .   .   .
        7  PK  pk  PK  .   pk  pk  G   pk         7  PK  pk  PK  .   pk  pk  G   pk
-       8  .   .   .  [a]  r   .   .   .          8  .   .   .   .   r   .   .   .
+       8  .   .   .   A   r   .   .   .          8  .   .   .   .   r   .   .   .
        9  .   .   .   .   .   .   .   .          9  .   .   .   .   .   .   .   .
   Layer 6
     BEFORE                                   AFTER
@@ -1662,13 +1579,13 @@ STEP 56   (2 bamboo, 1 click)   bamboo used: 49 of 60
        5  .   .   .   G   .   .   .   .         5  .   .   .   G   .   .   .   .
        6  .   BL  .   BN  BL  .   .   .         6  .   BL  .   BN  BL  .   .   .
        7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
-       8  .   .   .   a   .   .   .   r         8  .   .   .   A   .   .   .   r
+       8  .   .   .   a   .   .   .   R         8  .   .   .   A   .   .   .   R
        9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
   Layer 7
     BEFORE                                   AFTER
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
           #   #   #   #   #  SEA  #   #            #   #   #   #   #  SEA  #   #
-       2  .   .   .   G   .   .   G   G         2  .   .   .   G   .   .   G   G
+       2  .   .   .   G   G   g   .   .         2  .   .   .   G   G   g   .   .
        3  .   BL  .   .   .   r   .   .         3  .   BL  .   .   .   r   .   .
        4  r   P   .   .   .   .   .   P         4  r   P   .   .   .   .   .   P
        5  .   P   .   G   .   .   .   .         5  .   P   .   G   .   .   .   .
@@ -1688,13 +1605,7 @@ STEP 56   (2 bamboo, 1 click)   bamboo used: 49 of 60
        8  .   .   .   .   .   .   .   .         8  .   .   .   A   .   .   .   .
        9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
 
-------------------------------------------------------------------------------
-END OF PART 8.  Bamboo used: 49 of 60.
-
-==============================================================================
-PART 9: The red route (11 bamboo)
-==============================================================================
-STEP 57   (2 bamboo, 5 clicks)   bamboo used: 51 of 60
+STEP 52   (2 bamboo, 5 clicks)   bamboo used: 51 of 60
   Bamboo the only red glass pair running from the wall toward you on layer 5.
       (exact: layer 5, row 3, column 4; layer 5, row 4, column 4)
   Then click the near end 5 times.
@@ -1711,44 +1622,11 @@ STEP 57   (2 bamboo, 5 clicks)   bamboo used: 51 of 60
        8  .   .   .   .   r   .   .   .          8  .   .   .   R   r   .   .   .
        9  .   .   .   .   .   .   .   .          9  .   .   .   R   .   .   .   .
 
-STEP 58   (1 bamboo, 3 clicks)   bamboo used: 52 of 60
-  Bamboo the only red glass block on layer 4.
-      (exact: layer 4, row 9, column 4)
-  Then click the top end 3 times.
-    -> the pair moves 3 up.
-  Layer 1
-    BEFORE                                   AFTER
-          1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
-       2  .   .   .   .   .   .   .   .         2  .   .   .   .   .   .   .   .
-       3  .   P   bl  .   r   .   .   .         3  .   P   bl  .   r   .   .   .
-       4  .   P   P   .   .   .   .   .         4  .   P   P   .   .   .   .   .
-       5  P   P   .   .   .   P   .   .         5  P   P   .   .   .   P   .   .
-       6  .   P   .   .   .   .   .   .         6  .   P   .   .   .   .   .   .
-       7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
-       8  .   .   .   r   .   .   .   .         8  .   .   .   r   .   .   .   .
-       9  .   .   .   .   .   .   .   .         9  .   .   .   R   .   .   .   .
-  Layer 2
-    BEFORE                                   AFTER
-          1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
-       2  .   .   .   P   .   .   .   .         2  .   .   .   P   .   .   .   .
-       3  BL  .   .   .   .   .   r   .         3  BL  .   .   .   .   .   r   .
-       4  .   P   .   .   .   .   .   .         4  .   P   .   .   .   .   .   .
-       5  P   .   .   .   .   p   .   .         5  P   .   .   .   .   p   .   .
-       6  .   g   .   BN  .   .   .   O         6  .   g   .   BN  .   .   .   O
-       7  .   .   .   .   .   g   g   .         7  .   .   .   .   .   g   g   .
-       8  .   .   .   a   .   .   .   .         8  .   .   .   a   .   .   .   .
-       9  .   .   .   .   .   .   .   .         9  .   .   .   R   .   .   .   .
-  Layer 4
-    BEFORE                                    AFTER
-          1   2   3   4   5   6   7   8             1   2   3   4   5   6   7   8
-       2  .   .   .   .   .   .   P   .          2  .   .   .   .   .   .   P   .
-       3  .   .   G   .   .   BL  .   .          3  .   .   G   .   .   BL  .   .
-       4  .   .   .   G   .   .   .   .          4  .   .   .   G   .   .   .   .
-       5  .   .   .   .   .   p   .   .          5  .   .   .   .   .   p   .   .
-       6  .   .   .   BN  g   .   .   .          6  .   .   .   BN  g   .   .   .
-       7  G   .   .   .   .   .   .   pk         7  G   .   .   .   .   .   .   pk
-       8  .   .   .   a   .   .   .   .          8  .   .   .   a   .   .   .   .
-       9  .   .   .  [r]  .   .   .   .          9  .   .   .   .   .   .   .   .
+STEP 53   (1 bamboo, 1 click)   bamboo used: 52 of 60
+  Bamboo the red glass block on layer 5, part of the only clump of 3 red on that layer.
+      (exact: layer 5, row 8, column 5)
+  Then click the right end.
+    -> the pair moves 1 right.
   Layer 5
     BEFORE                                    AFTER
           1   2   3   4   5   6   7   8             1   2   3   4   5   6   7   8
@@ -1758,10 +1636,91 @@ STEP 58   (1 bamboo, 3 clicks)   bamboo used: 52 of 60
        5  .   bl  g   .   bl  .   .   o          5  .   bl  g   .   bl  .   .   o
        6  BL  .   .   .   .   .   .   .          6  BL  .   .   .   .   .   .   .
        7  PK  pk  PK  .   pk  pk  G   pk         7  PK  pk  PK  .   pk  pk  G   pk
-       8  .   .   .   R   r   .   .   .          8  .   .   .   R   r   .   .   .
+       8  .   .   .   R  [r]  .   .   .          8  .   .   .   .   R   R   .   .
+       9  .   .   .   R   .   .   .   .          9  .   .   .   R   .   .   .   .
+
+STEP 54   (2 bamboo, 2 clicks)   bamboo used: 54 of 60
+  Bamboo the orange glass block on layer 3, part of the only line of 3 orange running left-right on
+    that layer.
+      (exact: layer 3, row 9, column 4)
+  Bamboo the only red glass block on layer 4.
+      (exact: layer 4, row 9, column 4)
+  Then click the right end 2 times.
+    -> the pair moves 2 right.
+  Layer 3
+    BEFORE                                   AFTER
+          1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
+       2  .   .   .   .   .   .   .   .         2  .   .   .   .   .   .   .   .
+       3  .   .   .   .   BL  BL  .   .         3  .   .   .   .   BL  BL  .   .
+       4  .   P   .   .   .   .   .   .         4  .   P   .   .   .   .   .   .
+       5  BL  .   .   .   .   .   .   .         5  BL  .   .   .   .   .   .   .
+       6  .   O   .   .   .   .   .   .         6  .   O   .   .   .   .   .   .
+       7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
+       8  O   .   .   a   .   .   .   .         8  O   .   .   a   .   .   .   .
+       9  .   O   O  [o]  .   .   .   .         9  .   O   .   .   O   O   .   .
+  Layer 4
+    BEFORE                                    AFTER
+          1   2   3   4   5   6   7   8             1   2   3   4   5   6   7   8
+       2  .   .   .   .   .   .   P   .          2  .   .   .   .   .   .   P   .
+       3  BL  .   G   .   .   BL  .   .          3  BL  .   G   .   .   BL  .   .
+       4  .   P   .   G   .   .   .   .          4  .   P   .   G   .   .   .   .
+       5  .   .   .   .   .   p   .   .          5  .   .   .   .   .   p   .   .
+       6  .   .   .   BN  g   .   .   .          6  .   .   .   BN  g   .   .   .
+       7  G   .   .   .   .   .   .   pk         7  G   .   .   .   .   .   .   pk
+       8  .   .   .   a   .   .   .   .          8  .   .   .   a   .   .   .   .
+       9  .   .   .  [r]  .   .   .   .          9  .   .   .   R   .   .   .   .
+
+STEP 55   (3 clicks)   bamboo used: 54 of 60
+  Click 3x: the top end of the red pair standing upright on layer 4, the only red concrete block on
+    that layer.
+      (exact: layer 4, row 9, column 4)
+    -> the pair moves 3 up.
+  Layer 1
+    BEFORE                                   AFTER
+          1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
+       2  .   .   .   .   .   .   .   .         2  .   .   .   .   .   .   .   .
+       3  .   P   bl  .   r   .   .   .         3  .   P   bl  .   r   .   .   .
+       4  P   .   .   .   .   .   .   .         4  P   .   .   .   .   .   .   .
+       5  P   P   .   .   .   P   .   .         5  P   P   .   .   .   P   .   .
+       6  .   P   .   .   .   .   .   .         6  .   P   .   .   .   .   .   .
+       7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
+       8  .   .   .   r   .   .   .   .         8  .   .   .   r   .   .   .   .
+       9  .   .   .   .   .   .   .   .         9  .   .   .   R   .   .   .   .
+  Layer 2
+    BEFORE                                   AFTER
+          1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
+       2  .   .   .   P   .   .   .   .         2  .   .   .   P   .   .   .   .
+       3  .   .   .   .   .   .   R   .         3  .   .   .   .   .   .   R   .
+       4  .   .   .   .   .   .   .   .         4  .   .   .   .   .   .   .   .
+       5  P   .   .   .   .   p   .   .         5  P   .   .   .   .   p   .   .
+       6  .   g   .   BN  .   .   .   O         6  .   g   .   BN  .   .   .   O
+       7  .   .   .   .   .   g   g   .         7  .   .   .   .   .   g   g   .
+       8  .   .   .   a   .   .   .   .         8  .   .   .   a   .   .   .   .
+       9  .   .   .   .   .   .   .   .         9  .   .   .   R   .   .   .   .
+  Layer 4
+    BEFORE                                    AFTER
+          1   2   3   4   5   6   7   8             1   2   3   4   5   6   7   8
+       2  .   .   .   .   .   .   P   .          2  .   .   .   .   .   .   P   .
+       3  BL  .   G   .   .   BL  .   .          3  BL  .   G   .   .   BL  .   .
+       4  .   P   .   G   .   .   .   .          4  .   P   .   G   .   .   .   .
+       5  .   .   .   .   .   p   .   .          5  .   .   .   .   .   p   .   .
+       6  .   .   .   BN  g   .   .   .          6  .   .   .   BN  g   .   .   .
+       7  G   .   .   .   .   .   .   pk         7  G   .   .   .   .   .   .   pk
+       8  .   .   .   a   .   .   .   .          8  .   .   .   a   .   .   .   .
+       9  .   .   .  (R)  .   .   .   .          9  .   .   .   .   .   .   .   .
+  Layer 5
+    BEFORE                                    AFTER
+          1   2   3   4   5   6   7   8             1   2   3   4   5   6   7   8
+       2  .   .   .   .   .   .   .   .          2  .   .   .   .   .   .   .   .
+       3  .   .   .   .   .   .   .   .          3  .   .   .   .   .   .   .   .
+       4  .   .   .   .   .   .   .   .          4  .   .   .   .   .   .   .   .
+       5  .   bl  g   .   bl  .   .   o          5  .   bl  g   .   bl  .   .   o
+       6  BL  .   .   .   .   .   .   .          6  BL  .   .   .   .   .   .   .
+       7  PK  pk  PK  .   pk  pk  G   pk         7  PK  pk  PK  .   pk  pk  G   pk
+       8  .   .   .   .   R   R   .   .          8  .   .   .   .   R   R   .   .
        9  .   .   .   R   .   .   .   .          9  .   .   .   .   .   .   .   .
 
-STEP 59   (1 bamboo, 5 clicks)   bamboo used: 53 of 60
+STEP 56   (1 bamboo, 5 clicks)   bamboo used: 55 of 60
   Bamboo the red glass block on layer 1, part of the only red pair running from the wall toward you
     on that layer.
       (exact: layer 1, row 8, column 4)
@@ -1772,14 +1731,14 @@ STEP 59   (1 bamboo, 5 clicks)   bamboo used: 53 of 60
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
        2  .   .   .   .   .   .   .   .         2  .   .   .   .   .   .   .   .
        3  .   P   bl  .   r   .   .   .         3  .   P   bl  R   r   .   .   .
-       4  .   P   P   .   .   .   .   .         4  .   P   P   R   .   .   .   .
+       4  P   .   .   .   .   .   .   .         4  P   .   .   R   .   .   .   .
        5  P   P   .   .   .   P   .   .         5  P   P   .   .   .   P   .   .
        6  .   P   .   .   .   .   .   .         6  .   P   .   .   .   .   .   .
        7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
        8  .   .   .  [r]  .   .   .   .         8  .   .   .   .   .   .   .   .
        9  .   .   .   R   .   .   .   .         9  .   .   .   .   .   .   .   .
 
-STEP 60   (1 bamboo, 2 clicks)   bamboo used: 54 of 60
+STEP 57   (1 bamboo, 2 clicks)   bamboo used: 56 of 60
   Bamboo the red glass block on layer 1, part of the only clump of 3 red on that layer.
       (exact: layer 1, row 3, column 5)
   Then click the right end 2 times.
@@ -1789,25 +1748,24 @@ STEP 60   (1 bamboo, 2 clicks)   bamboo used: 54 of 60
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
        2  .   .   .   .   .   .   .   .         2  .   .   .   .   .   .   .   .
        3  .   P   bl  R  [r]  .   .   .         3  .   P   bl  .   .   R   R   .
-       4  .   P   P   R   .   .   .   .         4  .   P   P   R   .   .   .   .
+       4  P   .   .   R   .   .   .   .         4  P   .   .   R   .   .   .   .
        5  P   P   .   .   .   P   .   .         5  P   P   .   .   .   P   .   .
        6  .   P   .   .   .   .   .   .         6  .   P   .   .   .   .   .   .
        7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
        8  .   .   .   .   .   .   .   .         8  .   .   .   .   .   .   .   .
        9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
 
-STEP 61   (1 bamboo, 4 clicks)   bamboo used: 55 of 60
-  Bamboo the red glass block on layer 2, 4 toward the wall from the only green glass pair running
-    left-right on that layer.
+STEP 58   (4 clicks)   bamboo used: 56 of 60
+  Click 4x: the bottom end of the red pair standing upright on layer 2, 4 toward the wall from the
+    only green glass pair running left-right on that layer.
       (exact: layer 2, row 3, column 7)
-  Then click the bottom end 4 times.
     -> the pair moves 4 down.
   Layer 1
     BEFORE                                   AFTER
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
        2  .   .   .   .   .   .   .   .         2  .   .   .   .   .   .   .   .
        3  .   P   bl  .   .   R   R   .         3  .   P   bl  .   .   R   .   .
-       4  .   P   P   R   .   .   .   .         4  .   P   P   R   .   .   .   .
+       4  P   .   .   R   .   .   .   .         4  P   .   .   R   .   .   .   .
        5  P   P   .   .   .   P   .   .         5  P   P   .   .   .   P   .   .
        6  .   P   .   .   .   .   .   .         6  .   P   .   .   .   .   .   .
        7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
@@ -1817,8 +1775,8 @@ STEP 61   (1 bamboo, 4 clicks)   bamboo used: 55 of 60
     BEFORE                                   AFTER
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
        2  .   .   .   P   .   .   .   .         2  .   .   .   P   .   .   .   .
-       3  BL  .   .   .   .   .  [r]  .         3  BL  .   .   .   .   .   .   .
-       4  .   P   .   .   .   .   .   .         4  .   P   .   .   .   .   .   .
+       3  .   .   .   .   .   .  (R)  .         3  .   .   .   .   .   .   .   .
+       4  .   .   .   .   .   .   .   .         4  .   .   .   .   .   .   .   .
        5  P   .   .   .   .   p   .   .         5  P   .   .   .   .   p   .   .
        6  .   g   .   BN  .   .   .   O         6  .   g   .   BN  .   .   .   O
        7  .   .   .   .   .  {g} {g}  .         7  .   .   .   .   .   g   g   .
@@ -1833,7 +1791,7 @@ STEP 61   (1 bamboo, 4 clicks)   bamboo used: 55 of 60
        5  .   bl  g   .   bl  .   .   o          5  .   bl  g   .   bl  .   .   o
        6  BL  .   .   .   .   .   .   .          6  BL  .   .   .   .   .   .   .
        7  PK  pk  PK  .   pk  pk  G   pk         7  PK  pk  PK  .   pk  pk  G   pk
-       8  .   .   .   R   r   .   .   .          8  .   .   .   R   r   .   .   .
+       8  .   .   .   .   R   R   .   .          8  .   .   .   .   R   R   .   .
        9  .   .   .   .   .   .   .   .          9  .   .   .   .   .   .   .   .
   Layer 6
     BEFORE                                   AFTER
@@ -1844,10 +1802,10 @@ STEP 61   (1 bamboo, 4 clicks)   bamboo used: 55 of 60
        5  .   .   .   G   .   .   .   .         5  .   .   .   G   .   .   .   .
        6  .   BL  .   BN  BL  .   .   .         6  .   BL  .   BN  BL  .   .   .
        7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
-       8  .   .   .   A   .   .   .   r         8  .   .   .   A   .   .   .   r
+       8  .   .   .   A   .   .   .   R         8  .   .   .   A   .   .   .   R
        9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
 
-STEP 62   (1 bamboo, 4 clicks)   bamboo used: 56 of 60
+STEP 59   (1 bamboo, 4 clicks)   bamboo used: 57 of 60
   Bamboo the red glass block on layer 6, part of the only red pair running from the wall toward you
     on that layer.
       (exact: layer 6, row 4, column 7)
@@ -1862,32 +1820,13 @@ STEP 62   (1 bamboo, 4 clicks)   bamboo used: 56 of 60
        5  .   .   .   G   .   .   .   .         5  .   .   .   G   .   .   .   .
        6  .   BL  .   BN  BL  .   .   .         6  .   BL  .   BN  BL  .   .   .
        7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   R   .
-       8  .   .   .   A   .   .   .   r         8  .   .   .   A   .   .   R   r
+       8  .   .   .   A   .   .   .   R         8  .   .   .   A   .   .   R   R
        9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
 
-STEP 63   (1 bamboo, 1 click)   bamboo used: 57 of 60
-  Bamboo the red glass block on layer 6, part of the only clump of 3 red on that layer.
-      (exact: layer 6, row 8, column 8)
+STEP 60   (1 click)   bamboo used: 57 of 60
   Click the same red end you clicked in the last step, again.
     -> 2 chains move at once: one left, one toward you.
   Layer 6
-    BEFORE                                    AFTER
-          1   2   3   4   5   6   7   8             1   2   3   4   5   6   7   8
-       2  .   G   .   .   .   .   .   .          2  .   G   .   .   .   .   .   .
-       3  .   .   .   bl  .   .   .   .          3  .   .   .   bl  .   .   .   .
-       4  .   .   .   .   .   BL  .   .          4  .   .   .   .   .   BL  .   .
-       5  .   .   .   G   .   .   .   .          5  .   .   .   G   .   .   .   .
-       6  .   BL  .   BN  BL  .   .   .          6  .   BL  .   BN  BL  .   .   .
-       7  .   .   .   .   .   .   R   .          7  .   .   .   .   .   .   .   .
-       8  .   .   .   A   .   .  (R) [r]         8  .   .   .   A   .   R   R   .
-       9  .   .   .   .   .   .   .   .          9  .   .   .   .   .   .   R   .
-
-STEP 64   (1 click)   bamboo used: 57 of 60
-  Click the left end of the red pair running left-right on layer 6, part of the only clump of 3 red
-    concrete on that layer.
-      (exact: layer 6, row 8, column 6)
-    -> the pair moves 1 left.
-  Layer 6
     BEFORE                                   AFTER
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
        2  .   G   .   .   .   .   .   .         2  .   G   .   .   .   .   .   .
@@ -1895,54 +1834,15 @@ STEP 64   (1 click)   bamboo used: 57 of 60
        4  .   .   .   .   .   BL  .   .         4  .   .   .   .   .   BL  .   .
        5  .   .   .   G   .   .   .   .         5  .   .   .   G   .   .   .   .
        6  .   BL  .   BN  BL  .   .   .         6  .   BL  .   BN  BL  .   .   .
-       7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
-       8  .   .   .   A   .  (R)  R   .         8  .   .   .   A   R   R   .   .
-       9  .   .   .   .   .   .   R   .         9  .   .   .   .   .   .   R   .
+       7  .   .   .   .   .   .   R   .         7  .   .   .   .   .   .   .   .
+       8  .   .   .   A   .   .  (R)  R         8  .   .   .   A   .   R   R   .
+       9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   R   .
 
-STEP 65   (1 bamboo, 1 click)   bamboo used: 58 of 60
-  Bamboo the red glass block on layer 5, part of the only red pair running left-right on that layer.
-      (exact: layer 5, row 8, column 5)
-  Then click the block you just bamboo'd.
-    -> 2 chains move at once: one right, one up.
-  Layer 4
-    BEFORE                                    AFTER
-          1   2   3   4   5   6   7   8             1   2   3   4   5   6   7   8
-       2  .   .   .   .   .   .   P   .          2  .   .   .   .   .   .   P   .
-       3  .   .   G   .   .   BL  .   .          3  .   .   G   .   .   BL  .   .
-       4  .   .   .   G   .   .   .   .          4  .   .   .   G   .   .   .   .
-       5  .   .   .   .   .   p   .   .          5  .   .   .   .   .   p   .   .
-       6  .   .   .   BN  g   .   .   .          6  .   .   .   BN  g   .   .   .
-       7  G   .   .   .   .   .   .   pk         7  G   .   .   .   .   .   .   pk
-       8  .   .   .   a   .   .   .   .          8  .   .   .   a   R   .   .   .
-       9  .   .   .   .   .   .   .   .          9  .   .   .   .   .   .   .   .
-  Layer 5
-    BEFORE                                    AFTER
-          1   2   3   4   5   6   7   8             1   2   3   4   5   6   7   8
-       2  .   .   .   .   .   .   .   .          2  .   .   .   .   .   .   .   .
-       3  .   .   .   .   .   .   R   .          3  .   .   .   .   .   .   R   .
-       4  .   .   .   .   .   .   .   .          4  .   .   .   .   .   .   .   .
-       5  .   bl  g   .   bl  .   .   o          5  .   bl  g   .   bl  .   .   o
-       6  BL  .   .   .   .   .   .   .          6  BL  .   .   .   .   .   .   .
-       7  PK  pk  PK  .   pk  pk  G   pk         7  PK  pk  PK  .   pk  pk  G   pk
-       8  .   .   .   R  [r]  .   .   .          8  .   .   .   .   R   R   .   .
-       9  .   .   .   .   .   .   .   .          9  .   .   .   .   .   .   .   .
-  Layer 6
-    BEFORE                                   AFTER
-          1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
-       2  .   G   .   .   .   .   .   .         2  .   G   .   .   .   .   .   .
-       3  .   .   .   bl  .   .   .   .         3  .   .   .   bl  .   .   .   .
-       4  .   .   .   .   .   BL  .   .         4  .   .   .   .   .   BL  .   .
-       5  .   .   .   G   .   .   .   .         5  .   .   .   G   .   .   .   .
-       6  .   BL  .   BN  BL  .   .   .         6  .   BL  .   BN  BL  .   .   .
-       7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
-       8  .   .   .   A   R   R   .   .         8  .   .   .   A   .   R   .   .
-       9  .   .   .   .   .   .   R   .         9  .   .   .   .   .   .   R   .
-
-STEP 66   (1 click)   bamboo used: 58 of 60
-  Click the bottom end of the red pair standing upright on layer 6, 2 right from the only aqua
-    concrete block on that layer.
+STEP 61   (1 click)   bamboo used: 57 of 60
+  Click the red block where 2 red chains meet on layer 6, part of the only clump of 3 red concrete
+    on that layer.
       (exact: layer 6, row 8, column 6)
-    -> the pair moves 1 down.
+    -> 2 chains move at once: one left, one down.
   Layer 5
     BEFORE                                    AFTER
           1   2   3   4   5   6   7   8             1   2   3   4   5   6   7   8
@@ -1963,13 +1863,13 @@ STEP 66   (1 click)   bamboo used: 58 of 60
        5  .   .   .   G   .   .   .   .         5  .   .   .   G   .   .   .   .
        6  .   BL  .   BN  BL  .   .   .         6  .   BL  .   BN  BL  .   .   .
        7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
-       8  .   .   .  {A}  .  (R)  .   .         8  .   .   .   A   .   R   .   .
+       8  .   .   .   A   .  (R)  R   .         8  .   .   .   A   R   R   .   .
        9  .   .   .   .   .   .   R   .         9  .   .   .   .   .   .   R   .
   Layer 7
     BEFORE                                   AFTER
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
           #   #   #   #   #  SEA  #   #            #   #   #   #   #  SEA  #   #
-       2  .   .   .   G   .   .   G   G         2  .   .   .   G   .   .   G   G
+       2  .   .   .   G   G   g   .   .         2  .   .   .   G   G   g   .   .
        3  .   BL  .   .   .   r   .   .         3  .   BL  .   .   .   r   .   .
        4  r   P   .   .   .   .   .   P         4  r   P   .   .   .   .   .   P
        5  .   P   .   G   .   .   .   .         5  .   P   .   G   .   .   .   .
@@ -1978,7 +1878,7 @@ STEP 66   (1 click)   bamboo used: 58 of 60
        8  .   r   .   a   .   .   .   .         8  .   r   .   a   .   R   .   .
        9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
 
-STEP 67   (1 bamboo, 3 clicks)   bamboo used: 59 of 60
+STEP 62   (1 bamboo, 3 clicks)   bamboo used: 58 of 60
   Bamboo the red glass block on layer 7, part of the only red pair running from the wall toward you
     on that layer.
       (exact: layer 7, row 7, column 6)
@@ -1988,7 +1888,7 @@ STEP 67   (1 bamboo, 3 clicks)   bamboo used: 59 of 60
     BEFORE                                   AFTER
           1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
           #   #   #   #   #  SEA  #   #            #   #   #   #   #  SEA  #   #
-       2  .   .   .   G   .   .   G   G         2  .   .   .   G   .   .   G   G
+       2  .   .   .   G   G   g   .   .         2  .   .   .   G   G   g   .   .
        3  .   BL  .   .   .   r   .   .         3  .   BL  .   .   .   r   .   .
        4  r   P   .   .   .   .   .   P         4  r   P   .   .   .   R   .   P
        5  .   P   .   G   .   .   .   .         5  .   P   .   G   .   R   .   .
@@ -1997,7 +1897,26 @@ STEP 67   (1 bamboo, 3 clicks)   bamboo used: 59 of 60
        8  .   r   .   a   .   R   .   .         8  .   r   .   a   .   .   .   .
        9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
 
-STEP 68   (1 bamboo, 1 click)   bamboo used: 60 of 60
+STEP 63   (1 bamboo, 2 clicks)   bamboo used: 59 of 60
+  Bamboo the green glass block on layer 7, part of the only line of 3 green running left-right on
+    that layer.
+      (exact: layer 7, row 2, column 6)
+  Then click the right end 2 times.
+    -> the pair moves 2 right.
+  Layer 7
+    BEFORE                                   AFTER
+          1   2   3   4   5   6   7   8            1   2   3   4   5   6   7   8
+          #   #   #   #   #  SEA  #   #            #   #   #   #   #  SEA  #   #
+       2  .   .   .   G   G  [g]  .   .         2  .   .   .   G   .   .   G   G
+       3  .   BL  .   .   .   r   .   .         3  .   BL  .   .   .   r   .   .
+       4  r   P   .   .   .   R   .   P         4  r   P   .   .   .   R   .   P
+       5  .   P   .   G   .   R   .   .         5  .   P   .   G   .   R   .   .
+       6  .   .   .   bn  .   .   .   .         6  .   .   .   bn  .   .   .   .
+       7  .   .   .   .   .   .   .   .         7  .   .   .   .   .   .   .   .
+       8  .   r   .   a   .   .   .   .         8  .   r   .   a   .   .   .   .
+       9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
+
+STEP 64   (1 bamboo, 1 click)   bamboo used: 60 of 60
   Bamboo the red glass block on layer 7, part of the only line of 3 red running from the wall toward
     you on that layer.
       (exact: layer 7, row 3, column 6)
@@ -2017,7 +1936,7 @@ STEP 68   (1 bamboo, 1 click)   bamboo used: 60 of 60
        9  .   .   .   .   .   .   .   .         9  .   .   .   .   .   .   .   .
 
 ------------------------------------------------------------------------------
-END OF PART 9.  Bamboo used: 60 of 60.
+END OF PART 3.  Bamboo used: 60 of 60.
 
 ==============================================================================
 FINISH - every lamp lit / goal reached.  Press check answer.
@@ -2026,7 +1945,7 @@ FINISH - every lamp lit / goal reached.  Press check answer.
           1   2   3   4   5   6   7   8
        2  .   .   .   .   .   .   .   .
        3  .   P   bl  .   .   R   .   .
-       4  .   P   P   R   .   .   .   .
+       4  P   .   .   R   .   .   .   .
        5  P   P   .   .   .   P   .   .
        6  .   P   .   .   .   .   .   .
        7  .   .   .   .   .   .   .   .
@@ -2035,8 +1954,8 @@ FINISH - every lamp lit / goal reached.  Press check answer.
   Layer 2
           1   2   3   4   5   6   7   8
        2  .   .   .   P   .   .   .   .
-       3  BL  .   .   .   .   .   .   .
-       4  .   P   .   .   .   .   .   .
+       3  .   .   .   .   .   .   .   .
+       4  .   .   .   .   .   .   .   .
        5  P   .   .   .   .   p   .   .
        6  .   g   .   BN  .   .   .   O
        7  .   .   .   .   .   g   g   .
@@ -2046,7 +1965,7 @@ FINISH - every lamp lit / goal reached.  Press check answer.
           1   2   3   4   5   6   7   8
        2  .   .   .   .   .   .   .   .
        3  .   .   .   .   BL  BL  .   .
-       4  .   .   .   .   .   .   .   .
+       4  .   P   .   .   .   .   .   .
        5  BL  .   .   .   .   .   .   .
        6  .   O   .   .   .   .   .   .
        7  .   .   .   .   .   .   .   .
@@ -2055,12 +1974,12 @@ FINISH - every lamp lit / goal reached.  Press check answer.
   Layer 4
           1   2   3   4   5   6   7   8
        2  .   .   .   .   .   .   P   .
-       3  .   .   G   .   .   BL  .   .
-       4  .   .   .   G   .   .   .   .
+       3  BL  .   G   .   .   BL  .   .
+       4  .   P   .   G   .   .   .   .
        5  .   .   .   .   .   p   .   .
        6  .   .   .   BN  g   .   .   .
        7  G   .   .   .   .   .   .   pk
-       8  .   .   .   a   R   .   .   .
+       8  .   .   .   a   .   .   .   .
        9  .   .   .   .   .   .   .   .
   Layer 5
           1   2   3   4   5   6   7   8
@@ -2080,7 +1999,7 @@ FINISH - every lamp lit / goal reached.  Press check answer.
        5  .   .   .   G   .   .   .   .
        6  .   BL  .   BN  BL  .   .   .
        7  .   .   .   .   .   .   .   .
-       8  .   .   .   A   .   R   .   .
+       8  .   .   .   A   R   R   .   .
        9  .   .   .   .   .   .   R   .
   Layer 7
           1   2   3   4   5   6   7   8
