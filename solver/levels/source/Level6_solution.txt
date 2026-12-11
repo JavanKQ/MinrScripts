@@ -1,5 +1,6 @@
-# Level 6 solution (0 bamboo, 93 clicks, shortest possible - breadth-first search)
+# Level 6 solution (0 bamboo, 94 clicks, shortest possible - breadth-first search)
 # == Shuffle the pieces to make room above columns 3 and 4
+c R2C4
 c R4C3
 c R4C4
 c R4C6

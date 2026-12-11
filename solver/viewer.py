@@ -257,7 +257,7 @@ ul{list-style:none;padding:0}li{margin:6px 0}</style></head><body>
 <h1>Chainweaver - step-through viewers</h1><ul>
 /*LINKS*/
 </ul><p style="color:#99a">Right/Left arrow = next/previous click &middot; Shift+arrows = whole steps &middot; Space = play &middot;
-F = focus &middot; W = walls &middot; C = reset camera &middot; drag to rotate, wheel to zoom.</p></body></html>
+P = practice mode &middot; F = focus &middot; W = walls &middot; C = reset camera &middot; drag to rotate, wheel to zoom.</p></body></html>
 """
 
 TEMPLATE = r"""<!DOCTYPE html>
@@ -293,6 +293,15 @@ button:hover{background:#3a4254}button.on{background:#3d5a8c;border-color:#5b7fc
 #tip{position:absolute;pointer-events:none;background:#000d;padding:3px 7px;border-radius:3px;font-size:12px;display:none;z-index:5}
 #legend{position:absolute;right:12px;top:10px;font-size:12px;color:#99a;text-align:right;pointer-events:none}
 #err{position:absolute;left:420px;top:20px;color:#f88;display:none}
+#prac{display:none;margin-top:4px;font-size:12.5px}
+#prac .row{display:flex;gap:6px;margin:7px 0 4px}
+#pstat{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+#pmsg{min-height:18px;margin-top:4px;color:#ffb0b0}#pmsg.ok{color:#9fd6a0}
+#pbest,#phelp{color:#99a;font-size:12px}
+.practice #prac{display:block}
+.practice #steptext,.practice #bplay,.practice #speed{display:none}
+.practice .st .tx{filter:blur(4px)}.practice .st:hover .tx{filter:none}
+.st[data-m]::before{content:attr(data-m) '\00d7  ';color:#ff6b6b;font-weight:700}
 </style>
 <script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
 </head><body>
@@ -302,14 +311,17 @@ button:hover{background:#3a4254}button.on{background:#3d5a8c;border-color:#5b7fc
   <div id="now">
     <div id="part"></div><div id="stepno"></div><div id="steptext"></div>
     <div id="next"></div>
-    <div id="btns"><button id="bprev">&#9664; Back</button><button id="bnext">Next &#9654;</button><button id="bplay">Play</button>
+    <div id="prac"><div id="pstat"></div><div id="pmsg"></div>
+      <div class="row"><button id="bhint">Hint (H)</button><button id="brst">Restart (R)</button></div>
+      <div id="pbest"></div><div id="phelp"></div></div>
+    <div id="btns"><button id="bprev">&#9664; Back</button><button id="bnext">Next &#9654;</button><button id="bplay">Play</button><button id="bprac">Practice (P)</button>
       <label id="speed">Speed <input id="spd" type="range" min="0.4" max="10" step="0.1" value="1.3"><span id="spdv"></span></label></div>
   </div>
   <div id="list"></div>
   <div id="ctl">
     <div class="row"><button id="bfocus">Focus (F)</button><button id="bwalls">Walls (W)</button><button id="bcam">Reset view (C)</button></div>
     <div id="slices"></div>
-    <div>&rarr;/&larr; click by click &middot; Shift+&rarr;/&larr; whole steps &middot; Space play &middot; drag rotate &middot; right-drag pan &middot; wheel zoom</div>
+    <div>&rarr;/&larr; click by click &middot; Shift+&rarr;/&larr; whole steps &middot; Space play &middot; P practice &middot; drag rotate &middot; right-drag pan &middot; wheel zoom</div>
   </div>
 </div>
 <div id="view"></div><div id="tip"></div>
@@ -399,6 +411,7 @@ if (D.cube) {
 $('legend').innerHTML = D.cube ? (D.view === 'above' ? 'Seen from above &middot; L = layer (L1 top) &middot; R = row (R1 front) &middot; C = column'
                                                        : 'Facing the wall &middot; L = layer (L1 top) &middot; R = row (R1 at the wall) &middot; C = column')
                                : 'Solid = concrete &middot; see-through = glass &middot; gold outline = target';
+if (D.view === 'flat') { $('legend').style.top = 'auto'; $('legend').style.bottom = '10px'; }
 
 // ---------------------------------------------------------------- blocks
 let state = D.init.slice(), ai = 0;
@@ -478,7 +491,7 @@ function outline(k, color, s, opacity = 1) {
 }
 function showNext() {
   clearHL(); focusCells = [];
-  if (ai >= N) { applyVis(); return; }
+  if (ai >= N || (practice && hintAt !== ai)) { applyVis(); return; }
   const act = D.actions[ai], col = act.a === 'b' ? 0x4cff6a : 0xfff04a;
   const box = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.1, 1.1), new THREE.MeshBasicMaterial({color: col, transparent: true, opacity: 0.3, depthTest: false}));
   box.position.set(...D.cells[act.x]); box.renderOrder = 999; hl.add(box); glow.push(box);
@@ -532,8 +545,9 @@ let lastPart = -1;
 D.steps.forEach((s, i) => {
   if (s.p !== lastPart) { lastPart = s.p; list.append(Object.assign(document.createElement('div'), {className: 'pt', textContent: 'Part ' + (s.p + 1) + ': ' + D.parts[s.p]})); }
   const r = document.createElement('div'); r.className = 'st';
-  r.textContent = (i + 1) + '. ' + s.t[0]; r.title = s.t.join('\n');
-  r.onclick = () => jump(s.a); list.append(r); rows.push(r);
+  r.append(Object.assign(document.createElement('span'), {className: 'tx', textContent: (i + 1) + '. ' + s.t[0]}));
+  r.title = s.t.join('\n');
+  r.onclick = () => { jump(s.a); if (practice) { pStart = s.a; resetRun(); refresh(); } }; list.append(r); rows.push(r);
 });
 function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
 let curRow = -1;
@@ -553,6 +567,7 @@ function refresh() {
     $('next').style.display = ''; $('next').className = act.a === 'b' ? 'b' : '';
     $('next').textContent = 'Next (' + (ai + 1) + ' of ' + N + '): ' + act.d;
   }
+  if (practice) practiceView(done);
   rows.forEach((r, i) => { r.classList.toggle('cur', i === s && !done); r.classList.toggle('done', i < s || done); });
   if (s !== curRow) { curRow = s; rows[s]?.scrollIntoView({block: 'nearest'}); }
   showNext();
@@ -573,7 +588,7 @@ function play() {
 }
 function setFocus(v) { focusOn = v; $('bfocus').classList.toggle('on', v); applyVis(); }
 function setWalls(v) { wallsOn = v; wallMesh.visible = v; $('bwalls').classList.toggle('on', v); }
-$('bnext').onclick = next; $('bprev').onclick = prev; $('bplay').onclick = play;
+$('bnext').onclick = () => { if (practice) pSkip = true; next(); }; $('bprev').onclick = () => { if (practice) pSkip = true; prev(); }; $('bplay').onclick = play;
 $('bfocus').onclick = () => setFocus(!focusOn); $('bwalls').onclick = () => setWalls(!wallsOn); $('bcam').onclick = resetCam;
 setFocus(focusOn); setWalls(wallsOn);
 addEventListener('keydown', e => {
@@ -586,7 +601,11 @@ addEventListener('keydown', e => {
   else if (e.key === 'f' || e.key === 'F') setFocus(!focusOn);
   else if (e.key === 'w' || e.key === 'W') setWalls(!wallsOn);
   else if (e.key === 'c' || e.key === 'C') resetCam();
+  else if (e.key === 'p' || e.key === 'P') setPractice(!practice);
+  else if ((e.key === 'h' || e.key === 'H') && practice) giveHint();
+  else if ((e.key === 'r' || e.key === 'R') && practice) restart();
   else return;
+  if (practice && /^Arrow|^Home$|^End$|^[ad]$/.test(e.key)) pSkip = true;
   e.preventDefault();
 });
 
@@ -604,6 +623,100 @@ renderer.domElement.addEventListener('mousemove', e => {
 });
 renderer.domElement.addEventListener('mouseleave', () => tip.style.display = 'none');
 
+// ---------------------------------------------------------------- practice mode
+// The highlight and step text are hidden; click the block you would click in-game.  Right = it plays,
+// wrong = red flash and a miss.  Two misses on the same click (or H) shows the answer.
+let practice = false, pStart = 0, pT0 = 0, pMiss = 0, pSkip = false, pAt = -1, pHere = 0, hintAt = -1, pDone = null;
+const rowMiss = new Array(D.steps.length).fill(0);
+const BEST = 'cwBest:' + D.title, hasBamboo = D.actions.some(a => a.a === 'b');
+const fx = new THREE.Group(); scene.add(fx);
+const fmt = ms => { const t = Math.floor(ms / 1000); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 'es');
+function bestText() {
+  const b = JSON.parse(localStorage.getItem(BEST) || 'null');
+  return b ? 'Best full run: ' + fmt(b.t) + ', ' + plural(b.m, 'miss') + '  (' + b.n + ' full run' + (b.n === 1 ? '' : 's') + ')'
+           : 'No full runs yet - start from click 1 without skipping to record one.';
+}
+$('phelp').textContent = 'Click the block you would click in-game' + (hasBamboo ? ' (Shift+click = use bamboo on it)' : '') +
+  '. Drag to look around. Click a step in the list to drill from there.';
+function resetRun() { pT0 = 0; pMiss = 0; pSkip = false; pAt = -1; pHere = 0; hintAt = -1; pDone = null; $('pmsg').textContent = ''; }
+function setPractice(v) {
+  if (timer) play();
+  practice = v; document.body.classList.toggle('practice', v); $('bprac').classList.toggle('on', v);
+  if (v) { if (ai >= N) jump(0); pStart = ai; resetRun(); }
+  refresh();
+}
+function restart() { jump(pStart); resetRun(); refresh(); }
+function pStatText() {
+  const t = pDone ? pDone.t : pT0 ? performance.now() - pT0 : 0;
+  return (pDone ? 'Finished  ' : 'Click ' + (ai + 1) + ' of ' + N + '  ') + '\u00b7  ' + fmt(t) + '  \u00b7  ' + plural(pMiss, 'miss');
+}
+function practiceView(done) {
+  if (done && !pDone) {
+    pDone = {t: pT0 ? performance.now() - pT0 : 0, m: pMiss};
+    const full = pStart === 0 && !pSkip;
+    let msg = 'Done in ' + fmt(pDone.t) + ' with ' + plural(pMiss, 'miss') + '.';
+    if (full) {
+      const b = JSON.parse(localStorage.getItem(BEST) || 'null');
+      const better = !b || pMiss < b.m || (pMiss === b.m && pDone.t < b.t);
+      const nb = better ? {t: pDone.t, m: pMiss, n: (b ? b.n : 0) + 1} : {...b, n: b.n + 1};
+      localStorage.setItem(BEST, JSON.stringify(nb));
+      if (better) msg += '  New best!';
+    } else msg += pSkip ? '  (skipped ahead, not counted as a full run)' : '  (partial run from click ' + (pStart + 1) + ')';
+    $('pmsg').textContent = msg + '  R = again.'; $('pmsg').className = 'ok';
+  }
+  $('stepno').textContent = 'Practice mode';
+  $('pstat').textContent = pStatText(); $('pbest').textContent = bestText();
+  $('next').style.display = !done && hintAt === ai ? '' : 'none';
+}
+function flash(k, color) {
+  const e = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.16, 1.16, 1.16)),
+                                   new THREE.LineBasicMaterial({color, transparent: true, depthTest: false}));
+  const box = new THREE.Mesh(new THREE.BoxGeometry(1.08, 1.08, 1.08), new THREE.MeshBasicMaterial({color, transparent: true, opacity: 0.35, depthTest: false}));
+  e.add(box); e.position.set(...D.cells[k]); e.renderOrder = 1001; e.userData.t0 = performance.now(); fx.add(e);
+}
+function giveHint() {
+  if (ai >= N || hintAt === ai) return;
+  pMiss++; missMark(); hintAt = ai; refresh();
+}
+function missMark() {
+  const s = stepOf[ai]; rowMiss[s]++; rows[s].dataset.m = rowMiss[s];
+  if (pAt !== ai) { pAt = ai; pHere = 0; }
+  if (++pHere >= 2) hintAt = ai;
+}
+function pick(e) {
+  if (anim) finishAnim();
+  if (ai >= N) return;
+  const r = renderer.domElement.getBoundingClientRect();
+  mouse.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(mouse, camera); scene.updateMatrixWorld();     // blocks made since the last frame
+  // the ray goes through see-through blocks (glass, water) up to the first solid one
+  const seen = [];
+  for (const h of ray.intersectObjects(pickables.filter(m => m.visible && m.material.opacity > 0.1), false)) {
+    if (seen.length && seen[seen.length - 1] === h.object) continue;
+    seen.push(h.object); if (h.object.userData.fixed || h.object.material.opacity === 1) break;
+  }
+  const hits = seen.filter(o => !o.userData.fixed);
+  if (!hits.length) return;
+  const act = D.actions[ai], bamboo = e.shiftKey, mine = hits.find(o => o.userData.k === act.x);
+  const k = mine ? act.x : hits[hits.length - 1].userData.k;
+  if (!pT0) pT0 = performance.now();
+  if (mine && bamboo === (act.a === 'b')) { $('pmsg').textContent = ''; next(); return; }
+  pMiss++; missMark(); flash(k, 0xff3b3b);
+  $('pmsg').className = '';
+  $('pmsg').textContent = k === act.x ? (act.a === 'b' ? 'Right block - but use bamboo on it (Shift+click).' : 'Right block - but click it, no bamboo.')
+                                      : 'Miss' + (hintAt === ai ? ' - the answer is highlighted.' : '.');
+  refresh();
+}
+let down = null;
+renderer.domElement.addEventListener('pointerdown', e => { down = e.button === 0 ? [e.clientX, e.clientY] : null; });
+renderer.domElement.addEventListener('pointerup', e => {
+  if (!practice || !down || e.button !== 0) return;
+  const moved = Math.hypot(e.clientX - down[0], e.clientY - down[1]); down = null;
+  if (moved < 6) pick(e);
+});
+$('bprac').onclick = () => setPractice(!practice); $('bhint').onclick = giveHint; $('brst').onclick = restart;
+
 // ---------------------------------------------------------------- loop
 sync(); refresh();
 const h0 = parseInt(location.hash.slice(1)); if (h0 > 0) jump(h0);     // page.html#12 opens after 12 actions
@@ -616,6 +729,8 @@ renderer.setAnimationLoop(now => {
   }
   const pulse = 0.22 + 0.16 * Math.sin(now / 180);
   for (const g of glow) g.material.opacity = pulse;
+  for (const f of [...fx.children]) { const t = (now - f.userData.t0) / 700; if (t >= 1) fx.remove(f); else { f.material.opacity = 1 - t; f.children[0].material.opacity = 0.35 * (1 - t); } }
+  if (practice && pT0 && !pDone) { const txt = pStatText(); if ($('pstat').textContent !== txt) $('pstat').textContent = txt; }
   controls.update(); renderer.render(scene, camera);
 });
 </script>

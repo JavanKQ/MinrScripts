@@ -5,7 +5,7 @@ colors +gr
 bamboo 0
 grid R
 ##BLBLGGA.
-##.BNBNYA.
+##BNBN.YA.
 ##...YPP
 SEA.LGRRR.M
 ##lgrBKPKPKM
