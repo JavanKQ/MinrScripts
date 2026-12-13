@@ -14,6 +14,8 @@ import script, uploads that too, and prints its link.
     py tools/build_import.py update     # only the scripts in UPDATE (changed
                                         # since the admins' last import)
     add --dry-run to write the file without uploading anything
+    add --check to re-check that every cached link still loads (one
+    request each; paste.minr.org allows 500 per window, 2026-12-12)
 
 Every cached link is checked first: paste.minr.org pastes can expire,
 so any link that no longer loads is uploaded again (which also changes
@@ -187,6 +189,9 @@ def update_parts():
     return _setup_since(UPDATE_SINCE), binds
 
 
+CHECK = "--check" in sys.argv
+
+
 def alive(doc):
     try:
         req = urllib.request.Request(f"{PASTE}/raw/{doc}", headers={"User-Agent": "msc-import-builder"})
@@ -209,7 +214,10 @@ def setup_commands():
 
 def upload(text, cache, dry):
     key = hashlib.sha256(text.encode("utf-8")).hexdigest()
-    if key in cache and (dry or alive(cache[key])):
+    # Checking every cached link costs one request each and paste.minr.org
+    # allows only 500 per window (x-ratelimit-limit), so links are only
+    # re-checked with --check (do that before handing links to admins).
+    if key in cache and (dry or not CHECK or alive(cache[key])):
         return f"{PASTE}/{cache[key]}"
     if key in cache:
         print(f"Expired, uploading again: {cache[key]}")
