@@ -102,6 +102,7 @@ BINDS = [
     ("Maze", "Maze/Maze_Teleport.msc", "w", [(11407, 162, 10964), (11405, 162, 11002)]),
 ] + MAZE_EXTRAS + [
     ("Entry", "Ocean_Puzzle_Reset.msc", "w", [(11443, 147, 10988), (11443, 147, 10989)]),
+    ("Entry", "Maze/Maze_End.msc", "i", [(11443, 149, 10988)]),
     ("Entry", "Ocean_Puzzle_Entrance.msc", "w", xs(11441, 11446, 162, 10975)),
     ("Room 1", "Ocean_Puzzle_NoteTune.msc", "i", NOTE_BLOCKS),
     ("Room 1", "Ocean_Puzzle_Noteblocks.msc", "i", [(11474, 163, 10978)]),
@@ -154,17 +155,19 @@ TESTING = [
 # removes the old script from each block first, so nothing is bound twice.
 # Edit this list for each round of changes and run with "update".
 # Setup commands the update needs (new variables since the last import).
-UPDATE_SETUP = [
-    "/variable define puzzle1 relative String chime_spot = \"\"",
-    "/variable define puzzle1 Long reset_gate_close_at = 0L",
-]
-# 2026-12-07 (maze extras): the shrub, the attic entrance and the maze
-# chimes, all new binds, plus Reset replaced (Oracle's maze-complete lines).
-# Reset also opens/closes the warped-fence gate. Supersedes dawafozuzu / igicufegah / qanuwiwoke (not imported). Earlier rounds: Room 4
+UPDATE_SETUP = []
+# 2026-12-12: the end-of-maze lines and gate moved from Reset (walk) to
+# Maze End (interact), so walking in and out can't replay them; the gate
+# is now 2 high. The escape head ignores clicks while its riddle plays.
+# Earlier rounds: maze extras https://paste.minr.org/onexabaqil, Room 4
 # https://paste.minr.org/wowegolebi, escape https://paste.minr.org/oqosawuwoq.
-UPDATE = [(sec + " (new)", path, typ, coords, False) for sec, path, typ, coords in MAZE_EXTRAS] + [
-    ("Entry (changed: the Oracle's maze-complete lines)", "Ocean_Puzzle_Reset.msc", "w",
+UPDATE = [
+    ("Entry (changed: silent, the lines moved to Maze End)", "Ocean_Puzzle_Reset.msc", "w",
      [(11443, 147, 10988), (11443, 147, 10989)], True),
+    ("Entry (new: the Oracle's end-of-maze lines and the gate)", "Maze/Maze_End.msc", "i",
+     [(11443, 149, 10988)], False),
+    ("Escape maze (changed: clicks ignored while the riddle plays)", "Escape/Escape_Head.msc", "i",
+     [(11444, 168, 10955)], True),
 ]
 
 

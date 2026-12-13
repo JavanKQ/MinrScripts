@@ -28,7 +28,7 @@
 #     seconds, no particles), then hints that the way out is inside
 #     a glass bottle somewhere in the water.
 #   Each player can click it once every 5 seconds (shares the door
-#   heads' cooldown).
+#   heads' cooldown), and not at all while the riddle is spoken.
 #
 # Requires: puzzle1 namespace, including:
 #   /variable define puzzle1 relative Boolean echo1 = false
@@ -79,6 +79,8 @@
 @var echo2 = false
 @if oracle_ready_at <= now
 @var oracle_ready_at = now + 45000L
+# Clicks while the riddle is spoken do nothing (it lasts ~12s)
+@var door_ready_at = now + 14000L
 # No run while the riddle is spoken; the timer starts after it
 @var escape_started_at = 0L
 @player &3Oracle: &bThe deep does not let its singers go so easily, seeker.

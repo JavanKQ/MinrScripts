@@ -1,0 +1,78 @@
+# ==============================================================
+# MAZE - END OF THE MAZE (the Oracle and the gate)
+# ==============================================================
+# Script type : interact
+# Bind to     : 11443 149 10988 (the block players click at the
+#               end of the maze, right before the gate and the
+#               bubble column)
+# Map/area    : [FILL IN: map name] - end of the maze
+# Import      : /s i i <paste URL>, then click the block
+#
+# What it does:
+#   The Oracle congratulates the player on finding their way
+#   through the maze and hints at the song ahead (4 lines, ~12s).
+#   After the last line the gate (11443 148 10989 to
+#   11443 149 10989) opens; it closes again 60 seconds after the
+#   LAST player's lines finish, so teammates following behind can
+#   pass too. If someone is standing in the gate when it should
+#   close, it waits (5s at a time, up to a minute) until they've
+#   moved.
+#   While the lines are playing (14s), further clicks by that
+#   player do nothing, so the dialogue can't overlap itself.
+#   Clicking again afterwards plays it again and reopens the gate.
+#   Progress is NOT cleared here: the Reset walk binds under the
+#   gate still do that for everyone who passes, clicked or not.
+#
+# BUILD: the gate blocks must be in place by default:
+#   11443 148 10989 and 11443 149 10989, warped fence (the
+#   script puts warped fence back; change GATE_BLOCK below if the
+#   gate is made of something else).
+#
+# Map coordinates used inside this script:
+#   Gate: 11443 148 10989 to 11443 149 10989
+#
+# Requires: puzzle1 namespace, including:
+#   /variable define puzzle1 Long reset_gate_close_at = 0L
+#   (NOT relative: shared by all, like the door variables)
+#   (also uses door_ready_at as this player's "lines playing" guard)
+# Related scripts: Ocean Puzzle Reset (4), Story 1-7
+# ==============================================================
+@using puzzle1
+@define String gate = "minecraft:warped_fence"
+@define Long now = system::currentTimeMillis()
+@if door_ready_at > now
+@return
+@fi
+@var door_ready_at = now + 14000L
+@player &3Oracle: &bThe winding dark has released you, seeker. Few find their way out of it.
+@delay 4s
+@player &3Oracle: &bAbove you lies the heart of the temple, where the elders' songs still sleep.
+@delay 4s
+@player &3Oracle: &bThere you will be given a song of your own. Hold it close... it will be asked of you more than once.
+@delay 4s
+@player &3Oracle: &bRise now, and let the current carry you.
+# --- Open the gate; close it 60s after the LAST player's lines ---
+@define Long closeAt = system::currentTimeMillis() + 60000L
+@var reset_gate_close_at = closeAt
+@bypass /fill 11443 148 10989 11443 149 10989 air
+@bypass /playsound minecraft:block.conduit.activate record {{player.getName()}} ~ ~ ~ 1 1
+@delay 60s
+@if reset_gate_close_at > closeAt
+@return
+@fi
+# --- Don't close on someone: wait while anyone is in the gate ---
+@define Boolean blocked = true
+@for Int i in list::range(0, 12)
+@if blocked
+@var blocked = false
+@for Player p in Region(11443, 148, 10989, 11443, 149, 10989, block.getWorld()).getPlayersInside()
+@var blocked = true
+@done
+@if blocked
+@delay 5s
+@fi
+@fi
+@done
+@if reset_gate_close_at <= closeAt
+@bypass /fill 11443 148 10989 11443 149 10989 {{gate}}
+@fi
