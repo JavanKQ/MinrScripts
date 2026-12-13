@@ -22,7 +22,7 @@ the import script's own link).
 Output: MainMap/Import/IMPORT_<part>.msc (kept in git so the links are
 on record). Edit BINDS below when a bind changes, then re-run.
 """
-import hashlib, json, os, sys, urllib.request
+import hashlib, json, os, sys, urllib.error, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAIN = os.path.join(ROOT, "MainMap")
@@ -192,8 +192,12 @@ def alive(doc):
         req = urllib.request.Request(f"{PASTE}/raw/{doc}", headers={"User-Agent": "msc-import-builder"})
         with urllib.request.urlopen(req, timeout=20) as r:
             return len(r.read()) > 0
+    except urllib.error.HTTPError as e:
+        # Only a missing paste counts as expired; anything else (e.g. 429
+        # Too Many Requests) is not proof, so keep the cached link
+        return e.code != 404
     except Exception:
-        return False
+        return True
 
 
 def setup_commands():
@@ -215,8 +219,17 @@ def upload(text, cache, dry):
     req = urllib.request.Request(f"{PASTE}/documents", data=text.encode("utf-8"),
                                  headers={"Content-Type": "text/plain; charset=utf-8",
                                           "User-Agent": "msc-import-builder"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        doc = json.load(r)["key"]
+    import time
+    for attempt in range(6):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                doc = json.load(r)["key"]
+            break
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or attempt == 5:
+                raise
+            print("Rate limited by paste.minr.org, waiting 30s...")
+            time.sleep(30)
     cache[key] = doc
     return f"{PASTE}/{doc}"
 
