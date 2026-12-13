@@ -14,8 +14,11 @@
 #   When a player right-clicks a note block to tune it, shows
 #   the new pitch (1st to 25th) in white italics. Vanilla
 #   tuning still happens as normal. Hitting (left-clicking)
-#   the block also runs this script, but the pitch doesn't
-#   change, so no message is shown.
+#   the block also runs this script; the pitch doesn't change,
+#   so instead the script plays the block's current note to that
+#   player (2026-12-12: in adventure mode vanilla note blocks
+#   can't be hit, so they wouldn't sound otherwise). In creative
+#   or survival the hit may sound twice; that's expected.
 #
 # Requires: nothing
 # Related scripts: Submit (1), Entrance (2), Exit (3), Reset (4), Team Conduit (6), Symbols (7)
@@ -23,6 +26,10 @@
 @define String before = block.getBlockDataValue("note")
 @delay 1
 @if block.getBlockDataValue("note") == before
+# A hit (left-click): play the block's current note for this player.
+# In adventure mode vanilla won't play it, so the script does.
+@define String[] pitches = String["0.5", "0.529732", "0.561231", "0.594604", "0.629961", "0.667420", "0.707107", "0.749154", "0.793701", "0.840896", "0.890899", "0.943874", "1.0", "1.059463", "1.122462", "1.189207", "1.259921", "1.334840", "1.414214", "1.498307", "1.587401", "1.681793", "1.781797", "1.887749", "2.0"]
+@bypass /playsound minecraft:block.note_block.chime record {{player.getName()}} ~ ~ ~ 1 {{pitches[Int(before)]}}
 @return
 @fi
 @define String[] ordinals = String["1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th", "10th", "11th", "12th", "13th", "14th", "15th", "16th", "17th", "18th", "19th", "20th", "21st", "22nd", "23rd", "24th", "25th"]
