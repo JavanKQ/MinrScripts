@@ -261,7 +261,12 @@ DOOR = """# ==============================================================
 #   Opens the Room @D@ door (fills it with air) for 5 seconds,
 #   then seals it again. @WHO@
 #   If someone clicks while it is already open, it stays open
-#   until 5 seconds after the LAST click. Each player can click
+#   until 5 seconds after the LAST click.
+#   It never closes on anyone: when it is due to close, it first
+#   waits (checking every second, up to 5 minutes) until nobody
+#   is in the doorway, including the space between the two halves
+#   of a double door (the "span" setting below), so nobody is
+#   trapped between them. Each player can click
 #   a door head (any of them) only once every @DC@ seconds,
 #   whether or not the door opens for them; extra clicks do
 #   nothing.
@@ -296,6 +301,9 @@ DOOR = """# ==============================================================
 @define String corners = "@CORNERS@"
 # material: the block the door is made of
 @define String material = "@MATERIAL@"
+# span: the box covering the whole doorway (every door region and
+#   any gap between them): x1 y1 z1 x2 y2 z2
+@define Int[] span = Int[@SPAN@]
 # --- End settings ---
 @if corners == ""
 @player &7&o[Note] This door's coordinates haven't been set yet.
@@ -328,6 +336,26 @@ DOOR = """# ==============================================================
 @player &f&oThe seal parts before you... but not for long.
 @delay 5s
 @define Long last = door3_close_at
+@if door == 4
+@var last = door4_close_at
+@fi
+@if last > closeAt
+@return
+@fi
+# --- Never close on anyone: wait until the doorway is empty ---
+@define Boolean blocked = true
+@for Int i in list::range(0, 300)
+@if blocked
+@var blocked = false
+@for Player p in Region(span[0], span[1], span[2], span[3], span[4], span[5], block.getWorld()).getPlayersInside()
+@var blocked = true
+@done
+@if blocked
+@delay 1s
+@fi
+@fi
+@done
+@var last = door3_close_at
 @if door == 4
 @var last = door4_close_at
 @fi
@@ -686,12 +714,23 @@ if INSTRUMENT_START:
     t = t.replace("[FILL IN: x y z of the Start object in Room 4\n#               (a head, button or similar, near the instrument)]",
                   f"{INSTRUMENT_START} (the Start button in Room 4)")
 write("Room4_Instrument", "Ocean_Puzzle_Instrument_Start.msc", t)
+def span_of(corners):
+    """Bounding box of all door regions (covers the gap of a double door)."""
+    n = [list(map(int, c.split())) for c in corners.split(";") if c.strip()]
+    if not n:
+        return "0, 0, 0, 0, 0, 0"
+    xs = [v for r in n for v in (r[0], r[3])]
+    ys = [v for r in n for v in (r[1], r[4])]
+    zs = [v for r in n for v in (r[2], r[5])]
+    return ", ".join(str(v) for v in (min(xs), min(ys), min(zs), max(xs), max(ys), max(zs)))
+
+
 for name, d, need, where, who in DOORS:
     t = (DOOR.replace("@TITLE@", name.replace("_", " ").upper()).replace("@D@", d)
          .replace("@HEAD@", f"{DOOR_HEADS[name]} ({where}; a head or button)" if DOOR_HEADS.get(name)
                   else f"[FILL IN: x y z of the head {where}]")
          .replace("@NEED@", need).replace("@WHERE@", where).replace("@WHO@", who)
-         .replace("@CORNERS@", DOOR_CORNERS[d]).replace("@MATERIAL@", DOOR_MATERIAL[d])
+         .replace("@CORNERS@", DOOR_CORNERS[d]).replace("@SPAN@", span_of(DOOR_CORNERS[d])).replace("@MATERIAL@", DOOR_MATERIAL[d])
          .replace("@DCMS@", str(DOOR_COOLDOWN * 1000)).replace("@DC@", str(DOOR_COOLDOWN)))
     write("Doors", f"Ocean_Puzzle_Door_{name}.msc", t)
 print("done")

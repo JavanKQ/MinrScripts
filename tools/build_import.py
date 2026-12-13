@@ -168,6 +168,11 @@ UPDATE = [
      [(11443, 149, 10988)], False),
     ("Escape maze (changed: clicks ignored while the riddle plays)", "Escape/Escape_Head.msc", "i",
      [(11444, 168, 10955)], True),
+] + [
+    # 2026-12-12: doors never close on anyone (wait until the doorway,
+    # including the gap between the double doors, is empty)
+    (f"Doors (changed: never close on anyone)", path, typ, coords, True)
+    for sec, path, typ, coords in BINDS if path.startswith("Doors/")
 ]
 
 
