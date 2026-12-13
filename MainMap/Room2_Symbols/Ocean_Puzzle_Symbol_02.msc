@@ -17,13 +17,16 @@
 #   like at that pitch. Teammates share an answer, so they hear
 #   the same note. Hitting (left-clicking) also plays it.
 #   After each chime the player gets a short ethereal line in
-#   white italics. No cooldown (removed 2026-12-12):
-#   players can replay a chime as often as they like.
+#   white italics. The chime itself has no cooldown (players
+#   can replay it as often as they like); the line has a 2 second
+#   cooldown per player, shared by all 10 symbols, so chat isn't
+#   flooded (2026-12-12).
 #
 # Setup: Room 1 and Room 4 note blocks must sit on PACKED ICE
 #   (chime) so the symbols and note blocks sound alike.
 #
-# Requires: puzzle1 namespace (see Submit script header)
+# Requires: puzzle1 namespace (see Submit script header),
+#   including: /variable define puzzle1 relative Long chime_ready_at = 0L
 #
 # Map coordinates used inside this script: none
 #
@@ -40,4 +43,9 @@
 @define String[] notes = answer.split(",")
 @define String pitch = pitches[Int(notes[slot])]
 @bypass /playsound minecraft:block.note_block.chime record {{player.getName()}} ~ ~ ~ 1 {{pitch}}
+# The line has a 2s cooldown (shared by all 10 symbols); the chime doesn't
+@define Long now = system::currentTimeMillis()
+@if chime_ready_at <= now
+@var chime_ready_at = now + 2000L
 @player &f&oThe chime washes over your soul like a tide.
+@fi
