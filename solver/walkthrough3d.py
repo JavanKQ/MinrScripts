@@ -10,7 +10,10 @@ A landmark is a block or clump that is one of a kind on that layer (by colour an
 can be found at a glance; it is drawn in { } in the picture.  Bamboo on neighbouring blocks is
 one step, and a click that walks a chain several cells is one step.  Every layer the step
 touches is drawn BEFORE and AFTER.  Every step is replayed on the real rules while writing.
+If LEVEL's <Name>_stations.json exists (stations.py), each step also says where to hover.
 """
+import json
+import os
 import re
 import sys
 
@@ -26,6 +29,8 @@ TITLE = re.sub(r'(?<=[a-z])(?=[A-Z0-9])', ' ', LEVEL.replace('\\', '/').split('/
 ABOVE = 'view: above' in SRC
 BAMBOO = lv.bamboo or 0
 RC = cw.enc(cw.RED, True)
+_sp = LEVEL[:-4] + '_stations.json'
+STATIONS = json.load(open(_sp))['actions'] if os.path.exists(_sp) else None
 NAMES = {'bk': 'black', 'bn': 'brown', 'bl': 'blue', 'pk': 'pink', 'l': 'lime', 'r': 'red',
          'p': 'purple', 'o': 'orange', 'y': 'yellow', 'g': 'green', 'w': 'white', 'a': 'aqua', 'm': 'magenta', 'gr': 'gray'}
 
@@ -430,6 +435,7 @@ st = lv.init
 used = 0
 n = 0
 prev_end = None                       # where the last walked end stopped (for "that same end")
+acount = 0                            # actions done before this step (indexes STATIONS)
 for pi, (title, acts) in enumerate(parts, 1):
     w('=' * 78)
     w('PART %d: %s' % (pi, nice_title(title)))
@@ -553,6 +559,17 @@ for pi, (title, acts) in enumerate(parts, 1):
         if lv.lamp_groups:
             head += '   lamps lit: %d of %d' % (len(lit_a), len(lv.lamp_groups))
         w(head)
+        if STATIONS is not None:
+            sts = STATIONS[acount:acount + nb_ + nclicks]
+            if len(sts) != nb_ + nclicks:
+                raise SystemExit('stations file does not match the plan - rerun stations.py')
+            hv = sts[0]['w'] + '.'
+            if sts[0]['same']:
+                hv = 'Stay where you are.'
+            if any(not t['same'] for t in sts[1:]):
+                hv += '  Follow it along as it moves.'
+            lines.insert(0, hv)
+        acount += nb_ + nclicks
         for l in lines:
             w('  ' + l)
         res.extend(draw(before, st, marks))

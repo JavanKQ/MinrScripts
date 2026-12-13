@@ -1526,7 +1526,8 @@ STEP 55   (1 bamboo)   bamboo used: 19 of 32   lamps lit: 1 of 5
 END OF PART 6.  Bamboo used: 19 of 32.  Lamps lit: LEFT.
 
 ==============================================================================
-PART 7: Light the FRONT and BACK lamps
+PART 7: Front and back (1 of 7): pull the front-shaft red pair 4 back along layer 10, column 9;
+  bamboo the corner glass at layer 8 (17,7)
 ==============================================================================
 STEP 56   (4 clicks)   bamboo used: 19 of 32   lamps lit: 1 of 5
   Click 4x: the back end of the red pair running front-to-back on layer 10, part of the only red
@@ -1562,6 +1563,13 @@ STEP 57   (1 bamboo)   bamboo used: 20 of 32   lamps lit: 1 of 5
       16                             [r]  .   .   .   .                16                              R   .   .   .   .
       17                              r   r   .   .   .                17                              r   r   .   .   .
 
+------------------------------------------------------------------------------
+END OF PART 7.  Bamboo used: 20 of 32.  Lamps lit: LEFT.
+
+==============================================================================
+PART 8: Front and back (2 of 7): under the centre on layer 11, the red pair goes 2 right, then 2
+  left
+==============================================================================
 STEP 58   (1 click)   bamboo used: 20 of 32   lamps lit: 1 of 5
   Click the right end of the red pair running left-right on layer 11, part of the only clump of 4
     red concrete on that layer.
@@ -1608,6 +1616,13 @@ STEP 60   (2 clicks)   bamboo used: 20 of 32   lamps lit: 1 of 5
        8  .   .   .   .   .   R   .   .  (R)  R   .   .   .         8  .   .   .   .   .   R   R   R   .   .   .   .   .
        9  .   .   .   .   bl  .   .   .   .   .   bl  .   .         9  .   .   .   .   bl  .   .   .   .   .   bl  .   .
 
+------------------------------------------------------------------------------
+END OF PART 8.  Bamboo used: 20 of 32.  Lamps lit: LEFT.
+
+==============================================================================
+PART 9: Front and back (3 of 7): send a red pair to the back - up to layer 9, back along it to row
+  17 (column 7), drop it 1; bamboo layer 8 (18,7) and layer 5 (14,6)
+==============================================================================
 STEP 61   (1 click)   bamboo used: 20 of 32   lamps lit: 1 of 5
   Click the red block where 2 red chains meet on layer 10, part of the only line of 3 red concrete
     running front-to-back on that layer.
@@ -1847,6 +1862,13 @@ STEP 70   (2 bamboo)   bamboo used: 22 of 32   lamps lit: 1 of 5
                                              LMP
                                                LMP
 
+------------------------------------------------------------------------------
+END OF PART 9.  Bamboo used: 22 of 32.  Lamps lit: LEFT.
+
+==============================================================================
+PART 10: Front and back (4 of 7): climb that pair up and forward - a staircase in column 7, from
+  layer 9 row 17 to layer 5 row 14
+==============================================================================
 STEP 71   (1 click)   bamboo used: 22 of 32   lamps lit: 1 of 5
   Click the top end of the red pair standing upright on layer 9, in the 2nd row from the back, the
     left end.
@@ -2091,6 +2113,12 @@ STEP 78   (1 click)   bamboo used: 22 of 32   lamps lit: 1 of 5
       13          .   .   .   .   .   .   .   .   .   .   .   .   .
       14              .   .   .   .   .   .   .   .   .   .   .
 
+------------------------------------------------------------------------------
+END OF PART 10.  Bamboo used: 22 of 32.  Lamps lit: LEFT.
+
+==============================================================================
+PART 11: Front and back (5 of 7): untangle the red clump on layers 5-8, rows 11-15, columns 7-8
+==============================================================================
 STEP 79   (1 click)   bamboo used: 22 of 32   lamps lit: 1 of 5
   Click the bottom end of the red pair standing upright on layer 6, 1 right from the only red powder
     block on that layer.
@@ -2387,6 +2415,13 @@ STEP 88   (1 click)   bamboo used: 22 of 32   lamps lit: 1 of 5
       15                      .   .   R   .   .   .   .   .   .
       16                              .   .   .   .   .
 
+------------------------------------------------------------------------------
+END OF PART 11.  Bamboo used: 22 of 32.  Lamps lit: LEFT.
+
+==============================================================================
+PART 12: Front and back (6 of 7): walk the visitor home - back along layer 9 to column 9, down to
+  layer 10, forward to row 4; bamboo layer 8 (4,9) and layer 9 (3,9), click twice: FRONT lamp lit
+==============================================================================
 STEP 89   (1 click)   bamboo used: 22 of 32   lamps lit: 1 of 5
   Click the red block where 2 red chains meet on layer 9, part of the only clump of 4 red concrete
     on that layer.
@@ -2669,6 +2704,13 @@ STEP 98   (1 click)   bamboo used: 24 of 32   lamps lit: 2 of 5
        2                          .   .   R   .   .                 2                          .   .   .   .   .
        3                  .   .   .   .   .   .   .   .   .         3                  .   .   .   .   .   .   .   .   .
 
+------------------------------------------------------------------------------
+END OF PART 12.  Bamboo used: 24 of 32.  Lamps lit: FRONT, LEFT.
+
+==============================================================================
+PART 13: Front and back (7 of 7): BACK lamp - the layer-7 row-7 red pair goes 3 left, 3 up (column
+  8), 4 back along layer 4, down to layer 8 (rows 12-14), back along layer 8 to row 17 and 1 right
+==============================================================================
 STEP 99   (3 clicks)   bamboo used: 24 of 32   lamps lit: 2 of 5
   Click 3x: the left end of the red pair running left-right on layer 7, part of the only line of 3
     red concrete running left-right on that layer.
@@ -3045,10 +3087,10 @@ STEP 112   (1 click)   bamboo used: 24 of 32   lamps lit: 3 of 5
                                              LMP
 
 ------------------------------------------------------------------------------
-END OF PART 7.  Bamboo used: 24 of 32.  Lamps lit: FRONT, LEFT, BACK.
+END OF PART 13.  Bamboo used: 24 of 32.  Lamps lit: FRONT, LEFT, BACK.
 
 ==============================================================================
-PART 8: Bring a red to layer 8, row 9, column 10 (next to the centre)
+PART 14: Bring a red to layer 8, row 9, column 10 (next to the centre)
 ==============================================================================
 STEP 113   (5 clicks)   bamboo used: 24 of 32   lamps lit: 3 of 5
   Click 5x: the front end of the red pair running front-to-back on layer 8, part of the only clump
@@ -3113,10 +3155,10 @@ STEP 114   (1 click)   bamboo used: 24 of 32   lamps lit: 3 of 5
       11      .   .   .   .   .   .   .   .   .   .   .   .   .   .   .
 
 ------------------------------------------------------------------------------
-END OF PART 8.  Bamboo used: 24 of 32.  Lamps lit: FRONT, LEFT, BACK.
+END OF PART 14.  Bamboo used: 24 of 32.  Lamps lit: FRONT, LEFT, BACK.
 
 ==============================================================================
-PART 9: Light the RIGHT lamp: bamboo the red glass at layer 8 (9,11) and walk the pair east along
+PART 15: Light the RIGHT lamp: bamboo the red glass at layer 8 (9,11) and walk the pair east along
   layer 8
 ==============================================================================
 STEP 115   (1 bamboo, 6 clicks)   bamboo used: 25 of 32   lamps lit: 4 of 5
@@ -3136,10 +3178,10 @@ STEP 115   (1 bamboo, 6 clicks)   bamboo used: 25 of 32   lamps lit: 4 of 5
       10      r   .   .   .   .   .   .   .   .   R   .   .   .   .   .   .   bl
 
 ------------------------------------------------------------------------------
-END OF PART 9.  Bamboo used: 25 of 32.  Lamps lit: FRONT, LEFT, RIGHT, BACK.
+END OF PART 15.  Bamboo used: 25 of 32.  Lamps lit: FRONT, LEFT, RIGHT, BACK.
 
 ==============================================================================
-PART 10: Clear the yellow off the FLOOR lamp
+PART 16: Clear the yellow off the FLOOR lamp
 ==============================================================================
 STEP 116   (1 bamboo, 3 clicks)   bamboo used: 26 of 32   lamps lit: 4 of 5
   Bamboo the yellow glass block on layer 13, part of the only yellow pair running left-right on that
@@ -3338,10 +3380,10 @@ STEP 126   (1 click)   bamboo used: 29 of 32   lamps lit: 4 of 5
        5          .                 5          Y
 
 ------------------------------------------------------------------------------
-END OF PART 10.  Bamboo used: 29 of 32.  Lamps lit: FRONT, LEFT, RIGHT, BACK.
+END OF PART 16.  Bamboo used: 29 of 32.  Lamps lit: FRONT, LEFT, RIGHT, BACK.
 
 ==============================================================================
-PART 11: Light the FLOOR lamp: slide the red pair straight down
+PART 17: Light the FLOOR lamp: slide the red pair straight down
 ==============================================================================
 STEP 127   (1 click)   bamboo used: 29 of 32   lamps lit: 4 of 5
   Click the red block where 2 red chains meet on layer 11, part of the only clump of 4 red concrete
@@ -3402,7 +3444,7 @@ STEP 128   (4 clicks)   bamboo used: 29 of 32   lamps lit: 5 of 5
        5          Y                 5          Y
 
 ------------------------------------------------------------------------------
-END OF PART 11.  Bamboo used: 29 of 32.  Lamps lit: FRONT, LEFT, RIGHT, BACK, FLOOR.
+END OF PART 17.  Bamboo used: 29 of 32.  Lamps lit: FRONT, LEFT, RIGHT, BACK, FLOOR.
 
 ==============================================================================
 FINISH - every lamp lit / goal reached.  Press check answer.

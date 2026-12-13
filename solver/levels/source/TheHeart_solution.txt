@@ -109,16 +109,18 @@ c HL9R10C10
 c HL9R10C9
 c HL10R10C9
 b HL10R4C9
-== Light the FRONT and BACK lamps
+== Front and back (1 of 7): pull the front-shaft red pair 4 back along layer 10, column 9; bamboo the corner glass at layer 8 (17,7)
 c HL10R5C9
 c HL10R6C9
 c HL10R7C9
 c HL10R8C9
 b HL8R17C7
+== Front and back (2 of 7): under the centre on layer 11, the red pair goes 2 right, then 2 left
 c HL11R11C10
 c HL11R11C11
 c HL11R11C11
 c HL11R11C10
+== Front and back (3 of 7): send a red pair to the back - up to layer 9, back along it to row 17 (column 7), drop it 1; bamboo layer 8 (18,7) and layer 5 (14,6)
 c HL10R10C9
 c HL10R11C9
 c HL9R11C9
@@ -132,6 +134,7 @@ c HL9R16C7
 c HL9R17C7
 b HL8R18C7
 b HL5R14C6
+== Front and back (4 of 7): climb that pair up and forward - a staircase in column 7, from layer 9 row 17 to layer 5 row 14
 c HL9R17C7
 c HL8R17C7
 c HL8R16C7
@@ -140,6 +143,7 @@ c HL7R15C7
 c HL6R15C7
 c HL6R14C7
 c HL5R14C7
+== Front and back (5 of 7): untangle the red clump on layers 5-8, rows 11-15, columns 7-8
 c HL6R13C7
 c HL7R13C7
 c HL8R13C7
@@ -153,6 +157,7 @@ c HL6R14C7
 c HL7R14C7
 c HL8R14C7
 c HL8R15C7
+== Front and back (6 of 7): walk the visitor home - back along layer 9 to column 9, down to layer 10, forward to row 4; bamboo layer 8 (4,9) and layer 9 (3,9), click twice: FRONT lamp lit
 c HL9R13C7
 c HL9R12C7
 c HL9R12C8
@@ -169,6 +174,7 @@ b HL8R4C9
 b HL9R3C9
 c HL9R3C9
 c HL8R3C9
+== Front and back (7 of 7): BACK lamp - the layer-7 row-7 red pair goes 3 left, 3 up (column 8), 4 back along layer 4, down to layer 8 (rows 12-14), back along layer 8 to row 17 and 1 right
 c HL7R7C11
 c HL7R7C10
 c HL7R7C9

@@ -23,7 +23,7 @@ Levels go by their in-game names. The file in `levels/` is the name without the 
 | Red 1 | `levels/Red1.txt` | 0 (10 clicks) | 3D cube, lamps |
 | Red 2 | `levels/Red2.txt` | 0 (19 clicks) | 3D cube, lamps |
 | Red 3 | `levels/Red3.txt` | 0 (42 clicks) | flat, lamps |
-| The Heart | `levels/TheHeart.txt` (128 steps, 11 parts) | 29 / 32 (200 clicks; the earlier 30-bamboo route was finished in-game) | 3D, lamps, powder |
+| The Heart | `levels/TheHeart.txt` (128 steps, 17 parts) | 29 / 32 (200 clicks; the earlier 30-bamboo route was finished in-game) | 3D, lamps, powder |
 
 Flat levels (Level 2, Level 3, Level 4, Level 5, Level 6, Level 7, Blue 1, Blue 2, Red 3, Yellow 3) have a picture of the board under every step.
 The 3D levels (Blue 3, Red 1, Red 2, Yellow 2, The Heart)
@@ -161,6 +161,18 @@ later to join their chain. It also cuts loops (back to an earlier board) and det
 later push back). Every change must still win with no more bamboo, and on 3D levels every click
 must stay as reachable as it was. Cost = (actions, switches, cursor travel), and only
 improvements are kept.
+
+**Where to hover on 3D levels: `stations.py LEVEL PLAN`.** Writes `<Name>_stations.json` next to
+the level: for every click, a spot to fly to from which the block can be clicked. The eye must see
+the centre of one of the block's open faces within 4.5, at most ~70 degrees off square-on, with an
+exact straight line that misses every other block. The player is a 1x2 column that has to fit
+through the gaps. The spots are chosen so the
+whole route needs the least flying, with moves inside the cube counting triple. Rerun it whenever
+the plan changes, then regenerate the walkthrough and viewers. `walkthrough3d.py` then starts every
+step with a "Hover ..." line. The viewer draws a green player-sized column at the spot, with a dashed
+sight line to the block, and the Eye view button (E) puts the camera there. So far only Yellow 2
+has one. With true sight lines, its 27-click route needs 19 spots, several of them 3-5 blocks into
+the cube: no outside spot sees those blocks, even under the loosest rules.
 
 **Walkthroughs for any level:**
 - 3D levels: `walkthrough3d.py LEVEL PLAN OUT` - landmark directions ("the only X on that layer"),

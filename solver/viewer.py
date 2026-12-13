@@ -185,6 +185,14 @@ def build(level, plan_path, walk_path):
                         'd': desc})
         st = new
     won = cw.won(lv, st)
+    sp = level[:-4] + '_stations.json'          # where to hover for each action (stations.py)
+    if os.path.exists(sp):
+        sts = json.load(open(sp))['actions']
+        if len(sts) == len(actions):
+            for ac, t in zip(actions, sts):
+                ac['eye'] = t['eye']; ac['aim'] = t.get('aim', list(lv.coord[ac['x']]))
+        else:
+            print('  note: %s does not match the plan - rerun stations.py' % sp)
 
     steps = []
     parsed = parse_walkthrough(walk_path)
@@ -293,6 +301,7 @@ h1{font-size:19px;margin:0}
 #steptext div{margin:3px 0}
 #steptext .ex{color:#99a;font-size:12.5px}
 #steptext .res{color:#9fd6a0;font-size:12.5px}
+#steptext .hv{color:#a8ff8f;font-size:12.5px}
 #next{margin-top:9px;padding:7px 9px;background:#2e3442;border-left:3px solid #fff04a;border-radius:3px;font-size:12.5px}
 #next.b{border-left-color:#4cff6a}
 #btns{padding:10px 16px 9px;background:#1f232c;border-bottom:1px solid #2f333d}
@@ -340,9 +349,9 @@ button:hover{background:#3a4254}button.on{background:#3d5a8c;border-color:#5b7fc
   </div>
   <div id="list"></div>
   <div id="ctl">
-    <div class="row"><button id="bfocus">Focus (F)</button><button id="bwalls">Walls (W)</button><button id="bcam">Reset view (C)</button></div>
+    <div class="row"><button id="bfocus">Focus (F)</button><button id="bwalls">Walls (W)</button><button id="bcam">Reset view (C)</button><button id="beye" style="display:none">Eye view (E)</button></div>
     <div id="slices"></div>
-    <div>&rarr;/&larr; click by click &middot; Shift+&rarr;/&larr; whole steps &middot; Space play &middot; P practice &middot; drag rotate &middot; right-drag pan &middot; wheel zoom</div>
+    <div>&rarr;/&larr; click by click &middot; Shift+&rarr;/&larr; whole steps &middot; Space play &middot; P practice &middot; E eye view (3D levels with hover spots) &middot; drag rotate &middot; right-drag pan &middot; wheel zoom</div>
   </div>
 </div>
 <div id="view"></div><div id="tip"></div>
@@ -527,6 +536,20 @@ function drawHL(act) {
   box.position.set(...D.cells[act.x]); box.renderOrder = 999; hl.add(box); glow.push(box);
   outline(act.x, col, 1.14);
   focusCells = [act.x];
+  if (act.eye && !practice) {        // where to hover: a player-sized column, eye dot and sight line
+    const [ex, ey, ez] = act.eye;
+    if (!eyeView) {
+      const body = new THREE.Mesh(new THREE.BoxGeometry(0.6, 1.8, 0.6), new THREE.MeshBasicMaterial({color: 0x7dff5a, transparent: true, opacity: 0.32, depthTest: false}));
+      body.position.set(ex, ey - 0.72, ez); body.renderOrder = 996; hl.add(body);
+      const be = new THREE.LineSegments(new THREE.EdgesGeometry(body.geometry), new THREE.LineBasicMaterial({color: 0x7dff5a, depthTest: false}));
+      be.position.copy(body.position); be.renderOrder = 996; hl.add(be);
+      const dot = new THREE.Mesh(new THREE.SphereGeometry(0.13, 12, 8), new THREE.MeshBasicMaterial({color: 0xffffff, depthTest: false}));
+      dot.position.set(ex, ey, ez); dot.renderOrder = 996; hl.add(dot);
+    }
+    const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(ex, ey, ez), new THREE.Vector3(...act.aim)]),
+                              new THREE.LineDashedMaterial({color: 0x7dff5a, dashSize: 0.25, gapSize: 0.15, depthTest: false}));
+    ln.computeLineDistances(); ln.renderOrder = 996; if (!eyeView) hl.add(ln);
+  }
   for (const [path, d] of act.mv) {
     for (const q of path) { if (q !== act.x) outline(q, 0xffa640, 1.04, 0.95); focusCells.push(q); }
     const ar = new THREE.ArrowHelper(new THREE.Vector3(...DIRS[d]), new THREE.Vector3(...D.cells[act.x]), 1.7, 0x40e0ff, 0.5, 0.32);
@@ -534,6 +557,22 @@ function drawHL(act) {
     hl.add(ar);
   }
   applyVis();
+}
+
+// ---------------------------------------------------------------- eye view: stand where the hover spot is
+let eyeView = false;
+const hasEye = D.actions.some(a => a.eye);
+function applyEye() {
+  if (!eyeView) return;
+  const act = D.actions[Math.min(ai, N - 1)];
+  if (!act.eye) return;
+  camera.fov = 70; camera.updateProjectionMatrix();
+  camera.position.set(...act.eye); controls.target.set(...act.aim); controls.update();
+}
+function setEye(v) {
+  eyeView = v && hasEye; $('beye').classList.toggle('on', eyeView);
+  if (eyeView) applyEye(); else { camera.fov = 32; camera.updateProjectionMatrix(); resetCam(); }
+  showNext();
 }
 
 // ---------------------------------------------------------------- stepping
@@ -573,11 +612,12 @@ function prevStep() { const s = stepOf[Math.min(ai, N)]; const st = D.steps[s]; 
 
 // ---------------------------------------------------------------- side panel
 const list = $('list'), rows = [];
+const HOVER = /^(Hover |Stay where you are)/;
 let lastPart = -1;
 D.steps.forEach((s, i) => {
   if (s.p !== lastPart) { lastPart = s.p; list.append(Object.assign(document.createElement('div'), {className: 'pt', textContent: 'Part ' + (s.p + 1) + ': ' + D.parts[s.p]})); }
   const r = document.createElement('div'); r.className = 'st';
-  r.append(Object.assign(document.createElement('span'), {className: 'tx', textContent: (i + 1) + '. ' + s.t[0]}));
+  r.append(Object.assign(document.createElement('span'), {className: 'tx', textContent: (i + 1) + '. ' + (s.t.find(t => !HOVER.test(t)) || s.t[0])}));
   r.title = s.t.join('\n');
   r.onclick = () => practice ? pBegin(s.a) : jump(s.a); list.append(r); rows.push(r);
 });
@@ -599,13 +639,13 @@ function refresh() {
   } else {
     const within = ai - st.a;
     $('stepno').textContent = 'Step ' + (s + 1) + ' of ' + D.steps.length + (st.n > 1 ? '   (action ' + (within + 1) + ' of ' + st.n + ')' : '');
-    $('steptext').innerHTML = st.t.map(t => '<div class="' + (t.startsWith('(exact') ? 'ex' : t.startsWith('->') ? 'res' : '') + '">' + esc(t) + '</div>').join('');
+    $('steptext').innerHTML = st.t.map(t => '<div class="' + (t.startsWith('(exact') ? 'ex' : t.startsWith('->') ? 'res' : HOVER.test(t) ? 'hv' : '') + '">' + esc(t) + '</div>').join('');
     const act = D.actions[ai];
     $('next').style.display = ''; $('next').className = act.a === 'b' ? 'b' : '';
     $('next').textContent = 'Next (' + (ai + 1) + ' of ' + N + '): ' + act.d;
   }
   markRows(s, done);
-  showNext();
+  showNext(); applyEye();
 }
 
 // ---------------------------------------------------------------- controls
@@ -624,7 +664,8 @@ function play() {
 function setFocus(v) { focusOn = v; $('bfocus').classList.toggle('on', v); applyVis(); }
 function setWalls(v) { wallsOn = v; wallMesh.visible = v; $('bwalls').classList.toggle('on', v); }
 $('bnext').onclick = () => practice ? redo() : next(); $('bprev').onclick = () => practice ? undo() : prev(); $('bplay').onclick = play;
-$('bfocus').onclick = () => setFocus(!focusOn); $('bwalls').onclick = () => setWalls(!wallsOn); $('bcam').onclick = resetCam;
+$('bfocus').onclick = () => setFocus(!focusOn); $('bwalls').onclick = () => setWalls(!wallsOn); $('bcam').onclick = () => eyeView ? setEye(false) : resetCam();
+if (hasEye) { $('beye').style.display = ''; $('beye').onclick = () => setEye(!eyeView); }
 setFocus(focusOn); setWalls(wallsOn);
 addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT') return;
@@ -654,8 +695,9 @@ addEventListener('keydown', e => {
   else if (e.key === 'End') jump(N);
   else if (e.key === 'f' || e.key === 'F') setFocus(!focusOn);
   else if (e.key === 'w' || e.key === 'W') setWalls(!wallsOn);
-  else if (e.key === 'c' || e.key === 'C') resetCam();
-  else if (e.key === 'p' || e.key === 'P') setPractice(true);
+  else if (e.key === 'c' || e.key === 'C') { eyeView ? setEye(false) : resetCam(); }
+  else if ((e.key === 'e' || e.key === 'E') && hasEye) setEye(!eyeView);
+  else if (e.key === 'p' || e.key === 'P') { if (eyeView) setEye(false); setPractice(true); }
   else return;
   e.preventDefault();
 });
