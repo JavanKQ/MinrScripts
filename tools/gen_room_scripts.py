@@ -218,6 +218,11 @@ MAIN = {
     "DOOR_CORNERS": {"3": "11429 161 10990 11429 160 10991;11431 161 10991 11431 160 10990",
                      "4": "11457 162 10990 11457 160 10991;11454 162 10990 11454 160 10991"},
     "DOOR_MATERIAL": {"3": "minecraft:prismarine_wall", "4": "minecraft:prismarine_wall"},
+    # Doorway box the door must be empty in before it closes: both halves
+    # plus the space between them (user, 2026-12-12: gap floors
+    # 11430 159 10988-10993 and 11455-11456 159 10989-10992).
+    "DOOR_SPAN": {"3": "11429, 160, 10988, 11431, 161, 10993",
+                  "4": "11454, 160, 10989, 11457, 162, 10992"},
     # Door head coordinates, by script name ("" = not known yet).
     "DOOR_HEADS": {"Room3_Outside": "11432 161 10989", "Room3_Inside": "11428 161 10992",
                    "Room4_Outside": "11453 161 10992", "Room4_Inside": "11458 161 10989"},
@@ -242,6 +247,7 @@ MAIN = {
 DOOR_CORNERS = {"3": "-1846 77 1553 -1841 75 1553", "4": "-1839 76 1558 -1839 74 1560"}
 DOOR_MATERIAL = {"3": "minecraft:prismarine_wall", "4": "minecraft:prismarine_wall"}
 DOOR_HEADS = {}
+DOOR_SPAN = {}  # empty: the bounding box of the door's regions
 ALTAR_HEADS = []
 # Room 4 buttons ("x y z", by symbol 1-10; empty = not known yet)
 INSTRUMENT_PLAY = []
@@ -675,6 +681,7 @@ if len(sys.argv) > 1 and sys.argv[1] == "main":
     PARKOUR_MATERIAL = MAIN["PARKOUR_MATERIAL"]
     DOOR_CORNERS = MAIN["DOOR_CORNERS"]
     DOOR_MATERIAL = MAIN["DOOR_MATERIAL"]
+    DOOR_SPAN = MAIN["DOOR_SPAN"]
     DOOR_COOLDOWN = MAIN["DOOR_COOLDOWN"]
     DOOR_HEADS = MAIN["DOOR_HEADS"]
     ALTAR_HEADS = MAIN["ALTAR_HEADS"]
@@ -730,7 +737,7 @@ for name, d, need, where, who in DOORS:
          .replace("@HEAD@", f"{DOOR_HEADS[name]} ({where}; a head or button)" if DOOR_HEADS.get(name)
                   else f"[FILL IN: x y z of the head {where}]")
          .replace("@NEED@", need).replace("@WHERE@", where).replace("@WHO@", who)
-         .replace("@CORNERS@", DOOR_CORNERS[d]).replace("@SPAN@", span_of(DOOR_CORNERS[d])).replace("@MATERIAL@", DOOR_MATERIAL[d])
+         .replace("@CORNERS@", DOOR_CORNERS[d]).replace("@SPAN@", DOOR_SPAN.get(d) or span_of(DOOR_CORNERS[d])).replace("@MATERIAL@", DOOR_MATERIAL[d])
          .replace("@DCMS@", str(DOOR_COOLDOWN * 1000)).replace("@DC@", str(DOOR_COOLDOWN)))
     write("Doors", f"Ocean_Puzzle_Door_{name}.msc", t)
 print("done")

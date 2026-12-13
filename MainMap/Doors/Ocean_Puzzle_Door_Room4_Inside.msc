@@ -52,7 +52,7 @@
 @define String material = "minecraft:prismarine_wall"
 # span: the box covering the whole doorway (every door region and
 #   any gap between them): x1 y1 z1 x2 y2 z2
-@define Int[] span = Int[11454, 160, 10990, 11457, 162, 10991]
+@define Int[] span = Int[11454, 160, 10989, 11457, 162, 10992]
 # --- End settings ---
 @if corners == ""
 @player &7&o[Note] This door's coordinates haven't been set yet.

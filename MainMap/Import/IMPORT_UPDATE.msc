@@ -26,13 +26,13 @@
 # --- Doors (changed: never close on anyone) ---
 # Doors/Ocean_Puzzle_Door_Room3_Outside.msc
 @command /script remove interact 11432 161 10989 Theta
-@command /s i i 11432 161 10989 Theta https://paste.minr.org/osayevobow
+@command /s i i 11432 161 10989 Theta https://paste.minr.org/hitifoxuga
 # Doors/Ocean_Puzzle_Door_Room3_Inside.msc
 @command /script remove interact 11428 161 10992 Theta
-@command /s i i 11428 161 10992 Theta https://paste.minr.org/ugoroyumef
+@command /s i i 11428 161 10992 Theta https://paste.minr.org/mogudufibi
 # Doors/Ocean_Puzzle_Door_Room4_Outside.msc
 @command /script remove interact 11453 161 10992 Theta
-@command /s i i 11453 161 10992 Theta https://paste.minr.org/mujeqibive
+@command /s i i 11453 161 10992 Theta https://paste.minr.org/dayunoluxa
 # Doors/Ocean_Puzzle_Door_Room4_Inside.msc
 @command /script remove interact 11458 161 10989 Theta
-@command /s i i 11458 161 10989 Theta https://paste.minr.org/racuqefaso
+@command /s i i 11458 161 10989 Theta https://paste.minr.org/opozocogoz
