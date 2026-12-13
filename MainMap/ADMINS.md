@@ -56,6 +56,7 @@ The tables below list every bind, for reference or for importing by hand.
 /variable define puzzle1 Long door4_close_at = 0L
 /variable define puzzle1 Long parkour_close_at = 0L
 /variable define puzzle1 Long reset_gate_close_at = 0L
+/variable define puzzle1 Long escape_fence_at = 0L
 ```
 
 ### Entry and maze
@@ -126,7 +127,7 @@ Players click both echo heads (any order), then the main head teleports them up 
 
 | Script | Type | Bind to |
 |---|---|---|
-| `Escape/Escape_Head.msc` | interact | Main head by the checkpoint: `11444 168 10955` |
+| `Escape/Escape_Head.msc` | interact | Main head by the checkpoint: `11444 168 10955`. **Build:** warped fences at `11446 167 10956` and `11441 167 10956` (the first riddle opens them; a newcomer's riddle shuts them while it plays)
 | `Escape/Escape_Echo_1.msc` | interact | Echo head 1 (west): `11410 168 10961` |
 | `Escape/Escape_Echo_2.msc` | interact | Echo head 2 (east): `11477 168 10959` |
 | `Escape/Escape_Bottle_Enter.msc` | walk | Last block of the entry into the glass bottle (clears the water effects): `11456 236 11104` |

@@ -154,26 +154,37 @@ TESTING = [
 # the full set. (section, path, type, coords, replace): replace=True
 # removes the old script from each block first, so nothing is bound twice.
 # Edit this list for each round of changes and run with "update".
-# Setup commands the update needs (new variables since the last import).
-UPDATE_SETUP = []
-# 2026-12-12: the end-of-maze lines and gate moved from Reset (walk) to
-# Maze End (interact), so walking in and out can't replay them; the gate
-# is now 2 high. The escape head ignores clicks while its riddle plays.
-# Earlier rounds: maze extras https://paste.minr.org/onexabaqil, Room 4
-# https://paste.minr.org/wowegolebi, escape https://paste.minr.org/oqosawuwoq.
-UPDATE = [
-    ("Entry (changed: silent, the lines moved to Maze End)", "Ocean_Puzzle_Reset.msc", "w",
-     [(11443, 147, 10988), (11443, 147, 10989)], True),
-    ("Entry (new: the Oracle's end-of-maze lines and the gate)", "Maze/Maze_End.msc", "i",
-     [(11443, 149, 10988)], False),
-    ("Escape maze (changed: clicks ignored while the riddle plays)", "Escape/Escape_Head.msc", "i",
-     [(11444, 168, 10955)], True),
-] + [
-    # 2026-12-12: doors never close on anyone (wait until the doorway,
-    # including the gap between the double doors, is empty)
-    (f"Doors (changed: never close on anyone)", path, typ, coords, True)
-    for sec, path, typ, coords in BINDS if path.startswith("Doors/")
-]
+# The update covers every MainMap script changed since UPDATE_SINCE (the
+# commit of the last update the admins are KNOWN to have imported), plus
+# every setup line added to ADMINS.md since then. Every bind is replaced
+# (old script removed first; removing from a block with no script is
+# harmless), so it's safe whichever of the in-between links were imported.
+# 2026-12-12: the admins had not imported oqosawuwoq (timed escape),
+# wowegolebi (Room 4) or later, so everything since the 2026-12-05
+# inasajukow round (commit 5cdc621) goes in one update.
+UPDATE_SINCE = "5cdc621"
+
+
+def _git(*args):
+    import subprocess
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+
+
+def _changed_since(rev):
+    return {l[len("MainMap/"):] for l in _git("diff", "--name-only", rev, "--", "MainMap").splitlines()}
+
+
+def _setup_since(rev):
+    old = _git("show", f"{rev}:MainMap/ADMINS.md").split("```")[1]
+    old = {l.strip() for l in old.splitlines()}
+    return [c for c in setup_commands() if c not in old]
+
+
+def update_parts():
+    changed = _changed_since(UPDATE_SINCE)
+    binds = [(sec, path, typ, coords, True) for sec, path, typ, coords in BINDS + ROOM4 + TESTING
+             if path in changed]
+    return _setup_since(UPDATE_SINCE), binds
 
 
 def alive(doc):
@@ -214,8 +225,9 @@ def main():
     args = sys.argv[1:]
     dry = "--dry-run" in args
     part = "room4" if "room4" in args else "update" if "update" in args else "all"
+    UPDATE_SETUP = []
     if part == "update":
-        binds = UPDATE
+        UPDATE_SETUP, binds = update_parts()
     else:
         binds = [b + (False,) for b in (ROOM4 if part == "room4" else BINDS + ROOM4 + TESTING)]
     if not binds:
@@ -241,6 +253,7 @@ def main():
     if part == "update" and UPDATE_SETUP:
         lines.append("# --- Setup: new variables ---")
         lines += [f"@command {c}" for c in UPDATE_SETUP]
+    UPDATE_SETUP = []
     if part == "update":
         lines += ["# Each changed block's old script is removed first, then the",
                   "# new one is bound. Blocks marked (new) had no script before.",

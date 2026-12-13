@@ -29,16 +29,29 @@
 #     a glass bottle somewhere in the water.
 #   Each player can click it once every 5 seconds (shares the door
 #   heads' cooldown), and not at all while the riddle is spoken.
+#   Speedrun gate (2026-12-12): two warped fences, 11446 167 10956
+#   and 11441 167 10956, are open (air) normally. A player's FIRST
+#   click (story_seen tag [escape], cleared by Reset) always plays
+#   the riddle, even during the Oracle cooldown, and puts both fences
+#   back for the length of it; they open again after its last line.
+#   If another first-timer clicks meanwhile, the fences stay shut
+#   until THEIR riddle ends (global escape_fence_at).
+#   BUILD: the fences start as warped fences; the first riddle
+#   opens them.
 #
 # Requires: puzzle1 namespace, including:
 #   /variable define puzzle1 relative Boolean echo1 = false
 #   /variable define puzzle1 relative Boolean echo2 = false
 #   /variable define puzzle1 relative Long escape_started_at = 0L
+#   /variable define puzzle1 Long escape_fence_at = 0L
+#   (escape_fence_at is NOT relative: when the latest first-time
+#   riddle started. Also reads and adds to story_seen)
 #   (escape_started_at: when the current run's 56 seconds began;
 #   0 = no run. Also reads oracle_ready_at and door_ready_at)
 #
 # Map coordinates used inside this script:
 #   Teleport: 11443.5 241 10980.5 (standing on 11443 240 10980)
+#   Fences: 11446 167 10956 and 11441 167 10956 (warped fence)
 #
 # Related scripts: Escape Echo 1 and 2 (2, 3), Escape Bottle (4, 5),
 #   Ocean Puzzle Finish (11)
@@ -77,7 +90,18 @@
 # --- Otherwise: start (or restart) a run ---
 @var echo1 = false
 @var echo2 = false
-@if oracle_ready_at <= now
+# A player's first click always gets the riddle, and shuts the two
+# warped fences so nobody can run off before hearing it
+@define Boolean first = !story_seen.contains("[escape]")
+@define Long fenceAt = 0L
+@if first
+@var story_seen = story_seen + "[escape]"
+@var fenceAt = now
+@var escape_fence_at = fenceAt
+@bypass /setblock 11446 167 10956 minecraft:warped_fence
+@bypass /setblock 11441 167 10956 minecraft:warped_fence
+@fi
+@if first || oracle_ready_at <= now
 @var oracle_ready_at = now + 45000L
 # Clicks while the riddle is spoken do nothing (it lasts ~12s)
 @var door_ready_at = now + 14000L
@@ -90,6 +114,11 @@
 @player &3Oracle: &bWake them both, in whatever order the tides allow, and return to me before fifty-six heartbeats have passed.
 @delay 4s
 @player &3Oracle: &bShould you falter, touch me again and the tide begins anew. Go now... the tide is already turning.
+# Open the fences, unless another newcomer's riddle started since
+@if first && escape_fence_at == fenceAt
+@bypass /setblock 11446 167 10956 air
+@bypass /setblock 11441 167 10956 air
+@fi
 @else
 @player &3Oracle: &bThe echoes sleep again. Go now... the tide is already turning.
 @fi
