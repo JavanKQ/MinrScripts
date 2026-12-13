@@ -13,6 +13,7 @@
 @command /variable define puzzle1 relative Long escape_started_at = 0L
 @command /variable define puzzle1 Long reset_gate_close_at = 0L
 @command /variable define puzzle1 Long escape_fence_at = 0L
+@command /variable define puzzle1 String escape_runners = ""
 # Each changed block's old script is removed first, then the
 # new one is bound. Blocks marked (new) had no script before.
 # ==============================================================
@@ -164,7 +165,7 @@
 # --- Escape maze ---
 # Escape/Escape_Head.msc
 @command /script remove interact 11444 168 10955 Theta
-@command /s i i 11444 168 10955 Theta https://paste.minr.org/geyegilifo
+@command /s i i 11444 168 10955 Theta https://paste.minr.org/vuhuhobapo
 # Escape/Escape_Echo_1.msc
 @command /script remove interact 11410 168 10961 Theta
 @command /s i i 11410 168 10961 Theta https://paste.minr.org/asumevixer
