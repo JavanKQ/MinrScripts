@@ -167,17 +167,42 @@ TESTING = [
 UPDATE_SINCE = "5cdc621"
 
 
-def _git(*args):
+def _git(*args, input=None):
     import subprocess
-    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True,
+                          input=input).stdout
+
+
+def _old_main(rev):
+    """Where MainMap lived in commit rev, from the repo root. The map moved
+    from the repo root into Ocean_Monument/ on 2026-12-14, so older commits
+    have it at MainMap/ and newer ones at Ocean_Monument/MainMap/."""
+    import subprocess
+    prefix = _git("rev-parse", "--show-prefix").strip()
+    for p in (prefix + "MainMap/", "MainMap/"):
+        if subprocess.run(["git", "cat-file", "-e", f"{rev}:{p}ADMINS.md"], cwd=ROOT,
+                          capture_output=True).returncode == 0:
+            return p
+    sys.exit(f"Can't find MainMap/ADMINS.md in commit {rev}")
 
 
 def _changed_since(rev):
-    return {l[len("MainMap/"):] for l in _git("diff", "--name-only", rev, "--", "MainMap").splitlines()}
+    """MainMap scripts whose content differs from commit rev (compared by
+    git blob hash, so the folder move doesn't make everything look new)."""
+    old_main = _old_main(rev)
+    old = {}
+    for line in _git("ls-tree", "-r", "--full-tree", rev, "--", old_main).splitlines():
+        meta, path = line.split("\t", 1)
+        old[path[len(old_main):]] = meta.split()[2]
+    files = [os.path.relpath(os.path.join(d, f), MAIN).replace(os.sep, "/")
+             for d, _, fs in os.walk(MAIN) for f in fs]
+    hashes = _git("hash-object", "--stdin-paths",
+                  input="\n".join(os.path.join(MAIN, f) for f in files) + "\n").split()
+    return {f for f, h in zip(files, hashes) if old.get(f) != h}
 
 
 def _setup_since(rev):
-    old = _git("show", f"{rev}:MainMap/ADMINS.md").split("```")[1]
+    old = _git("show", f"{rev}:{_old_main(rev)}ADMINS.md").split("```")[1]
     old = {l.strip() for l in old.splitlines()}
     return [c for c in setup_commands() if c not in old]
 

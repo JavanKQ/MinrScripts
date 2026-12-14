@@ -1,6 +1,6 @@
 """Generates the repetitive Ocean Puzzle scripts: Room3_Altar/ (10), Room4_Instrument/ (10 + Start)
 and Doors/ (4). Edit the templates here, then run: py tools/gen_room_scripts.py
-(test server copies, in the repo root folders) and py tools/gen_room_scripts.py main
+(test server copies, in the Ocean_Monument folders) and py tools/gen_room_scripts.py main
 (main map copies, in MainMap/, using the MAIN settings near the end of the settings block).
 WARNING: overwrites those files. Any hand edits (e.g. door corners) must be copied into
 the templates/settings here first, or redone after regenerating."""
