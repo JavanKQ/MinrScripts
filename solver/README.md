@@ -19,7 +19,7 @@ Levels go by their in-game names. The file in `levels/` is the name without the 
 | Blue 2 | `levels/Blue2.txt` | 49 / 49 | two flat planes |
 | Blue 3 | `levels/Blue3.txt` | 60 / 60 (144 clicks) | 3D cube |
 | Yellow 2 | `levels/Yellow2.txt` | 0 (27 clicks) | 3D cube, reach rule |
-| Yellow 1 | viewer only (`levels/source/Yellow1_solution.txt`, the user's route) | 0 (52 clicks, 2 quick) | 3D cube, powder |
+| Yellow 1 | viewer only (`levels/source/Yellow1_solution.txt`, the user's route) | 0 (50 clicks) | 3D cube, powder |
 | Yellow 3 | `levels/Yellow3.txt` | 0 (141 clicks) | flat |
 | Red 1 | `levels/Red1.txt` | 0 (10 clicks) | 3D cube, lamps |
 | Red 2 | `levels/Red2.txt` | 0 (19 clicks) | 3D cube, lamps |
@@ -48,7 +48,7 @@ practice mode.
 **Quick click** (plan action `q CELL`; Alt+click in practice): in-game a powder stack falls one
 block at a time, so a fast follow-up click can put something back under the rest. A quick click
 lets only the lowest powder of a falling stack fall; the powder above it waits until the next click.
-Yellow 1 uses it: slide the brown pair away and straight back, catching the second white powder.
+(Yellow 1 turned out not to need it: its 50-click route lets both white powders drop together.)
 
 `levels/source/` keeps each level's map and its winning plan (the ones the walkthroughs were made
 from), so any walkthrough can be regenerated, e.g.

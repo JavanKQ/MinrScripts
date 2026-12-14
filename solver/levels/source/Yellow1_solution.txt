@@ -1,10 +1,7 @@
-# Yellow 1 - the user's own route (53 moves, 0:47 in practice mode, 2026-12-14), with one shortcut
-# found by a capped search: at the end, click the pink at L2 R2 C5 once instead of L2 R2 C4 then C3 (52 moves).
-# No shorter version within 5-click detours.  q = quick click: click again before the powder stack above
-# has finished falling (moves 2-3: the brown slides away and straight back, catching the 2nd white powder).
+# Yellow 1 - the user's route (2026-12-14), 50 clicks.  Slide the brown pair over one, take the blue up and the
+# whites through, and both white powders drop together later.  Ends with one click on the pink at L2 R2 C5
+# (a search shortcut).  No shorter version within 5-click detours.
 c YL3R5C3
-q YL3R5C4
-q YL3R5C4
 c YL6R3C2
 c YL6R4C2
 c YL4R5C2
