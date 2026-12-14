@@ -163,9 +163,9 @@ def build(level, plan_path, walk_path):
             part = len(parts) - 1
             continue
         mv = []
-        if a == 'c':
+        if a in 'cq':
             mv = [(p, d) for p, d in cw.chains_at(lv, st, x) if lv.nb[x][d] >= 0 and st[lv.nb[x][d]] == 0]
-            new = cw.click(lv, st, x)
+            new = cw.click(lv, st, x, a == 'q')
         else:
             new = cw.bamboo(st, x)
         assert new is not None, ('illegal action', a, lv.names[x])
@@ -175,7 +175,7 @@ def build(level, plan_path, walk_path):
         if a == 'b':
             desc = 'Bamboo %s (%s)' % (pretty(lv, lv.names[x]), what)
         else:
-            desc = 'Click %s (%s)' % (pretty(lv, lv.names[x]), what)
+            desc = '%s %s (%s)' % ('Quick click' if a == 'q' else 'Click', pretty(lv, lv.names[x]), what)
             if len(mv) == 1:
                 desc += ' - the %s moves 1 %s' % ('pair' if len(mv[0][0]) == 2 else 'chain of %d' % len(mv[0][0]),
                                                   words[mv[0][1]])
@@ -219,10 +219,12 @@ def build(level, plan_path, walk_path):
             vals.add(v | 1)
     data = {
         'title': title,
-        'sub': '%d clicks, %d bamboo%s' % (len(actions) - nb, nb, '' if won else ' (plan does not win!)'),
+        'sub': ('no solution stored yet - practice only' if not actions else
+                '%d clicks, %d bamboo%s' % (len(actions) - nb, nb, '' if won else ' (plan does not win!)')),
         'view': view, 'cube': is_cube,
         'cells': [list(p) for p in lv.coord],
         'names': [pretty(lv, nm) for nm in lv.names],
+        'raw': list(lv.names),                    # cell names as cw.py writes them (for 'Copy my moves')
         'fixed': fixed_cells(lv),
         'targets': lv.targets,
         'pal': {str(v): value_info(v) for v in sorted(vals)},
@@ -322,6 +324,7 @@ button:hover{background:#3a4254}button.on{background:#3d5a8c;border-color:#5b7fc
 #legend{position:absolute;right:12px;top:10px;font-size:12px;color:#99a;text-align:right;pointer-events:none}
 #err{position:absolute;left:420px;top:20px;color:#f88;display:none}
 #prac{display:none;margin-top:4px;font-size:12.5px}
+#pout{display:none;width:100%;height:110px;margin-top:6px;background:#0d0f13;color:#cfe;border:1px solid #445;font:11px monospace}
 #pstat{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
 #pmsg{min-height:18px;margin-top:4px;color:#e8e8e8}#pmsg.ok{color:#9fd6a0}#pmsg.bad{color:#ffb0b0}#pmsg.dim{color:#99a}
 #bret{display:none;margin:4px 0 2px;font-size:12px;padding:3px 8px}
@@ -339,12 +342,13 @@ button:hover{background:#3a4254}button.on{background:#3d5a8c;border-color:#5b7fc
   <div id="btns">
     <div class="row"><button id="bprev">&#9664; Back</button><button id="bnext">Next &#9654;</button><button id="bplay">Play</button><button id="bprac">Practice (P)</button></div>
     <div class="row" id="speed">Speed <input id="spd" type="range" min="0.4" max="10" step="0.1" value="1.3"><span id="spdv"></span></div>
-    <div class="row" id="pbtns"><button id="bchk">Check (K)</button><button id="bhint">Hint (H)</button><button id="brst">Restart (R)</button></div>
+    <div class="row" id="pbtns"><button id="bchk">Check (K)</button><button id="bhint">Hint (H)</button><button id="brst">Restart (R)</button><button id="bexp">Copy my moves (M)</button></div>
   </div>
   <div id="now">
     <div id="part"></div><div id="stepno"></div><div id="steptext"></div>
     <div id="next"></div>
     <div id="prac"><div id="pstat"></div><div id="pmsg"></div><button id="bret">Undo back to the route (U)</button>
+      <textarea id="pout" readonly></textarea>
       <div id="pbest"></div><div id="phelp"></div></div>
   </div>
   <div id="list"></div>
@@ -586,7 +590,7 @@ function next() {
   ANIM = timer ? Math.min(450, secs * 350) : 260;     // slower slide while playing
   if (ai >= N) return;
   const act = D.actions[ai];
-  slide(act.a === 'c' ? act.mv : [], () => { setState(act, 1); ai++; sync(); refresh(); });
+  slide(act.a !== 'b' ? act.mv : [], () => { setState(act, 1); ai++; sync(); refresh(); });
 }
 function slide(mv, then) {      // animate the moving chains one cell, then run then()
   if (!mv.length) return then();
@@ -677,6 +681,7 @@ addEventListener('keydown', e => {
     else if (k === 'h') check(true);
     else if (k === 'u') backToRoute();
     else if (k === 'r') restart();
+    else if (k === 'm') exportMoves();
     else if (k === 'p') setPractice(false);
     else if (k === 'f') setFocus(!focusOn);
     else if (k === 'w') setWalls(!wallsOn);
@@ -743,14 +748,16 @@ function moving(st, x) {             // chains that slide toward x when x is cli
   }
   return out;
 }
-function settle(st, undo) {          // concrete powder falls; into water it becomes concrete
-  const pw = [];
+function settle(st, undo, quick) {   // concrete powder falls; into water it becomes concrete
+  // quick (Alt+click): only the lowest powder of a falling stack falls; the rest waits for the next click
+  const pw = [], left = new Set();
   for (let k = 0; k < NC; k++) if (st[k] >= POWDER && st[k] < WATER) pw.push(k);
   pw.sort((a, b) => CY[a] - CY[b]);
   for (const k of pw) {
     let b = NBR[k][3];
     if (b < 0 || (st[b] !== 0 && st[b] !== WATER)) continue;
-    let v = st[k], p = k; set(st, k, 0, undo);
+    if (quick && left.has(b)) continue;
+    let v = st[k], p = k; set(st, k, 0, undo); left.add(k);
     for (;;) {
       b = NBR[p][3];
       if (b >= 0 && st[b] === 0) { p = b; continue; }
@@ -777,7 +784,7 @@ function act(st, a, x, undo, mv) {   // do click/bamboo a on x in place (changes
   for (const [p] of mv) for (const q of p) ch.set(q, 0);
   for (const [t, v] of w) ch.set(t, v);
   for (const [k, v] of ch) set(st, k, v, undo);
-  if (D.powder) settle(st, undo);
+  if (D.powder) settle(st, undo, a === 'q');
   return true;
 }
 const won = st => D.lamps.length ? D.lamps.every(g => g.some(t => st[t] === RED_C)) : D.targets.some(t => st[t] === RED_C);
@@ -846,7 +853,7 @@ function bestText() {
            : 'No full runs yet - solve it from the start to record one.';
 }
 $('phelp').textContent = 'Click any block as you would in-game' + (D.bamboo ? ', Shift+click = bamboo' : '') +
-  '. Back/Next (or arrows, Ctrl+Z) = undo/redo. K = check, H = hint, U = undo back to the route, R = restart. Click a step in the list to start from there.';
+  '. Back/Next (or arrows, Ctrl+Z) = undo/redo. ' + (N ? 'K = check, H = hint, U = undo back to the route, ' : '') + 'R = restart, M = copy your moves (to paste to Claude).' + (D.powder ? ' Alt+click = quick click: powder stacked on falling powder waits for your next click, like clicking back fast in-game.' : '') + (N ? ' Click a step in the list to start from there.' : '');
 function say(t, cls = '') { $('pmsg').textContent = t; $('pmsg').className = cls; }
 function lastOn() { for (let j = pos; j >= 0; j--) if (hist[j].ri >= 0) return j; return -1; }
 function pBegin(i) {           // start the sandbox at route position i
@@ -859,14 +866,26 @@ function pBegin(i) {           // start the sandbox at route position i
 function setPractice(v) {
   if (timer) play();
   if (anim) finishAnim();
-  if (v === practice) return;
+  if (v === practice || (!v && !N)) return;      // no stored solution: the page is practice only
   practice = v; document.body.classList.toggle('practice', v); $('bprac').classList.toggle('on', v);
   $('bprev').innerHTML = v ? '&#8630; Undo' : '&#9664; Back'; $('bnext').innerHTML = v ? 'Redo &#8631;' : 'Next &#9654;';
   if (v) return pBegin(ai >= N ? 0 : ai);
   const j = lastOn(); ai = j >= 0 ? hist[j].ri : pFrom;     // back to the walkthrough where you left the route
   state.set(route[ai]); sync(); refresh();
 }
-function restart() { pBegin(pFrom); }
+function restart() { pBegin(pFrom); $('pout').style.display = 'none'; }
+// M: your moves so far as plan text (the format cw.py reads), shown in a box and copied to the clipboard
+function exportMoves() {
+  const mv = hist.slice(1, pos + 1);
+  const lines = ['# ' + D.title + ' - ' + cnt(mv.length, 'move') + (pFrom ? ' (started after ' + pFrom + ' solution actions)' : '') +
+                 (won(state) ? ', solved' : ', not solved yet') + (pT0 ? ', ' + statText().split('  ')[0] : '')];
+  for (const h of mv) lines.push(h.a + ' ' + D.raw[h.x] + '   # ' + D.names[h.x] + (h.a === 'q' ? ' (quick)' : ''));
+  const txt = lines.join('\n') + '\n', box = $('pout');
+  box.value = txt; box.style.display = 'block'; box.focus(); box.select();
+  const ok = () => say('Copied ' + cnt(mv.length, 'move') + ' - paste them to Claude.', 'ok');
+  if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, () => say('Press Ctrl+C to copy the box below.', 'dim'));
+  else { try { document.execCommand('copy'); ok(); } catch (e) { say('Press Ctrl+C to copy the box below.', 'dim'); } }
+}
 function show(j) { pos = j; state.set(hist[pos].st); pHint = null; pMarks = []; say(''); sync(); refresh(); }
 function undo() { if (anim) finishAnim(); if (pos > 0) show(pos - 1); }
 function redo() { if (anim) finishAnim(); if (pos < hist.length - 1) show(pos + 1); }
@@ -876,12 +895,12 @@ function move(a, x) {
   if (pDone) return;
   const h = hist[pos];
   if (a === 'b' && h.b >= D.bamboo) { flash(x, 0x888888); return say('No bamboo left (' + D.bamboo + ' in this level).', 'bad'); }
-  const st = Uint8Array.from(state), mv = a === 'c' ? moving(st, x) : [];
+  const st = Uint8Array.from(state), mv = a !== 'b' ? moving(st, x) : [];
   if (!act(st, a, x, [], mv)) { flash(x, 0x888888); return say(a === 'b' ? 'Bamboo only works on glass.' : 'Nothing moves.', 'dim'); }
   if (!pT0) pT0 = performance.now();
   hist.length = pos + 1;
   const ri = onRoute.get(rehash(st));
-  hist.push({st, ri: ri === undefined ? -1 : ri, b: h.b + (a === 'b'), mv: h.mv + 1}); pos++;
+  hist.push({st, ri: ri === undefined ? -1 : ri, b: h.b + (a === 'b'), mv: h.mv + 1, a, x}); pos++;
   pHint = null; pMarks = []; say('');
   slide(mv, () => {
     state.set(st); sync();
@@ -907,6 +926,7 @@ function check(hint) {
   const h = hist[pos];
   pChecks++; pHint = null; pMarks = [];
   if (won(state)) { say('Solved!', 'ok'); return refresh(); }
+  if (!N) { say('No solution stored for this level yet, so there is nothing to check against.', 'dim'); return refresh(); }
   if (h.ri >= 0) {
     say('✔ On the solution route (' + h.ri + ' of ' + N + ' solution clicks done).', 'ok');
     if (hint) pHint = D.actions[h.ri];
@@ -942,12 +962,12 @@ function report(h, hint) {
 }
 function practiceView() {
   const h = hist[pos], j = lastOn(), ri = j >= 0 ? hist[j].ri : pFrom;
-  $('barin').style.width = (100 * ri / N) + '%';
+  $('barin').style.width = (N ? 100 * ri / N : 0) + '%';
   $('part').textContent = 'Practice sandbox';
   $('stepno').textContent = pDone ? 'Solved' : won(state) ? 'Solved' : 'Practice - play it your way';
   $('pstat').textContent = statText();
   $('pbest').textContent = bestText();
-  $('bret').style.display = j >= 0 && j < pos && h.ri < 0 ? 'inline-block' : 'none';
+  $('bret').style.display = N && j >= 0 && j < pos && h.ri < 0 ? 'inline-block' : 'none';
   if (pHint) {
     $('next').style.display = ''; $('next').className = pHint.a === 'b' ? 'b' : '';
     $('next').textContent = (pHint.a === 'b' ? 'Bamboo ' : 'Click ') + D.names[pHint.x] + ' (' + D.pal[state[pHint.x]].n + ')';
@@ -979,7 +999,7 @@ function pick(e) {
   const hits = seen.filter(o => !o.userData.fixed);
   if (!hits.length) return;
   if (e.shiftKey) { const g = hits.find(o => D.pal[o.userData.v].k === 'glass'); move('b', (g || hits[0]).userData.k); }
-  else move('c', hits[hits.length - 1].userData.k);
+  else move(e.altKey && D.powder ? 'q' : 'c', hits[hits.length - 1].userData.k);
 }
 let down = null;
 renderer.domElement.addEventListener('pointerdown', e => { down = e.button === 0 ? [e.clientX, e.clientY] : null; });
@@ -989,10 +1009,10 @@ renderer.domElement.addEventListener('pointerup', e => {
   if (moved < 6) pick(e);
 });
 $('bprac').onclick = () => setPractice(!practice); $('bhint').onclick = () => check(true); $('bchk').onclick = () => check(false);
-$('brst').onclick = restart; $('bret').onclick = backToRoute;
+$('brst').onclick = restart; $('bret').onclick = backToRoute; $('bexp').onclick = exportMoves;
 
 // ---------------------------------------------------------------- loop
-sync(); refresh();
+sync(); if (N) refresh(); else setPractice(true);    // no stored solution: open straight into practice
 const h0 = parseInt(location.hash.slice(1)); if (h0 > 0) jump(h0);     // page.html#12 opens after 12 actions
 addEventListener('hashchange', () => { const h = parseInt(location.hash.slice(1)); if (h >= 0 && !practice) jump(h); });
 renderer.setAnimationLoop(now => {

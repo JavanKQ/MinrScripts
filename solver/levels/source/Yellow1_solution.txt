@@ -1,0 +1,56 @@
+# Yellow 1 - the user's own route (53 moves, 0:47 in practice mode, 2026-12-14), with one shortcut
+# found by a capped search: at the end, click the pink at L2 R2 C5 once instead of L2 R2 C4 then C3 (52 moves).
+# No shorter version within 5-click detours.  q = quick click: click again before the powder stack above
+# has finished falling (moves 2-3: the brown slides away and straight back, catching the 2nd white powder).
+c YL3R5C3
+q YL3R5C4
+q YL3R5C4
+c YL6R3C2
+c YL6R4C2
+c YL4R5C2
+c YL3R5C2
+c YL2R5C2
+c YL4R2C2
+c YL4R3C2
+c YL4R4C2
+c YL4R5C2
+c YL4R5C3
+c YL4R5C4
+c YL4R4C5
+c YL4R3C5
+c YL4R2C4
+c YL4R2C3
+c YL5R3C4
+c YL5R3C3
+c YL5R3C2
+c YL5R2C4
+c YL5R3C4
+c YL5R4C4
+c YL5R3C3
+c YL5R3C4
+c YL5R3C5
+c YL3R5C4
+c YL3R5C2
+c YL4R5C2
+c YL5R5C2
+c YL3R4C3
+c YL3R3C2
+c YL3R3C3
+c YL3R2C2
+c YL3R3C2
+c YL3R4C2
+c YL3R3C3
+c YL3R3C2
+c YL3R3C1
+c YL3R2C3
+c YL3R2C2
+c YL3R5C2
+c YL4R6C2
+c YL5R6C3
+c YL5R6C4
+c YL4R6C5
+c YL3R6C5
+c YL2R5C5
+c YL2R4C5
+c YL2R3C5
+c YL2R2C5

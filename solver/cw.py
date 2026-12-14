@@ -341,8 +341,10 @@ the same kind, the chain listed later by chains_at wins (a guess).  'refuse': th
 nothing (what the solver assumed before Level 2; engine.py and heart_nb2.py still do this)."""
 
 
-def click(lv, st, x):
-    """New state after clicking x, or None if nothing moves (see COLLIDE for colliding chains)."""
+def click(lv, st, x, quick=False):
+    """New state after clicking x, or None if nothing moves (see COLLIDE for colliding chains).
+    quick=True: a QUICK click (plan action 'q') - the next click follows so fast that powder resting
+    on a falling powder has not fallen yet; it stays where it is until the next click's settle."""
     v = st[x]
     if v == 0 or not v & 1:
         return None
@@ -369,20 +371,25 @@ def click(lv, st, x):
         new[t] = val
     click.written = w.keys()       # cells written by this click (for cheap 'what moved where')
     if lv.has_powder:
-        settle(lv, new)
+        settle(lv, new, quick)
     return bytes(new)
 
 
-def settle(lv, new):
+def settle(lv, new, quick=False):
     """Gravity for concrete powder, in place: every unsupported powder falls straight down
     (lowest first, so a stack falls together) until something is under it.  Landing in
-    water: it takes the water's cell and becomes concrete.  Returns the cells that fell."""
+    water: it takes the water's cell and becomes concrete.  Returns the cells that fell.
+    quick=True: only the lowest powder of a falling stack falls now; powder that was resting on a
+    powder that fell stays put until the next settle (in-game a stack falls one block at a time,
+    so a fast enough second click can put something back under the rest - seen on Yellow 1)."""
     nb = lv.nb
     pw = sorted((k for k in range(lv.n) if POWDER <= new[k] < WATER), key=lambda k: lv.coord[k][1])
-    fell = []
+    fell, left = [], set()
     for k in pw:
         b = nb[k][3]
         if b < 0 or (new[b] != 0 and new[b] != WATER):
+            continue
+        if quick and b in left:
             continue
         v = new[k]; new[k] = 0; p = k
         while True:
@@ -394,6 +401,7 @@ def settle(lv, new):
             break
         new[p] = v
         fell.append((k, p))
+        left.add(k)
     return fell
 
 
@@ -415,7 +423,8 @@ def won(lv, st):
 
 # --------------------------------------------------------------------------- plans
 def parse_plan(lv, text):
-    """Plan text: one action per line, 'b CELL' (bamboo) or 'c CELL' (click).
+    """Plan text: one action per line, 'b CELL' (bamboo), 'c CELL' (click) or 'q CELL' (quick click:
+    see click()).
     Several actions may share a line separated by ';'.  '#' starts a comment,
     a line starting with '==' is a checkpoint label."""
     plan = []
@@ -432,8 +441,8 @@ def parse_plan(lv, text):
                 continue
             a, c = part.split(None, 1)
             a = a.lower()
-            a = {'bamboo': 'b', 'click': 'c'}.get(a, a)
-            if a not in ('b', 'c'):
+            a = {'bamboo': 'b', 'click': 'c', 'quick': 'q'}.get(a, a)
+            if a not in ('b', 'c', 'q'):
                 raise ValueError('bad action %r' % part)
             plan.append((a, lv.cell(c)))
     return plan
@@ -458,7 +467,7 @@ def replay(lv, st, plan):
                 return states, used, 'action %d: bamboo on %s, which is not glass' % (k + 1, lv.names[x])
             used += 1
         else:
-            n = click(lv, st, x)
+            n = click(lv, st, x, a == 'q')
             if n is None:
                 return states, used, 'action %d: click %s moves nothing (or collides)' % (k + 1, lv.names[x])
         st = n

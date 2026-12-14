@@ -19,6 +19,7 @@ Levels go by their in-game names. The file in `levels/` is the name without the 
 | Blue 2 | `levels/Blue2.txt` | 49 / 49 | two flat planes |
 | Blue 3 | `levels/Blue3.txt` | 60 / 60 (144 clicks) | 3D cube |
 | Yellow 2 | `levels/Yellow2.txt` | 0 (27 clicks) | 3D cube, reach rule |
+| Yellow 1 | viewer only (`levels/source/Yellow1_solution.txt`, the user's route) | 0 (52 clicks, 2 quick) | 3D cube, powder |
 | Yellow 3 | `levels/Yellow3.txt` | 0 (141 clicks) | flat |
 | Red 1 | `levels/Red1.txt` | 0 (10 clicks) | 3D cube, lamps |
 | Red 2 | `levels/Red2.txt` | 0 (19 clicks) | 3D cube, lamps |
@@ -38,6 +39,16 @@ animates. Right/Left arrow = click by click, Shift+arrows = whole steps, Space =
 (fades blocks far from the action), W = walls, sliders hide layers/rows/columns, hover a block to
 see what it is, and `Yellow2.html#12` opens after 12 clicks. Regenerate after changing a plan or
 walkthrough with `.venv/Scripts/python viewer.py --all`.
+
+In practice mode (P), **Copy my moves (M)** shows your clicks so far as plan text (`c YL3R3C1   #
+layer 3, row 3, column 1`) and copies it, ready to paste in as a plan. A level whose
+`_solution.txt` has no actions gets a practice-only page that opens straight in
+practice mode.
+
+**Quick click** (plan action `q CELL`; Alt+click in practice): in-game a powder stack falls one
+block at a time, so a fast follow-up click can put something back under the rest. A quick click
+lets only the lowest powder of a falling stack fall; the powder above it waits until the next click.
+Yellow 1 uses it: slide the brown pair away and straight back, catching the second white powder.
 
 `levels/source/` keeps each level's map and its winning plan (the ones the walkthroughs were made
 from), so any walkthrough can be regenerated, e.g.
