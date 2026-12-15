@@ -21,9 +21,13 @@ Design stage. Nothing built or scripted yet. Decided so far:
 - **No finishers list** (easy to look up with commands). Instead, **stats and leaderboards** for things that can't be looked up: deaths, time per section, playtime, total time, and so on.
 
 - **Themes: "three kinds of loss"**: parkour = footing (control), maze = your way (direction, memory), puzzle = certainty; the finale is what's left.
+- **Settings (first ideas, can change):** parkour = the void, floating rooms like moments in time; maze = a cave with shifting walls and collapsing debris, almost supernatural; puzzle = a black manor.
+- **Narrator:** never claims control and never denies it. Claude's draft lines are in DESIGN.md, none approved yet.
+- **Key map:** mixed, not a loop (e.g. one maze stretch opens a puzzle gate, another opens a parkour gate). Claude's draft table is in DESIGN.md.
+- **Puzzle:** no instructions; players find the rules by testing. **Optional easy mini parkour** in the manor, with a fastest-time leaderboard, to clear your head.
 - **Playtime:** `player.getTimePlayed()` (Long ms, whole server; in the docs, untested). Add up its deltas between Black triggers, skipping big jumps. MSC lists have no sort, so write one.
 
-Open: the key loop, the settings, the narrator's voice, the user's puzzle ideas, which leaderboards and where. See "Open decisions" in [DESIGN.md](DESIGN.md).
+Open: the key map, the narrator lines, the puzzle rooms (brainstorm), which leaderboards and where. Prototyping comes after the design is more polished. See "Open decisions" in [DESIGN.md](DESIGN.md).
 
 ## Reference: how hard "black" is on Minr (from the user)
 

@@ -5,7 +5,7 @@ Living document. Ideas are marked **Decided**, **Proposed** (Claude's suggestion
 ## Pillars
 
 1. **Each section is black on its own.** Someone who only did the parkour, or only the maze, or only the puzzle, should feel they did a black map.
-2. **Pure sections.** No parkour in the maze, no puzzles in the parkour. (**Decided**)
+2. **Pure sections.** No parkour in the maze, no puzzles in the parkour. (**Decided**) One exception (user, 2026-12-15): an optional, easy mini parkour in the puzzle manor to clear your head, with its own leaderboard. It gives no progress and isn't on the puzzle path.
 3. **Hard stays hard.** Guides, videos and AI help should save players as little as possible. Parkour already works this way. The maze and puzzle need scripting for it (see below).
 4. **A marathon, not a prison.** Keys save, so players can stop and come back; they replay sections up to where they were. (**Decided**)
 5. **Black.** Dark, gritty, horrible. The world tells the story, with very little narration and nothing corny.
@@ -25,12 +25,12 @@ One idea: each section is a different way of **losing something**, and the final
 
 | Section | Loss | Setting (rough) | What the player feels |
 |---|---|---|---|
-| Parkour | your footing: control | a shaft or tower that falls apart under you | effort, falling, starting again |
-| Maze | your way: direction and memory | a place that's the same twice, and changes when you look away | doubt in your own map |
-| Puzzle | your certainty: knowing | a room whose rules you have to work out | being wrong, often |
+| Parkour | your footing: control | **the void:** floating rooms, like moments in time, that you pass through one after another | effort, falling, starting again |
+| Maze | your way: direction and memory | **a cave system** with shifting walls and collapsing debris, changing in a way that feels almost supernatural | doubt in your own map |
+| Puzzle | your certainty: knowing | **a black manor** whose rules you have to work out | being wrong, often |
 | Finale | everything: what's left is the black | the dark | quiet |
 
-Each one stands alone; the link only shows once you've seen all three. The settings themselves are still rough.
+Each one stands alone; the link only shows once you've seen all three. The settings are the user's first ideas (2026-12-15) and **can still change**.
 
 ### How the narrator works (**Decided**, user 2026-12-15)
 - **Short lines, rare.** One or two sentences, cold, second person ("you"), with poetic turns. `@delay 4s` between lines, as in Ocean.
@@ -39,9 +39,31 @@ Each one stands alone; the link only shows once you've seen all three. The setti
   - after falls and failures, at counts like the 10th, 50th and 200th fall (a reply to struggle, like *Getting Over It*)
   - coming back after a long break (the gap since the player's last-seen timestamp)
 - **Any order without spoilers:** lines that tie the sections together are keyed to **how many** sections are done, not **which** ones. Finishing your first section always plays "first" lines, your second plays "second" lines, and your third plays the lines that join it all together. Each section's own lines only talk about that section.
+- **Agency (Decided, user):** the narrator never says it controls anything, and never denies it either. When the cave shifts or a room falls away, the player can't tell whether the voice is behind it.
 - **Writing:** the user writes or approves every line. Claude can draft.
 
+### Draft lines (Claude, for discussion; none approved)
+Style: second person, cold, short, with a little poetry. Nothing explained.
+
+- **Hub, first arrival:** "Three doors. Behind each one, something you'll leave there."
+- **Coming back after a long break:** "You came back. They usually do."
+- **Parkour, first entry:** "Every room here was somewhere, once. You're only passing through."
+- **Parkour, 10th fall:** "You fell. The moment didn't notice."
+- **Parkour, 50th fall:** "Fifty. It's starting to know you."
+- **Parkour, 200th fall:** "Falling is the one thing here you've mastered."
+- **Maze, first entry:** "Remember the way in. It won't help, but remember it."
+- **Maze, first time the walls shift near you:** "That wasn't there before. I didn't move it." *(pause)* "I didn't stop it either."
+- **Maze, debris collapses behind them:** "Something gave way. Not because of you. Probably."
+- **Puzzle, first entry:** "No one will tell you the rules. No one told the last one either."
+- **Puzzle, 25th wrong answer:** "You're not guessing anymore. You're asking. It's answering."
+- **First key (any section):** "You took something. It'll want something back."
+- **Second key:** "Two. Lighter, somehow."
+- **Last key:** "There's nothing left to take. Go and see what remains."
+
+
 ## Section 1: Parkour
+
+**Setting (user idea, can change):** the void. Floating rooms, like moments in time, that you move through one after another. All black.
 
 **Spin: timed jumps.** Even with the setup down, you have to execute fast or you fall. (**Decided** direction)
 
@@ -58,7 +80,11 @@ Technical notes:
 
 ## Section 2: Maze
 
+**Setting (user idea, can change):** a cave system. Walls shift and debris collapses, so the maze itself changes, almost supernaturally. The narrator never says whether it's doing it.
+
 **Spin: the maze lies to you.** It's big and looks natural, like the top black mazes, with two extra layers of deception. (**Decided** direction)
+
+- **Collapsing debris** (fits the cave): falls of gravel, cobble or blackstone (`/fill`) that close one route and open another, triggered from deep in the maze or on a timer. Each collapse is one wall-state change, so it works with the "shifting walls" system below.
 
 - **Shifting walls.** The structure has several states, switched by `/fill`. A map someone draws is only right for one state.
   - **Open:** what switches the state — a global timer, triggers deep in the maze, or both.
@@ -71,7 +97,25 @@ Technical notes:
 
 ## Section 3: Puzzle
 
+**Setting (user idea, can change):** a black manor.
+
 **Spin: puzzles that can't be looked up and are hard to hand to an AI.** It can't be made impossible, only expensive. (**Decided** goal)
+
+**No instructions** (**Decided**, user): nothing more than "test it and find out the rules yourself".
+
+### Brainstorm: rooms in the manor (Claude, 2026-12-15; nothing picked yet)
+Each room hides a rule set that players work out by trying things. Feedback goes through per-player channels (chat, sound, particles), and answers re-roll per player where it makes sense.
+
+1. **The music room.** Note blocks or an organ. Each player's instrument maps notes to effects differently (a hidden, re-rolled mapping), with sound only for them. Builds on Ocean's note-block scripts.
+2. **The portrait gallery.** Portraits (item frames) that turn when clicked, and turning one turns others, by a rule players have to find. A Lights Out-style puzzle with hidden links that change per attempt.
+3. **The dining room.** Unseen guests have preferences. Players place items on plates, and the room answers with a sound or a candle going out. They work out who wants what, and the guests change per player.
+4. **The clock room.** Grandfather clocks ticking only for that player (`/playsound`). An action only counts if it lands on the right beat, and the beat pattern is the rule to find. Hard to write down and pass on.
+5. **The study.** Levers wired to a hidden state machine: the same lever does different things depending on the order of earlier pulls. Players infer the machine from the results. Re-rolled per player.
+6. **The library.** Books with text in a per-player cipher. The key is learned by experimenting (pulling a book changes something), never given. Copying the text out is useless, because the cipher differs per player.
+7. **The candle hall.** Lighting and putting out candles; some stay lit, some don't, depending on neighbours by a hidden rule (a cellular-automaton idea).
+8. **The mirrored wing.** Two identical wings, and actions in one show up in the other with a twist (flipped, delayed or inverted). Players work out the twist.
+
+**Finale of the section:** each room's result feeds into one last room, so no room can be skipped (see "A connected finale" under Levers).
 
 ### Why Chainweaver was solvable with AI help
 1. **The rules were complete and written down** (Instructions.md).
@@ -104,8 +148,23 @@ Why it fits: you give up something in one place to move on in another ("three ki
 
 ### Shape
 - **3 stretches per section** (**Decided**). The **first stretch of every section is open**, so nobody is stuck at the start and any order works.
-- **Proposed loop:** stretch *n* of each section needs a key from stretch *n* of another section, Parkour → Maze → Puzzle → Parkour. The Maze Keys are in the parkour, the Puzzle Keys are in the maze, and the Parkour Keys are in the puzzle. That's 6 gate keys (stretches 1 and 2 of each section); the end of stretch 3 is the section's completion, checked by the final door.
-- Loops can't deadlock, because every first stretch is open and each key only needs stretches already passed.
+- **Not a standard loop** (**Decided**, user): mix it up. For example, the first maze stretch unlocks a puzzle gate and the second maze stretch unlocks a parkour gate, so a player might not touch the parkour for three stretches in a row.
+- 6 keys: one at the end of stretches 1 and 2 of each section. 6 gates: before stretches 2 and 3 of each section. The end of stretch 3 completes the section, which the final door checks.
+- **Draft key map** (Claude; P = parkour, M = maze, Z = puzzle; "M1" = the end of maze stretch 1):
+
+| Key found at | Opens |
+|---|---|
+| M1 | Puzzle stretch 2 |
+| Z1 | Maze stretch 2 |
+| P1 | Maze stretch 3 |
+| M2 | Parkour stretch 2 |
+| Z2 | Parkour stretch 3 |
+| P2 | Puzzle stretch 3 |
+
+  - **No deadlock:** do all three first stretches → Maze 2 and Puzzle 2 open → Maze 2 opens Parkour 2 → Puzzle 2 opens Parkour 3 → Parkour 2 opens Puzzle 3. Maze 3 opens as soon as P1 is in hand.
+  - **The user's example happens:** after Parkour 1, the parkour stays shut until Maze 2 is done, which can be three or more stretches later.
+  - Every key opens a gate in a *different* section, so each section depends on both of the others.
+  - Any new key map has to pass the same check: there must be an order in which every gate's key is earned before the gate is reached.
 - **Narration:** lines that join the sections are keyed to how many keys you hold, not which ones.
 
 ### Keys are permanent, position isn't (**Decided**, user)
@@ -126,6 +185,17 @@ Why it fits: you give up something in one place to move on in another ("three ki
 - **Gates:** mostly physical builds (**Decided**). Scripts only check flags where a build can't.
 - **Stats and leaderboards** (**Decided**, user 2026-12-15). Track what players **can't** look up with server commands. Finishing itself is easy to look up, so there is **no finishers list**.
   - **Per player:** deaths/falls (per section and total), time for each section (first entry to completion, wall-clock), total time (first entry to finish), maze teleports taken without noticing, puzzle wrong answers and re-rolls.
+  - **More stat ideas** (Claude, 2026-12-15; to pick from):
+    - **Playtime per section and in total** (the user wants these for sure).
+    - **Jumps in the parkour:** `getStatistic(statistic::jump)` before and after, the same delta trick as playtime.
+    - **Distance walked in the maze:** `statistic::walkOneCm` deltas. "Blocks walked while lost" is a good stat for this map.
+    - **Fastest clean run of each parkour stretch,** start to end with no fall. Players replay stretches on each visit anyway, so this rewards it.
+    - **Longest run without falling.**
+    - **Times the cave changed while you were inside.**
+    - **Visits:** how many times a player came back to Black.
+    - **Thinking time:** playtime spent in the manor, shown as its own stat.
+    - **Mini parkour best time** (see below).
+  - **Mini parkour in the manor** (**Decided** idea, user): a short, easy course somewhere in the manor for when players need to stop thinking. A start plate and an end plate, timed with `system::currentTimeMillis()`, and a head showing the fastest times. It gives nothing towards progress.
   - **Playtime:** the server already measures it, and MSC exposes it as `player.getTimePlayed()` (Long, milliseconds; in the docs' Player method list, not yet tested in game). It's the player's **whole-server** playtime, so it includes time on other maps. **Proposed:** every Black script the player triggers adds `getTimePlayed() - black_last_played` to their Black playtime (and to the current section), then stores the new value. If the jump is bigger than about 5 minutes, they were somewhere else in between, so add nothing (or a capped amount). Triggers are frequent in every section (checkpoints, falls, puzzle inputs), so this is close to the real time spent in Black and per section. Only snapshotting at section start and end would be simpler, but it would count days spent on other maps.
   - **Leaderboards:** heads in the finale (and maybe the hub) that show the top 5–10 for each stat, e.g. fastest per section, fastest overall, fewest deaths. A global list of player UUIDs that have finished each section; the head script builds the ranking when clicked.
   - **Sorting:** MSC lists have no sort method (the docs list `length`, `append`, `remove`, `clear`, `pop`, `reverse`, `shuffle`, `contains`, `find`, plus `sum`/`avg` for numbers). A small selection sort with `@for` works fine at these sizes.
@@ -141,11 +211,11 @@ Why it fits: you give up something in one place to move on in another ("three ki
 
 ## Open decisions
 
-1. The key loop (proposed Parkour → Maze → Puzzle → Parkour).
-2. The settings for the three losses (rough ideas only so far).
-3. The narrator's voice: Claude to draft sample lines for one section, for the user to react to.
-4. The user's existing puzzle ideas.
-5. Which stats get leaderboards, and where the heads go.
-6. Where to prototype on the test server, and which mechanic to test first. Suggested first: the relative-offset invisible teleport, then a collapsing jump.
+1. The key map: the draft above, or another mix.
+2. The narrator: react to the draft lines, and settle the voice.
+3. Puzzle rooms: brainstorm further, using the user's ideas and the list above. Rule: no instructions.
+4. Which stats get leaderboards, and where the heads go (finale, hub, the manor's mini parkour).
+5. Settings: void rooms, cave and manor are first ideas, and can change.
+6. Prototyping: later, once the idea is more polished (user).
 
-Settled 2026-12-15: hub with any order; one setting and theme per section, ambiguous; co-op allowed but low value; stats and leaderboards instead of a finishers list; themes are "three kinds of loss"; narration keyed by count, not by which section; playtime from `getTimePlayed()` deltas; 3 stretches per section with keys from other sections; keys permanent (collected in the hub), position not kept between visits; one Minr checkpoint (hub); keys are physical items as a sign only, while gates check the script record.
+Settled 2026-12-15: hub with any order; one setting and theme per section, ambiguous; co-op allowed but low value; stats and leaderboards instead of a finishers list; themes are "three kinds of loss"; narration keyed by count, not by which section; the narrator never claims or denies control; playtime from `getTimePlayed()` deltas; 3 stretches per section with keys from other sections, in a mixed map rather than a loop; keys permanent (collected in the hub), position not kept between visits; one Minr checkpoint (hub); keys are physical items as a sign only, while gates check the script record; no puzzle instructions; an optional mini parkour in the manor with a leaderboard.
