@@ -1,6 +1,6 @@
 # Black: design doc
 
-Living document. Ideas are marked **Decided**, **Proposed** (Claude's suggestion, not yet agreed) or **Open**.
+Living document. Everything that still needs a test in game is collected in [TESTING.md](TESTING.md). Ideas are marked **Decided**, **Proposed** (Claude's suggestion, not yet agreed) or **Open**.
 
 ## Pillars
 
@@ -99,6 +99,24 @@ Technical notes:
   - The destination needs to be loaded, so keep the copies within render distance or test how far they can be.
   - Coordinates can't be hidden per map (`reducedDebugInfo` is a world gamerule), so players who watch F3 will spot the teleport. That's fine: finding it is the point.
 - **Checkpoints mark real progress**, like the 30-hour maze.
+
+### The collapse (user idea, 2026-12-15; Proposed)
+"It was always going to close", taken literally. Once you're in the maze, a part of it **collapses after a set time**, and then you can't reach it. Nobody tells you. The **only way to reopen it** is a trigger near the start that you don't know about.
+
+**Difficulty verdict (Claude):** not too hard for black, **as long as each hidden rule leaves a trace** players can notice and connect. Hard-but-fair means the player can learn it from what happens in game. Unfair means nothing in game would ever tell them. Four things keep it fair:
+1. **You see it open first.** Build the area so it's visible early (across a chasm, through a crack) and reachable on a natural route. Players need to know there *was* a way before they can miss it.
+2. **The collapse is loud.** A rumble, dust particles and falling blocks (not blocks popping into place), heard by everyone in the cave. Players should know something happened, even if they don't know why.
+3. **The trigger answers.** When the hidden trigger fires, something they can notice happens: a distant rumble, a different sound, dust near the start. After a few runs, "every time I passed *that*, it was open again" becomes something they can work out.
+4. **The time limit fits a learned route, not exploring.** X is enough if you know the way and too little if you're wandering. That makes this part a "learn it, then do it" race, which is a different kind of hard from the rest of the maze.
+
+A narrator line or player thought after the 3rd collapse can nudge without explaining. Thought: "It's on a clock. It has to be." Narrator: "Some doors only stay open for the ones who remember them."
+
+**How it works (Proposed):**
+- **One clock for everyone in the cave**, because blocks are shared: global `black_collapse_at`. Entering the maze starts the clock *only if the passage is open and no clock is running*. If it has already collapsed, entering does nothing.
+- **The hidden trigger** (near the start) reopens the passage (`/fill` back to open) and starts a fresh clock. Anyone can use it, so in co-op a friend can "fix" it once they've worked it out. That's fine: they still have to know.
+- **When the clock runs out:** teleport anyone standing in the collapse zone out (Region, as in the Ocean exit), then drop the debris.
+- **Stages (optional):** instead of one collapse, several routes close one after another. The faster you are, the more routes are still open, which adds route-planning on top of the race.
+- **With the key loop:** each visit replays the maze, so the race replays too. Keep the collapse inside one stretch so the clock doesn't stretch across the whole section.
 
 ### The two teleports (user design, 2026-12-15)
 **Teleport 1: turn around at once.** You can only get past the first teleport by *using* it.
@@ -260,7 +278,7 @@ Why it fits: you give up something in one place to move on in another ("three ki
 
 1. Narrator: react to take 2 (more oblique), and settle the voice.
 2. Puzzle rooms: expand the four (music, library, clock, mirrored wing), and confirm how they fit into the 3 stretches.
-3. Maze teleports: the two-teleport design is set; the details need a test on the test server when prototyping starts.
+3. Maze: the collapse timer (adopt it? which stretch? one collapse or stages?), and more mechanics so the maze reaches black. The two-teleport design is set; its open questions are in TESTING.md.
 4. Which stats get leaderboards, and where the heads go (finale, hub, the manor's mini parkour).
 5. Settings: void rooms, cave and manor are first ideas, and can change.
 6. Prototyping: later, once the idea is more polished (user).

@@ -7,6 +7,7 @@ Paths here are relative to this folder. The repo-wide rules (headers for admins,
 - **Namespace:** `black` (`/variable define black ...`). Never reuse `puzzle1`.
 - **Builder:** the user (`wocz`), solo for now. Other builders may join later.
 - **Design:** [DESIGN.md](DESIGN.md) is the living design doc. Update it as decisions are made.
+- **To test:** [TESTING.md](TESTING.md) lists every idea that still needs testing in game. Add each new untested idea there, and record results there. Testing happens later.
 
 ## Status (2026-12-15)
 
@@ -26,6 +27,7 @@ Design stage. Nothing built or scripted yet. Decided so far:
 - **Key loop:** Parkour → Maze → Puzzle → Parkour (the end of stretch *n* of one section opens stretch *n*+1 of the next). The user rejected a mixed map.
 - **Puzzle:** no instructions; players find the rules by testing. Rooms: **music, library, clock, mirrored wing** (to expand). **Optional easy mini parkour** in the manor, with a fastest-time leaderboard, to clear your head.
 - **Maze teleports:** to pass the first one you must turn around at once (one step forward and back sends you back); at the second, turning around is wrong, and you must wait for the wall ahead to shift or find its trigger. Details in DESIGN.md.
+- **Maze collapse (proposed, user idea):** part of the maze collapses a set time after you enter, without telling you; only a hidden trigger near the start reopens it. Fair if each hidden rule leaves a trace (seen open first, loud collapse, a trigger that answers, a time that fits a learned route).
 - **Stats:** playtime per section and per stretch, jumps (parkour), blocks walked (maze), fewest falls, visits, thinking time, mini parkour times.
 - **Playtime:** `player.getTimePlayed()` (Long ms, whole server; in the docs, untested). Add up its deltas between Black triggers, skipping big jumps. MSC lists have no sort, so write one.
 

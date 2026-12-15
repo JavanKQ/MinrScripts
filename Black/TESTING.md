@@ -1,0 +1,30 @@
+# Black: things to test on the test server
+
+Everything the design relies on that hasn't been confirmed in game yet. Testing happens later (user, 2026-12-15); this list keeps it all in one place. When something is tested, write the result here, and move confirmed syntax to "MSC syntax confirmed working" in [../CLAUDE.md](../CLAUDE.md).
+
+Format: **what** — why it matters — where it's used (section of [DESIGN.md](DESIGN.md)) — result.
+
+## Teleports (maze)
+1. **`/tp <name> ~D ~ ~` with a relative offset keeps facing** (yaw/pitch) and position within the block, so the jump can't be seen. — The invisible teleports depend on it. — Maze: invisible teleports. — *untested*
+2. **Does a relative `/tp` keep momentum?** A sprinting player might be carried a block past the arrival line before they can turn. — Teleport 1 ("turn around at once"). If momentum carries them, move the return line one or two blocks further. — Maze: the two teleports. — *untested*
+3. **Does teleporting a player onto a walk-bound block fire that block's walk script?** — If it does, the return line needs a ~1 s guard after `black_tp_at`, or has to sit one block further. — Maze: the two teleports. — *untested*
+4. **Do the two copies render without a visible flicker, and how far apart can they be?** — The destination has to be loaded. — Maze: invisible teleports. — *untested*
+
+## Collapses and shifting walls (maze)
+5. **`/fill` of debris (gravel, blackstone) over a passage while a player stands in it:** does it suffocate or trap them? Plan: teleport anyone inside out first with `Region(...).getPlayersInside()` (proven in Ocean `MainMap/Ocean_Puzzle_Exit.msc`). — Maze: collapse timer. — *untested for this use*
+6. **Falling-block effect:** `/setblock` gravel in the air so it actually falls, for a visible collapse instead of blocks popping in. Does it land where expected, or do some drop as items? — Maze: collapse timer. — *untested*
+7. **Rumble sound heard by everyone in the cave:** a loop of `/playsound ... record <name>` over `Region(...).getPlayersInside()`. — Maze: collapse timer. — *untested for this use (per-player playsound is proven)*
+8. **A long `@delay` (minutes) inside one script run:** does it survive, and what happens if the server restarts during it? — Collapse timers and cycling courses. — *untested (56 s is proven in Ocean Escape)*
+
+## Stats
+9. **`player.getTimePlayed()`** returns whole-server playtime in milliseconds (Long). — Playtime stats. — Marathon systems: stats. — *untested*
+10. **`player.getStatistic(statistic::jump)`** and **`statistic::walkOneCm`**: do these names work, and do the values update live? — Jumps (parkour) and blocks walked (maze). — *untested*
+11. **Sorting for leaderboards:** MSC lists have no sort; a selection sort with `@for` over a list of a few hundred entries — is it fast enough when a head is clicked? — Leaderboards. — *untested*
+
+## Puzzle
+12. **Chiseled bookshelf slots:** can a script read them, e.g. `block.getBlockDataValue("slot_0_occupied")`? — Library. — *untested*
+13. **Giving a player their own written book** via `@bypass /give {{player.getName()}} written_book[...]` with per-player text. What's the item component syntax on this server's version? — Library. — *untested*
+14. **Several clocks ticking for one player at different rates:** can one script run play overlapping `@delay` sequences, or does it need one script run per clock? — Clock room. — *untested*
+
+## General
+15. **`block.getX/Y/Z()`** (Int per the docs). It's used in Ocean's maze chimes but not confirmed in game. — Anything that works out positions from the clicked block. — *untested*
