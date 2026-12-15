@@ -31,5 +31,9 @@ Format: **what** — why it matters — where it's used (section of [DESIGN.md](
 16. **Giving a player their own written book** via `@bypass /give {{player.getName()}} written_book[...]` with per-player text. What's the item component syntax on this server's version? — Library. — *untested*
 17. **Several clocks ticking for one player at different rates:** can one script run play overlapping `@delay` sequences, or does it need one script run per clock? — Clock room. — *untested*
 
+## Building the maze
+18. **Which WorldEdit commands the user's rank can use** on the main map: `//pos1`, `//pos2`, `//set`, `//walls`, `//copy`, `//paste`, `//schem load`, and the block limit per command. — Decides how generated blueprints get built. — Maze: "Getting blueprints into the world". — *untested*
+19. **Can an admin load a `.schem` file** we generate? — The fastest build route. — Maze: "Getting blueprints into the world". — *ask an admin*
+
 ## General
-18. **`block.getX/Y/Z()`** (Int per the docs). It's used in Ocean's maze chimes but not confirmed in game. — Anything that works out positions from the clicked block. — *untested*
+20. **`block.getX/Y/Z()`** (Int per the docs). It's used in Ocean's maze chimes but not confirmed in game. — Anything that works out positions from the clicked block. — *untested*

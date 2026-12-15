@@ -173,7 +173,7 @@ That table makes the "subconscious loops" deliberate and lets us check the ratio
 
 
 ### Stretch 3: the glass cavern (user idea, 2026-12-15)
-**A separate maze** (**Decided**, user 2026-12-15): the glass cavern is its own build and its own generation, not part of the cave map. The cave map covers stretches 1 and 2 only. The cavern is still generated with the same tools, but as a separate project with its own entrance and finish. *Open:* how players get there from the end of stretch 2 (a teleport, or a passage).
+**A separate maze** (**Decided**, user 2026-12-15): the glass cavern is its own build and its own generation, not part of the cave map. The cave map covers stretches 1 and 2 only. The cavern is still generated with the same tools, but as a separate project with its own entrance and finish. Players reach it from the end of stretch 2 by **a passage** (user, 2026-12-15, "probably").
 
 The last stretch opens out into a **huge cavern, and the maze in it is built from dark glass**: a mix of greys and black (gray, black and light-gray stained glass, plus tinted glass). It's **3D**, with drop-downs and climbs.
 - **The trap:** after two tight, dark stretches, seeing far *feels* like help. It actually makes things worse. There are fewer landmarks, paths blend into each other the further you look, and it's hard to tell where you are or which path in the distance is the one you're on.
@@ -264,6 +264,16 @@ Start from the user's **MinecraftMazeGenerator** (GitHub `JavanKQ/MinecraftMazeG
 - **Mapper bot:** remembers where it has been (like a player with a hand-drawn map). Shifting walls and twins should break its map.
 
 Run thousands of seeds and keep the ones where the bots do worst, while a player who reads the clues can still win. That turns "make players choose wrong" into something we can measure.
+
+**Waiting on bounds** (user, 2026-12-15): no generating until admins have set up regions, so the user can claim space in the map. Then the user gives corner coordinates and height ranges.
+
+**Getting blueprints into the world** (Proposed; the user's rank has limited WorldEdit, so we try things):
+1. **By hand from the blueprints** (the default; it always works). One SVG per floor with coordinates printed on it, plus a solution overlay. That's how the user built their earlier maze. The cave look is added while building anyway.
+2. **WorldEdit commands the user can type,** if their rank allows `//pos1`, `//pos2` and `//set` (or `//walls`). The generator can print the wall runs as boxes, merged into as few as possible. Faster than placing blocks, and only needs basic WorldEdit.
+3. **A schematic (`.schem`) loaded by an admin.** Players can't upload files to the server, so an admin would have to put the file in the server's schematics folder and paste it. It's the fastest, but it needs admin help, and it's worth asking once.
+4. **A one-time build script** (`@bypass /fill`, as Ocean already uses), imported by an admin, that fills the skeleton walls in chunks with `@delay` between them. Each `/fill` is limited to 32,768 blocks. It's a fallback if 2 and 3 aren't possible.
+
+All four start from the same generated data, so we can pick later. What the user's rank can actually do is in TESTING.md.
 
 **Order of work:**
 1. Write the set pieces and stretch layout in a data file (the user's design, in a structured form).
