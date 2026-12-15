@@ -273,7 +273,7 @@ Run thousands of seeds and keep the ones where the bots do worst, while a player
 3. **A schematic (`.schem`) loaded by an admin.** Players can't upload files to the server, so an admin would have to put the file in the server's schematics folder and paste it. It's the fastest, but it needs admin help, and it's worth asking once.
 4. **A one-time build script** (`@bypass /fill`, as Ocean already uses), imported by an admin, that fills the skeleton walls in chunks with `@delay` between them. Each `/fill` is limited to 32,768 blocks. It's a fallback if 2 and 3 aren't possible.
 
-**Known so far** (user, 2026-12-15): the user's WorldEdit can change up to **100,000 blocks per command**, e.g. 46x46x46, 100x100x10 or 150x150x4. That's smaller than the whole maze, but each command only needs to fit under the limit, so option 2 works by **splitting the work into chunks**:
+**Known so far** (user, 2026-12-15): the user's WorldEdit can change up to **100,000 blocks per command** (from memory; confirm), e.g. 46x46x46, 100x100x10 or 150x150x4. That's smaller than the whole maze, but each command only needs to fit under the limit, so option 2 works by **splitting the work into chunks**:
 - **Carve, don't build:** a cave is dug out of rock, so (a) fill the whole volume with solid rock in chunks under 100,000 blocks, then (b) carve each corridor run as an air box (`//set air`). Corridors are small boxes, far under the limit.
 - The generator merges cells into as few boxes as it can and prints a numbered checklist: each line gives the two corners and the command, so building is copy, paste and tick off. A few hundred lines for a big maze.
 - Then the user shapes it into a cave by hand (rough walls, debris, lighting).
