@@ -229,7 +229,43 @@ A narrator line or player thought after the 3rd collapse can nudge without expla
 - **Stat:** each time a player is sent back counts as "teleported without noticing".
 - **Co-op tell:** a friend in A sees you vanish. That's a clue, and it fits "co-op, low value": it helps once.
 
-## Section 3: Puzzle
+### Building it: a generator (Proposed, 2026-12-15)
+Start from the user's **MinecraftMazeGenerator** (GitHub `JavanKQ/MinecraftMazeGenerator`, branch `global-maze-architecture`, the v3 code). Copy the parts we need into `Black/tools/maze/` and leave that repo as it is.
+
+**What it already does (v3):**
+- A grid of 3x3 corridor cells with 1-block walls, on 3 floors with real footprints and coordinates.
+- **Plans the topology first, then the blocks:** 10 regions spread over the floors, joined by 25 one-way elevators and drops. It guarantees the shortest route needs exactly 9 floor changes, and that you can always get back from anywhere (the graph is strongly connected).
+- Each region is carved as a random spanning tree (Kruskal) plus a percentage of loops.
+- Seeded, so the same seed always gives the same maze. Heavy validation, and a stress test over many seeds.
+- SVG blueprints for each floor, with a solution overlay.
+
+**What carries over:** planning in layers (topology, then cells, then blocks), the directed graph (one-way drops are already supported, which the glass cavern needs), validation, seeds, and the SVG blueprints.
+
+**What has to change for Black:**
+1. **Designed, not random.** A random spanning tree is hard in a uniform way. Black's difficulty comes from *designed* junctions ("Hard without gimmicks"). So the big structure is **written by hand** in a data file, and the generator only fills in between the set pieces.
+2. **Lures on every exit.** Each corridor carries attributes (width, light, height, direction, up or down, decorated, toward the visible landmark). The generator makes the true path usually the less attractive exit, with honest junctions mixed in, per the junction table.
+3. **Wrong branches are long and branch further** (sunk cost), instead of short random dead ends. The existing `adjust_finish_approach_v3.py` (a hand-tuned "sweep" spine) is a first step in this direction.
+4. **Several states.** Shifting walls and collapses are edges that open and close. The validator checks every state: the maze can be finished, and the collapse zone is only reachable within the time limit when the route is known.
+5. **Teleports and twins:** pairs of regions built identically, joined by hidden teleport edges. Teleport 1 needs a turn-around, and teleport 2 needs a wall shift.
+6. **Stretches and gates:** 3 stretches, with a key gate between each, and a checkpoint at each gate.
+7. **Cave shapes:** natural caves, not a uniform 3x3 grid. Keep a grid underneath for the logic, and draw the blueprint as a guide the user builds organically. The glass cavern is the most grid-like part.
+
+**The new piece: simulated players.** Measure difficulty instead of guessing:
+- **Instinct bot:** always takes the most attractive exit. How long does it take, and where does it loop?
+- **Habit bot:** learns a habit in stretch 1 ("wider is right") and keeps using it. The betrayals should catch it.
+- **Random bot:** a baseline.
+- **Mapper bot:** remembers where it has been (like a player with a hand-drawn map). Shifting walls and twins should break its map.
+
+Run thousands of seeds and keep the ones where the bots do worst, while a player who reads the clues can still win. That turns "make players choose wrong" into something we can measure.
+
+**Order of work:**
+1. Write the set pieces and stretch layout in a data file (the user's design, in a structured form).
+2. Port the v3 core and run it on Black's bounds.
+3. Add lure attributes and the bots, and tune.
+4. Add states, teleports and gates.
+5. Export blueprints for building.
+
+
 
 **Setting (user idea, can change):** a black manor.
 
@@ -392,7 +428,7 @@ Why it fits: you give up something in one place to move on in another ("three ki
 
 1. Narrator: react to take 2 (more oblique), and settle the voice.
 2. Puzzle rooms: stretch 1 observation (library?), stretch 2 mechanical (music, clock), stretch 3 finale (mirrored wing). The fit is confirmed. The observation puzzle spans the library plus other rooms (windows, vantage points players find themselves). Next: pick the rooms and vantage points, and design the details and hints.
-3. Maze: the layout comes first ("Hard without gimmicks"): pick the habits to train and betray, and start the junction table. Then the collapse timer (stretches 1 and 2 only: one collapse each, or stages?). Stretch 3 is the glass cavern (decided direction). The two-teleport design is set; its open questions are in TESTING.md.
+3. Maze generator: bounds, building method (by hand from blueprints, or WorldEdit schematics?), and the set-piece file. Plan in "Building it: a generator". Maze: the layout comes first ("Hard without gimmicks"): pick the habits to train and betray, and start the junction table. Then the collapse timer (stretches 1 and 2 only: one collapse each, or stages?). Stretch 3 is the glass cavern (decided direction). The two-teleport design is set; its open questions are in TESTING.md.
 4. Which stats get leaderboards, and where the heads go (finale, hub, the manor's mini parkour).
 5. Settings: void rooms, cave and manor are first ideas, and can change.
 6. Prototyping: later, once the idea is more polished (user).
