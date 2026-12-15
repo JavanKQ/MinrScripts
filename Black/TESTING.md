@@ -32,7 +32,7 @@ Format: **what** — why it matters — where it's used (section of [DESIGN.md](
 17. **Several clocks ticking for one player at different rates:** can one script run play overlapping `@delay` sequences, or does it need one script run per clock? — Clock room. — *untested*
 
 ## Building the maze
-18. **Which WorldEdit commands the user's rank can use** on the main map: `//pos1`, `//pos2`, `//set`, `//walls`, `//copy`, `//paste`, `//schem load`, and the block limit per command. — Decides how generated blueprints get built. — Maze: "Getting blueprints into the world". — *partly known: the limit is about 100,000 blocks per command (user, 2026-12-15, from memory, so confirm); which commands are allowed is still to check*
+18. **Which WorldEdit commands the user's rank can use** on the main map: `//pos1`, `//pos2`, `//set`, `//walls`, `//copy`, `//paste`, `//schem load`, and the block limit per command. — Decides how generated blueprints get built. — Maze: "Getting blueprints into the world". — *partly known: the limit is 64,000 blocks per command (user, 2026-12-15). The allowed commands are listed in https://forums.minr.org/threads/greenie-worldedit.8301/ (to copy here)*
 19. **Can an admin load a `.schem` file** we generate? — The fastest build route. — Maze: "Getting blueprints into the world". — *ask an admin*
 
 ## General
