@@ -12,12 +12,34 @@ Living document. Ideas are marked **Decided**, **Proposed** (Claude's suggestion
 
 ## Structure
 
-**Proposed: a hub with three doors, played in any order.**
-- When a player is stuck in one section, they can work on another. That fits "not commit to this and nothing else".
-- The final door checks all three completion flags.
-- The other options were a fixed order, or a random order per player. A random order adds little once players are mid-run, and it makes the map harder to explain.
+**Decided: a hub with three doors, played in any order** (user, 2026-12-15). The final door checks all three completion flags. Each section has **its own setting and its own theme**, left ambiguous and never explained. The themes are linked so that **any order works**: no section gives away another, and the meaning only comes together once all three are done.
 
-The finale is not a fourth gameplay section. It's an ending room: run stats, the finishers list, and the last lines.
+The finale is not a fourth gameplay section. It's an ending room: run stats, leaderboards, and the last lines.
+
+## Narrative
+
+**Decided direction:** a narrator who chimes in now and then and slowly talks the player through what's happening, in the spirit of the narration in *Getting Over It*, but more poetic and more concise. There is no lore dump and no named guide. The places do most of the talking.
+
+### Themes (Proposed)
+One idea: each section is a different way of **losing something**, and the finale is what's left once all three are gone.
+
+| Section | Loss | Setting (rough) | What the player feels |
+|---|---|---|---|
+| Parkour | your footing: control | a shaft or tower that falls apart under you | effort, falling, starting again |
+| Maze | your way: direction and memory | a place that's the same twice, and changes when you look away | doubt in your own map |
+| Puzzle | your certainty: knowing | a room whose rules you have to work out | being wrong, often |
+| Finale | everything: what's left is the black | the dark | quiet |
+
+Each one stands alone; the link only shows once you've seen all three. The names, settings and loss list are a starting point, not decided.
+
+### How the narrator works (Proposed)
+- **Short lines, rare.** One or two sentences, cold, second person ("you"), with poetic turns. `@delay 4s` between lines, as in Ocean.
+- **When it speaks:**
+  - entering a section for the first time, and at checkpoints (once per player, using the `story_seen` pattern from Ocean)
+  - after falls and failures, at counts like the 10th, 50th and 200th fall (a reply to struggle, like *Getting Over It*)
+  - coming back after a long break (the gap since the player's last-seen timestamp)
+- **Any order without spoilers:** lines that tie the sections together are keyed to **how many** sections are done, not **which** ones. Finishing your first section always plays "first" lines, your second plays "second" lines, and your third plays the lines that join it all together. Each section's own lines only talk about that section.
+- **Writing:** the user writes or approves every line. Claude can draft.
 
 ## Section 1: Parkour
 
@@ -78,17 +100,16 @@ Each of those is something we can take away.
 
 - **Progress per section** (**Decided**). Variables keep what's unlocked; Minr checkpoints keep position.
 - **Gates:** mostly physical builds (**Decided**). Scripts only check flags where a build can't.
-- **Stats** (**Decided**, details proposed). Total time from first entry to finish is wall-clock time; time spent playing can't be measured across logouts.
-  - Parkour: falls.
-  - Maze: times teleported without noticing.
-  - Puzzle: wrong answers and re-rolls.
-  - Shown on a head at the end, and checkable on the way.
-- **Finishers list** (**Open**). A script would keep it automatically: finishing appends the name, and a head shows the count and the most recent names. No manual upkeep needed.
-- **Narration** (**Proposed**). Little of it, cold and second person, with no named guide. The places do the talking.
+- **Stats and leaderboards** (**Decided**, user 2026-12-15). Track what players **can't** look up with server commands. Finishing itself is easy to look up, so there is **no finishers list**.
+  - **Per player:** deaths/falls (per section and total), time for each section (first entry to completion, wall-clock), total time (first entry to finish), maze teleports taken without noticing, puzzle wrong answers and re-rolls.
+  - **Playtime (Proposed approach):** true time played can't be measured across logouts. An approximation: add the time between two script triggers when the gap is short (e.g. under 5 minutes), and ignore longer gaps. Triggers are frequent in all three sections (checkpoints, falls, puzzle inputs), so this should be fairly close.
+  - **Leaderboards:** heads in the finale (and maybe the hub) that show the top 5–10 for each stat, e.g. fastest per section, fastest overall, fewest deaths. A global list of player UUIDs that have finished each section; the head script builds the ranking when clicked.
+  - **Technical (to check):** whether MSC lists have a sort method. If not, a small selection-sort with `@for` is fine at these sizes.
+- **Narration:** see "Narrative" above.
 
-## Solo vs co-op (Open)
+## Solo vs co-op
 
-- **Proposed:** allow co-op, but make it worth little.
+- **Decided** (user, 2026-12-15): allow co-op, but make it worth little.
   - Per-player puzzle instances mean teammates' answers don't match.
   - Parkour can't be shared anyway.
   - In the maze, a friend can only point the way, and only until the walls shift.
@@ -96,9 +117,10 @@ Each of those is something we can take away.
 
 ## Open decisions
 
-1. Order: the hub-and-any-order proposal, or something else?
-2. The setting of each section under the "Black" theme.
+1. The three themes and settings: is "three kinds of loss" right, or does the user have another link in mind?
+2. The narrator's voice: Claude to draft sample lines for one section, for the user to react to.
 3. The user's existing puzzle ideas.
-4. Solo or co-op.
-5. Finishers list: yes or no.
-6. Where to prototype on the test server, and which mechanic to test first. Suggested first: the relative-offset invisible teleport, then a collapsing jump.
+4. Which stats get leaderboards, and where the heads go.
+5. Where to prototype on the test server, and which mechanic to test first. Suggested first: the relative-offset invisible teleport, then a collapsing jump.
+
+Settled 2026-12-15: hub with any order; one setting and theme per section, ambiguous; co-op allowed but low value; stats and leaderboards instead of a finishers list.

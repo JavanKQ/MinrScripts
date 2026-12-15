@@ -8,16 +8,19 @@ Paths here are relative to this folder. The repo-wide rules (headers for admins,
 - **Builder:** the user (`wocz`), solo for now. Other builders may join later.
 - **Design:** [DESIGN.md](DESIGN.md) is the living design doc. Update it as decisions are made.
 
-## Status (2026-12-14)
+## Status (2026-12-15)
 
-Design stage. Decided so far:
+Design stage. Nothing built or scripted yet. Decided so far:
 - Name and theme: "Black".
 - Three pure sections, no mixing: parkour, maze, puzzle.
+- **Hub with three doors, any order.** Each section has its own setting and theme, ambiguous and unexplained, linked so that no order spoils another; it all comes together after the third.
+- **Narrator** that chimes in now and then, like *Getting Over It*, but more poetic and concise. Lines that join the sections are keyed to how many sections are done, not which.
 - Progress saves per section, so it can be played over many sessions.
 - Gates between sections are mostly physical builds, so less scripting is needed.
-- Run stats are wanted.
+- **Co-op allowed, but low value.**
+- **No finishers list** (easy to look up with commands). Instead, **stats and leaderboards** for things that can't be looked up: deaths, time per section, playtime, total time, and so on.
 
-Open: section order, solo vs co-op, the setting of each section, the user's puzzle ideas, a finishers list. See "Open decisions" in [DESIGN.md](DESIGN.md).
+Open: the themes themselves (Claude proposed "three kinds of loss"), the narrator's voice, the user's puzzle ideas, which leaderboards and where. See "Open decisions" in [DESIGN.md](DESIGN.md).
 
 ## Reference: how hard "black" is on Minr (from the user)
 
