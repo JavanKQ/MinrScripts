@@ -274,6 +274,17 @@ A clue room is the easiest kind of puzzle to screenshot and hand to someone, or 
 - The answer feeds the finale (the mirrored library's differences build on it).
 - *Earlier mechanical version (chiseled bookshelves change a line the lectern reads) is parked. It could return in stretch 2 if wanted.*
 
+**Spread over several rooms** (**Decided**, user 2026-12-15). The library stays a modest size, and the observation puzzle uses other parts of the manor too. Rooms can combine, and some clues about the library are only seen from **somewhere else**, e.g. an upper window in another room that looks down into it.
+
+**Finding the vantage points** (user idea): part of the puzzle is a search. Players have to find the right spot to look from themselves. Ideas (Claude, Proposed):
+- **The upper window:** from a room above, looking down into the library, the floor (carpet colours, a pattern of shelves, light on the floor) forms a shape or symbol you can't see from inside the library.
+- **Through a keyhole or a gap:** a one-block hole in a wall gives a narrow view of one exact spot. Only from there do certain details line up.
+- **From outside:** a window seen from the grounds, or from a balcony, shows part of a room that's hidden from within.
+- **A mirror:** a mirrored view (built as a reversed copy of the room behind glass) that shows a detail backwards, which ties in with the mirrored wing in stretch 3.
+- **Perspective art:** blocks scattered in a room that form a symbol from one spot only.
+
+**Keeping the search fair:** vantage points are never marked, but the room *frames* them, so a careful player can spot "this is a place to look from": a chair facing a window, a worn spot on the floor, a lone candle by a gap in the wall, a telescope. The player's hint can point at them sideways too ("where the house watches itself").
+
 #### Clock room
 - Several grandfather clocks, each ticking only for that player (`/playsound`), at **different rates and pitches**. The rates are re-rolled per player.
 - An action (a lever, a button) only counts on the right beat, e.g. when two particular clocks tick together. The rule to find is which beat counts.
@@ -380,7 +391,7 @@ Why it fits: you give up something in one place to move on in another ("three ki
 ## Open decisions
 
 1. Narrator: react to take 2 (more oblique), and settle the voice.
-2. Puzzle rooms: stretch 1 observation (library?), stretch 2 mechanical (music, clock), stretch 3 finale (mirrored wing). Confirm the fit, then design the observation room's details and hints.
+2. Puzzle rooms: stretch 1 observation (library?), stretch 2 mechanical (music, clock), stretch 3 finale (mirrored wing). The fit is confirmed. The observation puzzle spans the library plus other rooms (windows, vantage points players find themselves). Next: pick the rooms and vantage points, and design the details and hints.
 3. Maze: the layout comes first ("Hard without gimmicks"): pick the habits to train and betray, and start the junction table. Then the collapse timer (stretches 1 and 2 only: one collapse each, or stages?). Stretch 3 is the glass cavern (decided direction). The two-teleport design is set; its open questions are in TESTING.md.
 4. Which stats get leaderboards, and where the heads go (finale, hub, the manor's mini parkour).
 5. Settings: void rooms, cave and manor are first ideas, and can change.
