@@ -454,7 +454,8 @@ INSTRUMENT = """# ==============================================================
 #   within @SECS@ seconds of clicking Start.
 #   - Every press plays this voice's chime at the player's tuning
 #     (a voice never tuned is at its 1st position, like a fresh
-#     note block). Before Start is clicked, the buttons are free
+#     note block) and says "The voice sings at its Nth position."
+#     Before Start is clicked, the buttons are free
 #     to play.
 #   - Tuning (the TUNE button) breaks a performance in progress.
 #   - Nothing is said about the order until all 10 voices have
@@ -506,8 +507,10 @@ INSTRUMENT = """# ==============================================================
 @if inst_tune != ""
 @var tune = inst_tune.split(",")
 @fi
+@define String[] ordinals = @ORDINALS@
 @define String mine = tune[symbol - 1]
 @bypass /playsound minecraft:block.note_block.chime record {{player.getName()}} ~ ~ ~ 1 {{pitches[Int(mine)]}}
+@player &f&oThe voice sings at its {{ordinals[Int(mine)]}} position.
 # --- Only counts during a performance ---
 @if inst_started_at == 0L || !solved || !solved3 || answer == ""
 @return
@@ -665,6 +668,102 @@ TUNE = """# ==============================================================
 @fi
 """
 
+R1_PLAY = """# ==============================================================
+# OCEAN PUZZLE - ROOM 1 VOICE @N@ PLAY (script 5 of 12)
+# ==============================================================
+# Script type : interact
+# Bind to     : @PLAYAT@
+#               (Room 1 PLAY button @N@ of 10, counting left to right;
+#               Symbol @N@, design letter @L@)
+# Map/area    : [FILL IN: map name / room]
+# Import      : /s i i <paste URL>, then click the button
+#
+# What it does:
+#   Room 1 uses buttons instead of note blocks (2026-12-14: players
+#   in adventure mode can't hit note blocks). Each of the 10 voices
+#   has a TUNE button (on top) and a PLAY button (this script, below).
+#   Pressing PLAY plays Voice @N@ at the clicking player's own tuning,
+#   heard only by them, and says "The voice sings at its Nth
+#   position." Every player has their OWN tuning (r1_tune), so
+#   nobody can retune anyone else's voices. Submit checks r1_tune.
+#
+# Requires: puzzle1 namespace (see Submit script header),
+#   including:
+#   /variable define puzzle1 relative String r1_tune = ""
+#
+# Map coordinates used inside this script: none
+#
+# Related scripts: Room 1 Play 1-10 (identical except for the
+#   voice number below), Room 1 Tune 1-10, Submit (1)
+# ==============================================================
+@using puzzle1
+@define Int symbol = @N@
+@define String[] pitches = @PITCHES@
+@define String[] ordinals = @ORDINALS@
+@define String[] tune = @UNTUNED@
+@if r1_tune != ""
+@var tune = r1_tune.split(",")
+@fi
+@define Int pos = Int(tune[symbol - 1])
+@bypass /playsound minecraft:block.note_block.chime record {{player.getName()}} ~ ~ ~ 1 {{pitches[pos]}}
+@player &f&oThe voice sings at its {{ordinals[pos]}} position.
+"""
+
+R1_TUNE = """# ==============================================================
+# OCEAN PUZZLE - ROOM 1 VOICE @N@ TUNE (script 5 of 12)
+# ==============================================================
+# Script type : interact
+# Bind to     : @TUNEAT@
+#               (Room 1 TUNE button @N@ of 10, counting left to right,
+#               above PLAY button @N@; Symbol @N@, design letter @L@)
+# Map/area    : [FILL IN: map name / room]
+# Import      : /s i i <paste URL>, then click the button
+#
+# What it does:
+#   Raises Voice @N@ one step for the clicking player only, like
+#   right-clicking a note block: 1st position up to 25th, then back
+#   to 1st. Plays the new pitch and says "The note shifts to its
+#   Nth position." Each player's tuning is their own (r1_tune:
+#   10 positions 0-24, comma-joined; empty = all at 1st position).
+#   Submit checks it against the player's answer.
+#
+# Requires: puzzle1 namespace (see Submit script header),
+#   including:
+#   /variable define puzzle1 relative String r1_tune = ""
+#
+# Map coordinates used inside this script: none
+#
+# Related scripts: Room 1 Tune 1-10 (identical except for the
+#   voice number below), Room 1 Play 1-10, Submit (1)
+# ==============================================================
+@using puzzle1
+@define Int symbol = @N@
+@define String[] pitches = @PITCHES@
+@define String[] ordinals = @ORDINALS@
+@define String[] tune = @UNTUNED@
+@if r1_tune != ""
+@var tune = r1_tune.split(",")
+@fi
+@define Int pos = Int(tune[symbol - 1]) + 1
+@if pos > 24
+@var pos = 0
+@fi
+@define String joined = ""
+@for Int i in list::range(0, 10)
+@if i > 0
+@var joined = joined + ","
+@fi
+@if i == symbol - 1
+@var joined = joined + String(pos)
+@else
+@var joined = joined + tune[i]
+@fi
+@done
+@var r1_tune = joined
+@bypass /playsound minecraft:block.note_block.chime record {{player.getName()}} ~ ~ ~ 1 {{pitches[pos]}}
+@player &f&oThe note shifts to its {{ordinals[pos]}} position.
+"""
+
 PITCHES = ('String["0.5", "0.529732", "0.561231", "0.594604", "0.629961", "0.667420", "0.707107", '
            '"0.749154", "0.793701", "0.840896", "0.890899", "0.943874", "1.0", "1.059463", "1.122462", '
            '"1.189207", "1.259921", "1.334840", "1.414214", "1.498307", "1.587401", "1.681793", '
@@ -716,6 +815,16 @@ for n in range(1, 11):
     write("Room4_Instrument", f"Ocean_Puzzle_Instrument_{n:02d}.msc", t)
     t = fill_inst(TUNE).replace("@TUNEAT@", tune_at).replace("@N@", str(n)).replace("@L@", LETTERS[n - 1])
     write("Room4_Instrument", f"Ocean_Puzzle_Instrument_Tune_{n:02d}.msc", t)
+# Room 1 buttons (main map only; the test server still has note blocks)
+if OUT != ROOT:
+    for n in range(1, 11):
+        z = 10967 + n
+        t = (fill_inst(R1_PLAY).replace("@PLAYAT@", f"11476 162 {z}")
+             .replace("@N@", str(n)).replace("@L@", LETTERS[n - 1]))
+        write("Room1_Buttons", f"Ocean_Puzzle_Room1_Play_{n:02d}.msc", t)
+        t = (fill_inst(R1_TUNE).replace("@TUNEAT@", f"11476 163 {z}")
+             .replace("@N@", str(n)).replace("@L@", LETTERS[n - 1]))
+        write("Room1_Buttons", f"Ocean_Puzzle_Room1_Tune_{n:02d}.msc", t)
 t = fill_inst(START)
 if INSTRUMENT_START:
     t = t.replace("[FILL IN: x y z of the Start object in Room 4\n#               (a head, button or similar, near the instrument)]",

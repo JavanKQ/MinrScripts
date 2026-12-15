@@ -22,7 +22,8 @@
 #   within 15 seconds of clicking Start.
 #   - Every press plays this voice's chime at the player's tuning
 #     (a voice never tuned is at its 1st position, like a fresh
-#     note block). Before Start is clicked, the buttons are free
+#     note block) and says "The voice sings at its Nth position."
+#     Before Start is clicked, the buttons are free
 #     to play.
 #   - Tuning (the TUNE button) breaks a performance in progress.
 #   - Nothing is said about the order until all 10 voices have
@@ -74,8 +75,10 @@
 @if inst_tune != ""
 @var tune = inst_tune.split(",")
 @fi
+@define String[] ordinals = String["1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th", "10th", "11th", "12th", "13th", "14th", "15th", "16th", "17th", "18th", "19th", "20th", "21st", "22nd", "23rd", "24th", "25th"]
 @define String mine = tune[symbol - 1]
 @bypass /playsound minecraft:block.note_block.chime record {{player.getName()}} ~ ~ ~ 1 {{pitches[Int(mine)]}}
+@player &f&oThe voice sings at its {{ordinals[Int(mine)]}} position.
 # --- Only counts during a performance ---
 @if inst_started_at == 0L || !solved || !solved3 || answer == ""
 @return

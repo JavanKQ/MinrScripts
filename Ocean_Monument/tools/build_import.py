@@ -46,8 +46,10 @@ def both(y, z):
     return [(11443, y, z), (11444, y, z)]
 
 
-# Room 1 note blocks, Symbol 1..10
+# Room 1 PLAY buttons, Symbol 1..10 (were the note blocks, same spots;
+# buttons since 2026-12-14), and the TUNE buttons right above them
 NOTE_BLOCKS = [(11476, 162, 10968 + i) for i in range(10)]
+ROOM1_TUNE = [(11476, 163, 10968 + i) for i in range(10)]
 # Room 2 symbol heads, Symbol 1..10
 SYMBOL_HEADS = [(11424, 161, 10977), (11420, 168, 10972), (11417, 161, 10976), (11428, 166, 10967),
                 (11411, 161, 10972), (11411, 168, 10972), (11411, 161, 10970), (11423, 168, 10967),
@@ -106,7 +108,13 @@ BINDS = [
     ("Entry", "Ocean_Puzzle_Reset.msc", "w", [(11443, 147, 10988), (11443, 147, 10989)]),
     ("Entry", "Maze/Maze_End.msc", "i", [(11443, 149, 10988)]),
     ("Entry", "Ocean_Puzzle_Entrance.msc", "w", xs(11441, 11446, 162, 10975)),
-    ("Room 1", "Ocean_Puzzle_NoteTune.msc", "i", NOTE_BLOCKS),
+] + [
+    ("Room 1", f"Room1_Buttons/Ocean_Puzzle_Room1_Play_{n:02d}.msc", "i", [NOTE_BLOCKS[n - 1]])
+    for n in range(1, 11)
+] + [
+    ("Room 1", f"Room1_Buttons/Ocean_Puzzle_Room1_Tune_{n:02d}.msc", "i", [ROOM1_TUNE[n - 1]])
+    for n in range(1, 11)
+] + [
     ("Room 1", "Ocean_Puzzle_Noteblocks.msc", "i", [(11474, 163, 10978)]),
     ("Room 1", "Ocean_Puzzle_Stairway.msc", "i", [(11440, 161, 10975)]),
     ("Room 1", "Instructions/Ocean_Puzzle_Instructions_Room1.msc", "i", [(11459, 161, 10971)]),

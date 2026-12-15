@@ -7,10 +7,12 @@
 # Import      : /s i i <paste URL>, then click the submit block
 #
 # What it does:
-#   Checks the 10 note blocks in Room 1 against this player's
-#   answer. Wrong = player loses 2 hearts (5 wrong submits is
+#   Checks this player's tuning of the 10 Room 1 voices (the
+#   TUNE/PLAY buttons, stored per player in r1_tune; 2026-12-14,
+#   no note blocks any more) against this player's answer.
+#   Wrong = player loses 2 hearts (5 wrong submits is
 #   death). The Oracle says how many notes are wrong (but not
-#   which), and green sparkles appear over the right note blocks
+#   which), and green sparkles appear over the right voices
 #   and smoke over the wrong ones, shown only to the player and
 #   their teammates. Correct = player is marked solved and the
 #   stairway is opened. On a team, a wrong answer costs every
@@ -39,6 +41,7 @@
 #   /variable define puzzle1 relative Long inst_started_at = 0L
 #   /variable define puzzle1 relative Int inst_wrong = 0
 #   /variable define puzzle1 relative String inst_tune = ""
+#   /variable define puzzle1 relative String r1_tune = ""
 #   /variable define puzzle1 relative Boolean solved4 = false
 #   /variable define puzzle1 relative Boolean finished = false
 #   /variable define puzzle1 relative Long door_ready_at = 0L
@@ -54,7 +57,9 @@
 #   are shared by all players)
 #
 # Map coordinates used inside this script:
-#   Note blocks   : 11476 162 10968 (Symbol 1) through 11476 162 10977 (Symbol 10)
+#   Room 1 voices : PLAY buttons 11476 162 10968 (Symbol 1) through
+#                   11476 162 10977 (Symbol 10); TUNE buttons above them
+#                   at y 163 (read via r1_tune, not from the world)
 #   Stairway (2 regions):
 #     11442 163 10980 to 11445 163 10976
 #     11445 162 10976 to 11442 160 10976
@@ -69,9 +74,9 @@
 #   11445 160 10992 (top), others to stand on 11448 159 10972
 #   (Room 1). Search box 11441 158 10975 to 11446 164 10981.
 #   Particles     : 11476.5 163.5 <10968.5 up to 10977.5>, i.e.
-#                   centered above each note block (2 places below)
+#                   on each voice's TUNE button (2 places below)
 #
-# Related scripts: Entrance (2), Stairway head, Reset (4), Note Tune (5), Team Conduit (6), Symbols (7)
+# Related scripts: Entrance (2), Stairway head, Reset (4), Room 1 Play/Tune 1-10 (5), Team Conduit (6), Symbols (7)
 # ==============================================================
 @using puzzle1
 @define Boolean debug = false
@@ -121,15 +126,19 @@
 @fi
 @var submit_ready_at = now + 10000L
 @define String[] expected = answer.split(",")
-@define String w = block.getWorld()
-@define Block[] blocks = Block[Block(11476, 162, 10968, w), Block(11476, 162, 10969, w), Block(11476, 162, 10970, w), Block(11476, 162, 10971, w), Block(11476, 162, 10972, w), Block(11476, 162, 10973, w), Block(11476, 162, 10974, w), Block(11476, 162, 10975, w), Block(11476, 162, 10976, w), Block(11476, 162, 10977, w)]
+# Room 1 is buttons since 2026-12-14: each player's own tuning is
+# in r1_tune (10 positions 0-24, comma-joined; empty = all at 1st)
+@define String[] tuned = String["0", "0", "0", "0", "0", "0", "0", "0", "0", "0"]
+@if r1_tune != ""
+@var tuned = r1_tune.split(",")
+@fi
 @define Int correct = 0
 @define String n = ""
 @define String flags = ""
-@for Int i in list::range(0, blocks.length())
-@var n = blocks[i].getBlockDataValue("note")
+@for Int i in list::range(0, 10)
+@var n = tuned[i]
 @if debug
-@player &7[Debug] Block {{i + 1}}: note={{n}}, expected={{expected[i]}}
+@player &7[Debug] Voice {{i + 1}}: tuned={{n}}, expected={{expected[i]}}
 @fi
 @if n == expected[i]
 @var correct = correct + 1
@@ -138,7 +147,7 @@
 @var flags = flags + "0,"
 @fi
 @done
-@define Int wrong = blocks.length() - correct
+@define Int wrong = 10 - correct
 @define String[] marks = flags.split(",")
 # --- Team check: drop teammates who are offline or on another team ---
 @define String me = player.getUniqueId()
@@ -241,7 +250,7 @@
 @else
 @player &3Oracle: &b{{wrong}} of these notes are not of the pitch the elders composed... Try again.
 @fi
-@for Int i in list::range(0, blocks.length())
+@for Int i in list::range(0, 10)
 @if marks[i] == "1"
 @bypass /particle minecraft:happy_villager 11476.5 163.5 {{10968 + i}}.5 0.25 0.2 0.25 0 12 force {{player.getName()}}
 @else
@@ -258,7 +267,7 @@
 @var p = Player(id)
 @if p != null
 @var p.sendMessage("§3Oracle: §b{{player.getName()}}'s offering was false... {{wrong}} of the notes stray, and the elders' displeasure falls upon you all.")
-@for Int j in list::range(0, blocks.length())
+@for Int j in list::range(0, 10)
 @if marks[j] == "1"
 @bypass /particle minecraft:happy_villager 11476.5 163.5 {{10968 + j}}.5 0.25 0.2 0.25 0 12 force {{p.getName()}}
 @else

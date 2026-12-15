@@ -3,7 +3,7 @@
 **Map:** [FILL IN: map name]
 
 A four-room ocean temple puzzle, played solo or in co-op teams:
-- **Room 1:** players tune 10 note blocks to a song made just for them.
+- **Room 1:** players tune 10 voices (TUNE and PLAY buttons) to a song made just for them.
 - **Room 2:** symbols replay that song.
 - **Room 3:** arithmetic grids reveal each symbol's value.
 - **Room 4:** players play the song on an instrument in value order, which raises a parkour path to the exit.
@@ -43,6 +43,7 @@ The tables below list every bind, for reference or for importing by hand.
 /variable define puzzle1 relative Long inst_started_at = 0L
 /variable define puzzle1 relative Int inst_wrong = 0
 /variable define puzzle1 relative String inst_tune = ""
+/variable define puzzle1 relative String r1_tune = ""
 /variable define puzzle1 relative Boolean solved4 = false
 /variable define puzzle1 relative Boolean finished = false
 /variable define puzzle1 relative Long door_ready_at = 0L
@@ -84,7 +85,8 @@ The tables below list every bind, for reference or for importing by hand.
 
 | Script | Type | Bind to |
 |---|---|---|
-| `Ocean_Puzzle_NoteTune.msc` | interact | Each of the 10 Room 1 note blocks (10 binds, same paste): see the note block table below |
+| `Room1_Buttons/Ocean_Puzzle_Room1_Play_01.msc` to `_10` | interact | Room 1 PLAY buttons, one script each, left to right: `11476 162 10968` (1) to `11476 162 10977` (10); see the symbol table below |
+| `Room1_Buttons/Ocean_Puzzle_Room1_Tune_01.msc` to `_10` | interact | Room 1 TUNE buttons, one script each, left to right, right above the PLAY buttons: `11476 163 10968` (1) to `11476 163 10977` (10) |
 | `Ocean_Puzzle_Noteblocks.msc` (Submit) | interact | Submit block: `11474 163 10978` |
 | `Ocean_Puzzle_Stairway.msc` | interact | Stairway head (reopens the stairway for players who already solved Room 1): `11440 161 10975` |
 | `Instructions/Ocean_Puzzle_Instructions_Room1.msc` | interact | Room 1 instructions head: `11459 161 10971` |
@@ -140,20 +142,20 @@ Parkour course (set in the Instrument scripts; players should find it hidden, i.
 
 ### Symbol table (one row per symbol)
 
-| Symbol | Room 1 note block | Room 2 symbol head | Room 3 altar head | Room 4 PLAY button | Room 4 TUNE button |
+| Symbol | Room 1 PLAY / TUNE button | Room 2 symbol head | Room 3 altar head | Room 4 PLAY button | Room 4 TUNE button |
 |---|---|---|---|---|---|
-| 1 (A) | `11476 162 10968` | `11424 161 10977` | `11421 168 10996` | `11475 162 10990` | `11476 162 10990` |
-| 2 (B) | `11476 162 10969` | `11420 168 10972` | `11420 169 10996` | `11475 162 10994` | `11476 162 10994` |
-| 3 (C) | `11476 162 10970` | `11417 161 10976` | `11420 168 10996` | `11475 162 10986` | `11476 162 10986` |
-| 4 (D) | `11476 162 10971` | `11428 166 10967` | `11419 168 10996` | `11474 161 10991` | `11475 161 10991` |
-| 5 (E) | `11476 162 10972` | `11411 161 10972` | `11417 168 10996` | `11474 161 10989` | `11475 161 10989` |
-| 6 (F) | `11476 162 10973` | `11411 168 10972` | `11419 169 10996` | `11474 161 10995` | `11475 161 10995` |
-| 7 (G) | `11476 162 10974` | `11411 161 10970` | `11417 169 10996` | `11474 161 10987` | `11475 161 10987` |
-| 8 (H) | `11476 162 10975` | `11423 168 10967` | `11418 169 10996` | `11475 162 10992` | `11476 162 10992` |
-| 9 (I) | `11476 162 10976` | `11426 161 10970` | `11418 168 10996` | `11475 162 10988` | `11476 162 10988` |
-| 10 (J) | `11476 162 10977` | `11427 161 10976` | `11421 169 10996` | `11474 161 10993` | `11475 161 10993` |
+| 1 (A) | `11476 162 10968` / `11476 163 10968` | `11424 161 10977` | `11421 168 10996` | `11475 162 10990` | `11476 162 10990` |
+| 2 (B) | `11476 162 10969` / `11476 163 10969` | `11420 168 10972` | `11420 169 10996` | `11475 162 10994` | `11476 162 10994` |
+| 3 (C) | `11476 162 10970` / `11476 163 10970` | `11417 161 10976` | `11420 168 10996` | `11475 162 10986` | `11476 162 10986` |
+| 4 (D) | `11476 162 10971` / `11476 163 10971` | `11428 166 10967` | `11419 168 10996` | `11474 161 10991` | `11475 161 10991` |
+| 5 (E) | `11476 162 10972` / `11476 163 10972` | `11411 161 10972` | `11417 168 10996` | `11474 161 10989` | `11475 161 10989` |
+| 6 (F) | `11476 162 10973` / `11476 163 10973` | `11411 168 10972` | `11419 169 10996` | `11474 161 10995` | `11475 161 10995` |
+| 7 (G) | `11476 162 10974` / `11476 163 10974` | `11411 161 10970` | `11417 169 10996` | `11474 161 10987` | `11475 161 10987` |
+| 8 (H) | `11476 162 10975` / `11476 163 10975` | `11423 168 10967` | `11418 169 10996` | `11475 162 10992` | `11476 162 10992` |
+| 9 (I) | `11476 162 10976` / `11476 163 10976` | `11426 161 10970` | `11418 168 10996` | `11475 162 10988` | `11476 162 10988` |
+| 10 (J) | `11476 162 10977` / `11476 163 10977` | `11427 161 10976` | `11421 169 10996` | `11474 161 10993` | `11475 161 10993` |
 
-Room 1 note block N is the block whose note Symbol N plays (Submit checks them in this order). The Room 1 block does not need to sit next to its symbol; only the order matters.
+Room 1 voice N (PLAY/TUNE pair N, counting left to right) is the voice whose note Symbol N plays (Submit checks them in this order). Room 1 has buttons, not note blocks, since 2026-12-14; each player's tuning is stored per player (`r1_tune`).
 
 ## 5. Timings (for reference)
 
