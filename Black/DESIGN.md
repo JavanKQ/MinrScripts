@@ -58,6 +58,35 @@ Each one stands alone; the link only shows once you've seen all three. The setti
 - **First key:** "Something given. Something owed."
 - **Last key:** "Nothing left to take. Only what remains."
 
+### Ground rules, told sideways (user, 2026-12-15)
+Players do need some ground rules, but **never stated outright**. The narrator hints at them in images: the cave breathes and never rests (so it moves), the house answers but never explains (so you have to test things). Each hint has to make sense *after* the player has met the rule, and stay vague *before*.
+
+**When:** each hint plays once per player, **at the moment it's relevant**, not all at once at the entrance. For example, the "mouth" hint plays after the first collapse they see. A hint heard at the right moment gets remembered; a list read at the door gets forgotten. One or two general lines can play on a section's first entry.
+
+**Draft hints (Claude, built on the user's examples; none approved):**
+
+| Rule (never said) | Hint | When |
+|---|---|---|
+| Maze: the walls move | "The cave breathes. Slowly, but it breathes." | maze, first entry |
+| Maze: the walls move | "Even a rock never rests." *(user's)* | the first shift they're near |
+| Maze: it collapses on a clock | "Everything down here is falling. Some of it just takes longer." | stretch 1, partway in |
+| Maze: it collapses on a clock | "It can only hold its breath for so long." | the first collapse they hear |
+| Maze: a trigger near the start reopens it | "The mouth remembers what the throat forgets." | after their first collapse (the mouth = the entrance) |
+| Maze: some places exist twice | "Some places down here were made twice." | near teleport 1, first time |
+| Maze: turn around (teleport 1) | "Back is only forward, seen from the other side." | after they've been sent back a few times |
+| Maze: wait, or find the trigger (teleport 2) | "Not every wall is a wall forever." | near teleport 2, after a while there |
+| Maze: instincts lie | "The easy way is easy for a reason." | first wrong branch they finish (if detectable) |
+| Glass cavern | "Clear was never the same as open." | entering the cavern |
+| Parkour: blocks collapse under you | "Nothing here holds you for long." | parkour, first entry |
+| Parkour: rhythms cycle | "Every moment here comes back around." | first cycling course |
+| Puzzle: no instructions | "The house answers. It never explains." | puzzle, first entry |
+| Puzzle: answers differ per player | "The house speaks to each guest in their own voice." | the first time they're near another player in the manor, or the first wrong answer |
+| Puzzle: guessing is punished | "Guess, and the house rearranges itself." | after the first re-roll |
+| Puzzle: the mirrored wing | "Every room here has a twin. The twin doesn't agree." | entering the mirrored wing |
+| Keys: one section opens another | "What one place gives, another asks for." | the first key |
+
+**Technical (Proposed):** one `black_hint_seen` list per player (the same idea as Ocean's `story_seen`). Each hint's trigger checks it, plays the line, and adds itself. Walk triggers at the right spots, and calls from the collapse, teleport and re-roll scripts for event-based hints.
+
 ### Player thoughts (from the first drafts; the user liked these as dialogue)
 - **Cave shifts:** "That wasn't there before."
 - **Debris collapses behind them:** "Something gave way. Not because of me. Probably."
@@ -143,6 +172,21 @@ Before building, list every junction in a table:
 That table makes the "subconscious loops" deliberate and lets us check the ratio. A guess to tune in playtesting: roughly 2 in 3 key junctions mislead, with honest ones mixed in so players keep trusting their instincts just enough. Claude can turn the table into a checker that reports the ratios and how far apart each trained habit is from its betrayal.
 
 
+### Stretch 3: the glass cavern (user idea, 2026-12-15)
+The last stretch opens out into a **huge cavern, and the maze in it is built from dark glass**: a mix of greys and black (gray, black and light-gray stained glass, plus tinted glass). It's **3D**, with drop-downs and climbs.
+- **The trap:** after two tight, dark stretches, seeing far *feels* like help. It actually makes things worse. There are fewer landmarks, paths blend into each other the further you look, and it's hard to tell where you are or which path in the distance is the one you're on.
+- **It fits the plan:** after two stretches of "you can't see enough", now you can see everything and it still doesn't help. That's the last betrayal, and it ties in with "stretch 3 mixes both".
+- **No collapse here** (**Decided**, user): the collapse stays in stretches 1 and 2. The cavern does its own work.
+
+**Building notes (Claude, Proposed):**
+- **Glass rendering helps the confusion.** Minecraft doesn't draw the faces between two touching blocks of the *same* glass, so a run of one colour reads as one solid shape and junctions vanish into it. A colour change draws an edge. Use same-colour runs to hide where paths split, and colour changes to suggest edges and turns that aren't really there.
+- **Tinted glass blocks light, stained glass doesn't.** Behind tinted glass it goes dark; behind stained glass light carries. That gives two tools: tinted walls make "windows" of darkness, and light behind stained glass can draw the eye to the wrong path (the visible-goal pull from "Hard without gimmicks").
+- **Keep it a maze, not parkour** (pure sections). Paths are **enclosed glass tunnels**, so nobody can fall off an edge. Climbs are stairs, slabs or ladders. Drop-downs are short, need no skill, and are **one-way**: a wrong drop can't be climbed back, only looped round, which makes each drop a real decision.
+- **Depth reads as darkness.** Looking through several layers of tinted and stained glass, far paths fade to black. Layers that look close can be far apart, and the other way round.
+- **The exit is visible early,** somewhere through the glass, and the true route keeps turning away from it.
+- **Landmarks are rare on purpose.** The few that exist (a light, an odd block in the glass) are best repeated, so they lie (technique 4).
+
+### The collapse (user idea, 2026-12-15; Proposed)
 "It was always going to close", taken literally. Once you're in the maze, a part of it **collapses after a set time**, and then you can't reach it. Nobody tells you. The **only way to reopen it** is a trigger near the start that you don't know about.
 
 **Difficulty verdict (Claude):** not too hard for black, **as long as each hidden rule leaves a trace** players can notice and connect. Hard-but-fair means the player can learn it from what happens in game. Unfair means nothing in game would ever tell them. Four things keep it fair:
@@ -158,7 +202,7 @@ A narrator line or player thought after the 3rd collapse can nudge without expla
 - **The hidden trigger** (near the start) reopens the passage (`/fill` back to open) and starts a fresh clock. Anyone can use it, so in co-op a friend can "fix" it once they've worked it out. That's fine: they still have to know.
 - **When the clock runs out:** teleport anyone standing in the collapse zone out (Region, as in the Ocean exit), then drop the debris.
 - **Stages (optional):** instead of one collapse, several routes close one after another. The faster you are, the more routes are still open, which adds route-planning on top of the race.
-- **With the key loop:** each visit replays the maze, so the race replays too. Keep the collapse inside one stretch so the clock doesn't stretch across the whole section.
+- **Where:** stretches 1 and 2 only (**Decided**, user), not the glass cavern. Each collapse sits inside one stretch, so the clock doesn't run across the whole section. With the key loop, each visit replays the maze, so the race replays too.
 
 ### The two teleports (user design, 2026-12-15)
 **Teleport 1: turn around at once.** You can only get past the first teleport by *using* it.
@@ -320,7 +364,7 @@ Why it fits: you give up something in one place to move on in another ("three ki
 
 1. Narrator: react to take 2 (more oblique), and settle the voice.
 2. Puzzle rooms: expand the four (music, library, clock, mirrored wing), and confirm how they fit into the 3 stretches.
-3. Maze: the layout comes first ("Hard without gimmicks"): pick the habits to train and betray, and start the junction table. Then the collapse timer (stretch 2, or inside the glass cavern? one collapse or stages?). Stretch 3 is the glass cavern (decided direction). The two-teleport design is set; its open questions are in TESTING.md.
+3. Maze: the layout comes first ("Hard without gimmicks"): pick the habits to train and betray, and start the junction table. Then the collapse timer (stretches 1 and 2 only: one collapse each, or stages?). Stretch 3 is the glass cavern (decided direction). The two-teleport design is set; its open questions are in TESTING.md.
 4. Which stats get leaderboards, and where the heads go (finale, hub, the manor's mini parkour).
 5. Settings: void rooms, cave and manor are first ideas, and can change.
 6. Prototyping: later, once the idea is more polished (user).
