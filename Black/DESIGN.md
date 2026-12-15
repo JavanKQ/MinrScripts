@@ -113,11 +113,12 @@ Why it fits: you give up something in one place to move on in another ("three ki
 - **Position in a section is not kept between visits.** Coming back, they work through each section again up to where they were. Their keys open the gates on the way, so the re-run is "play it again", not "earn it again".
 - **Within a visit, normal checkpoints.** Not every missed jump is a total reset. The physical design (the user's job) keeps the parkour challenging but not unfun.
 
-### Technical (Proposed)
-- **Gates check a per-player flag**, not an item: `black_keys` (e.g. a String list like `"M1,P1"`). If keys are also items in the hub, they're for show and for the feel of picking them up. A gate that checked the item would let a friend hand theirs over, which breaks the per-player design. The hub "key shelf" only gives a player the keys their flag says they've earned.
-- **Script checkpoints instead of Minr's**, so that "position isn't kept" can be enforced. Each checkpoint stores its spot in a per-player variable, and the fall floor teleports there.
-- **What counts as "coming back":** proposed, arriving through the map's entrance (the warp landing), which clears that player's section checkpoints. Walking from a section back to the hub mid-visit doesn't clear them. Another option: clear them when the playtime gap since the last Black trigger is large.
-- **To find out (user):** how Minr's own `/checkpoint` system behaves on a map like this. Does it restore position when a player warps back, and can a map turn it off or clear it? If it can't be turned off, it would undo "position isn't kept".
+### Technical
+- **Gates check a per-player record in the scripts** (**Decided**, user): `black_keys` (proposed format: a String list like `"M1,P1"`).
+- **Keys are also physical items** (**Decided**), but only as a sign of what you've done and what's left. A player *can* hand one to a friend; it just won't open anything for them. The hub key shelf gives each player the keys their record says they've earned, as often as they like.
+- **One Minr checkpoint, in the hub** (**Decided**). There are no Minr checkpoints inside the sections.
+- **Checkpoints inside sections are handled by the scripts** (Proposed): each one stores its spot in a per-player variable, and the fall floor teleports there. They only matter during a visit; nothing important in a section lasts past the hub.
+- **What clears them** (Proposed): arriving at the hub, either through the map's entrance or via the hub's Minr checkpoint. Simplest version: entering a section from the hub always starts it from the beginning, and the gates you hold keys for open as you reach them.
 
 ## Marathon systems
 
@@ -140,11 +141,11 @@ Why it fits: you give up something in one place to move on in another ("three ki
 
 ## Open decisions
 
-1. Interlocking progression details: the key loop (proposed Parkour → Maze → Puzzle → Parkour), keys as items or not, what counts as "coming back", and how Minr's own checkpoints interact.
+1. The key loop (proposed Parkour → Maze → Puzzle → Parkour).
 2. The settings for the three losses (rough ideas only so far).
 3. The narrator's voice: Claude to draft sample lines for one section, for the user to react to.
 4. The user's existing puzzle ideas.
 5. Which stats get leaderboards, and where the heads go.
 6. Where to prototype on the test server, and which mechanic to test first. Suggested first: the relative-offset invisible teleport, then a collapsing jump.
 
-Settled 2026-12-15: hub with any order; one setting and theme per section, ambiguous; co-op allowed but low value; stats and leaderboards instead of a finishers list; themes are "three kinds of loss"; narration keyed by count, not by which section; playtime from `getTimePlayed()` deltas; 3 stretches per section with keys from other sections; keys permanent (collected in the hub), position not kept between visits.
+Settled 2026-12-15: hub with any order; one setting and theme per section, ambiguous; co-op allowed but low value; stats and leaderboards instead of a finishers list; themes are "three kinds of loss"; narration keyed by count, not by which section; playtime from `getTimePlayed()` deltas; 3 stretches per section with keys from other sections; keys permanent (collected in the hub), position not kept between visits; one Minr checkpoint (hub); keys are physical items as a sign only, while gates check the script record.
