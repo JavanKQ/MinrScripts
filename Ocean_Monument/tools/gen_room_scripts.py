@@ -198,7 +198,7 @@ DOOR_COOLDOWN = 5
 # Empty values make the scripts say "coordinates haven't been set yet".
 MAIN = {
     "INST_SECONDS": 15,
-    "PARKOUR_SECONDS": 30,
+    "PARKOUR_SECONDS": 20,  # hand-timed by the user, 2026-12-14
     # Room 4 post-puzzle parkour, in jump order (2026-11-25).
     "PARKOUR_BLOCKS": [
         "11443 161 10994 minecraft:light_blue_stained_glass_pane",

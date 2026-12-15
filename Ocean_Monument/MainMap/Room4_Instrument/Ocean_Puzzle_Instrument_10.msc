@@ -33,7 +33,7 @@
 #   - All 10 in order and in time, but some voices mistuned: the
 #     Oracle says how many (never which). No hearts are lost.
 #   - All 10 in order, in time and in tune: the parkour course
-#     appears for 30 seconds, and the player and online
+#     appears for 20 seconds, and the player and online
 #     teammates are marked as having played it (solved4, which
 #     Finish checks). Then the course disappears again.
 #     Failing the parkour means playing the melody again.
@@ -150,8 +150,8 @@
 @fi
 @done
 @fi
-# --- Raise the course; sink it 30s after the LAST correct melody ---
-@define Long closeAt = now + 30000L
+# --- Raise the course; sink it 20s after the LAST correct melody ---
+@define Long closeAt = now + 20000L
 @if course == ""
 @player &7&o[Note] The parkour course's coordinates haven't been set yet.
 @return
@@ -160,7 +160,7 @@
 @for String c in course.split(";")
 @bypass /setblock {{c}}
 @done
-@delay 30s
+@delay 20s
 @if parkour_close_at <= closeAt
 @define String[] xyz = course.split(";")
 @for String c in course.split(";")
