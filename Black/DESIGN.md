@@ -100,7 +100,49 @@ Technical notes:
   - Coordinates can't be hidden per map (`reducedDebugInfo` is a world gamerule), so players who watch F3 will spot the teleport. That's fine: finding it is the point.
 - **Checkpoints mark real progress**, like the 30-hour maze.
 
-### The collapse (user idea, 2026-12-15; Proposed)
+### Hard without gimmicks (user, 2026-12-15)
+The gimmicks (collapse, teleports, shifting walls) are seasoning. **The layout itself has to be hard to navigate with all of them turned off**, or the maze will feel cheap. The black maze the user finished had no gimmicks at all: it was built so that players tend to make the wrong decisions. The goal is to do that on purpose: **the design quietly nudges players toward the same wrong choices again and again, spread out enough that they don't notice the pattern for a long time.**
+
+**Fair vs cheap:** a fair maze gives players all the information and lets their instincts mislead them. A cheap maze hides the information (pixel-hunting for a hidden gap, invisible rules with no trace).
+
+#### The instincts to exploit (Claude)
+At a junction, most players lean toward the path that is:
+- **lighter, wider, taller, more open**
+- **straight ahead**, the "good continuation", over a side turn
+- **forward and away from where they've been**, over anything that feels like backtracking
+- **toward a goal they can see** (a light, a structure, an opening in the distance)
+- **built or decorated**, so it looks intended and important
+- **new**, over something that looks like a place they've already been
+- **level or upward**, over dropping into a pit or squeezing through a crack
+
+And once on a path:
+- **Sunk cost:** the longer they've walked down a branch, the more sure they are it's right.
+- **Confirmation:** "progress" cues (going deeper, a new block palette, a grander space) feel like proof.
+- **Landmarks:** they navigate by memorable features and trust those over their sense of direction.
+- **Direction:** a slow, gentle curve doesn't register as a turn, so their mental map rotates without them noticing.
+
+#### Techniques (Proposed)
+1. **The true path is usually the unattractive exit:** narrower, darker, a side turn, a step back toward where you came from, down rather than up, away from the visible goal. **Not always**, though: if the "ugly" exit is always right, players learn to pick it. Some junctions are honest, so they can't fall back on a simple rule.
+2. **Wrong branches are long, rich and rewarding.** Short dead ends are cheap to check. A wrong branch should be long, branch further, feel like progress (grand caverns, new palettes), and end somewhere confusing: a loop back to a place that looks new, or a dead end far from anywhere.
+3. **Train, then betray.** The user's "subconscious loops". Early on, the attractive choice is right several times in a row (e.g. "follow the water" or "take the wider tunnel"), so the habit forms without anyone noticing. Later, the same kind of junction turns up in a different form, and the habit is now wrong. Spread these far apart, and vary how they look, so the pattern isn't spotted quickly.
+   - This fits the **3 stretches:** stretch 1 mostly trains (honest junctions, habits form), stretch 2 betrays those habits, and stretch 3 mixes both and adds the collapse race.
+   - The two teleports already follow this pattern (teleport 1 teaches "turn around", teleport 2 punishes it), so the whole maze speaks the same language.
+4. **Landmarks that lie.** A few memorable features repeat with small differences (a fallen pillar, a pool, a skull), so players think they're somewhere they've been. Also: one big landmark visible from many places that the true path never heads straight toward. It pulls players along the wrong branches.
+5. **Turns that don't feel like turns.** Long, gentle curves and near-symmetric junctions make players lose their heading, so a hand-drawn map quietly goes wrong.
+6. **Use height.** A cave can stack paths above and below each other, with slopes that don't feel like changing level. A 2D map can't capture it, and players lose track of which level they're on.
+7. **Limit sight lines.** Corners, low ceilings and darkness keep players from seeing far enough to plan ahead. Every junction has to be decided with too little information.
+8. **Openings that are visible but look wrong**, never truly hidden. The true path can be a crack, a drop, or an alcove that looks like decoration, but it's in plain view. Spotting it is about doubting yourself, not hunting pixels.
+
+#### Designing it on paper (Proposed)
+Before building, list every junction in a table:
+- what each exit looks like (light, width, direction, decoration)
+- which exit a typical player would pick, and why
+- which exit is correct
+- whether this junction is honest, trains a habit, or betrays one
+
+That table makes the "subconscious loops" deliberate and lets us check the ratio. A guess to tune in playtesting: roughly 2 in 3 key junctions mislead, with honest ones mixed in so players keep trusting their instincts just enough. Claude can turn the table into a checker that reports the ratios and how far apart each trained habit is from its betrayal.
+
+
 "It was always going to close", taken literally. Once you're in the maze, a part of it **collapses after a set time**, and then you can't reach it. Nobody tells you. The **only way to reopen it** is a trigger near the start that you don't know about.
 
 **Difficulty verdict (Claude):** not too hard for black, **as long as each hidden rule leaves a trace** players can notice and connect. Hard-but-fair means the player can learn it from what happens in game. Unfair means nothing in game would ever tell them. Four things keep it fair:
@@ -278,7 +320,7 @@ Why it fits: you give up something in one place to move on in another ("three ki
 
 1. Narrator: react to take 2 (more oblique), and settle the voice.
 2. Puzzle rooms: expand the four (music, library, clock, mirrored wing), and confirm how they fit into the 3 stretches.
-3. Maze: the collapse timer (adopt it? which stretch? one collapse or stages?), and more mechanics so the maze reaches black. The two-teleport design is set; its open questions are in TESTING.md.
+3. Maze: the layout comes first ("Hard without gimmicks"): pick the habits to train and betray, and start the junction table. Then the collapse timer (which stretch? one collapse or stages?). The two-teleport design is set; its open questions are in TESTING.md.
 4. Which stats get leaderboards, and where the heads go (finale, hub, the manor's mini parkour).
 5. Settings: void rooms, cave and manor are first ideas, and can change.
 6. Prototyping: later, once the idea is more polished (user).
