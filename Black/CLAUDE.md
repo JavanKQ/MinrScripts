@@ -22,12 +22,14 @@ Design stage. Nothing built or scripted yet. Decided so far:
 
 - **Themes: "three kinds of loss"**: parkour = footing (control), maze = your way (direction, memory), puzzle = certainty; the finale is what's left.
 - **Settings (first ideas, can change):** parkour = the void, floating rooms like moments in time; maze = a cave with shifting walls and collapsing debris, almost supernatural; puzzle = a black manor.
-- **Narrator:** never claims control and never denies it. Claude's draft lines are in DESIGN.md, none approved yet.
-- **Key map:** mixed, not a loop (e.g. one maze stretch opens a puzzle gate, another opens a parkour gate). Claude's draft table is in DESIGN.md.
-- **Puzzle:** no instructions; players find the rules by testing. **Optional easy mini parkour** in the manor, with a fastest-time leaderboard, to clear your head.
+- **Narrator:** oblique and ambiguous, never commenting directly; never claims control and never denies it. Direct reactions go in **player thoughts** instead. Draft lines are in DESIGN.md, none approved yet.
+- **Key loop:** Parkour → Maze → Puzzle → Parkour (the end of stretch *n* of one section opens stretch *n*+1 of the next). The user rejected a mixed map.
+- **Puzzle:** no instructions; players find the rules by testing. Rooms: **music, library, clock, mirrored wing** (to expand). **Optional easy mini parkour** in the manor, with a fastest-time leaderboard, to clear your head.
+- **Maze teleports:** to pass the first one you must turn around at once (one step forward and back sends you back); at the second, turning around is wrong, and you must wait for the wall ahead to shift or find its trigger. Details in DESIGN.md.
+- **Stats:** playtime per section and per stretch, jumps (parkour), blocks walked (maze), fewest falls, visits, thinking time, mini parkour times.
 - **Playtime:** `player.getTimePlayed()` (Long ms, whole server; in the docs, untested). Add up its deltas between Black triggers, skipping big jumps. MSC lists have no sort, so write one.
 
-Open: the key map, the narrator lines, the puzzle rooms (brainstorm), which leaderboards and where. Prototyping comes after the design is more polished. See "Open decisions" in [DESIGN.md](DESIGN.md).
+Open: the narrator lines, expanding the puzzle rooms, which leaderboards and where. Prototyping comes after the design is more polished. See "Open decisions" in [DESIGN.md](DESIGN.md).
 
 ## Reference: how hard "black" is on Minr (from the user)
 

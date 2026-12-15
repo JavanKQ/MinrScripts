@@ -42,26 +42,31 @@ Each one stands alone; the link only shows once you've seen all three. The setti
 - **Agency (Decided, user):** the narrator never says it controls anything, and never denies it either. When the cave shifts or a room falls away, the player can't tell whether the voice is behind it.
 - **Writing:** the user writes or approves every line. Claude can draft.
 
-### Draft lines (Claude, for discussion; none approved)
-Style: second person, cold, short, with a little poetry. Nothing explained.
+### Narrator vs player thoughts
+- **The narrator is oblique** (user, 2026-12-15): the first drafts were too direct. The narrator never comments on what just happened in so many words. It speaks around it, in images, and could be talking about the place, the player, or itself.
+- **Player thoughts** (`&e<name>: &f&o...`, as in Ocean) carry the direct reactions. The user liked the first drafts as player dialogue, so they move here.
 
-- **Hub, first arrival:** "Three doors. Behind each one, something you'll leave there."
-- **Coming back after a long break:** "You came back. They usually do."
-- **Parkour, first entry:** "Every room here was somewhere, once. You're only passing through."
-- **Parkour, 10th fall:** "You fell. The moment didn't notice."
-- **Parkour, 50th fall:** "Fifty. It's starting to know you."
-- **Parkour, 200th fall:** "Falling is the one thing here you've mastered."
-- **Maze, first entry:** "Remember the way in. It won't help, but remember it."
-- **Maze, first time the walls shift near you:** "That wasn't there before. I didn't move it." *(pause)* "I didn't stop it either."
-- **Maze, debris collapses behind them:** "Something gave way. Not because of you. Probably."
-- **Puzzle, first entry:** "No one will tell you the rules. No one told the last one either."
-- **Puzzle, 25th wrong answer:** "You're not guessing anymore. You're asking. It's answering."
-- **First key (any section):** "You took something. It'll want something back."
-- **Second key:** "Two. Lighter, somehow."
-- **Last key:** "There's nothing left to take. Go and see what remains."
+### Draft narrator lines, take 2 (Claude; none approved)
+- **Hub, first arrival:** "Everyone who comes here leaves something. Few notice what."
+- **Coming back after a long break:** "The dark kept your place. It didn't keep it warm."
+- **Parkour, first entry:** "Not places. The moments places happened in."
+- **Parkour, a fall milestone:** "Down is the only direction that has never lied."
+- **Maze, first entry:** "Stone remembers every path. It just doesn't keep them."
+- **Maze, after a shift:** "Nothing here moves. Things only stop being where they were."
+- **Maze, after a collapse:** "It was always going to close. Someone only happened to be there."
+- **Puzzle, first entry:** "The house has rules. It has never been asked to explain them."
+- **First key:** "Something given. Something owed."
+- **Last key:** "Nothing left to take. Only what remains."
 
+### Player thoughts (from the first drafts; the user liked these as dialogue)
+- **Cave shifts:** "That wasn't there before."
+- **Debris collapses behind them:** "Something gave way. Not because of me. Probably."
+- **Parkour, 10th fall:** "I fell. The moment didn't notice."
+- **Parkour, 50th fall:** "Fifty. It's starting to know me."
+- **Puzzle, first entry:** "No one's going to tell me the rules."
+- **Coming back:** "I came back. Of course I came back."
 
-## Section 1: Parkour
+## Section 1: Parkour## Section 1: Parkour
 
 **Setting (user idea, can change):** the void. Floating rooms, like moments in time, that you move through one after another. All black.
 
@@ -95,6 +100,31 @@ Technical notes:
   - Coordinates can't be hidden per map (`reducedDebugInfo` is a world gamerule), so players who watch F3 will spot the teleport. That's fine: finding it is the point.
 - **Checkpoints mark real progress**, like the 30-hour maze.
 
+### The two teleports (user design, 2026-12-15)
+**Teleport 1: turn around at once.** You can only get past the first teleport by *using* it.
+- You walk down a corridor (A) and cross a hidden line that moves you to an identical corridor (B). Nothing looks different.
+- The way on is to **turn around straight away** and go "back the way you came". In B, that direction is new ground, but it looks exactly like the corridor you just walked.
+- If you take even one step forward first and then turn back, you cross a second hidden line and land back in A, so "going back" really does take you back. The trick only works if you turn around on the spot.
+- Going forward in B leads on for a while, then quietly drops you back into A somewhere familiar, so it feels like the corridor just loops.
+
+**Teleport 2: don't turn around.** Later, a second teleport looks like the first, but the lesson from teleport 1 is now wrong.
+- Turning around after this one sends you back. The way on is **forward**, but forward is blocked by a wall.
+- You have to **wait** for the wall to shift, or **find what shifts it** (a trigger somewhere nearby).
+- The place is built to look identical to somewhere else you already know, e.g. a dead end you've seen before, so it doesn't occur to you to wait there or look for a trigger.
+
+**How it works (Claude, Proposed):**
+- Variables: corridor A, the line T in A (A x=10, as an example), and the identical corridor B at an offset D.
+- **T in A** (one bind per block across the corridor): `/tp <name> ~D ~ ~` with a relative offset, so facing and position within the block stay the same. It also stores `black_tp_at` = now.
+- **The return line in B is the arrival line itself** (B x=10), bound to send the player back to A. It only fires when the player walks *into* it from x=11. If they arrive on it and walk straight to x=9, it never fires.
+  - **Guard:** if a teleport into a walk-bound block fires that block's script, B x=10 ignores triggers within ~1 s of `black_tp_at`, so arriving doesn't bounce you straight back. Simpler alternative: put the return line one block further, at B x=11, so arriving never touches it; stepping forward into x=11 then sends you back.
+- **Teleport 2:** the same parts with the directions swapped. The line behind you in the copy sends you back, and the way forward is a shifting wall: either a global timer that opens it for a short window, or a hidden trigger nearby. Both go through the shifting-walls `/fill` states.
+- **To test on the test server:**
+  1. Does `/tp` with relative coordinates keep facing and momentum? A sprinting player might be carried into x=11 before they can turn. If so, use the x=11 variant, or move the return line to x=12.
+  2. Does teleporting into a walk-bound block fire it?
+  3. Does the destination render without a visible flicker (keep A and B close)?
+- **Stat:** each time a player is sent back counts as "teleported without noticing".
+- **Co-op tell:** a friend in A sees you vanish. That's a clue, and it fits "co-op, low value": it helps once.
+
 ## Section 3: Puzzle
 
 **Setting (user idea, can change):** a black manor.
@@ -103,17 +133,38 @@ Technical notes:
 
 **No instructions** (**Decided**, user): nothing more than "test it and find out the rules yourself".
 
-### Brainstorm: rooms in the manor (Claude, 2026-12-15; nothing picked yet)
-Each room hides a rule set that players work out by trying things. Feedback goes through per-player channels (chat, sound, particles), and answers re-roll per player where it makes sense.
+### Rooms in the manor (user picked 4, 2026-12-15)
+The user liked the **mirrored wing, the library, the clock room and the music room**; the portraits, dining room, study and candle hall are dropped for now. All four still follow the rules above: no instructions, and feedback through per-player channels.
 
-1. **The music room.** Note blocks or an organ. Each player's instrument maps notes to effects differently (a hidden, re-rolled mapping), with sound only for them. Builds on Ocean's note-block scripts.
-2. **The portrait gallery.** Portraits (item frames) that turn when clicked, and turning one turns others, by a rule players have to find. A Lights Out-style puzzle with hidden links that change per attempt.
-3. **The dining room.** Unseen guests have preferences. Players place items on plates, and the room answers with a sound or a candle going out. They work out who wants what, and the guests change per player.
-4. **The clock room.** Grandfather clocks ticking only for that player (`/playsound`). An action only counts if it lands on the right beat, and the beat pattern is the rule to find. Hard to write down and pass on.
-5. **The study.** Levers wired to a hidden state machine: the same lever does different things depending on the order of earlier pulls. Players infer the machine from the results. Re-rolled per player.
-6. **The library.** Books with text in a per-player cipher. The key is learned by experimenting (pulling a book changes something), never given. Copying the text out is useless, because the cipher differs per player.
-7. **The candle hall.** Lighting and putting out candles; some stay lit, some don't, depending on neighbours by a hidden rule (a cellular-automaton idea).
-8. **The mirrored wing.** Two identical wings, and actions in one show up in the other with a twist (flipped, delayed or inverted). Players work out the twist.
+**Proposed fit with the 3 stretches:**
+- **Stretch 1:** the music room.
+- **Stretch 2:** the library and the clock room.
+- **Stretch 3:** the mirrored wing, a mirror of the manor where the rules from the first rooms apply again, but twisted. It brings the section together: you only get through if you actually understood the earlier rules rather than stumbling on answers.
+
+#### Music room
+- An organ of note blocks. The room reacts to the **intervals** between the notes you play, not the notes themselves. The rule to find is that absolute pitch doesn't matter.
+- Each interval moves something in the room: a chandelier drops a step, a door opens a crack, a candle goes out. Which interval does what is **re-rolled per player**.
+- Feedback for one player only: a short echo (`/playsound ... record <name>`) and particles (`/particle ... force <name>`).
+- Goal: get the room into one state (e.g. every door open) using the right series of intervals. Builds on the Ocean note-block scripts, but plays differently from the Ocean song.
+
+#### Library
+- Every player gets **their own book** (`/give` of a written book): text in a substitution cipher that is **different for each player**. Copying it out to a friend or an AI is no use, since nobody else has your cipher.
+- The key is never given. Players find it by experimenting with the shelves (e.g. chiseled bookshelves: putting a book in a slot or taking it out). A lectern "reads" one line to the player in chat, and the line changes with the shelf arrangement. Working out how is the puzzle.
+- The plain text holds what's needed later (e.g. an answer for the mirrored wing).
+- **To check:** whether a script can read chiseled bookshelf slots (`getBlockDataValue("slot_0_occupied")`, etc.).
+
+#### Clock room
+- Several grandfather clocks, each ticking only for that player (`/playsound`), at **different rates and pitches**. The rates are re-rolled per player.
+- An action (a lever, a button) only counts on the right beat, e.g. when two particular clocks tick together. The rule to find is which beat counts.
+- Hard to hand off: it's rhythm and sound, heard by one player only, and it changes per player.
+- Alternative: every action in the room moves a hidden clock forward, and doors open only at certain hidden times. Players learn the cycle from the chimes.
+
+#### Mirrored wing
+- Two identical wings (fits the maze's identical places, so the map has a shared language without mixing sections).
+- What you do in one wing shows up in the other **with a twist**: flipped left-right, delayed by a few seconds, on/off inverted, or shifted one room over. Finding the twist is the rule.
+- The goal is in the wing you can't act in directly; you have to reach it by acting in the other one.
+- **Stretch 3 version:** the wing mirrors the earlier rooms. The melody runs backwards, the cipher reverses, the clocks run counter-clockwise. You use what you learned, turned inside out.
+- Blocks are shared, so the mirroring is real block changes. The twist could re-roll each time the wing resets rather than per player.
 
 **Finale of the section:** each room's result feeds into one last room, so no room can be skipped (see "A connected finale" under Levers).
 
@@ -148,23 +199,18 @@ Why it fits: you give up something in one place to move on in another ("three ki
 
 ### Shape
 - **3 stretches per section** (**Decided**). The **first stretch of every section is open**, so nobody is stuck at the start and any order works.
-- **Not a standard loop** (**Decided**, user): mix it up. For example, the first maze stretch unlocks a puzzle gate and the second maze stretch unlocks a parkour gate, so a player might not touch the parkour for three stretches in a row.
-- 6 keys: one at the end of stretches 1 and 2 of each section. 6 gates: before stretches 2 and 3 of each section. The end of stretch 3 completes the section, which the final door checks.
-- **Draft key map** (Claude; P = parkour, M = maze, Z = puzzle; "M1" = the end of maze stretch 1):
+- **A loop** (**Decided**, user 2026-12-15, after trying a mixed map). Each section's keys open the next section in the loop: **Parkour → Maze → Puzzle → Parkour**.
 
 | Key found at | Opens |
 |---|---|
-| M1 | Puzzle stretch 2 |
-| Z1 | Maze stretch 2 |
-| P1 | Maze stretch 3 |
-| M2 | Parkour stretch 2 |
-| Z2 | Parkour stretch 3 |
-| P2 | Puzzle stretch 3 |
+| end of Parkour 1 | Maze stretch 2 |
+| end of Maze 1 | Puzzle stretch 2 |
+| end of Puzzle 1 | Parkour stretch 2 |
+| end of Parkour 2 | Maze stretch 3 |
+| end of Maze 2 | Puzzle stretch 3 |
+| end of Puzzle 2 | Parkour stretch 3 |
 
-  - **No deadlock:** do all three first stretches → Maze 2 and Puzzle 2 open → Maze 2 opens Parkour 2 → Puzzle 2 opens Parkour 3 → Parkour 2 opens Puzzle 3. Maze 3 opens as soon as P1 is in hand.
-  - **The user's example happens:** after Parkour 1, the parkour stays shut until Maze 2 is done, which can be three or more stretches later.
-  - Every key opens a gate in a *different* section, so each section depends on both of the others.
-  - Any new key map has to pass the same check: there must be an order in which every gate's key is earned before the gate is reached.
+- **No deadlock:** all three first stretches are open, and their keys open all three second stretches; the second stretches' keys open all three third stretches. The end of stretch 3 completes the section, which the final door checks.
 - **Narration:** lines that join the sections are keyed to how many keys you hold, not which ones.
 
 ### Keys are permanent, position isn't (**Decided**, user)
@@ -185,16 +231,17 @@ Why it fits: you give up something in one place to move on in another ("three ki
 - **Gates:** mostly physical builds (**Decided**). Scripts only check flags where a build can't.
 - **Stats and leaderboards** (**Decided**, user 2026-12-15). Track what players **can't** look up with server commands. Finishing itself is easy to look up, so there is **no finishers list**.
   - **Per player:** deaths/falls (per section and total), time for each section (first entry to completion, wall-clock), total time (first entry to finish), maze teleports taken without noticing, puzzle wrong answers and re-rolls.
-  - **More stat ideas** (Claude, 2026-12-15; to pick from):
-    - **Playtime per section and in total** (the user wants these for sure).
+  - **Picked** (user, 2026-12-15):
+    - **Playtime per section and in total.**
+    - **Playtime per stretch,** e.g. how long each puzzle stretch took. Stretch time works the same way for all three sections.
     - **Jumps in the parkour:** `getStatistic(statistic::jump)` before and after, the same delta trick as playtime.
-    - **Distance walked in the maze:** `statistic::walkOneCm` deltas. "Blocks walked while lost" is a good stat for this map.
-    - **Fastest clean run of each parkour stretch,** start to end with no fall. Players replay stretches on each visit anyway, so this rewards it.
-    - **Longest run without falling.**
-    - **Times the cave changed while you were inside.**
+    - **Blocks walked in the maze:** `statistic::walkOneCm` deltas.
+    - **Fewest falls in the parkour** (user). It replaces "longest run without falling", which a timed version would reward idling for.
     - **Visits:** how many times a player came back to Black.
-    - **Thinking time:** playtime spent in the manor, shown as its own stat.
+    - **Thinking time:** playtime spent in the manor.
     - **Mini parkour best time** (see below).
+  - **Maybe:** a run counted in checkpoints rather than time, e.g. "most rooms cleared in a row without falling". It can't be idled. Also "times the cave changed while you were inside": the cave won't change often, so this stat would be small.
+  - **Dropped:** fastest clean run of each parkour stretch.
   - **Mini parkour in the manor** (**Decided** idea, user): a short, easy course somewhere in the manor for when players need to stop thinking. A start plate and an end plate, timed with `system::currentTimeMillis()`, and a head showing the fastest times. It gives nothing towards progress.
   - **Playtime:** the server already measures it, and MSC exposes it as `player.getTimePlayed()` (Long, milliseconds; in the docs' Player method list, not yet tested in game). It's the player's **whole-server** playtime, so it includes time on other maps. **Proposed:** every Black script the player triggers adds `getTimePlayed() - black_last_played` to their Black playtime (and to the current section), then stores the new value. If the jump is bigger than about 5 minutes, they were somewhere else in between, so add nothing (or a capped amount). Triggers are frequent in every section (checkpoints, falls, puzzle inputs), so this is close to the real time spent in Black and per section. Only snapshotting at section start and end would be simpler, but it would count days spent on other maps.
   - **Leaderboards:** heads in the finale (and maybe the hub) that show the top 5–10 for each stat, e.g. fastest per section, fastest overall, fewest deaths. A global list of player UUIDs that have finished each section; the head script builds the ranking when clicked.
@@ -211,11 +258,11 @@ Why it fits: you give up something in one place to move on in another ("three ki
 
 ## Open decisions
 
-1. The key map: the draft above, or another mix.
-2. The narrator: react to the draft lines, and settle the voice.
-3. Puzzle rooms: brainstorm further, using the user's ideas and the list above. Rule: no instructions.
+1. Narrator: react to take 2 (more oblique), and settle the voice.
+2. Puzzle rooms: expand the four (music, library, clock, mirrored wing), and confirm how they fit into the 3 stretches.
+3. Maze teleports: the two-teleport design is set; the details need a test on the test server when prototyping starts.
 4. Which stats get leaderboards, and where the heads go (finale, hub, the manor's mini parkour).
 5. Settings: void rooms, cave and manor are first ideas, and can change.
 6. Prototyping: later, once the idea is more polished (user).
 
-Settled 2026-12-15: hub with any order; one setting and theme per section, ambiguous; co-op allowed but low value; stats and leaderboards instead of a finishers list; themes are "three kinds of loss"; narration keyed by count, not by which section; the narrator never claims or denies control; playtime from `getTimePlayed()` deltas; 3 stretches per section with keys from other sections, in a mixed map rather than a loop; keys permanent (collected in the hub), position not kept between visits; one Minr checkpoint (hub); keys are physical items as a sign only, while gates check the script record; no puzzle instructions; an optional mini parkour in the manor with a leaderboard.
+Settled 2026-12-15: hub with any order; one setting and theme per section, ambiguous; co-op allowed but low value; stats and leaderboards instead of a finishers list; themes are "three kinds of loss"; narration keyed by count, not by which section; the narrator never claims or denies control; playtime from `getTimePlayed()` deltas; 3 stretches per section with keys from other sections, in a loop (Parkour → Maze → Puzzle → Parkour); keys permanent (collected in the hub), position not kept between visits; one Minr checkpoint (hub); keys are physical items as a sign only, while gates check the script record; no puzzle instructions; an optional mini parkour in the manor with a leaderboard; oblique narrator plus direct player thoughts; four puzzle rooms (music, library, clock, mirrored wing); two maze teleports (turn around at once, then don't).
