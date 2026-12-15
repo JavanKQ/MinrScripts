@@ -173,6 +173,8 @@ That table makes the "subconscious loops" deliberate and lets us check the ratio
 
 
 ### Stretch 3: the glass cavern (user idea, 2026-12-15)
+**A separate maze** (**Decided**, user 2026-12-15): the glass cavern is its own build and its own generation, not part of the cave map. The cave map covers stretches 1 and 2 only. The cavern is still generated with the same tools, but as a separate project with its own entrance and finish. *Open:* how players get there from the end of stretch 2 (a teleport, or a passage).
+
 The last stretch opens out into a **huge cavern, and the maze in it is built from dark glass**: a mix of greys and black (gray, black and light-gray stained glass, plus tinted glass). It's **3D**, with drop-downs and climbs.
 - **The trap:** after two tight, dark stretches, seeing far *feels* like help. It actually makes things worse. There are fewer landmarks, paths blend into each other the further you look, and it's hard to tell where you are or which path in the distance is the one you're on.
 - **It fits the plan:** after two stretches of "you can't see enough", now you can see everything and it still doesn't help. That's the last betrayal, and it ties in with "stretch 3 mixes both".
@@ -247,7 +249,12 @@ Start from the user's **MinecraftMazeGenerator** (GitHub `JavanKQ/MinecraftMazeG
 3. **Wrong branches are long and branch further** (sunk cost), instead of short random dead ends. The existing `adjust_finish_approach_v3.py` (a hand-tuned "sweep" spine) is a first step in this direction.
 4. **Several states.** Shifting walls and collapses are edges that open and close. The validator checks every state: the maze can be finished, and the collapse zone is only reachable within the time limit when the route is known.
 5. **Teleports and twins:** pairs of regions built identically, joined by hidden teleport edges. Teleport 1 needs a turn-around, and teleport 2 needs a wall shift.
-6. **Stretches and gates:** 3 stretches, with a key gate between each, and a checkpoint at each gate.
+6. **Two finishes in one map** (**Decided**, user 2026-12-15). The cave map holds stretches 1 and 2. The current generator has one entrance and one finish, so it needs:
+   - **Finish A:** the end of stretch 1. This is the key gate, and stretch 2 starts right behind it.
+   - **Finish B:** the end of stretch 2, which leads on to the glass cavern (a separate maze).
+   - **Proposed:** the two stretches are generated together, and the only link between them is the gate at finish A. The validator checks that stretch 1 runs from the entrance to A, that stretch 2 runs from A to B, and that no passage, drop or teleport crosses between them anywhere else.
+   - **Proposed:** the two stretches can interleave in space (side by side, or stacked on different floors), so players can catch glimpses of stretch 2 (across a chasm, through a crack) long before they can get there. This fits "you see it before you can reach it", and makes the cave feel like one place.
+   - Gimmicks per stretch: teleport 1 and a collapse in stretch 1; teleport 2 and a collapse in stretch 2 (draft).
 7. **Cave shapes:** natural caves, not a uniform 3x3 grid. Keep a grid underneath for the logic, and draw the blueprint as a guide the user builds organically. The glass cavern is the most grid-like part.
 
 **The new piece: simulated players.** Measure difficulty instead of guessing:
@@ -260,7 +267,7 @@ Run thousands of seeds and keep the ones where the bots do worst, while a player
 
 **Order of work:**
 1. Write the set pieces and stretch layout in a data file (the user's design, in a structured form).
-2. Port the v3 core and run it on Black's bounds.
+2. Port the v3 core and run it on Black's bounds, with two finishes (A and B).
 3. Add lure attributes and the bots, and tune.
 4. Add states, teleports and gates.
 5. Export blueprints for building.
@@ -428,7 +435,7 @@ Why it fits: you give up something in one place to move on in another ("three ki
 
 1. Narrator: react to take 2 (more oblique), and settle the voice.
 2. Puzzle rooms: stretch 1 observation (library?), stretch 2 mechanical (music, clock), stretch 3 finale (mirrored wing). The fit is confirmed. The observation puzzle spans the library plus other rooms (windows, vantage points players find themselves). Next: pick the rooms and vantage points, and design the details and hints.
-3. Maze generator: bounds, building method (by hand from blueprints, or WorldEdit schematics?), and the set-piece file. Plan in "Building it: a generator". Maze: the layout comes first ("Hard without gimmicks"): pick the habits to train and betray, and start the junction table. Then the collapse timer (stretches 1 and 2 only: one collapse each, or stages?). Stretch 3 is the glass cavern (decided direction). The two-teleport design is set; its open questions are in TESTING.md.
+3. Maze generator: bounds, building method (by hand from blueprints, or WorldEdit schematics?), and the set-piece file. Plan in "Building it: a generator". Maze: the layout comes first ("Hard without gimmicks"): pick the habits to train and betray, and start the junction table. Then the collapse timer (stretches 1 and 2 only: one collapse each, or stages?). Stretch 3 is the glass cavern, a separate maze generated on its own. The two-teleport design is set; its open questions are in TESTING.md.
 4. Which stats get leaderboards, and where the heads go (finale, hub, the manor's mini parkour).
 5. Settings: void rooms, cave and manor are first ideas, and can change.
 6. Prototyping: later, once the idea is more polished (user).
