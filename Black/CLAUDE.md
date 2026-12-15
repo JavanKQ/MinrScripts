@@ -20,7 +20,10 @@ Design stage. Nothing built or scripted yet. Decided so far:
 - **Co-op allowed, but low value.**
 - **No finishers list** (easy to look up with commands). Instead, **stats and leaderboards** for things that can't be looked up: deaths, time per section, playtime, total time, and so on.
 
-Open: the themes themselves (Claude proposed "three kinds of loss"), the narrator's voice, the user's puzzle ideas, which leaderboards and where. See "Open decisions" in [DESIGN.md](DESIGN.md).
+- **Themes: "three kinds of loss"**: parkour = footing (control), maze = your way (direction, memory), puzzle = certainty; the finale is what's left.
+- **Playtime:** `player.getTimePlayed()` (Long ms, whole server; in the docs, untested). Add up its deltas between Black triggers, skipping big jumps. MSC lists have no sort, so write one.
+
+Open: **interlocking progression** (the user's idea: keys from one section open later stretches of another; Claude's draft is in DESIGN.md), the settings, the narrator's voice, the user's puzzle ideas, which leaderboards and where. See "Open decisions" in [DESIGN.md](DESIGN.md).
 
 ## Reference: how hard "black" is on Minr (from the user)
 
