@@ -240,10 +240,24 @@ A narrator line or player thought after the 3rd collapse can nudge without expla
 ### Rooms in the manor (user picked 4, 2026-12-15)
 The user liked the **mirrored wing, the library, the clock room and the music room**; the portraits, dining room, study and candle hall are dropped for now. All four still follow the rules above: no instructions, and feedback through per-player channels.
 
-**Proposed fit with the 3 stretches:**
-- **Stretch 1:** the music room.
-- **Stretch 2:** the library and the clock room.
-- **Stretch 3:** the mirrored wing, a mirror of the manor where the rules from the first rooms apply again, but twisted. It brings the section together: you only get through if you actually understood the earlier rules rather than stumbling on answers.
+**Three kinds of puzzle, one per stretch** (**Decided**, user 2026-12-15):
+1. **Stretch 1: observation.** A clue puzzle, not a mechanical one. Players look at different parts of a room, take the hint they're given, and work out what it all means without operating anything. The answer is typed (`@prompt`, proven in Ocean).
+2. **Stretch 2: mechanical.** Rules found by testing (the "no instructions" puzzles).
+3. **Stretch 3: the finale,** which brings the first two together.
+
+**Proposed fit for the rooms:**
+- **Stretch 1, observation: the library** (reworked below: the key is read from the room, not worked out with the shelves).
+- **Stretch 2, mechanical: the music room and the clock room.**
+- **Stretch 3, finale: the mirrored wing.** The twin of the library has small differences from the original, and spotting them is the observation half. Those differences give the *target*, and the machinery from stretch 2 (twisted, as in a mirror) is how you *reach* it. Observation tells you what; testing tells you how.
+
+#### Observation puzzle: keeping it hard to look up (Proposed)
+A clue room is the easiest kind of puzzle to screenshot and hand to someone, or to an AI. Blocks are shared, so everyone sees the same room. Ways to keep it expensive:
+- **The room is shared; the question isn't.** The room holds many details (stopped clocks, book colours, stains, portraits, candles, odd blocks). Each player gets **their own hint**, re-rolled per player, which points to a different set of those details. A screenshot of the room is useless without your hint, and your hint is useless without the room.
+- **Details you only see from one spot.** Blocks scattered around the room that line up into a shape or symbol from exactly one viewpoint (perspective art). A screenshot from anywhere else shows nothing.
+- **Details that need being there:** something only visible in darkness or when lit, a sound only you hear while standing in one place, something seen through a window into another room.
+- **Wrong answers cost.** A wrong typed answer re-rolls your hint and locks you out for a while, so guessing a list of answers doesn't work.
+- **Spread over the room.** No single viewpoint shows everything, so one picture isn't enough.
+
 
 #### Music room
 - An organ of note blocks. The room reacts to the **intervals** between the notes you play, not the notes themselves. The rule to find is that absolute pitch doesn't matter.
@@ -252,10 +266,13 @@ The user liked the **mirrored wing, the library, the clock room and the music ro
 - Goal: get the room into one state (e.g. every door open) using the right series of intervals. Builds on the Ocean note-block scripts, but plays differently from the Ocean song.
 
 #### Library
-- Every player gets **their own book** (`/give` of a written book): text in a substitution cipher that is **different for each player**. Copying it out to a friend or an AI is no use, since nobody else has your cipher.
-- The key is never given. Players find it by experimenting with the shelves (e.g. chiseled bookshelves: putting a book in a slot or taking it out). A lectern "reads" one line to the player in chat, and the line changes with the shelf arrangement. Working out how is the puzzle.
-- The plain text holds what's needed later (e.g. an answer for the mirrored wing).
-- **To check:** whether a script can read chiseled bookshelf slots (`getBlockDataValue("slot_0_occupied")`, etc.).
+**Stretch 1, observation (reworked 2026-12-15).** Nothing to operate.
+- Every player gets **their own hint** (a written book, or a line from the narrator) that is different for each player.
+- The hint points into the room: which shelves, which colours, which details, read in which order. The library is full of details, and most of them don't matter for any one player.
+- Players put the pieces together and type the answer at a lectern (`@prompt`).
+- Option: the hint is a short text in a per-player cipher, and the **key is in the room**, e.g. the order of book colours on a shelf, or a symbol that only lines up from one spot. Copying the text out is useless without both the room and your own cipher.
+- The answer feeds the finale (the mirrored library's differences build on it).
+- *Earlier mechanical version (chiseled bookshelves change a line the lectern reads) is parked. It could return in stretch 2 if wanted.*
 
 #### Clock room
 - Several grandfather clocks, each ticking only for that player (`/playsound`), at **different rates and pitches**. The rates are re-rolled per player.
@@ -363,7 +380,7 @@ Why it fits: you give up something in one place to move on in another ("three ki
 ## Open decisions
 
 1. Narrator: react to take 2 (more oblique), and settle the voice.
-2. Puzzle rooms: expand the four (music, library, clock, mirrored wing), and confirm how they fit into the 3 stretches.
+2. Puzzle rooms: stretch 1 observation (library?), stretch 2 mechanical (music, clock), stretch 3 finale (mirrored wing). Confirm the fit, then design the observation room's details and hints.
 3. Maze: the layout comes first ("Hard without gimmicks"): pick the habits to train and betray, and start the junction table. Then the collapse timer (stretches 1 and 2 only: one collapse each, or stages?). Stretch 3 is the glass cavern (decided direction). The two-teleport design is set; its open questions are in TESTING.md.
 4. Which stats get leaderboards, and where the heads go (finale, hub, the manor's mini parkour).
 5. Settings: void rooms, cave and manor are first ideas, and can change.
