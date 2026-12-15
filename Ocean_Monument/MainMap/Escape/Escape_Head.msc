@@ -42,7 +42,15 @@
 #   and shuts the fences for the length of it, even if others are on
 #   a run; they open after its last line, unless another first-timer
 #   clicked meanwhile (global escape_fence_at).
-#   BUILD: the fences start as warped fences.
+#   Each fence has a dark prismarine block above it (11446 168 10956,
+#   11441 168 10956) that opens and shuts with it (2026-12-14).
+#   Starting a run only works standing INSIDE the fences (on
+#   11442-11445 166 10955-10957). A click from anywhere else (except
+#   to finish a run) opens the fences for 3 seconds to let the
+#   player in, ignores their clicks until then, and shuts them again
+#   unless someone is on a run (always shut during a riddle).
+#   BUILD: the fences start as warped fences with dark prismarine
+#   above them.
 #
 # Requires: puzzle1 namespace, including:
 #   /variable define puzzle1 relative Boolean echo1 = false
@@ -58,7 +66,9 @@
 # Map coordinates used inside this script:
 #   Teleport: 11443.5 241 10980.5 (standing on 11443 240 10980)
 #   Time-out teleport: 11444.5 167 10956.5 (standing on 11444 166 10956)
-#   Fences: 11446 167 10956 and 11441 167 10956 (warped fence)
+#   Fences: 11446 167 10956 and 11441 167 10956 (warped fence),
+#     with 11446 168 10956 and 11441 168 10956 (dark prismarine) above
+#   Start area (stand on): 11442 166 10955 to 11445 166 10957
 #
 # Related scripts: Escape Echo 1 and 2 (2, 3), Escape Bottle (4, 5),
 #   Ocean Puzzle Finish (11)
@@ -96,7 +106,9 @@
 @var escape_runners = kept
 @if kept == ""
 @bypass /setblock 11446 167 10956 minecraft:warped_fence
+@bypass /setblock 11446 168 10956 minecraft:dark_prismarine
 @bypass /setblock 11441 167 10956 minecraft:warped_fence
+@bypass /setblock 11441 168 10956 minecraft:dark_prismarine
 @fi
 @delay 1s
 @bypass /tp {{player.getName()}} 11443.5 241 10980.5
@@ -115,6 +127,41 @@
 @player &3Oracle: &bWander as you wish. There is no hurry left in the deep. Farewell, singer of the elders.
 @return
 @fi
+# --- Starting needs the player INSIDE the fences (2026-12-14) ---
+# Standing on 11442-11445 166 10955-10957. Anyone else (e.g. waiting
+# past a fence for a head start, or back from logging off) gets the
+# way in opened for 3 seconds, and no clicks until it shuts again.
+@define Double px = player.getX()
+@define Double py = player.getY()
+@define Double pz = player.getZ()
+@if px < 11442.0D || px >= 11446.0D || py < 166.5D || py >= 170.0D || pz < 10955.0D || pz >= 10958.0D
+@var door_ready_at = now + 3500L
+@player &7&o[Note] Step back inside the fences, then touch the Oracle again to begin.
+@bypass /setblock 11446 167 10956 air
+@bypass /setblock 11446 168 10956 air
+@bypass /setblock 11441 167 10956 air
+@bypass /setblock 11441 168 10956 air
+@delay 3s
+# Shut again unless someone is on a run (then they stay open for
+# them), but always while a first-timer's riddle is being spoken
+@define Boolean running = false
+@var nowS = Int("{{system::currentTimeMillis() / 1000L}}")
+@for String e in escape_runners.split(";")
+@if e != ""
+@var parts = e.split(":")
+@if Int(parts[1]) > nowS
+@var running = true
+@fi
+@fi
+@done
+@if !running || escape_fence_at + 13000L > system::currentTimeMillis()
+@bypass /setblock 11446 167 10956 minecraft:warped_fence
+@bypass /setblock 11446 168 10956 minecraft:dark_prismarine
+@bypass /setblock 11441 167 10956 minecraft:warped_fence
+@bypass /setblock 11441 168 10956 minecraft:dark_prismarine
+@fi
+@return
+@fi
 # --- Otherwise: start (or restart) a run ---
 @var echo1 = false
 @var echo2 = false
@@ -127,7 +174,9 @@
 @var fenceAt = now
 @var escape_fence_at = fenceAt
 @bypass /setblock 11446 167 10956 minecraft:warped_fence
+@bypass /setblock 11446 168 10956 minecraft:dark_prismarine
 @bypass /setblock 11441 167 10956 minecraft:warped_fence
+@bypass /setblock 11441 168 10956 minecraft:dark_prismarine
 @fi
 @if first || oracle_ready_at <= now
 @var oracle_ready_at = now + 45000L
@@ -162,7 +211,9 @@
 # Open the fences, unless a newcomer's riddle is still being spoken
 @if (first && escape_fence_at == fenceAt) || (!first && escape_fence_at + 13000L <= started)
 @bypass /setblock 11446 167 10956 air
+@bypass /setblock 11446 168 10956 air
 @bypass /setblock 11441 167 10956 air
+@bypass /setblock 11441 168 10956 air
 @fi
 @bypass /playsound minecraft:block.note_block.chime record {{player.getName()}} ~ ~ ~ 1 0.5
 # --- Time limit: if this run is still going after 56s, it fails ---
@@ -185,7 +236,9 @@
 @var escape_runners = kept
 @if kept == ""
 @bypass /setblock 11446 167 10956 minecraft:warped_fence
+@bypass /setblock 11446 168 10956 minecraft:dark_prismarine
 @bypass /setblock 11441 167 10956 minecraft:warped_fence
+@bypass /setblock 11441 168 10956 minecraft:dark_prismarine
 @fi
 # Back to the head, so nobody stays past the fences for a head start
 @if player.isOnline()

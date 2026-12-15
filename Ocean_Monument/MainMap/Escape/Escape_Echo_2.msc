@@ -20,7 +20,8 @@
 #
 #   With no run going (never started, timed out, or the player
 #   logged off mid-run), a click says so, explains what to do, and
-#   opens the two escape fences (11446 167 10956, 11441 167 10956)
+#   opens the two escape fences (11446 167 10956, 11441 167 10956,
+#   and the dark prismarine above them at y 168)
 #   so nobody can be shut out on this side; the escape head shuts
 #   them again when the last run ends.
 #
@@ -43,7 +44,9 @@
 # Nobody can be shut out here (e.g. after logging off mid-run while
 # the fences closed): the way back to the Oracle opens
 @bypass /setblock 11446 167 10956 air
+@bypass /setblock 11446 168 10956 air
 @bypass /setblock 11441 167 10956 air
+@bypass /setblock 11441 168 10956 air
 @player &7&o[Note] Return to the Oracle's head and click it to start (or restart) the timed run. The way back is open.
 @return
 @fi
