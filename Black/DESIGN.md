@@ -7,7 +7,7 @@ Living document. Ideas are marked **Decided**, **Proposed** (Claude's suggestion
 1. **Each section is black on its own.** Someone who only did the parkour, or only the maze, or only the puzzle, should feel they did a black map.
 2. **Pure sections.** No parkour in the maze, no puzzles in the parkour. (**Decided**)
 3. **Hard stays hard.** Guides, videos and AI help should save players as little as possible. Parkour already works this way. The maze and puzzle need scripting for it (see below).
-4. **A marathon, not a prison.** Progress saves, so players can stop and come back. (**Decided**)
+4. **A marathon, not a prison.** Keys save, so players can stop and come back; they replay sections up to where they were. (**Decided**)
 5. **Black.** Dark, gritty, horrible. The world tells the story, with very little narration and nothing corny.
 
 ## Structure
@@ -96,36 +96,32 @@ Each of those is something we can take away.
 
 **Limit to keep in mind:** blocks are shared by everyone in the room. Per-player puzzle state lives in variables, and players see it only through per-player channels: chat, sound, particles and teleports.
 
-## Interlocking progression (Proposed, user idea 2026-12-15)
+## Interlocking progression (**Decided**, user 2026-12-15)
 
-Sections aren't finished one at a time. Each section is cut into stretches, and the gate at the end of a stretch needs a **key earned in another section**. Example: to get past 20% of the maze you need the Maze Key, found 30% into the parkour. The sections stay pure (no parkour in the maze); only the progress is linked.
+Sections aren't finished one at a time. **Each section has 3 stretches**, and the gate at the end of a stretch needs a **key earned in another section**. Example: to get past the first stretch of the maze you need the Maze Key, found at the end of the first parkour stretch. The sections stay pure (no parkour in the maze); only the progress is linked.
 
-### Why it fits
-- **The theme:** you give up something in one place to move on in another, which suits "three kinds of loss".
-- **"Comes together at the end":** the three sections are tied together the whole way through, not only at the final door.
-- **Each section is still black on its own.** Nobody can finish while avoiding their weakest skill.
+Why it fits: you give up something in one place to move on in another ("three kinds of loss"); the sections are tied together the whole way, not only at the final door; and nobody finishes while avoiding their weakest skill.
 
-### Shape (draft)
-- 3 or 4 stretches per section. The **first stretch of every section is open**, so nobody is stuck at the start, and any order still works.
-- Stretch *n* of each section needs a key from stretch *n* of another section. One possible loop is Parkour → Maze → Puzzle → Parkour: the Maze Key is in the parkour, the Puzzle Key is in the maze, and the Parkour Key is in the puzzle. Each key is a one-time per-player flag, so earning it never takes anything away.
-- Loops can't deadlock, because every section's first stretch is open and each key only needs stretches you've already passed.
-- **Narration:** lines that join the sections are keyed to how many keys you hold, not which ones, so any order still plays without spoilers.
+### Shape
+- **3 stretches per section** (**Decided**). The **first stretch of every section is open**, so nobody is stuck at the start and any order works.
+- **Proposed loop:** stretch *n* of each section needs a key from stretch *n* of another section, Parkour → Maze → Puzzle → Parkour. The Maze Keys are in the parkour, the Puzzle Keys are in the maze, and the Parkour Keys are in the puzzle. That's 6 gate keys (stretches 1 and 2 of each section); the end of stretch 3 is the section's completion, checked by the final door.
+- Loops can't deadlock, because every first stretch is open and each key only needs stretches already passed.
+- **Narration:** lines that join the sections are keyed to how many keys you hold, not which ones.
 
-### "Re-doing" (to confirm)
-Proposed reading: **a key is the only real save in a section.** Dying, falling past the floor, or leaving sends you back to your last key point in that section, not to a mid-stretch checkpoint.
-- **Parkour** feels this most, as the user expects: each stretch has to be done in one go.
-- **Maze:** a re-run is cheap if you remember the way, so shifting walls (a new state each time you re-enter) keep it from being a formality.
-- **Puzzle:** per-player instances re-roll when you re-enter, so each re-run is new work, not a replay.
-- **Technical:** each section's entrance sends the player to their last key point (`black_<section>_stage`), so Minr checkpoints in the middle of a stretch wouldn't carry over.
+### Keys are permanent, position isn't (**Decided**, user)
+- **Keys are kept for good.** After leaving Black (other maps, logging off) and coming back, the player picks up every key they've earned **in the hub**, whenever they like.
+- **Position in a section is not kept between visits.** Coming back, they work through each section again up to where they were. Their keys open the gates on the way, so the re-run is "play it again", not "earn it again".
+- **Within a visit, normal checkpoints.** Not every missed jump is a total reset. The physical design (the user's job) keeps the parkour challenging but not unfun.
 
-### Risks
-- **The weakest skill blocks everything.** A puzzle expert stuck in parkour stretch 2 can't go further anywhere once the other stretches are done. That's the point of a black map, but it weakens "a marathon, not a prison". Keep the stretches short enough that each one is a goal you can reach in a session.
-- **Parkour difficulty compounds.** Restarting a whole stretch after one bad jump on top of collapsing timed jumps could push it past "one of the hardest" into unfun. Tune stretch length on the test server.
-- **Explaining it:** the hub has to show clearly which doors are locked by which key, with no text needed. Something physical works, like a lock with three slots.
+### Technical (Proposed)
+- **Gates check a per-player flag**, not an item: `black_keys` (e.g. a String list like `"M1,P1"`). If keys are also items in the hub, they're for show and for the feel of picking them up. A gate that checked the item would let a friend hand theirs over, which breaks the per-player design. The hub "key shelf" only gives a player the keys their flag says they've earned.
+- **Script checkpoints instead of Minr's**, so that "position isn't kept" can be enforced. Each checkpoint stores its spot in a per-player variable, and the fall floor teleports there.
+- **What counts as "coming back":** proposed, arriving through the map's entrance (the warp landing), which clears that player's section checkpoints. Walking from a section back to the hub mid-visit doesn't clear them. Another option: clear them when the playtime gap since the last Black trigger is large.
+- **To find out (user):** how Minr's own `/checkpoint` system behaves on a map like this. Does it restore position when a player warps back, and can a map turn it off or clear it? If it can't be turned off, it would undo "position isn't kept".
 
 ## Marathon systems
 
-- **Progress saves** (**Decided**). Variables keep what's unlocked; Minr checkpoints keep position. See "Interlocking progression" for how saving might work between keys.
+- **Progress saves** (**Decided**). Keys are kept for good; position within a section is kept only during a visit. See "Interlocking progression".
 - **Gates:** mostly physical builds (**Decided**). Scripts only check flags where a build can't.
 - **Stats and leaderboards** (**Decided**, user 2026-12-15). Track what players **can't** look up with server commands. Finishing itself is easy to look up, so there is **no finishers list**.
   - **Per player:** deaths/falls (per section and total), time for each section (first entry to completion, wall-clock), total time (first entry to finish), maze teleports taken without noticing, puzzle wrong answers and re-rolls.
@@ -144,11 +140,11 @@ Proposed reading: **a key is the only real save in a section.** Dying, falling p
 
 ## Open decisions
 
-1. Interlocking progression: adopt it? How many stretches per section, which loop, and what "re-do" means (is a key the only save?).
+1. Interlocking progression details: the key loop (proposed Parkour → Maze → Puzzle → Parkour), keys as items or not, what counts as "coming back", and how Minr's own checkpoints interact.
 2. The settings for the three losses (rough ideas only so far).
 3. The narrator's voice: Claude to draft sample lines for one section, for the user to react to.
 4. The user's existing puzzle ideas.
 5. Which stats get leaderboards, and where the heads go.
 6. Where to prototype on the test server, and which mechanic to test first. Suggested first: the relative-offset invisible teleport, then a collapsing jump.
 
-Settled 2026-12-15: hub with any order; one setting and theme per section, ambiguous; co-op allowed but low value; stats and leaderboards instead of a finishers list; themes are "three kinds of loss"; narration keyed by count, not by which section; playtime from `getTimePlayed()` deltas.
+Settled 2026-12-15: hub with any order; one setting and theme per section, ambiguous; co-op allowed but low value; stats and leaderboards instead of a finishers list; themes are "three kinds of loss"; narration keyed by count, not by which section; playtime from `getTimePlayed()` deltas; 3 stretches per section with keys from other sections; keys permanent (collected in the hub), position not kept between visits.

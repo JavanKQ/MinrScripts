@@ -15,7 +15,7 @@ Design stage. Nothing built or scripted yet. Decided so far:
 - Three pure sections, no mixing: parkour, maze, puzzle.
 - **Hub with three doors, any order.** Each section has its own setting and theme, ambiguous and unexplained, linked so that no order spoils another; it all comes together after the third.
 - **Narrator** that chimes in now and then, like *Getting Over It*, but more poetic and concise. Lines that join the sections are keyed to how many sections are done, not which.
-- Progress saves per section, so it can be played over many sessions.
+- **Interlocking progression:** 3 stretches per section; the gate after stretch 1 and stretch 2 needs a key earned in another section. Keys are permanent and collected in the hub after coming back; position in a section isn't kept between visits (replay up to where you were, with your keys opening the gates). Normal checkpoints within a visit.
 - Gates between sections are mostly physical builds, so less scripting is needed.
 - **Co-op allowed, but low value.**
 - **No finishers list** (easy to look up with commands). Instead, **stats and leaderboards** for things that can't be looked up: deaths, time per section, playtime, total time, and so on.
@@ -23,7 +23,7 @@ Design stage. Nothing built or scripted yet. Decided so far:
 - **Themes: "three kinds of loss"**: parkour = footing (control), maze = your way (direction, memory), puzzle = certainty; the finale is what's left.
 - **Playtime:** `player.getTimePlayed()` (Long ms, whole server; in the docs, untested). Add up its deltas between Black triggers, skipping big jumps. MSC lists have no sort, so write one.
 
-Open: **interlocking progression** (the user's idea: keys from one section open later stretches of another; Claude's draft is in DESIGN.md), the settings, the narrator's voice, the user's puzzle ideas, which leaderboards and where. See "Open decisions" in [DESIGN.md](DESIGN.md).
+Open: key loop and the technical side of keys/checkpoints (see DESIGN.md "Interlocking progression"), how Minr's own checkpoints behave, the settings, the narrator's voice, the user's puzzle ideas, which leaderboards and where. See "Open decisions" in [DESIGN.md](DESIGN.md).
 
 ## Reference: how hard "black" is on Minr (from the user)
 
