@@ -419,7 +419,7 @@ START = """# ==============================================================
 @var inst_wrong = 0
 @var inst_started_at = now
 @bypass /playsound minecraft:block.conduit.activate record {{player.getName()}} ~ ~ ~ 1 1
-@player &f&oThe instrument awakens... its voices await your hand.
+@player &3Oracle: &bThe instrument awakens, seeker... its voices await your hand.
 @delay @SECS@s
 @if inst_started_at == now
 @var inst_started_at = 0L

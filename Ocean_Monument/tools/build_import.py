@@ -135,6 +135,8 @@ ROOM4 = [
 ] + [
     ("Room 4", f"Room4_Instrument/Ocean_Puzzle_Instrument_Tune_{n:02d}.msc", "i", [INSTRUMENT_TUNE[n - 1]])
     for n in range(1, 11) if len(INSTRUMENT_TUNE) == 10
+] + [("Room 4", "Room4_Instrument/Ocean_Puzzle_Instrument_Broken.msc", "i",
+       [(11475, 161, 10985), (11474, 161, 10985)])
 ] + ([("Room 4", "Room4_Instrument/Ocean_Puzzle_Instrument_Start.msc", "i", [INSTRUMENT_START])]
      if INSTRUMENT_START else []) + (
     [("Room 4", "Instructions/Ocean_Puzzle_Instructions_Room4.msc", "i", [INSTRUCTIONS_ROOM4])]
@@ -164,7 +166,7 @@ TESTING = [
 # 2026-12-12: the admins had not imported oqosawuwoq (timed escape),
 # wowegolebi (Room 4) or later, so everything since the 2026-12-05
 # inasajukow round (commit 5cdc621) goes in one update.
-UPDATE_SINCE = "5cdc621"
+UPDATE_SINCE = "9538006"
 
 
 def _git(*args, input=None):

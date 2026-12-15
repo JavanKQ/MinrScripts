@@ -117,6 +117,7 @@ Room 3 door (set in the door scripts): prismarine wall, two regions: `11429 160-
 | `Room4_Instrument/Ocean_Puzzle_Instrument_01.msc` ... `_10.msc` | interact | Voice N's PLAY button in Room 4 (marked with Symbol N's skin): see the symbol table below |
 | `Room4_Instrument/Ocean_Puzzle_Instrument_Tune_01.msc` ... `_10.msc` | interact | Voice N's TUNE button, next to its PLAY button: see the symbol table below |
 | `Room4_Instrument/Ocean_Puzzle_Instrument_Start.msc` | interact | Start button: `11477 163 10985` |
+| `Room4_Instrument/Ocean_Puzzle_Instrument_Broken.msc` | interact | The 2 extra (symmetry) buttons, one bind each: `11475 161 10985` and `11474 161 10985` |
 | `Instructions/Ocean_Puzzle_Instructions_Room4.msc` | interact | Room 4 instructions head: `11464 166 10990` |
 | `Doors/Ocean_Puzzle_Door_Room4_Outside.msc` | interact | Head outside the Room 4 door: `11453 161 10992` |
 | `Doors/Ocean_Puzzle_Door_Room4_Inside.msc` | interact | Button inside the Room 4 door: `11458 161 10989` |

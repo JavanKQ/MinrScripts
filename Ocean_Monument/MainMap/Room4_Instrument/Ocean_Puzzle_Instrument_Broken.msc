@@ -1,0 +1,34 @@
+# ==============================================================
+# OCEAN PUZZLE - INSTRUMENT: BROKEN KEYS (Room 4 extra, main map only)
+# ==============================================================
+# Script type : interact
+# Bind to     : 2 buttons, one bind each (same paste):
+#               11475 161 10985 and 11474 161 10985
+#               (the extra buttons that make the instrument look
+#               symmetrical; they belong to no voice)
+# Map/area    : [FILL IN: map name] - Room 4
+# Import      : /s i i <paste URL>, then click each button
+#
+# What it does:
+#   The player remarks that these keys are broken and make no
+#   sound (one of a few lines, picked at random, as a player
+#   thought). Nothing else happens; they don't count as a hit and
+#   don't affect a performance. At most once every 3 seconds per
+#   player (shares the chime cooldown), so they can't be spammed.
+#
+# Requires: puzzle1 namespace, including:
+#   /variable define puzzle1 relative Long chime_ready_at = 0L
+#
+# Map coordinates used inside this script: none
+#
+# Related scripts: Instrument (10)
+# ==============================================================
+@using puzzle1
+@define Long now = system::currentTimeMillis()
+@if chime_ready_at > now
+@return
+@fi
+@var chime_ready_at = now + 3000L
+@define String[] lines = String["This key is broken... it makes no sound.", "Nothing. This one's long dead.", "Silent. The sea must have stolen its voice.", "These keys don't do anything. Just for show, I guess."]
+@var lines.shuffle()
+@player &e{{player.getName()}}: &f&o{{lines[0]}}
