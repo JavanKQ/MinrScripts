@@ -108,8 +108,6 @@ BINDS = [
     ("Entry", "Ocean_Puzzle_Entrance.msc", "w", xs(11441, 11446, 162, 10975)),
     ("Room 1", "Ocean_Puzzle_NoteTune.msc", "i", NOTE_BLOCKS),
     ("Room 1", "Ocean_Puzzle_Noteblocks.msc", "i", [(11474, 163, 10978)]),
-    ("Room 1", "Ocean_Puzzle_Exit.msc", "w",
-     [(11429, 159, 10990), (11429, 159, 10991), (11430, 159, 10990), (11430, 159, 10991)]),
     ("Room 1", "Ocean_Puzzle_Stairway.msc", "i", [(11440, 161, 10975)]),
     ("Room 1", "Instructions/Ocean_Puzzle_Instructions_Room1.msc", "i", [(11459, 161, 10971)]),
     ("Room 1", "Ocean_Puzzle_TeamConduit.msc", "i", [(11460, 161, 10979)]),
@@ -209,6 +207,15 @@ def _setup_since(rev):
     return [c for c in setup_commands() if c not in old]
 
 
+# Binds to take away for good (script type, coords), emitted as removes
+# at the top of the next update. Clear an entry once the admins have
+# imported an update that contains it.
+UPDATE_REMOVE = [
+    # 2026-12-14: Exit (walk) replaced by the stairway's own 10s timer
+    ("walk", [(11429, 159, 10990), (11429, 159, 10991), (11430, 159, 10990), (11430, 159, 10991)]),
+]
+
+
 def update_parts():
     changed = _changed_since(UPDATE_SINCE)
     binds = [(sec, path, typ, coords, True) for sec, path, typ, coords in BINDS + ROOM4 + TESTING
@@ -302,6 +309,11 @@ def main():
         lines.append("# --- Setup: new variables ---")
         lines += [f"@command {c}" for c in UPDATE_SETUP]
     UPDATE_SETUP = []
+    if part == "update" and UPDATE_REMOVE:
+        lines.append("# --- Scripts taken away (blocks left with no script) ---")
+        for typ, coords in UPDATE_REMOVE:
+            for x, y, z in coords:
+                lines.append(f"@command /script remove {typ} {x} {y} {z} {WORLD}")
     if part == "update":
         lines += ["# Each changed block's old script is removed first, then the",
                   "# new one is bound. Blocks marked (new) had no script before.",

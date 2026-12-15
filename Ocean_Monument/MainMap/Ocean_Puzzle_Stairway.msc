@@ -10,19 +10,22 @@
 #   For a player who already solved Room 1 and dropped back in by
 #   accident: opens the Room 1 stairway (fills it with air), the
 #   same as Submit does on a correct answer. Players who haven't
-#   solved Room 1 get one line and nothing opens. Exit closes the
-#   stairway again as usual.
+#   solved Room 1 get one line and nothing opens. The stairway
+#   closes itself 10 seconds after the LAST time it was opened
+#   (here or by Submit; global stair_close_at), moving anyone
+#   standing in it out first, like Submit.
 #   Each player can click it once every 5 seconds (shares the
 #   door heads' cooldown), so it can't be spammed.
 #
 # Map coordinates used inside this script:
-#   Stairway (2 regions, must match Submit and Exit):
+#   Stairway (2 regions, must match Submit):
 #     11442 163 10980 to 11445 163 10976
 #     11445 162 10976 to 11442 160 10976
 #
 # Requires: puzzle1 namespace (reads solved, door_ready_at; see
-#   the Submit script header)
-# Related scripts: Submit (1), Exit (3), Doors (8)
+#   the Submit script header), including:
+#   /variable define puzzle1 Long stair_close_at = 0L
+# Related scripts: Submit (1), Doors (8)
 # ==============================================================
 @using puzzle1
 @define Long now = system::currentTimeMillis()
@@ -38,3 +41,31 @@
 @bypass /fill 11445 162 10976 11442 160 10976 air
 @bypass /playsound minecraft:block.conduit.activate record {{player.getName()}} ~ ~ ~ 1 1
 @player &f&oThe way above opens.
+# --- Close the stairway 10s after the LAST time it was opened ---
+@define Long stairShut = system::currentTimeMillis() + 10000L
+@var stair_close_at = stairShut
+@delay 10s
+@if stair_close_at <= stairShut
+# Move anyone out of the blocks about to reappear (feet within 1 block)
+@define Double sx = 0.0D
+@define Double sy = 0.0D
+@define Double sz = 0.0D
+@for Player q in Region(11441, 158, 10975, 11446, 164, 10981, block.getWorld()).getPlayersInside()
+@var sx = q.getX()
+@var sy = q.getY()
+@var sz = q.getZ()
+# Does their body (0.6 wide, 1.8 tall) overlap a refilled block?
+@if (sx > 11441.7D && sx < 11446.3D && sy > 158.2D && sy < 163.0D && sz > 10975.7D && sz < 10977.3D) || (sx > 11441.7D && sx < 11446.3D && sy > 161.2D && sy < 164.0D && sz > 10975.7D && sz < 10981.3D)
+@if solved[q]
+# Solved Room 1: out at the top of the stairway
+@bypass /tp {{q.getName()}} 11445.5 161 10992.5
+@else
+# Not solved: back down into Room 1
+@bypass /tp {{q.getName()}} 11448.5 160 10972.5
+@fi
+@fi
+@done
+@bypass /fill 11445 162 10976 11442 160 10976 prismarine_bricks
+@bypass /fill 11445 163 10976 11442 163 10979 prismarine_bricks
+@bypass /fill 11445 163 10980 11442 163 10980 prismarine_stairs[facing=north]
+@fi

@@ -56,6 +56,7 @@ The tables below list every bind, for reference or for importing by hand.
 /variable define puzzle1 Long door4_close_at = 0L
 /variable define puzzle1 Long parkour_close_at = 0L
 /variable define puzzle1 Long reset_gate_close_at = 0L
+/variable define puzzle1 Long stair_close_at = 0L
 /variable define puzzle1 Long escape_fence_at = 0L
 /variable define puzzle1 String escape_runners = ""
 ```
@@ -85,13 +86,12 @@ The tables below list every bind, for reference or for importing by hand.
 |---|---|---|
 | `Ocean_Puzzle_NoteTune.msc` | interact | Each of the 10 Room 1 note blocks (10 binds, same paste): see the note block table below |
 | `Ocean_Puzzle_Noteblocks.msc` (Submit) | interact | Submit block: `11474 163 10978` |
-| `Ocean_Puzzle_Exit.msc` | walk | 4 binds (the floor of the Room 3 doorway): `11429 159 10990`, `11429 159 10991`, `11430 159 10990`, `11430 159 10991` |
 | `Ocean_Puzzle_Stairway.msc` | interact | Stairway head (reopens the stairway for players who already solved Room 1): `11440 161 10975` |
 | `Instructions/Ocean_Puzzle_Instructions_Room1.msc` | interact | Room 1 instructions head: `11459 161 10971` |
 | `Ocean_Puzzle_TeamConduit.msc` | interact | Team Conduit: `11460 161 10979` |
 | `Ocean_Puzzle_Forget.msc` | interact | Forget block: `11444 161 10999` |
 
-Room 1 stairway (set in the Submit, Stairway and Exit scripts; opened by Submit or the Stairway head, closed by Exit): prismarine bricks at `11445 162 10976` to `11442 160 10976` and `11445 163 10976` to `11442 163 10979`, plus prismarine stairs (facing north) at `11445 163 10980` to `11442 163 10980`.
+Room 1 stairway (set in the Submit and Stairway scripts; opened by Submit or the Stairway head, closes itself 10 s after the last opening): prismarine bricks at `11445 162 10976` to `11442 160 10976` and `11445 163 10976` to `11442 163 10979`, plus prismarine stairs (facing north) at `11445 163 10980` to `11442 163 10980`.
 
 ### Room 2
 
