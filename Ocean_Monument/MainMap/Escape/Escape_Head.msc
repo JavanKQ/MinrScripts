@@ -19,8 +19,10 @@
 #     first and the timer starts after its last line; otherwise one
 #     short line and the timer starts at once.
 #   - Time runs out: 56 seconds after the start, if the run hasn't
-#     been finished or restarted, the Oracle says the tide has turned
-#     and the echoes are cleared.
+#     been finished or restarted, the Oracle says the tide has turned,
+#     the echoes are cleared, and the player (if online) is teleported
+#     back to stand on 11444 166 10956 by the head (2026-12-14: so
+#     nobody waits past the fences for a head start on the next run).
 #   - Both echoes found and back in time: the Oracle's send-off
 #     (the player's song joins the elders' chorus), teleport into
 #     the open water outside the temple (standing on 11443 240
@@ -55,6 +57,7 @@
 #
 # Map coordinates used inside this script:
 #   Teleport: 11443.5 241 10980.5 (standing on 11443 240 10980)
+#   Time-out teleport: 11444.5 167 10956.5 (standing on 11444 166 10956)
 #   Fences: 11446 167 10956 and 11441 167 10956 (warped fence)
 #
 # Related scripts: Escape Echo 1 and 2 (2, 3), Escape Bottle (4, 5),
@@ -184,6 +187,10 @@
 @bypass /setblock 11446 167 10956 minecraft:warped_fence
 @bypass /setblock 11441 167 10956 minecraft:warped_fence
 @fi
+# Back to the head, so nobody stays past the fences for a head start
+@if player.isOnline()
+@bypass /tp {{player.getName()}} 11444.5 167 10956.5
+@fi
 @bypass /playsound minecraft:block.conduit.deactivate record {{player.getName()}} ~ ~ ~ 1 1
-@player &3Oracle: &bThe tide has turned, and the echoes sink back into sleep. Return to me when you would try again.
+@player &3Oracle: &bThe tide has turned, and the echoes sink back into sleep. The current carries you back to me... touch me when you would try again.
 @fi
