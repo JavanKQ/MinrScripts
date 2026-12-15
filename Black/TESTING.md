@@ -17,19 +17,19 @@ Format: **what** — why it matters — where it's used (section of [DESIGN.md](
 8. **A long `@delay` (minutes) inside one script run:** does it survive, and what happens if the server restarts during it? — Collapse timers and cycling courses. — *untested (56 s is proven in Ocean Escape)*
 
 ## Glass cavern (maze stretch 3)
-16. **Face culling between touching glass blocks:** do same-colour stained glass, and tinted glass next to tinted glass, merge visually as expected, and what does a colour boundary look like? — The cavern relies on paths blending together. — Maze: glass cavern. — *untested*
-17. **Performance:** a huge cavern full of translucent glass can lag weaker clients (translucent blocks are expensive to render). Build a test chunk and check FPS on a low-end setup. — Maze: glass cavern. — *untested*
-18. **How far the paths stay readable:** at normal render distances, do distant glass paths fade the way we want, or stay too readable? — Maze: glass cavern. — *untested*
+9. **Face culling between touching glass blocks:** do same-colour stained glass, and tinted glass next to tinted glass, merge visually as expected, and what does a colour boundary look like? — The cavern relies on paths blending together. — Maze: glass cavern. — *untested*
+10. **Performance:** a huge cavern full of translucent glass can lag weaker clients (translucent blocks are expensive to render). Build a test chunk and check FPS on a low-end setup. — Maze: glass cavern. — *untested*
+11. **How far the paths stay readable:** at normal render distances, do distant glass paths fade the way we want, or stay too readable? — Maze: glass cavern. — *untested*
 
 ## Stats
-9. **`player.getTimePlayed()`** returns whole-server playtime in milliseconds (Long). — Playtime stats. — Marathon systems: stats. — *untested*
-10. **`player.getStatistic(statistic::jump)`** and **`statistic::walkOneCm`**: do these names work, and do the values update live? — Jumps (parkour) and blocks walked (maze). — *untested*
-11. **Sorting for leaderboards:** MSC lists have no sort; a selection sort with `@for` over a list of a few hundred entries — is it fast enough when a head is clicked? — Leaderboards. — *untested*
+12. **`player.getTimePlayed()`** returns whole-server playtime in milliseconds (Long). — Playtime stats. — Marathon systems: stats. — *untested*
+13. **`player.getStatistic(statistic::jump)`** and **`statistic::walkOneCm`**: do these names work, and do the values update live? — Jumps (parkour) and blocks walked (maze). — *untested*
+14. **Sorting for leaderboards:** MSC lists have no sort; a selection sort with `@for` over a list of a few hundred entries — is it fast enough when a head is clicked? — Leaderboards. — *untested*
 
 ## Puzzle
-12. **Chiseled bookshelf slots:** can a script read them, e.g. `block.getBlockDataValue("slot_0_occupied")`? — Library. — *untested*
-13. **Giving a player their own written book** via `@bypass /give {{player.getName()}} written_book[...]` with per-player text. What's the item component syntax on this server's version? — Library. — *untested*
-14. **Several clocks ticking for one player at different rates:** can one script run play overlapping `@delay` sequences, or does it need one script run per clock? — Clock room. — *untested*
+15. **Chiseled bookshelf slots:** can a script read them, e.g. `block.getBlockDataValue("slot_0_occupied")`? — Library. — *untested*
+16. **Giving a player their own written book** via `@bypass /give {{player.getName()}} written_book[...]` with per-player text. What's the item component syntax on this server's version? — Library. — *untested*
+17. **Several clocks ticking for one player at different rates:** can one script run play overlapping `@delay` sequences, or does it need one script run per clock? — Clock room. — *untested*
 
 ## General
-15. **`block.getX/Y/Z()`** (Int per the docs). It's used in Ocean's maze chimes but not confirmed in game. — Anything that works out positions from the clicked block. — *untested*
+18. **`block.getX/Y/Z()`** (Int per the docs). It's used in Ocean's maze chimes but not confirmed in game. — Anything that works out positions from the clicked block. — *untested*
