@@ -12,7 +12,7 @@ Format: **what** — why it matters — where it's used (section of [DESIGN.md](
 
 ## Collapses and shifting walls (maze)
 5. **`/fill` of debris (gravel, blackstone) over a passage while a player stands in it:** does it suffocate or trap them? Plan: teleport anyone inside out first with `Region(...).getPlayersInside()` (proven in Ocean `MainMap/Ocean_Puzzle_Exit.msc`). — Maze: collapse timer. — *untested for this use*
-6. **Falling-block effect:** `/setblock` gravel in the air so it actually falls, for a visible collapse instead of blocks popping in. Does it land where expected, or do some drop as items? — Maze: collapse timer. — *untested*
+6. **Falling-block effect:** `/setblock` gravel in the air so it actually falls, for a visible collapse instead of blocks popping in. Does it land where expected, or do some drop as items? — Maze: collapse timer. — *untested* **GWE rule: gravity blocks are disabled in WorldEdit regions.** Ask an admin whether that also stops falling blocks placed by scripts (`/setblock`), and whether the worldedit flag can be turned off on the maze region once it's built. If gravity stays off, the collapse uses blocks popping in plus sound and particles instead.
 7. **Rumble sound heard by everyone in the cave:** a loop of `/playsound ... record <name>` over `Region(...).getPlayersInside()`. — Maze: collapse timer. — *untested for this use (per-player playsound is proven)*
 8. **A long `@delay` (minutes) inside one script run:** does it survive, and what happens if the server restarts during it? — Collapse timers and cycling courses. — *untested (56 s is proven in Ocean Escape)*
 
@@ -32,8 +32,8 @@ Format: **what** — why it matters — where it's used (section of [DESIGN.md](
 17. **Several clocks ticking for one player at different rates:** can one script run play overlapping `@delay` sequences, or does it need one script run per clock? — Clock room. — *untested*
 
 ## Building the maze
-18. **Which WorldEdit commands the user's rank can use** on the main map: `//pos1`, `//pos2`, `//set`, `//walls`, `//copy`, `//paste`, `//schem load`, and the block limit per command. — Decides how generated blueprints get built. — Maze: "Getting blueprints into the world". — *partly known: the limit is 64,000 blocks per command (user, 2026-12-15). The allowed commands are listed in https://forums.minr.org/threads/greenie-worldedit.8301/ (to copy here)*
-19. **Can an admin load a `.schem` file** we generate? — The fastest build route. — Maze: "Getting blueprints into the world". — *ask an admin*
+18. **WorldEdit**: *answered* (2026-12-15). The rules are in [../WorldEdit_Greenie.md](../WorldEdit_Greenie.md): 64,000 blocks per edit, max side 100, only in theta/epsilon, no `//schem`, no pressure plates or redstone, gravity blocks off in WE regions. Still worth a quick try: does a random pattern like `//set 60%blackstone,40%deepslate` work?
+19. **Can an admin load a `.schem` file** we generate? — The fastest build route. — Maze: "Getting blueprints into the world". — *ask an admin (the user's rank can't use `//schem`)*
 
 ## General
 20. **`block.getX/Y/Z()`** (Int per the docs). It's used in Ocean's maze chimes but not confirmed in game. — Anything that works out positions from the clicked block. — *untested*

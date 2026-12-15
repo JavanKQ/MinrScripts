@@ -12,3 +12,7 @@ https://forums.minr.org/threads/building-a-directional-signpost.3984/
 https://forums.minr.org/threads/scripts-with-rman-5-1-oddity-omissions-i.4070/
 https://forums.minr.org/threads/the-rmex-namespace.4464/
 https://forums.minr.org/threads/scripts-with-rman-6-built-in-complex-data-types.5870/
+
+WorldEdit (the user's "greenie" rank; summary in WorldEdit_Greenie.md):
+https://forums.minr.org/threads/greenie-worldedit.8301/
+https://worldedit.enginehub.org/en/latest/permissions/
