@@ -320,7 +320,7 @@ Why it fits: you give up something in one place to move on in another ("three ki
 
 1. Narrator: react to take 2 (more oblique), and settle the voice.
 2. Puzzle rooms: expand the four (music, library, clock, mirrored wing), and confirm how they fit into the 3 stretches.
-3. Maze: the layout comes first ("Hard without gimmicks"): pick the habits to train and betray, and start the junction table. Then the collapse timer (which stretch? one collapse or stages?). The two-teleport design is set; its open questions are in TESTING.md.
+3. Maze: the layout comes first ("Hard without gimmicks"): pick the habits to train and betray, and start the junction table. Then the collapse timer (stretch 2, or inside the glass cavern? one collapse or stages?). Stretch 3 is the glass cavern (decided direction). The two-teleport design is set; its open questions are in TESTING.md.
 4. Which stats get leaderboards, and where the heads go (finale, hub, the manor's mini parkour).
 5. Settings: void rooms, cave and manor are first ideas, and can change.
 6. Prototyping: later, once the idea is more polished (user).
