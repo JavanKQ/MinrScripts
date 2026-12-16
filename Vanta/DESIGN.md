@@ -205,6 +205,8 @@ A narrator line or player thought after the 3rd collapse can nudge without expla
 - **When the clock runs out:** teleport anyone standing in the collapse zone out (Region, as in the Ocean exit), then drop the debris.
 - **Stages (optional):** instead of one collapse, several routes close one after another. The faster you are, the more routes are still open, which adds route-planning on top of the race.
 - **Where:** stretches 1 and 2 only (**Decided**, user), not the glass cavern. Each collapse sits inside one stretch, so the clock doesn't run across the whole section. With the key loop, each visit replays the maze, so the race replays too.
+- **How far along** (**Decided**, user 2026-12-16): the part you have to reach in time sits **about 70 to 80% of the way to the exit**, leaning a little sooner, so it isn't so brutal by the time players realise they must go back to the start. Generator v2 places it there by route time and works out the clock from the learned route (see "The generator, v2").
+- **Making the realisation come sooner (Claude, built into v2):** a **viewpoint** earlier on the route where the collapse zone can be seen (across a chasm, through a crack), so players can tell it has closed before walking all the way there; and a **one-way chute** from the region just before the collapse back to the start region near the reset trigger, so a failed race costs a slide back rather than a long walk.
 
 ### The two teleports (user design, 2026-12-15)
 **Teleport 1: turn around at once.** You can only get past the first teleport by *using* it.
@@ -231,7 +233,9 @@ A narrator line or player thought after the 3rd collapse can nudge without expla
 - **Stat:** each time a player is sent back counts as "teleported without noticing".
 - **Co-op tell:** a friend in A sees you vanish. That's a clue, and it fits "co-op, low value": it helps once.
 
-### v1 is too easy: the layered direction (Proposed, 2026-12-16)
+### v1 is too easy: the layered direction (**Decided**, user 2026-12-16)
+**The user's answer** (2026-12-16): go with the layers. Veins are **a mix of styles**, to keep it interesting, but **no sound-guided vein**. It needs to be bigger; **we'll feel the size out as we generate**. The time targets are fine for a player who remembers everything perfectly, but real players **should get lost a lot**. **Wrong turns should cost a lot of time**, because the maze is very large and **wrong ways are designed as if they could be right**. Built as generator v2 (next section but one).
+
 **The user's read** (2026-12-16): not enough consequential decisions; with a good mental map, stretch 1 would take under an hour. Players sprint-jump, they don't walk. One of the hardest mazes on the server has an "overworld" and several interconnected "underworlds": you cross the overworld to find underworld entrances, and each underworld is a small maze with several exits that drop you somewhere else in the overworld.
 
 **The numbers agree** (`vanta-5`, at sprint-jump speed, about 7 blocks a second):
@@ -252,7 +256,7 @@ A narrator line or player thought after the 3rd collapse can nudge without expla
 - **The underworlds ("veins"):** self-contained pocket mazes inside the rock, each in a **different style**, each with 2 to 4 exits that come out in **different regions** of the Hollow. Some exits are one-way; some veins connect straight to other veins.
 - **Decisions get expensive.** Which vein to enter and which exit to take are the big choices, and a wrong exit puts you in the wrong region, where getting back costs another vein. Each big mistake costs 10 to 30 minutes, not 30 seconds.
 - **Mapping gets hard where the layers join.** The Hollow is irregular, and vein exits can come out in places that look alike (the twin idea from the teleports). Knowing how the layers connect is the real maze.
-- **Vein styles** (variety the Board likes; all pure maze, no parkour): the v1 corridor grid (it becomes one style, not the whole maze); a tight 3D crawlway; a twin vein (the teleports); a collapsing vein (the timer); a shifting-wall vein; a dark vein guided by sound; a vertical shaft maze.
+- **Vein styles** (variety the Board likes; all pure maze, no parkour): the v1 corridor grid (it becomes one style, not the whole maze); a tight 3D crawlway; a twin vein (the teleports); a collapsing vein (the timer); a shifting-wall vein; ~~a dark vein guided by sound~~ (dropped, user 2026-12-16); a vertical shaft maze.
 - **It fits what's designed:** the two teleports, the collapse and the shifting walls become features of particular veins. Gate A sits in a region you can only reach through the right chain of veins.
 - **The macro plan already exists:** the user's MinecraftMazeGenerator v3 plans exactly this shape: regions joined by one-way transitions, a guaranteed minimum number of journeys, and every place recoverable. Its region planner can plan the Hollow, with veins as the transitions.
 
@@ -261,7 +265,46 @@ A narrator line or player thought after the 3rd collapse can nudge without expla
 - A new number, **the cost of a wrong decision:** the average time lost when the mapper bot takes a wrong vein exit or branch.
 - Targets for a player with a perfect mental map (to set; the hardest maze on the server is about 30 hours in total): for example, at least 3 hours for stretch 1 and 5 for stretch 2.
 
-**Scale (rough):** per stretch, a Hollow of about 250 x 250 blocks and 40 to 60 tall, with 10 to 15 veins of roughly 50 x 50 x 25. That's bigger than v1's 163 x 40 x 163, but spread out and varied, not one big cube.
+**Scale (rough):** per stretch, a Hollow of about 250 x 250 blocks and 40 to 60 tall, with 10 to 15 veins of roughly 50 x 50 x 25. That's bigger than v1's 163 x 40 x 163, but spread out and varied, not one big cube. (v2 came out larger: see below.)
+
+### The generator, v2: the Hollow and its veins (built 2026-12-16)
+The tool is [tools/maze/vanta_maze2.py](tools/maze/vanta_maze2.py) (`py vanta_maze2.py` in that folder; settings in `config_v2.json`, defaults at the top of the script). It reuses v1 to carve the veins. Output goes to `tools/maze/out/v2-<seed>/`. The current pick is **`hollow-10`** ([report](tools/maze/out/v2-hollow-10/report.md)).
+
+**How it's built:**
+- **Regions of the Hollow** are placed on a plan; the correct route runs through neighbouring regions. Each region gets a **rank** (its place along the route). Regions off the route (**decoys**) hang off the rank they're nearest to.
+- **Progress only comes from the correct exit of the correct vein.** Every other exit, and every ledge, lands in a region of the same rank or lower. An exit into a lower rank is always a one-way drop (a two-way one would be a back door that skips ahead). So every wrong way **leads somewhere**, often to a region that looks new, and never to a short dead end. That's "wrong ways designed as if they could be right".
+- **Every region on the route offers at least two veins,** and decoy regions have veins of their own, so a wrong choice can run through several places before it brings you back.
+- **Veins** come in three styles, mixed at random: **corridor grid** (v1's 5-wide corridors, 6x6 cells on 3 levels, about 51 x 31 x 51), **crawlway** (3x3 tunnels, 9x9 on 4 levels, about 47 x 22 x 47) and **shaft maze** (mostly vertical, 5x5 on 6 levels, about 32 x 38 x 32). Each has one entrance and 2 to 4 exits; exits only open into regions within about 110 blocks, so tunnels stay short-ish.
+- **Short dead ends are gone inside veins:** any branch under 4 cells is either joined into a loop or removed, so a wrong branch is long or loops round.
+- **Most veins lie under the Hollow** (its floors are at y+24 to y+34), as real underworlds; about a fifth sit higher, in the rock between regions. Height: **75 blocks** per stretch.
+- **Set pieces are placed, not yet built:** the collapse vein (about 70 to 80% along the route), teleport 1 (stretch 1, about 40%) and teleport 2 with its shifting wall (stretch 2, about 50%) are always grid veins on the route; one or two other veins get shifting walls. **Lookalike landings** are marked: wrong exits whose landing should be built to look like the correct exit's.
+- **The collapse:** nothing after the collapse vein can be reached any other way. The reset trigger is in the start region, everything before the collapse can get back to it, there's a viewpoint and a chute (see "The collapse"), and the report gives the **clock**: the learned route from the trigger to the collapse vein's far exit, times 1.3.
+
+**Timed at sprint-jump speed** (7.1 blocks a second; climbing 2.5; a second to look around at each junction):
+- a **mapper** (perfect memory) and an **explorer** (corridors fade after an hour, but the Hollow's landmarks, the mouths it has tried and any vein whose exits it has all found stay remembered, as a player's notes would);
+- **the cost of a wrong choice:** the mapper's time from leaving the correct route until it's further along than where it left;
+- candidates are scored on hitting the targets (3 h and 5 h for perfect memory), a high cost for big wrong choices, the explorer finishing, a realistic total of at most 30 hours, and no veins crossing.
+
+**`hollow-10`:**
+
+| | Stretch 1 | Stretch 2 |
+|---|---|---|
+| Plan | 371 x 334 blocks, 75 tall | 349 x 362 blocks, 75 tall |
+| Regions / veins (on the route) | 12 / 18 (6) | 14 / 21 (7) |
+| Correct route, knowing the way | 7.6 min | 8.9 min |
+| Perfect memory | 4.7 h | 5.6 h |
+| Realistic player | 4.3 h | 4.8 h |
+| Cost of a big wrong choice (median / worst) | 36 / 131 min | 21 / 71 min |
+| Collapse vein on the route | 73 to 84% | 61 to 70% |
+| Collapse clock (learned route x 1.3) | 8.5 min | 8.5 min |
+
+**Output:** `plan_stretch1.svg` / `plan_stretch2.svg` (and `_solution`): the Hollow from above with regions, veins (style and height range), mouths (grey = two-way, orange dashed arrow = one-way drop), ledges, chute, entrance, finish, reset trigger, viewpoint and collapse vein; the solution numbers the veins in order. `veins/s<stretch>_V<n>.svg` (and `_solution` for veins on the route): all levels of one vein side by side, with mouths labelled by the region they open into and the route's level changes numbered. `worldedit_stretch1.txt` / `_stretch2.txt`: rock and carving per vein. `report.md`: the numbers, the route step by step, the collapse, set pieces and a table of veins.
+
+**Honest limits of v2:**
+- **The bots are a lower bound.** They never miss a mouth in a dark cavern, never mistake one region for a lookalike, and the collapse race, teleports and shifting walls aren't simulated. Real players will be slower, so the realistic-player hours above are the floor, not the forecast.
+- **It's big:** about 350 x 350 x 75 blocks per stretch, so roughly **700 x 350 x 75** for both side by side, or 350 x 350 x 150 stacked. Fewer or smaller veins shrink it, at the cost of time. Ask admins once we've settled the size.
+- **Some tunnels are long** (up to about 100 blocks from a vein to its region), and the plan is busy where many veins meet.
+- **The regions are only circles on the plan.** Their real shapes (chasms, cliffs, ledges, what can be seen from where) are built by hand, and that's where the Hollow's landmarks and lookalikes come from.
 
 ### The generator, v1 (built 2026-12-16)
 The tool is [tools/maze/vanta_maze.py](tools/maze/vanta_maze.py): plain Python, no packages needed. Run `py vanta_maze.py` in that folder; settings are in `config.json` (anything not set there uses the defaults at the top of the script). Output goes to `tools/maze/out/<seed>/`. The current pick is **`vanta-5`** ([report](tools/maze/out/vanta-5/report.md)). The report lists each stretch's route level by level, with every climb and drop numbered in order and its block position.
@@ -537,7 +580,7 @@ The Board's guide is in [../Board_Guidelines.md](../Board_Guidelines.md). The us
 
 1. Narrator: react to take 2 (more oblique), and settle the voice.
 2. Puzzle rooms: stretch 1 observation (library?), stretch 2 mechanical (music, clock), stretch 3 finale (mirrored wing). The fit is confirmed. The observation puzzle spans the library plus other rooms (windows, vantage points players find themselves). Next: pick the rooms and vantage points, and design the details and hints.
-3. Maze: v1 is too easy (see "v1 is too easy: the layered direction"). Agree the Hollow-and-veins direction, the time targets, and the vein styles. Earlier note: look at the v1 maps (`tools/maze/out/vanta-5/`); size and feel; then the set-piece file. Building method (WorldEdit boxes in chunks under 64,000 blocks, then shaping by hand; see "Getting blueprints into the world"), and the set-piece file. Plan in "Building it: a generator". Maze: the layout comes first ("Hard without gimmicks"): pick the habits to train and betray, and start the junction table. Then the collapse timer (stretches 1 and 2 only: one collapse each, or stages?). Stretch 3 is the glass cavern, a separate maze generated on its own. The two-teleport design is set; its open questions are in TESTING.md.
+3. Maze: the layered direction is decided and built as generator v2 (current pick `hollow-10`; see "The generator, v2"). Next: the user looks at the v2 plans and vein maps and says how the size and feel compare to what they want (it's about 350 x 350 x 75 per stretch); then the set-piece file (twins, the collapse zone, shifting-wall states, habits to train and betray). Earlier note (v1): look at the v1 maps (`tools/maze/out/vanta-5/`); size and feel; then the set-piece file. Building method (WorldEdit boxes in chunks under 64,000 blocks, then shaping by hand; see "Getting blueprints into the world"), and the set-piece file. Plan in "Building it: a generator". Maze: the layout comes first ("Hard without gimmicks"): pick the habits to train and betray, and start the junction table. Then the collapse timer (stretches 1 and 2 only: one collapse each, or stages?). Stretch 3 is the glass cavern, a separate maze generated on its own. The two-teleport design is set; its open questions are in TESTING.md.
 4. Which stats get leaderboards, and where the heads go (finale, hub, the manor's mini parkour).
 5. Settings: void rooms, cave and manor are first ideas, and can change.
 6. Prototyping: later, once the idea is more polished (user).

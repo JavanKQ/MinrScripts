@@ -54,4 +54,4 @@ Look here first when something is tricky; these all run on the server.
 
 ## Switching machines
 
-The user works on more than one machine. The `CLAUDE.md` files are the full record: Claude's memory isn't synced between machines, so anything worth keeping goes in them. On a new machine, run `git pull` first. On Windows, Python is run as `py`; elsewhere it may be `python3`.
+The user works on more than one machine. The `CLAUDE.md` files are the full record: Claude's memory isn't synced between machines, so anything worth keeping goes in them. On a new machine, run `git pull` first. On Windows, Python is run as `py`; elsewhere it may be `python3`. Don't edit files by round-tripping them through Windows PowerShell (`Get-Content` then `WriteAllText`): it reads UTF-8 as Windows-1252 and garbles symbols such as arrows (happened 2026-12-16). Use the editor tool or Python.
