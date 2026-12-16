@@ -172,7 +172,8 @@ TESTING = [
 # 2026-12-12: the admins had not imported oqosawuwoq (timed escape),
 # wowegolebi (Room 4) or later, so everything since the 2026-12-05
 # inasajukow round (commit 5cdc621) goes in one update.
-UPDATE_SINCE = "9538006"
+# 2026-12-16: the admins imported canemituku (commit 5d73311).
+UPDATE_SINCE = "5d73311"
 
 
 def _git(*args, input=None):
@@ -219,8 +220,6 @@ def _setup_since(rev):
 # at the top of the next update. Clear an entry once the admins have
 # imported an update that contains it.
 UPDATE_REMOVE = [
-    # 2026-12-14: Exit (walk) replaced by the stairway's own 10s timer
-    ("walk", [(11429, 159, 10990), (11429, 159, 10991), (11430, 159, 10990), (11430, 159, 10991)]),
     # 2026-12-16: Maze End moved up one block, to 11443 150 10988
     ("interact", [(11443, 149, 10988)]),
 ]
