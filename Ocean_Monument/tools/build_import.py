@@ -106,7 +106,7 @@ BINDS = [
     ("Maze", "Maze/Maze_Teleport.msc", "w", [(11407, 162, 10964), (11405, 162, 11002)]),
 ] + MAZE_EXTRAS + [
     ("Entry", "Ocean_Puzzle_Reset.msc", "w", [(11443, 147, 10988), (11443, 147, 10989)]),
-    ("Entry", "Maze/Maze_End.msc", "i", [(11443, 149, 10988)]),
+    ("Entry", "Maze/Maze_End.msc", "i", [(11443, 150, 10988)]),
     ("Entry", "Ocean_Puzzle_Entrance.msc", "w", xs(11441, 11446, 162, 10975)),
 ] + [
     ("Room 1", f"Room1_Buttons/Ocean_Puzzle_Room1_Play_{n:02d}.msc", "i", [NOTE_BLOCKS[n - 1]])
@@ -221,6 +221,8 @@ def _setup_since(rev):
 UPDATE_REMOVE = [
     # 2026-12-14: Exit (walk) replaced by the stairway's own 10s timer
     ("walk", [(11429, 159, 10990), (11429, 159, 10991), (11430, 159, 10990), (11430, 159, 10991)]),
+    # 2026-12-16: Maze End moved up one block, to 11443 150 10988
+    ("interact", [(11443, 149, 10988)]),
 ]
 
 

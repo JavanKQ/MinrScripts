@@ -2,7 +2,7 @@
 # MAZE - END OF THE MAZE (the Oracle and the gate)
 # ==============================================================
 # Script type : interact
-# Bind to     : 11443 149 10988 (the block players click at the
+# Bind to     : 11443 150 10988 (the block players click at the
 #               end of the maze, right before the gate and the
 #               bubble column)
 # Map/area    : [FILL IN: map name] - end of the maze
@@ -12,7 +12,9 @@
 #   The Oracle congratulates the player on finding their way
 #   through the maze and hints at the song ahead (4 lines, ~12s).
 #   After the last line the gate (11443 148 10989 to
-#   11443 149 10989) opens; it closes again 60 seconds after the
+#   11443 149 10989) opens: it's filled with light blocks (not air),
+#   which players pass through but water can't flow into, so the
+#   water doesn't flood out (2026-12-16). It closes again 60 seconds after the
 #   LAST player's lines finish, so teammates following behind can
 #   pass too. If someone is standing in the gate when it should
 #   close, it waits (5s at a time, up to a minute) until they've
@@ -30,6 +32,8 @@
 #
 # Map coordinates used inside this script:
 #   Gate: 11443 148 10989 to 11443 149 10989
+#   (moved up from 11443 149 10988 on 2026-12-16: remove the old
+#   interact script there)
 #
 # Requires: puzzle1 namespace, including:
 #   /variable define puzzle1 Long reset_gate_close_at = 0L
@@ -54,7 +58,7 @@
 # --- Open the gate; close it 60s after the LAST player's lines ---
 @define Long closeAt = system::currentTimeMillis() + 60000L
 @var reset_gate_close_at = closeAt
-@bypass /fill 11443 148 10989 11443 149 10989 air
+@bypass /fill 11443 148 10989 11443 149 10989 minecraft:light[waterlogged=false]
 @bypass /playsound minecraft:block.conduit.activate record {{player.getName()}} ~ ~ ~ 1 1
 @delay 60s
 @if reset_gate_close_at > closeAt

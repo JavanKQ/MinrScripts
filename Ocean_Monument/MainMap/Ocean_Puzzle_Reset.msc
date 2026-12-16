@@ -19,7 +19,7 @@
 #   right away and regrouped without them (or made solo if only
 #   one is left).
 #   Silent, every pass. The Oracle's end-of-maze lines and the gate
-#   are in Maze End (interact, 11443 149 10988) since 2026-12-12,
+#   are in Maze End (interact, 11443 150 10988) since 2026-12-12,
 #   so walking in and out of the trigger can't replay them.
 #
 # Placement note:
