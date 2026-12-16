@@ -1,4 +1,4 @@
-# Black: design doc
+# Vanta: design doc
 
 Living document. Everything that still needs a test in game is collected in [TESTING.md](TESTING.md). Ideas are marked **Decided**, **Proposed** (Claude's suggestion, not yet agreed) or **Open**.
 
@@ -8,7 +8,7 @@ Living document. Everything that still needs a test in game is collected in [TES
 2. **Pure sections.** No parkour in the maze, no puzzles in the parkour. (**Decided**) One exception (user, 2026-12-15): an optional, easy mini parkour in the puzzle manor to clear your head, with its own leaderboard. It gives no progress and isn't on the puzzle path.
 3. **Hard stays hard.** Guides, videos and AI help should save players as little as possible. Parkour already works this way. The maze and puzzle need scripting for it (see below).
 4. **A marathon, not a prison.** Keys save, so players can stop and come back; they replay sections up to where they were. (**Decided**)
-5. **Black.** Dark, gritty, horrible. The world tells the story, with very little narration and nothing corny.
+5. **Vanta, and then some.** Dark, gritty, horrible. The world tells the story, with very little narration and nothing corny.
 
 ## Structure
 
@@ -85,7 +85,7 @@ Players do need some ground rules, but **never stated outright**. The narrator h
 | Puzzle: the mirrored wing | "Every room here has a twin. The twin doesn't agree." | entering the mirrored wing |
 | Keys: one section opens another | "What one place gives, another asks for." | the first key |
 
-**Technical (Proposed):** one `black_hint_seen` list per player (the same idea as Ocean's `story_seen`). Each hint's trigger checks it, plays the line, and adds itself. Walk triggers at the right spots, and calls from the collapse, teleport and re-roll scripts for event-based hints.
+**Technical (Proposed):** one `vanta_hint_seen` list per player (the same idea as Ocean's `story_seen`). Each hint's trigger checks it, plays the line, and adds itself. Walk triggers at the right spots, and calls from the collapse, teleport and re-roll scripts for event-based hints.
 
 ### Player thoughts (from the first drafts; the user liked these as dialogue)
 - **Cave shifts:** "That wasn't there before."
@@ -200,7 +200,7 @@ The last stretch opens out into a **huge cavern, and the maze in it is built fro
 A narrator line or player thought after the 3rd collapse can nudge without explaining. Thought: "It's on a clock. It has to be." Narrator: "Some doors only stay open for the ones who remember them."
 
 **How it works (Proposed):**
-- **One clock for everyone in the cave**, because blocks are shared: global `black_collapse_at`. Entering the maze starts the clock *only if the passage is open and no clock is running*. If it has already collapsed, entering does nothing.
+- **One clock for everyone in the cave**, because blocks are shared: global `vanta_collapse_at`. Entering the maze starts the clock *only if the passage is open and no clock is running*. If it has already collapsed, entering does nothing.
 - **The hidden trigger** (near the start) reopens the passage (`/fill` back to open) and starts a fresh clock. Anyone can use it, so in co-op a friend can "fix" it once they've worked it out. That's fine: they still have to know.
 - **When the clock runs out:** teleport anyone standing in the collapse zone out (Region, as in the Ocean exit), then drop the debris.
 - **Stages (optional):** instead of one collapse, several routes close one after another. The faster you are, the more routes are still open, which adds route-planning on top of the race.
@@ -220,9 +220,9 @@ A narrator line or player thought after the 3rd collapse can nudge without expla
 
 **How it works (Claude, Proposed):**
 - Variables: corridor A, the line T in A (A x=10, as an example), and the identical corridor B at an offset D.
-- **T in A** (one bind per block across the corridor): `/tp <name> ~D ~ ~` with a relative offset, so facing and position within the block stay the same. It also stores `black_tp_at` = now.
+- **T in A** (one bind per block across the corridor): `/tp <name> ~D ~ ~` with a relative offset, so facing and position within the block stay the same. It also stores `vanta_tp_at` = now.
 - **The return line in B is the arrival line itself** (B x=10), bound to send the player back to A. It only fires when the player walks *into* it from x=11. If they arrive on it and walk straight to x=9, it never fires.
-  - **Guard:** if a teleport into a walk-bound block fires that block's script, B x=10 ignores triggers within ~1 s of `black_tp_at`, so arriving doesn't bounce you straight back. Simpler alternative: put the return line one block further, at B x=11, so arriving never touches it; stepping forward into x=11 then sends you back.
+  - **Guard:** if a teleport into a walk-bound block fires that block's script, B x=10 ignores triggers within ~1 s of `vanta_tp_at`, so arriving doesn't bounce you straight back. Simpler alternative: put the return line one block further, at B x=11, so arriving never touches it; stepping forward into x=11 then sends you back.
 - **Teleport 2:** the same parts with the directions swapped. The line behind you in the copy sends you back, and the way forward is a shifting wall: either a global timer that opens it for a short window, or a hidden trigger nearby. Both go through the shifting-walls `/fill` states.
 - **To test on the test server:**
   1. Does `/tp` with relative coordinates keep facing and momentum? A sprinting player might be carried into x=11 before they can turn. If so, use the x=11 variant, or move the return line to x=12.
@@ -232,7 +232,7 @@ A narrator line or player thought after the 3rd collapse can nudge without expla
 - **Co-op tell:** a friend in A sees you vanish. That's a clue, and it fits "co-op, low value": it helps once.
 
 ### Building it: a generator (Proposed, 2026-12-15)
-Start from the user's **MinecraftMazeGenerator** (GitHub `JavanKQ/MinecraftMazeGenerator`, branch `global-maze-architecture`, the v3 code). Copy the parts we need into `Black/tools/maze/` and leave that repo as it is.
+Start from the user's **MinecraftMazeGenerator** (GitHub `JavanKQ/MinecraftMazeGenerator`, branch `global-maze-architecture`, the v3 code). Copy the parts we need into `Vanta/tools/maze/` and leave that repo as it is.
 
 **What it already does (v3):**
 - A grid of 3x3 corridor cells with 1-block walls, on 3 floors with real footprints and coordinates.
@@ -243,8 +243,8 @@ Start from the user's **MinecraftMazeGenerator** (GitHub `JavanKQ/MinecraftMazeG
 
 **What carries over:** planning in layers (topology, then cells, then blocks), the directed graph (one-way drops are already supported, which the glass cavern needs), validation, seeds, and the SVG blueprints.
 
-**What has to change for Black:**
-1. **Designed, not random.** A random spanning tree is hard in a uniform way. Black's difficulty comes from *designed* junctions ("Hard without gimmicks"). So the big structure is **written by hand** in a data file, and the generator only fills in between the set pieces.
+**What has to change for Vanta:**
+1. **Designed, not random.** A random spanning tree is hard in a uniform way. Vanta's difficulty comes from *designed* junctions ("Hard without gimmicks"). So the big structure is **written by hand** in a data file, and the generator only fills in between the set pieces.
 2. **Lures on every exit.** Each corridor carries attributes (width, light, height, direction, up or down, decorated, toward the visible landmark). The generator makes the true path usually the less attractive exit, with honest junctions mixed in, per the junction table.
 3. **Wrong branches are long and branch further** (sunk cost), instead of short random dead ends. The existing `adjust_finish_approach_v3.py` (a hand-tuned "sweep" spine) is a first step in this direction.
 4. **Several states.** Shifting walls and collapses are edges that open and close. The validator checks every state: the maze can be finished, and the collapse zone is only reachable within the time limit when the route is known.
@@ -285,7 +285,7 @@ All four start from the same generated data, so we can pick later. What the user
 
 **Order of work:**
 1. Write the set pieces and stretch layout in a data file (the user's design, in a structured form).
-2. Port the v3 core and run it on Black's bounds, with two finishes (A and B).
+2. Port the v3 core and run it on Vanta's bounds, with two finishes (A and B).
 3. Add lure attributes and the bots, and tune.
 4. Add states, teleports and gates.
 5. Export blueprints for building.
@@ -407,12 +407,12 @@ Why it fits: you give up something in one place to move on in another ("three ki
 - **Narration:** lines that join the sections are keyed to how many keys you hold, not which ones.
 
 ### Keys are permanent, position isn't (**Decided**, user)
-- **Keys are kept for good.** After leaving Black (other maps, logging off) and coming back, the player picks up every key they've earned **in the hub**, whenever they like.
+- **Keys are kept for good.** After leaving Vanta (other maps, logging off) and coming back, the player picks up every key they've earned **in the hub**, whenever they like.
 - **Position in a section is not kept between visits.** Coming back, they work through each section again up to where they were. Their keys open the gates on the way, so the re-run is "play it again", not "earn it again".
 - **Within a visit, normal checkpoints.** Not every missed jump is a total reset. The physical design (the user's job) keeps the parkour challenging but not unfun.
 
 ### Technical
-- **Gates check a per-player record in the scripts** (**Decided**, user): `black_keys` (proposed format: a String list like `"M1,P1"`).
+- **Gates check a per-player record in the scripts** (**Decided**, user): `vanta_keys` (proposed format: a String list like `"M1,P1"`).
 - **Keys are also physical items** (**Decided**), but only as a sign of what you've done and what's left. A player *can* hand one to a friend; it just won't open anything for them. The hub key shelf gives each player the keys their record says they've earned, as often as they like.
 - **One Minr checkpoint, in the hub** (**Decided**). There are no Minr checkpoints inside the sections.
 - **Checkpoints inside sections are handled by the scripts** (Proposed): each one stores its spot in a per-player variable, and the fall floor teleports there. They only matter during a visit; nothing important in a section lasts past the hub.
@@ -430,13 +430,13 @@ Why it fits: you give up something in one place to move on in another ("three ki
     - **Jumps in the parkour:** `getStatistic(statistic::jump)` before and after, the same delta trick as playtime.
     - **Blocks walked in the maze:** `statistic::walkOneCm` deltas.
     - **Fewest falls in the parkour** (user). It replaces "longest run without falling", which a timed version would reward idling for.
-    - **Visits:** how many times a player came back to Black.
+    - **Visits:** how many times a player came back to Vanta.
     - **Thinking time:** playtime spent in the manor.
     - **Mini parkour best time** (see below).
   - **Maybe:** a run counted in checkpoints rather than time, e.g. "most rooms cleared in a row without falling". It can't be idled. Also "times the cave changed while you were inside": the cave won't change often, so this stat would be small.
   - **Dropped:** fastest clean run of each parkour stretch.
   - **Mini parkour in the manor** (**Decided** idea, user): a short, easy course somewhere in the manor for when players need to stop thinking. A start plate and an end plate, timed with `system::currentTimeMillis()`, and a head showing the fastest times. It gives nothing towards progress.
-  - **Playtime:** the server already measures it, and MSC exposes it as `player.getTimePlayed()` (Long, milliseconds; in the docs' Player method list, not yet tested in game). It's the player's **whole-server** playtime, so it includes time on other maps. **Proposed:** every Black script the player triggers adds `getTimePlayed() - black_last_played` to their Black playtime (and to the current section), then stores the new value. If the jump is bigger than about 5 minutes, they were somewhere else in between, so add nothing (or a capped amount). Triggers are frequent in every section (checkpoints, falls, puzzle inputs), so this is close to the real time spent in Black and per section. Only snapshotting at section start and end would be simpler, but it would count days spent on other maps.
+  - **Playtime:** the server already measures it, and MSC exposes it as `player.getTimePlayed()` (Long, milliseconds; in the docs' Player method list, not yet tested in game). It's the player's **whole-server** playtime, so it includes time on other maps. **Proposed:** every Vanta script the player triggers adds `getTimePlayed() - vanta_last_played` to their Vanta playtime (and to the current section), then stores the new value. If the jump is bigger than about 5 minutes, they were somewhere else in between, so add nothing (or a capped amount). Triggers are frequent in every section (checkpoints, falls, puzzle inputs), so this is close to the real time spent in Vanta and per section. Only snapshotting at section start and end would be simpler, but it would count days spent on other maps.
   - **Leaderboards:** heads in the finale (and maybe the hub) that show the top 5–10 for each stat, e.g. fastest per section, fastest overall, fewest deaths. A global list of player UUIDs that have finished each section; the head script builds the ranking when clicked.
   - **Sorting:** MSC lists have no sort method (the docs list `length`, `append`, `remove`, `clear`, `pop`, `reverse`, `shuffle`, `contains`, `find`, plus `sum`/`avg` for numbers). A small selection sort with `@for` works fine at these sizes.
 - **Narration:** see "Narrative" above.

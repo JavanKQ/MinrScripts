@@ -1,4 +1,4 @@
-# Black: things to test on the test server
+# Vanta: things to test on the test server
 
 Everything the design relies on that hasn't been confirmed in game yet. Testing happens later (user, 2026-12-15); this list keeps it all in one place. When something is tested, write the result here, and move confirmed syntax to "MSC syntax confirmed working" in [../CLAUDE.md](../CLAUDE.md).
 
@@ -7,7 +7,7 @@ Format: **what** — why it matters — where it's used (section of [DESIGN.md](
 ## Teleports (maze)
 1. **`/tp <name> ~D ~ ~` with a relative offset keeps facing** (yaw/pitch) and position within the block, so the jump can't be seen. — The invisible teleports depend on it. — Maze: invisible teleports. — *untested*
 2. **Does a relative `/tp` keep momentum?** A sprinting player might be carried a block past the arrival line before they can turn. — Teleport 1 ("turn around at once"). If momentum carries them, move the return line one or two blocks further. — Maze: the two teleports. — *untested*
-3. **Does teleporting a player onto a walk-bound block fire that block's walk script?** — If it does, the return line needs a ~1 s guard after `black_tp_at`, or has to sit one block further. — Maze: the two teleports. — *untested*
+3. **Does teleporting a player onto a walk-bound block fire that block's walk script?** — If it does, the return line needs a ~1 s guard after `vanta_tp_at`, or has to sit one block further. — Maze: the two teleports. — *untested*
 4. **Do the two copies render without a visible flicker, and how far apart can they be?** — The destination has to be loaded. — Maze: invisible teleports. — *untested*
 
 ## Collapses and shifting walls (maze)

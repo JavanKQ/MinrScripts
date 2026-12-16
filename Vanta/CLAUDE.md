@@ -1,10 +1,10 @@
-# Black
+# Vanta
 
-A map meant to be the hardest on zero.minr.org: three pure sections (parkour, maze, puzzle), each black-level on its own, in one map. "Black" is both the name and the theme: dark, gritty, horrible.
+A map meant to be the hardest on zero.minr.org: three pure sections (parkour, maze, puzzle), each black-level on its own, in one map. **The name is "Vanta"** (user, 2026-12-16; it was called "Black" until then): as in Vantablack: blacker than black, so harder than other black maps. "Black" remains the theme: dark, gritty, horrible.
 
 Paths here are relative to this folder. The repo-wide rules (headers for admins, import commands, color codes, confirmed MSC syntax) are in the root [../CLAUDE.md](../CLAUDE.md). For working script patterns, look in [../Ocean_Monument/](../Ocean_Monument/), but don't change anything there.
 
-- **Namespace:** `black` (`/variable define black ...`). Never reuse `puzzle1`.
+- **Namespace:** `vanta` (`/variable define vanta ...`). Never reuse `puzzle1`. (It was `black` before the rename; nothing was scripted under it.)
 - **Builder:** the user (`wocz`), solo for now. Other builders may join later.
 - **Design:** [DESIGN.md](DESIGN.md) is the living design doc. Update it as decisions are made.
 - **To test:** [TESTING.md](TESTING.md) lists every idea that still needs testing in game. Add each new untested idea there, and record results there. Testing happens later.
@@ -12,11 +12,11 @@ Paths here are relative to this folder. The repo-wide rules (headers for admins,
 ## Status (2026-12-15)
 
 Design stage. Nothing built or scripted yet. Decided so far:
-- Name and theme: "Black".
+- Name: **"Vanta"** (renamed from "Black" on 2026-12-16 to stand out from other black maps). Theme: black.
 - Three pure sections, no mixing: parkour, maze, puzzle.
 - **Hub with three doors, any order.** Each section has its own setting and theme, ambiguous and unexplained, linked so that no order spoils another; it all comes together after the third.
 - **Narrator** that chimes in now and then, like *Getting Over It*, but more poetic and concise. Lines that join the sections are keyed to how many sections are done, not which.
-- **Interlocking progression:** 3 stretches per section; the gate after stretch 1 and stretch 2 needs a key earned in another section. Keys are permanent and collected in the hub after coming back; position in a section isn't kept between visits (replay up to where you were, with your keys opening the gates). Normal checkpoints within a visit, run by the scripts. **One Minr checkpoint, in the hub.** Keys are kept in the scripts (`black_keys`, which gates check) and also exist as physical items that only show progress; a key handed to a friend won't work for them.
+- **Interlocking progression:** 3 stretches per section; the gate after stretch 1 and stretch 2 needs a key earned in another section. Keys are permanent and collected in the hub after coming back; position in a section isn't kept between visits (replay up to where you were, with your keys opening the gates). Normal checkpoints within a visit, run by the scripts. **One Minr checkpoint, in the hub.** Keys are kept in the scripts (`vanta_keys`, which gates check) and also exist as physical items that only show progress; a key handed to a friend won't work for them.
 - Gates between sections are mostly physical builds, so less scripting is needed.
 - **Co-op allowed, but low value.**
 - **No finishers list** (easy to look up with commands). Instead, **stats and leaderboards** for things that can't be looked up: deaths, time per section, playtime, total time, and so on.
@@ -28,14 +28,14 @@ Design stage. Nothing built or scripted yet. Decided so far:
 - **Puzzle:** no instructions; players find the rules by testing. **Stretch 1 = observation** (a clue room: look, read the hint, type the answer; nothing to operate), **stretch 2 = mechanical** (find the rules by testing), **stretch 3 = finale** combining both. Rooms: library (1; kept modest in size, combined with other rooms; some clues only seen from elsewhere, e.g. an upper window, from vantage points players have to find), music and clock (2), mirrored wing (3). **Optional easy mini parkour** in the manor, with a fastest-time leaderboard, to clear your head.
 - **Maze teleports:** to pass the first one you must turn around at once (one step forward and back sends you back); at the second, turning around is wrong, and you must wait for the wall ahead to shift or find its trigger. Details in DESIGN.md.
 - **Maze layout first** (user): it has to be hard with every gimmick turned off, or it feels cheap. Exploit players' instincts (light, wide, straight, forward, toward the visible goal) so they keep making the same wrong choices. Train a habit early and betray it later, spread out so the pattern goes unnoticed. Plan every junction in a table. See DESIGN.md "Hard without gimmicks".
-- **Maze generator (proposed):** start from the user's MinecraftMazeGenerator (GitHub, branch `global-maze-architecture`, v3); copy the needed parts into `Black/tools/maze/`. Set pieces are written by hand, the generator fills in between, and simulated players (instinct, habit, random, mapper bots) measure difficulty. See DESIGN.md "Building it: a generator".
+- **Maze generator (proposed):** start from the user's MinecraftMazeGenerator (GitHub, branch `global-maze-architecture`, v3); copy the needed parts into `Vanta/tools/maze/`. Set pieces are written by hand, the generator fills in between, and simulated players (instinct, habit, random, mapper bots) measure difficulty. See DESIGN.md "Building it: a generator".
 - **The cave map = maze stretches 1 and 2, with two finishes:** finish A (end of stretch 1, the key gate, with stretch 2 behind it) and finish B (end of stretch 2, leading to the glass cavern).
 - **Maze generation waits** until admins set up regions and the user has claimed space (then the user gives bounds). Build method is open: by hand from blueprints (default), typed WorldEdit boxes, an admin-loaded schematic, or a one-time `/fill` script.
 - **Maze stretch 3 = the glass cavern** (user; **a separate maze, built and generated on its own**, reached from finish B by a passage): a huge cavern with a 3D maze of dark glass (greys, black, tinted). Seeing far feels like help but disorients, since landmarks are few and paths blend. Drop-downs and climbs, no parkour (enclosed glass tunnels).
 - **Ground rules, told sideways** (user): the narrator hints at each rule in images ("the cave breathes", "even a rock never rests"), once per player, at the moment it's relevant. Draft table in DESIGN.md.
 - **Maze collapse (proposed, user idea; stretches 1 and 2 only, not the glass cavern):** part of the maze collapses a set time after you enter, without telling you; only a hidden trigger near the start reopens it. Fair if each hidden rule leaves a trace (seen open first, loud collapse, a trigger that answers, a time that fits a learned route).
 - **Stats:** playtime per section and per stretch, jumps (parkour), blocks walked (maze), fewest falls, visits, thinking time, mini parkour times.
-- **Playtime:** `player.getTimePlayed()` (Long ms, whole server; in the docs, untested). Add up its deltas between Black triggers, skipping big jumps. MSC lists have no sort, so write one.
+- **Playtime:** `player.getTimePlayed()` (Long ms, whole server; in the docs, untested). Add up its deltas between Vanta triggers, skipping big jumps. MSC lists have no sort, so write one.
 
 Open: the narrator lines, expanding the puzzle rooms, which leaderboards and where. Prototyping comes after the design is more polished. See "Open decisions" in [DESIGN.md](DESIGN.md).
 
