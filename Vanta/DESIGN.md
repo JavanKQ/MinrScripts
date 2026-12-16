@@ -231,6 +231,38 @@ A narrator line or player thought after the 3rd collapse can nudge without expla
 - **Stat:** each time a player is sent back counts as "teleported without noticing".
 - **Co-op tell:** a friend in A sees you vanish. That's a clue, and it fits "co-op, low value": it helps once.
 
+### v1 is too easy: the layered direction (Proposed, 2026-12-16)
+**The user's read** (2026-12-16): not enough consequential decisions; with a good mental map, stretch 1 would take under an hour. Players sprint-jump, they don't walk. One of the hardest mazes on the server has an "overworld" and several interconnected "underworlds": you cross the overworld to find underworld entrances, and each underworld is a small maze with several exits that drop you somewhere else in the overworld.
+
+**The numbers agree** (`vanta-5`, at sprint-jump speed, about 7 blocks a second):
+- The correct route of each stretch is about 1.7 minutes of running.
+- A player with a perfect mental map (the mapper bot) finishes stretch 1 in about **18 minutes** and stretch 2 in about **15**.
+- Only a forgetful player (the explorer bot) takes hours: about 4 hours in stretch 1, under 1 in stretch 2.
+- So v1 punishes forgetting, not bad decisions. A good mapper isn't slowed down.
+
+**Why:**
+1. **Wrong turns are cheap.** Many side branches are 1 to 3 cells. Even the long ones cost a few minutes, and you find out quickly that you're wrong.
+2. **It's easy to map.** Everything sits on an 8-block grid with evenly spaced levels, so it can be drawn on graph paper. Mazes that are black resist being mapped.
+3. **One scale of decision.** Every choice is a corridor junction; nothing is a big, expensive choice.
+
+**Scaling the same thing up doesn't fix it.** A 10-level, 500-block cube is more of the same: longer, not harder, and the Board dislikes huge uniform volumes.
+
+**Proposed: two layers, like the user's example.**
+- **The overworld ("the Hollow"):** a big natural cavern, not a grid, with chasms, cliffs and walls that split it into regions you can't cross directly. You navigate by sight and by landmarks.
+- **The underworlds ("veins"):** self-contained pocket mazes inside the rock, each in a **different style**, each with 2 to 4 exits that come out in **different regions** of the Hollow. Some exits are one-way; some veins connect straight to other veins.
+- **Decisions get expensive.** Which vein to enter and which exit to take are the big choices, and a wrong exit puts you in the wrong region, where getting back costs another vein. Each big mistake costs 10 to 30 minutes, not 30 seconds.
+- **Mapping gets hard where the layers join.** The Hollow is irregular, and vein exits can come out in places that look alike (the twin idea from the teleports). Knowing how the layers connect is the real maze.
+- **Vein styles** (variety the Board likes; all pure maze, no parkour): the v1 corridor grid (it becomes one style, not the whole maze); a tight 3D crawlway; a twin vein (the teleports); a collapsing vein (the timer); a shifting-wall vein; a dark vein guided by sound; a vertical shaft maze.
+- **It fits what's designed:** the two teleports, the collapse and the shifting walls become features of particular veins. Gate A sits in a region you can only reach through the right chain of veins.
+- **The macro plan already exists:** the user's MinecraftMazeGenerator v3 plans exactly this shape: regions joined by one-way transitions, a guaranteed minimum number of journeys, and every place recoverable. Its region planner can plan the Hollow, with veins as the transitions.
+
+**Measuring it:**
+- Time at sprint-jump speed, not cell steps.
+- A new number, **the cost of a wrong decision:** the average time lost when the mapper bot takes a wrong vein exit or branch.
+- Targets for a player with a perfect mental map (to set; the hardest maze on the server is about 30 hours in total): for example, at least 3 hours for stretch 1 and 5 for stretch 2.
+
+**Scale (rough):** per stretch, a Hollow of about 250 x 250 blocks and 40 to 60 tall, with 10 to 15 veins of roughly 50 x 50 x 25. That's bigger than v1's 163 x 40 x 163, but spread out and varied, not one big cube.
+
 ### The generator, v1 (built 2026-12-16)
 The tool is [tools/maze/vanta_maze.py](tools/maze/vanta_maze.py): plain Python, no packages needed. Run `py vanta_maze.py` in that folder; settings are in `config.json` (anything not set there uses the defaults at the top of the script). Output goes to `tools/maze/out/<seed>/`. The current pick is **`vanta-5`** ([report](tools/maze/out/vanta-5/report.md)). The report lists each stretch's route level by level, with every climb and drop numbered in order and its block position.
 
@@ -505,7 +537,7 @@ The Board's guide is in [../Board_Guidelines.md](../Board_Guidelines.md). The us
 
 1. Narrator: react to take 2 (more oblique), and settle the voice.
 2. Puzzle rooms: stretch 1 observation (library?), stretch 2 mechanical (music, clock), stretch 3 finale (mirrored wing). The fit is confirmed. The observation puzzle spans the library plus other rooms (windows, vantage points players find themselves). Next: pick the rooms and vantage points, and design the details and hints.
-3. Maze: look at the v1 maps (`tools/maze/out/vanta-5/`); size and feel; then the set-piece file. Building method (WorldEdit boxes in chunks under 64,000 blocks, then shaping by hand; see "Getting blueprints into the world"), and the set-piece file. Plan in "Building it: a generator". Maze: the layout comes first ("Hard without gimmicks"): pick the habits to train and betray, and start the junction table. Then the collapse timer (stretches 1 and 2 only: one collapse each, or stages?). Stretch 3 is the glass cavern, a separate maze generated on its own. The two-teleport design is set; its open questions are in TESTING.md.
+3. Maze: v1 is too easy (see "v1 is too easy: the layered direction"). Agree the Hollow-and-veins direction, the time targets, and the vein styles. Earlier note: look at the v1 maps (`tools/maze/out/vanta-5/`); size and feel; then the set-piece file. Building method (WorldEdit boxes in chunks under 64,000 blocks, then shaping by hand; see "Getting blueprints into the world"), and the set-piece file. Plan in "Building it: a generator". Maze: the layout comes first ("Hard without gimmicks"): pick the habits to train and betray, and start the junction table. Then the collapse timer (stretches 1 and 2 only: one collapse each, or stages?). Stretch 3 is the glass cavern, a separate maze generated on its own. The two-teleport design is set; its open questions are in TESTING.md.
 4. Which stats get leaderboards, and where the heads go (finale, hub, the manor's mini parkour).
 5. Settings: void rooms, cave and manor are first ideas, and can change.
 6. Prototyping: later, once the idea is more polished (user).
