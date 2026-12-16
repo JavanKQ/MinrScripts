@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vanta cave maze · __SEED__</title>
+<style>
+  :root { --bg:#101216; --panel:#181b21ee; --line:#2c313a; --text:#d8dbe2; --dim:#8b919c; --gold:#e8b931; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--text); font:13px/1.45 system-ui, "Segoe UI", sans-serif; overflow:hidden; }
+  #view { position:absolute; inset:0; }
+  #labels { position:absolute; inset:0; pointer-events:none; }
+  #panel { z-index:5; position:absolute; left:10px; top:10px; bottom:10px; width:330px; background:var(--panel); border:1px solid var(--line);
+           border-radius:8px; padding:12px 14px; overflow-y:auto; box-sizing:border-box; }
+  #info { z-index:5; position:absolute; right:10px; top:10px; width:360px; max-height:calc(100% - 20px); overflow-y:auto; background:var(--panel);
+          border:1px solid var(--line); border-radius:8px; padding:12px 14px; box-sizing:border-box; display:none; }
+  h1 { font-size:16px; margin:0 0 2px; } h2 { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--dim); margin:14px 0 6px; }
+  h3 { font-size:15px; margin:0 0 6px; }
+  .sub { color:var(--dim); font-size:12px; }
+  button { background:#232831; color:var(--text); border:1px solid #3a404b; border-radius:5px; padding:4px 9px; cursor:pointer; font:inherit; }
+  button:hover { border-color:#5b6372; } button.on { background:#3b3320; border-color:var(--gold); color:#fff; }
+  .row { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+  #steps { list-style:none; padding:0; margin:6px 0 0; }
+  #steps li { padding:3px 7px; border-radius:4px; cursor:pointer; color:#c3c7cf; }
+  #steps li:hover { background:#232831; } #steps li.on { background:#3b3320; color:#fff; }
+  #stepText { background:#12151a; border:1px solid var(--line); border-radius:6px; padding:8px 10px; margin-top:8px; min-height:40px; }
+  label.chk { display:flex; gap:6px; align-items:center; margin:3px 0; cursor:pointer; }
+  table { border-collapse:collapse; width:100%; margin-top:6px; } td, th { text-align:left; padding:3px 4px; border-bottom:1px solid var(--line); vertical-align:top; font-size:12px; }
+  th { color:var(--dim); font-weight:normal; }
+  .tag { display:inline-block; padding:0 6px; border-radius:9px; background:#2a2f38; font-size:11px; margin-left:4px; }
+  .tag.red { background:#5a2323; } .tag.mag { background:#4a2450; } .tag.blue { background:#22394f; } .tag.gold { background:#4d3f14; }
+  .sw { display:inline-block; width:11px; height:11px; border-radius:2px; vertical-align:-1px; margin-right:5px; }
+  .legend div { margin:2px 0; font-size:12px; }
+  .lbl { font:600 12px system-ui, sans-serif; color:#fff; text-shadow:0 0 3px #000, 0 0 6px #000; white-space:nowrap; text-align:center; }
+  .lbl small { display:block; font-weight:400; font-size:10px; color:#c9ccd3; }
+  .lbl.vein { font-size:11px; color:#e6e9ef; } .lbl.mark { font-size:13px; color:#ffe27a; } .lbl.mouth { font-size:11px; font-weight:500; }
+  .lbl.region { font-size:14px; }
+  #tip { position:absolute; pointer-events:none; background:#000c; padding:3px 7px; border-radius:4px; font-size:12px; display:none; }
+  #err { position:absolute; inset:0; display:none; align-items:center; justify-content:center; text-align:center; padding:40px; }
+  #help { z-index:5; position:absolute; left:350px; bottom:10px; color:var(--dim); font-size:12px; background:#0009; padding:4px 8px; border-radius:5px; }
+  kbd { background:#2a2f38; border-radius:3px; padding:0 4px; font:11px monospace; }
+</style>
+<script>
+  setTimeout(function () {
+    if (!window.__vantaReady) {
+      var e = document.getElementById('err');
+      e.style.display = 'flex';
+      e.innerHTML = '<div><h1>The 3D viewer could not start.</h1><p>It loads three.js from cdn.jsdelivr.net, so it needs internet. ' +
+        'If you are online, open the browser console (F12) for the error.</p></div>';
+    }
+  }, 8000);
+</script>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+               "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="view"></div>
+<div id="labels"></div>
+<div id="tip"></div>
+<div id="err"></div>
+<div id="panel">
+  <h1>Vanta cave maze</h1>
+  <div class="sub">pick <b>__SEED__</b> · the Hollow and its veins</div>
+  <div class="row" style="margin-top:10px">
+    <button id="s1">Stretch 1</button><button id="s2">Stretch 2</button>
+    <button id="ov" title="Back to the whole map (Esc)">Whole map</button>
+  </div>
+  <div id="stats" class="sub" style="margin-top:8px"></div>
+
+  <h2>Correct route, step by step</h2>
+  <div class="row"><button id="prev">◀ Prev</button><button id="next">Next ▶</button><span id="stepNo" class="sub"></span></div>
+  <div id="stepText"></div>
+  <ul id="steps"></ul>
+
+  <div id="levelBox" style="display:none">
+    <h2>Levels of this vein</h2>
+    <div class="row" id="levels"></div>
+    <div class="sub" style="margin-top:4px">L1 is the top level. Pick one to see it alone; the others stay faint.</div>
+  </div>
+
+  <h2>Show</h2>
+  <label class="chk"><input type="checkbox" id="tRoute" checked> Correct route (gold line)</label>
+  <label class="chk"><input type="checkbox" id="tDecoy" checked> Veins off the route (wrong ways)</label>
+  <label class="chk"><input type="checkbox" id="tTunnel" checked> Tunnels from vein mouths to regions</label>
+  <label class="chk"><input type="checkbox" id="tAll"> Corridors inside every vein (busy)</label>
+  <label class="chk"><input type="checkbox" id="tLabels" checked> Labels</label>
+
+  <h2>Key</h2>
+  <div class="legend">
+    <div><span class="sw" style="background:linear-gradient(90deg,#3d5a8a,#c98a2b)"></span>Region floor; colour = rank (how far along: blue early, amber late)</div>
+    <div><span class="sw" style="border:2px solid #e8b931;box-sizing:border-box"></span>Gold rim: region on the correct route</div>
+    <div><span class="sw" style="background:#5aa9e6"></span>Vein, corridor grid (5-wide, 3 levels)</div>
+    <div><span class="sw" style="background:#9ccc65"></span>Vein, crawlway (3×3, 4 levels)</div>
+    <div><span class="sw" style="background:#ffa94d"></span>Vein, shaft maze (4×4, 6 levels, mostly vertical)</div>
+    <div><span class="sw" style="background:#7fb8ff"></span>Tunnel: vein entrance &nbsp; <span class="sw" style="background:#59c27a"></span>correct exit</div>
+    <div><span class="sw" style="background:#8a8f99"></span>Tunnel: wrong exit or side opening; ▼ cone = one-way drop</div>
+    <div><span class="sw" style="background:#ff9d3c"></span>Ledge (one-way drop between regions) &nbsp; <span class="sw" style="background:#c77dff"></span>chute</div>
+    <div>▲ start · ★ finish · ✦ reset trigger · ◉ viewpoint</div>
+    <div>Inside a vein: colour = level; <span class="sw" style="background:#f2f2f2"></span>shaft (climb), <span class="sw" style="background:#ff4d4d"></span>drop (one way), <span class="sw" style="background:#e8b931"></span>mouth</div>
+    <div>⚠ collapse vein · ⟲ teleport · ≋ shifting wall</div>
+  </div>
+  <div class="sub" style="margin-top:10px">North is up the screen at the start (−z). Coordinates are relative to the plan's north-west corner until admins give a region.</div>
+</div>
+<div id="info"></div>
+<div id="help">Drag: orbit · Right-drag: pan · Wheel: zoom · Click a vein or region · <kbd>←</kbd><kbd>→</kbd> steps · <kbd>Esc</kbd> whole map</div>
+
+<script id="data" type="application/json">__DATA__</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+import { Line2 } from 'three/addons/lines/Line2.js';
+import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
+import { LineGeometry } from 'three/addons/lines/LineGeometry.js';
+
+window.__vantaReady = true;
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+
+const STYLE_COL = { grid: 0x5aa9e6, crawl: 0x9ccc65, shafts: 0xffa94d };
+const STYLE_DESC = { grid: 'corridor grid: 5-wide, 5-tall corridors with 3-thick walls, 3 levels',
+                     crawl: 'crawlway: 3×3 tunnels, 4 levels', shafts: 'shaft maze: 4×4 passages, 6 levels, mostly up and down' };
+const LEVEL_COL = [0x4fc3f7, 0x81c784, 0xffd54f, 0xff8a65, 0xce93d8, 0x90a4ae];
+const KIND_COL = { 2: 0xf2f2f2, 3: 0xff4d4d, 4: 0xe8b931 };
+const ROLE_COL = { entrance: 0x7fb8ff, correct: 0x59c27a, wrong: 0x8a8f99, side: 0x8a8f99 };
+const ROLE_TXT = { entrance: 'entrance', correct: 'correct exit', wrong: 'wrong exit', side: 'side opening' };
+
+// ---------- renderer, camera, controls ----------
+const view = $('view');
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+view.appendChild(renderer.domElement);
+const labelR = new CSS2DRenderer({ element: $('labels') });
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x101216);
+const camera = new THREE.PerspectiveCamera(45, 1, 1, 5000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.12;
+scene.add(new THREE.HemisphereLight(0xdfe6ff, 0x30281e, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 1.4);
+sun.position.set(0.4, 1, 0.25);
+scene.add(sun);
+const lineMats = [];
+function resize() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h); labelR.setSize(w, h);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+  for (const m of lineMats) m.resolution.set(w, h);
+}
+addEventListener('resize', resize);
+
+function fatLine(points, color, width, opts = {}) {
+  const g = new LineGeometry();
+  g.setPositions(points.flat());
+  const m = new LineMaterial({ color, linewidth: width, transparent: true, opacity: opts.opacity ?? 1,
+                               depthTest: opts.depthTest ?? true, dashed: !!opts.dashed, dashSize: 4, gapSize: 3 });
+  lineMats.push(m);
+  const l = new Line2(g, m);
+  if (opts.dashed) l.computeLineDistances();
+  if (opts.depthTest === false) l.renderOrder = 10;
+  return l;
+}
+function label(html, cls, pos) {
+  const d = document.createElement('div');
+  d.className = 'lbl ' + (cls || '');
+  d.innerHTML = html;
+  const o = new CSS2DObject(d);
+  o.position.set(...pos);
+  return o;
+}
+function cone(from, to, color, size = 2.2) {
+  const dir = new THREE.Vector3(to[0] - from[0], to[1] - from[1], to[2] - from[2]).normalize();
+  const m = new THREE.Mesh(new THREE.ConeGeometry(size, size * 2.4, 14), new THREE.MeshLambertMaterial({ color }));
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+  m.position.set(to[0] - dir.x * size, to[1] - dir.y * size, to[2] - dir.z * size);
+  return m;
+}
+function rankColor(rank, K) {
+  const t = K ? Math.min(1, rank / K) : 0;
+  return new THREE.Color(0x35558f).lerp(new THREE.Color(0xc98a2b), t);
+}
+
+// ---------- per-stretch world ----------
+let S = null, world = null, W = null;     // stretch data, scene group, built objects
+let focus = null, step = -1, levelSel = -1;
+
+function build(num) {
+  if (world) { scene.remove(world); world.traverse(o => { if (o.isCSS2DObject) o.element.remove(); }); }
+  lineMats.length = 0;
+  S = DATA.stretches[num];
+  world = new THREE.Group();
+  scene.add(world);
+  W = { veins: {}, regions: [], pick: [], labels: [], marks: [], tunnels: [], decoyOnly: [] };
+  const HH = DATA.hollow_height;
+
+  // ground grid + north arrow
+  const span = Math.max(S.plan[0], S.plan[1]) + 60;
+  const grid = new THREE.GridHelper(span, Math.round(span / 10), 0x262a31, 0x1b1e23);
+  grid.position.set(S.plan[0] / 2, -0.5, S.plan[1] / 2);
+  world.add(grid);
+  const n = label('N ↑<small>(−z)</small>', 'region', [S.plan[0] / 2, 0, -25]);
+  world.add(n); W.labels.push(n);
+
+  // regions
+  for (const r of S.regions) {
+    const g = new THREE.Group();
+    const col = rankColor(r.rank, S.K);
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(r.r, r.r, 2, 48),
+      new THREE.MeshLambertMaterial({ color: col, transparent: true, opacity: 0.92 }));
+    disc.position.set(r.x, r.floor - 1, r.z);
+    disc.userData = { type: 'region', id: r.i };
+    g.add(disc); W.pick.push(disc);
+    const wall = new THREE.Mesh(new THREE.CylinderGeometry(r.r, r.r, 14, 48, 1, true),
+      new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.07, side: THREE.DoubleSide, depthWrite: false }));
+    wall.position.set(r.x, r.floor + 7, r.z);
+    g.add(wall);
+    if (r.route != null) {
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(r.r, 0.7, 8, 64), new THREE.MeshBasicMaterial({ color: 0xe8b931 }));
+      ring.rotation.x = Math.PI / 2; ring.position.set(r.x, r.floor + 0.1, r.z);
+      g.add(ring);
+    }
+    const sub = r.route != null ? `rank ${r.rank} · stop ${r.route + 1}` : `rank ${r.rank}`;
+    const l = label(`${r.name}<small>${sub}</small>`, 'region', [r.x, r.floor + 16, r.z]);
+    g.add(l); W.labels.push(l);
+    world.add(g);
+    W.regions.push({ g, disc, wall, r });
+  }
+
+  // special points
+  const sp = S.special;
+  const mk = (geo, color, p, h) => { const m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color, emissive: color, emissiveIntensity: 0.35 })); m.position.set(p[0], p[1] + h, p[2]); world.add(m); return m; };
+  mk(new THREE.ConeGeometry(3, 6, 4), 0x4cd964, sp.start, 3);
+  W.labels.push(world.add(label('▲ start', 'mark', [sp.start[0], sp.start[1] + 10, sp.start[2]])).children.at(-1));
+  mk(new THREE.OctahedronGeometry(3.5), 0xe8b931, sp.finish, 5);
+  W.labels.push(world.add(label('★ finish', 'mark', [sp.finish[0], sp.finish[1] + 12, sp.finish[2]])).children.at(-1));
+  mk(new THREE.OctahedronGeometry(2.2), 0x4ee3ff, sp.trigger, 3);
+  W.labels.push(world.add(label('✦ reset trigger', 'mark', [sp.trigger[0], sp.trigger[1] + 8, sp.trigger[2]])).children.at(-1));
+  if (S.viewpoint != null) {
+    const r = S.regions[S.viewpoint];
+    W.labels.push(world.add(label('◉ viewpoint<small>the collapse should be visible from here</small>', 'mark', [r.x, r.floor + 26, r.z])).children.at(-1));
+  }
+  for (const L of S.ledges) {
+    world.add(fatLine([L.top, L.land], 0xff9d3c, 3, { dashed: true }));
+    world.add(cone(L.top, L.land, 0xff9d3c));
+    const mid = L.top.map((v, i) => (v + L.land[i]) / 2);
+    W.labels.push(world.add(label(`ledge ${S.regions[L.a].name} → ${S.regions[L.b].name}`, 'mouth', [mid[0], mid[1] + 6, mid[2]])).children.at(-1));
+  }
+  if (S.chute) {
+    const C = S.chute;
+    world.add(fatLine([C.top, C.land], 0xc77dff, 3, { dashed: true }));
+    world.add(cone(C.top, C.land, 0xc77dff));
+    const mid = C.top.map((v, i) => (v + C.land[i]) / 2);
+    W.labels.push(world.add(label('chute back to the start<small>one way</small>', 'mouth', [mid[0], mid[1] + 6, mid[2]])).children.at(-1));
+  }
+
+  // veins
+  const unit = new THREE.BoxGeometry(1, 1, 1);
+  const tmp = new THREE.Object3D();
+  for (const v of S.veins) {
+    const [x, y, z, sx, sy, sz] = v.box;
+    const g = new THREE.Group();
+    const col = STYLE_COL[v.style];
+    const shell = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz),
+      new THREE.MeshLambertMaterial({ color: col, transparent: true, opacity: 0.16, depthWrite: false }));
+    shell.position.set(x + sx / 2, y + sy / 2, z + sz / 2);
+    shell.userData = { type: 'vein', id: v.id };
+    g.add(shell); W.pick.push(shell);
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(shell.geometry), new THREE.LineBasicMaterial({ color: col, transparent: true }));
+    edges.position.copy(shell.position);
+    g.add(edges);
+    let icons = '';
+    if (v.tags.includes('collapse')) icons += ' ⚠';
+    if (v.tags.some(t => t.startsWith('teleport'))) icons += ' ⟲';
+    if (v.tags.includes('shifting wall')) icons += ' ≋';
+    const l = label(`V${v.id}${icons}`, 'vein', [x + sx / 2, y + sy + 4, z + sz / 2]);
+    if (v.route) l.element.style.color = '#ffe27a';
+    g.add(l); W.labels.push(l);
+    // corridors: one instanced mesh per level
+    const levels = [];
+    for (let L = 0; L < v.levels; L++) {
+      const boxes = v.air.filter(b => b[7] === L);
+      const m = new THREE.InstancedMesh(unit, new THREE.MeshLambertMaterial({ transparent: true, opacity: 0.95 }), boxes.length);
+      boxes.forEach((b, i) => {
+        tmp.position.set((b[0] + b[3] + 1) / 2, (b[1] + b[4] + 1) / 2, (b[2] + b[5] + 1) / 2);
+        tmp.scale.set(b[3] - b[0] + 1, b[4] - b[1] + 1, b[5] - b[2] + 1);
+        tmp.updateMatrix();
+        m.setMatrixAt(i, tmp.matrix);
+        m.setColorAt(i, new THREE.Color(KIND_COL[b[6]] ?? LEVEL_COL[L % LEVEL_COL.length]));
+      });
+      m.visible = false;
+      g.add(m); levels.push(m);
+    }
+    // tunnels from mouths to region edges
+    const tunnels = [], mouthLabels = [];
+    for (const mo of v.mouths) {
+      const c = ROLE_COL[mo.role] ?? 0x8a8f99;
+      const t = new THREE.Group();
+      const main = !!v.route;
+      t.add(fatLine([mo.p, mo.edge], c, main ? 2.5 : 1.5, { opacity: main ? 0.9 : 0.4 }));
+      if (mo.one_way) t.add(cone(mo.p, mo.edge, 0xff6b4a, main ? 1.8 : 1.3));
+      g.add(t); tunnels.push(t);
+      const rn = S.regions[mo.region].name;
+      const txt = mo.role === 'entrance' ? `in ← ${rn}` : `x${mo.k} → ${rn}${mo.one_way ? ' ▼' : ' ⇄'}`;
+      const ml = label(txt, 'mouth', [mo.p[0], mo.p[1] + 4, mo.p[2]]);
+      ml.element.style.color = '#' + new THREE.Color(c).getHexString();
+      ml.visible = false;
+      g.add(ml); mouthLabels.push(ml);
+    }
+    world.add(g);
+    W.veins[v.id] = { g, shell, edges, label: l, levels, tunnels, mouthLabels, v };
+    if (!v.route) W.decoyOnly.push(v.id);
+  }
+
+  // level-change marks on the route
+  for (const mk2 of S.marks) {
+    const l = label(`${mk2.down ? '↓' : '↑'}${mk2.n}${mk2.levels > 1 ? `<small>${mk2.levels} levels</small>` : ''}`, 'mark', mk2.p);
+    l.visible = false;
+    world.add(l);
+    W.marks.push({ l, vein: mk2.vein });
+  }
+
+  // the route
+  W.route = fatLine(S.path, 0xe8b931, 3, { opacity: 0.55 });
+  world.add(W.route);
+  W.hi = null;
+
+  // UI
+  $('s1').classList.toggle('on', num === '1'); $('s2').classList.toggle('on', num === '2');
+  const M = S.metrics;
+  $('stats').innerHTML =
+    `Plan ${M.plan[0]} × ${M.plan[1]} blocks · ${S.regions.length} regions · ${S.veins.length} veins (${S.K} on the route)<br>` +
+    `Correct route <b>${M.route_min.toFixed(1)} min</b> · perfect memory ${M.mapper_h.toFixed(1)} h · simulated player ${M.explorer_h.toFixed(1)} h<br>` +
+    `Big wrong choice costs ${M.big_cost_median_min.toFixed(0)} min (median), worst ${M.big_cost_max_min.toFixed(0)} min<br>` +
+    `Collapse: V${M.collapse_vein} at ${(M.collapse_enter_frac * 100).toFixed(0)}–${(M.collapse_exit_frac * 100).toFixed(0)}% of the route · clock ${M.collapse_clock_min.toFixed(1)} min`;
+  const ul = $('steps');
+  ul.innerHTML = '';
+  S.steps.forEach((s, i) => {
+    const li = document.createElement('li');
+    const v = s.focus[0] === 'vein' ? S.veins.find(q => q.id === s.focus[1]) : null;
+    li.textContent = s.title + (v ? ` · ${v.style}${v.tags.length ? ' · ' + v.tags.join(', ') : ''}` : '');
+    li.onclick = () => setStep(i);
+    ul.appendChild(li);
+  });
+  step = -1;
+  overview(true);
+  applyToggles();
+}
+
+// ---------- focus, steps, toggles ----------
+function setHighlight(a, b) {
+  if (W.hi) { world.remove(W.hi); W.hi = null; }
+  if (a == null || b <= a) return;
+  W.hi = fatLine(S.path.slice(a, b + 1), 0xffd84a, 6, { depthTest: false });
+  world.add(W.hi);
+}
+function bboxOf(kind, id) {
+  if (kind === 'vein') {
+    const [x, y, z, sx, sy, sz] = S.veins.find(v => v.id === id).box;
+    return { c: new THREE.Vector3(x + sx / 2, y + sy / 2, z + sz / 2), r: Math.max(sx, sy, sz) };
+  }
+  const r = S.regions[id];
+  return { c: new THREE.Vector3(r.x, r.floor, r.z), r: r.r * 2.2 };
+}
+let fly = null;
+function flyTo(center, dist, instant) {
+  const dir = camera.position.clone().sub(controls.target).normalize();
+  if (!isFinite(dir.y)) dir.set(0.15, 1, 0.55).normalize();
+  if (dir.y < 0.55) { dir.y = 0.55; dir.normalize(); }
+  const to = center.clone().add(dir.multiplyScalar(dist));
+  if (instant) { controls.target.copy(center); camera.position.copy(to); return; }
+  fly = { t0: performance.now(), p0: camera.position.clone(), q0: controls.target.clone(), p1: to, q1: center.clone() };
+}
+function overview(instant) {
+  focus = null; levelSel = -1;
+  const c = new THREE.Vector3(S.plan[0] / 2, 20, S.plan[1] / 2);
+  camera.position.copy(controls.target).add(new THREE.Vector3(0.15, 1, 0.55));
+  flyTo(c, Math.max(S.plan[0], S.plan[1]) * 1.3, instant);
+  $('info').style.display = 'none';
+  refresh();
+}
+function focusOn(kind, id) {
+  focus = { kind, id }; levelSel = -1;
+  const b = bboxOf(kind, id);
+  flyTo(b.c, b.r * (kind === 'vein' ? 1.9 : 2.4));
+  showInfo(kind, id);
+  refresh();
+}
+function setStep(i) {
+  if (!S.steps.length) return;
+  step = Math.max(0, Math.min(S.steps.length - 1, i));
+  const s = S.steps[step];
+  [...$('steps').children].forEach((li, j) => li.classList.toggle('on', j === step));
+  $('stepNo').textContent = `step ${step + 1} of ${S.steps.length}`;
+  $('stepText').innerHTML = `<b>${s.title}</b> <span class="sub">(${(S.ptime[s.a] / 60).toFixed(1)} min in)</span><br>${s.text}`;
+  setHighlight(s.a, s.b);
+  focusOn(s.focus[0], s.focus[1]);
+}
+function refresh() {
+  const showDecoy = $('tDecoy').checked, all = $('tAll').checked, tun = $('tTunnel').checked;
+  const fv = focus && focus.kind === 'vein' ? focus.id : null;
+  for (const id in W.veins) {
+    const o = W.veins[id], isF = +id === fv, decoy = !o.v.route;
+    const vis = showDecoy || !decoy || isF;
+    o.g.visible = vis;
+    o.shell.material.opacity = isF ? 0.05 : (fv ? 0.07 : (decoy ? 0.1 : 0.2));
+    o.edges.material.opacity = isF ? 1 : (fv ? 0.25 : (decoy ? 0.5 : 0.9));
+    const inside = isF || all;
+    o.levels.forEach((m, L) => {
+      m.visible = inside;
+      const faint = isF && levelSel >= 0 && L !== levelSel;
+      m.material.opacity = isF ? (faint ? 0.06 : 0.95) : (fv ? 0.12 : 0.55);
+      m.material.depthWrite = !faint && isF;
+    });
+    o.tunnels.forEach(t => t.visible = isF || (tun && !fv));
+    o.mouthLabels.forEach(l => l.visible = isF && $('tLabels').checked);
+    o.label.visible = $('tLabels').checked && (!fv || isF || !decoy);
+  }
+  for (const mk of W.marks) mk.l.visible = mk.vein === fv && $('tLabels').checked && $('tRoute').checked;
+  for (const R of W.regions) { R.disc.material.opacity = fv ? 0.18 : 0.92; R.disc.material.depthWrite = !fv; R.wall.visible = !fv; }
+  // level picker
+  const lb = $('levelBox'), lv = $('levels');
+  if (fv != null) {
+    const v = W.veins[fv].v;
+    lb.style.display = '';
+    lv.innerHTML = '';
+    const mkb = (txt, L) => { const b = document.createElement('button'); b.textContent = txt; b.classList.toggle('on', levelSel === L);
+      if (L >= 0) b.style.borderBottom = '3px solid #' + new THREE.Color(LEVEL_COL[L % LEVEL_COL.length]).getHexString();
+      b.onclick = () => { levelSel = L; refresh(); }; lv.appendChild(b); };
+    mkb('All', -1);
+    for (let L = 0; L < v.levels; L++) mkb(`L${L + 1}${L === 0 ? ' top' : ''}`, L);
+  } else lb.style.display = 'none';
+}
+function applyToggles() {
+  W.route.visible = $('tRoute').checked;
+  if (W.hi) W.hi.visible = $('tRoute').checked;
+  for (const l of W.labels) l.visible = $('tLabels').checked;
+  refresh();
+}
+for (const id of ['tRoute', 'tDecoy', 'tTunnel', 'tAll', 'tLabels']) $(id).onchange = applyToggles;
+
+// ---------- info panel ----------
+function showInfo(kind, id) {
+  const box = $('info');
+  let h = '';
+  if (kind === 'vein') {
+    const v = S.veins.find(q => q.id === id);
+    const tags = v.tags.map(t => `<span class="tag ${t === 'collapse' ? 'red' : t.startsWith('teleport') ? 'mag' : 'blue'}">${t}</span>`).join('');
+    h += `<h3>V${v.id}<span class="tag">${v.style}</span>${tags}</h3>`;
+    h += `<div>${STYLE_DESC[v.style]}. ${v.box[3]} × ${v.box[5]} blocks, ${v.box[4]} tall, ${v.cells} cells. Top of the vein at y ${v.box[1] + v.box[4]} (region floors are y 24 to 34).</div>`;
+    h += v.route ? `<div style="margin-top:4px"><span class="tag gold">route vein ${v.route} of ${S.K}</span></div>`
+                 : `<div style="margin-top:4px" class="sub">Off the route: every way out of it lands you no further along.</div>`;
+    h += '<table><tr><th>Mouth</th><th>Region</th><th>Kind</th><th>Look</th></tr>';
+    for (const m of v.mouths) {
+      const r = S.regions[m.region];
+      const nm = m.role === 'entrance' ? 'in' : 'x' + m.k;
+      h += `<tr><td>${nm}${m.used ? ' <span class="tag gold">route</span>' : ''}</td><td>${r.name} <span class="sub">rank ${r.rank}</span></td>` +
+           `<td>${ROLE_TXT[m.role] ?? m.role}${m.role === 'entrance' ? '' : m.one_way ? ', one-way drop' : ', two-way'}${m.lookalike ? ', lands at a look-alike' : ''}</td><td>${m.lure}</td></tr>`;
+    }
+    h += '</table>';
+    if (S.marks.some(q => q.vein === id)) h += '<div class="sub" style="margin-top:6px">↓n / ↑n on the gold line: the route\'s level changes in this vein, in order.</div>';
+  } else {
+    const r = S.regions[id];
+    h += `<h3>${r.name}<span class="tag">rank ${r.rank} of ${S.K}</span>${r.route != null ? `<span class="tag gold">route stop ${r.route + 1}</span>` : ''}</h3>`;
+    const notes = [];
+    if (id === S.start_region) notes.push('The entrance region, with the start and the reset trigger.');
+    if (id === S.finish_region) notes.push('The finish.');
+    if (id === S.viewpoint) notes.push('Viewpoint: the collapse vein should be visible from here.');
+    if (S.chute && S.chute.a === id) notes.push('The chute back to the start begins here.');
+    if (r.side) notes.push('Past the collapse: only reachable through the collapse vein.');
+    if (r.route == null) notes.push('Off the route: a decoy region at this rank.');
+    h += notes.map(t => `<div>${t}</div>`).join('');
+    h += `<div class="sub">Floor at y ${r.floor}, about ${Math.round(r.r * 2)} blocks across.</div>`;
+    h += '<table><tr><th>Opening</th><th>What it is</th></tr>';
+    for (const v of S.veins) for (const m of v.mouths) {
+      if (m.region !== id) continue;
+      const what = m.role === 'entrance' ? `entrance into V${v.id} (${v.style}), ${m.lure}`
+        : `V${v.id} ${ROLE_TXT[m.role]} comes out here${m.one_way ? ' (one-way drop)' : ' (two-way)'}`;
+      h += `<tr><td>V${v.id} ${m.role === 'entrance' ? 'in' : 'x' + m.k}${m.used ? ' <span class="tag gold">route</span>' : ''}</td><td>${what}</td></tr>`;
+    }
+    for (const L of S.ledges) {
+      if (L.a === id) h += `<tr><td>ledge</td><td>drop down to ${S.regions[L.b].name} (one way)</td></tr>`;
+      if (L.b === id) h += `<tr><td>ledge</td><td>landing from ${S.regions[L.a].name}</td></tr>`;
+    }
+    h += '</table>';
+  }
+  box.innerHTML = h;
+  box.style.display = 'block';
+}
+
+// ---------- picking ----------
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
+let down = null;
+function pickAt(e) {
+  const rect = renderer.domElement.getBoundingClientRect();
+  mouse.set((e.clientX - rect.left) / rect.width * 2 - 1, -(e.clientY - rect.top) / rect.height * 2 + 1);
+  ray.setFromCamera(mouse, camera);
+  const hits = ray.intersectObjects(W.pick.filter(o => o.parent.visible), false);
+  // prefer a region disc if the click lands on one; otherwise the nearest vein shell
+  return hits.find(h => h.object.userData.type === 'region') || hits[0];
+}
+renderer.domElement.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
+renderer.domElement.addEventListener('pointerup', e => {
+  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5 || e.button !== 0) return;
+  const h = pickAt(e);
+  if (h) focusOn(h.object.userData.type, h.object.userData.id);
+});
+let lastMove = 0;
+renderer.domElement.addEventListener('pointermove', e => {
+  const now = performance.now();
+  if (now - lastMove < 60) return;
+  lastMove = now;
+  const h = pickAt(e), tip = $('tip');
+  if (!h) { tip.style.display = 'none'; return; }
+  const u = h.object.userData;
+  if (u.type === 'vein') { const v = S.veins.find(q => q.id === u.id); tip.textContent = `V${v.id} · ${v.style}${v.route ? ' · route vein ' + v.route : ' · off route'}`; }
+  else { const r = S.regions[u.id]; tip.textContent = `${r.name} · rank ${r.rank}${r.route != null ? ' · route stop ' + (r.route + 1) : ''}`; }
+  tip.style.display = 'block';
+  tip.style.left = (e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 10) + 'px';
+});
+renderer.domElement.addEventListener('pointerleave', () => { $('tip').style.display = 'none'; });
+
+$('s1').onclick = () => build('1');
+$('s2').onclick = () => build('2');
+$('ov').onclick = () => { step = -1; setHighlight(); [...$('steps').children].forEach(li => li.classList.remove('on')); $('stepNo').textContent = ''; $('stepText').innerHTML = ''; overview(); };
+$('prev').onclick = () => setStep(step < 0 ? 0 : step - 1);
+$('next').onclick = () => setStep(step + 1);
+addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') setStep(step + 1);
+  else if (e.key === 'ArrowLeft') setStep(step < 0 ? 0 : step - 1);
+  else if (e.key === 'Escape') $('ov').onclick();
+});
+
+// ---------- loop ----------
+function tick(now) {
+  if (fly) {
+    const t = Math.min(1, (now - fly.t0) / 700), k = t * t * (3 - 2 * t);
+    camera.position.lerpVectors(fly.p0, fly.p1, k);
+    controls.target.lerpVectors(fly.q0, fly.q1, k);
+    if (t >= 1) fly = null;
+  }
+  controls.update();
+  renderer.render(scene, camera);
+  labelR.render(scene, camera);
+  requestAnimationFrame(tick);
+}
+resize();
+const H = Object.fromEntries(location.hash.slice(1).split('&').filter(Boolean).map(kv => kv.split('=')));
+build(H.stretch === '2' ? '2' : '1');
+$('stepText').innerHTML = '<span class="sub">Press Next (or →) to walk the correct route one vein at a time. Click any vein or region to see what it is.</span>';
+if (H.step) { setStep(+H.step - 1); if (fly) { fly.t0 = -1e9; } }
+if (H.vein) focusOn('vein', +H.vein);
+if (H.level) { levelSel = +H.level - 1; refresh(); }
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

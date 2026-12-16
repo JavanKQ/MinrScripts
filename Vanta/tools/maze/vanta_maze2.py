@@ -1524,6 +1524,8 @@ def main():
         write_vein_svgs(S, outdir)
         res["we"][k] = write_worldedit(S, cfg, origin, outdir / f"worldedit_stretch{k}.txt")
     write_layout(res, outdir / "layout.json")
+    import make_viewer  # the interactive 3D viewer (viewer.html)
+    make_viewer.write_viewer(res, outdir / "viewer.html")
     ranking.sort(key=lambda r: -r[1])
     write_report(res, cfg, ranking, outdir / "report.md")
     print(f"Kept {res['seed']}. Output in {outdir}")
