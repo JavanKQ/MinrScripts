@@ -51,6 +51,9 @@ DEFAULTS = {
     "vertical_bias": 0.9,
     "spine_length": {"1": 90, "2": 110},
     "min_route_share": 0.85,
+    "spine_vertical_detour": 0.08,
+    "vertical_step_cost": 10,
+    "max_route_level_changes": 10,
     "chambers": {"1": 8, "2": 10, "sizes": [[2, 2], [3, 2], [2, 3], [3, 3]]},
     "loops_percent": {"1": 8, "2": 10},
     "extra_drops": {"1": 6, "2": 10},
@@ -152,7 +155,7 @@ def border_distance(c, g):
     return min(x, z, g["nx"] - 1 - x, g["nz"] - 1 - z)
 
 
-def random_path(cells, start, goal, rng, avoid=()):
+def random_path(cells, start, goal, rng, avoid=(), vertical_cost=0):
     """Dijkstra with random edge weights: a winding but sensible path."""
     dist = {start: 0.0}
     prev = {}
@@ -166,7 +169,7 @@ def random_path(cells, start, goal, rng, avoid=()):
         for n in lattice_neighbors(c, cells):
             if n in avoid:
                 continue
-            nd = d + 1 + rng.random() * 6
+            nd = d + 1 + rng.random() * 6 + (vertical_cost if n[2] != c[2] else 0)
             if nd < dist.get(n, math.inf):
                 dist[n] = nd
                 prev[n] = c
@@ -179,7 +182,7 @@ def random_path(cells, start, goal, rng, avoid=()):
     return path[::-1]
 
 
-def inflate_path(path, cells, target, rng, blocked=()):
+def inflate_path(path, cells, target, rng, blocked=(), vertical_share=0.0):
     """Lengthen a path with detours until it has `target` cells (or no detour fits).
 
     A detour swaps one step u->v for u->u2->v2->v, where u2 and v2 sit side by side next to
@@ -194,6 +197,8 @@ def inflate_path(path, cells, target, rng, blocked=()):
         step = tuple(b - a for a, b in zip(u, v))
         sides = [(1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1)]
         sides = [d for d in sides if all(d[k] == 0 or step[k] == 0 for k in range(3))]
+        # Mostly sideways detours: a route that keeps changing level is confusing, not clever.
+        sides = [d for d in sides if d[2] == 0 or rng.random() < vertical_share]
         rng.shuffle(sides)
         done = False
         for d in sides:
@@ -226,14 +231,16 @@ def partition(cells, cfg, rng):
     # Finish B: on the outer edge, on the lowest level, far from the entrance.
     b_options = sorted(c for c in cells if on_border(c, g) and c[2] == levels - 1)
     finish_b = max(b_options, key=lambda c: (abs(c[0] - entrance[0]) + abs(c[1] - entrance[1]), rng.random()))
-    path = random_path(cells, entrance, finish_a, rng, avoid={a2, finish_b})
+    vc = cfg["vertical_step_cost"]
+    vs = cfg["spine_vertical_detour"]
+    path = random_path(cells, entrance, finish_a, rng, avoid={a2, finish_b}, vertical_cost=vc)
     if path is None:
         raise ValueError("No path from the entrance to finish A.")
-    spine1 = inflate_path(path, cells, cfg["spine_length"]["1"], rng, blocked={a2, finish_b})
-    path2 = random_path(cells - set(spine1), a2, finish_b, rng)
+    spine1 = inflate_path(path, cells, cfg["spine_length"]["1"], rng, blocked={a2, finish_b}, vertical_share=vs)
+    path2 = random_path(cells - set(spine1), a2, finish_b, rng, vertical_cost=vc)
     if path2 is None:
         raise ValueError("No path from A to finish B around stretch 1's route.")
-    spine2 = inflate_path(path2, cells, cfg["spine_length"]["2"], rng, blocked=set(spine1))
+    spine2 = inflate_path(path2, cells, cfg["spine_length"]["2"], rng, blocked=set(spine1), vertical_share=vs)
     owner = {c: 1 for c in spine1}
     owner.update({c: 2 for c in spine2})
     total = len(cells)
@@ -656,6 +663,7 @@ def measure(st, cfg, rng):
         "passages": kinds["pass"],
         "loops": sum(1 for e in st.edges.values() if e.get("loop")),
         "chambers": len(st.chambers),
+        "route_level_changes": len(route_level_changes(path)),
         "shafts": kinds["shaft"],
         "drops": kinds["drop"],
         "explorer_steps": avg(ins),
@@ -813,7 +821,7 @@ def generate(cfg, seed):
     }
 
 
-def score(m):
+def score(m, cfg=DEFAULTS):
     """Cells a careful player (mapper) and a realistic player (explorer) walk before finishing."""
     s = 0.0
     for k in (1, 2):
@@ -824,6 +832,9 @@ def score(m):
     # bot rarely finishes usually hides a trap (an obscure one-way region), which the Board
     # would see as frustration rather than difficulty.
     if min(m[1]["explorer_success"], m[2]["explorer_success"]) < 0.8:
+        s *= 0.1
+    # A route that keeps switching levels is hard to follow on the map and feels arbitrary.
+    if max(m[1]["route_level_changes"], m[2]["route_level_changes"]) > cfg["max_route_level_changes"]:
         s *= 0.1
     return s
 
@@ -908,7 +919,7 @@ def write_svgs(res, geo, outdir):
     for show in (False, True):
         for lvl in range(geo.levels):
             W = geo.size_x * S + 2 * pad
-            H = geo.size_z * S + 2 * pad + 80
+            H = geo.size_z * S + 2 * pad + 96
             el = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
                   f'font-family="sans-serif">',
                   f'<rect width="{W}" height="{H}" fill="#16161a"/>',
@@ -965,6 +976,8 @@ def write_svgs(res, geo, outdir):
                               f'text-anchor="middle" stroke="#000" stroke-width="0.6">{label}</text>')
             if show:
                 for num, colour in ((1, "#ff5a5a"), (2, "#5ab0ff")):
+                    el.append(f'<defs><marker id="arrow{num}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" '
+                              f'markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="{colour}"/></marker></defs>')
                     path = res["paths"][num]
                     seg = []
                     for c in path + [None]:
@@ -973,11 +986,27 @@ def write_svgs(res, geo, outdir):
                             continue
                         if len(seg) > 1:
                             pts = " ".join(f"{x:.0f},{z:.0f}" for x, z in seg)
-                            el.append(f'<polyline points="{pts}" fill="none" stroke="{colour}" stroke-width="3" stroke-opacity="0.85"/>')
-                        elif len(seg) == 1:
-                            x, z = seg[0]
-                            el.append(f'<circle cx="{x}" cy="{z}" r="4" fill="{colour}"/>')
+                            el.append(f'<polyline points="{pts}" fill="none" stroke="{colour}" stroke-width="3" '
+                                      f'stroke-opacity="0.85" marker-mid="url(#arrow{num})" marker-end="url(#arrow{num})"/>')
                         seg = []
+                    # Number the level changes in order: "3↓" where you leave a level, "3" where you arrive.
+                    labels = defaultdict(list)
+                    for k, (c, n) in enumerate(route_level_changes(path), start=1):
+                        labels[c].append(f"{k}{'↓' if n[2] > c[2] else '↑'}")
+                        labels[n].append(f"{k}")
+                    for c, parts in labels.items():
+                        if c[2] != lvl:
+                            continue
+                        text = "→".join(parts) if len(parts) > 1 else parts[0]
+                        # Arrival first, then departure, when a cell is both.
+                        if len(parts) > 1 and parts[0][-1] in "↓↑" and parts[1][-1] not in "↓↑":
+                            text = parts[1] + "→" + parts[0]
+                        cx, cz = center(c)
+                        wdt = 10 + 7 * len(text)
+                        el.append(f'<rect x="{cx - wdt / 2}" y="{cz - 17}" width="{wdt}" height="15" rx="7" fill="{colour}" '
+                                  f'stroke="#000" stroke-width="1"/>')
+                        el.append(f'<text x="{cx}" y="{cz - 5.5}" font-size="11" font-weight="bold" fill="#000" '
+                                  f'text-anchor="middle">{text}</text>')
             for t in range(0, geo.size_x + 1, 20):
                 el.append(f'<text x="{pad + t * S}" y="{pad - 8}" font-size="10" fill="#888" text-anchor="middle">{t}</text>')
             for t in range(0, geo.size_z + 1, 20):
@@ -987,15 +1016,22 @@ def write_svgs(res, geo, outdir):
                      f"floor at y+{y_air} | x right, z down | {'solution shown' if show else 'no solution'}")
             legend = ["grey: stretch 1 | blue-grey: stretch 2 | gold: gate A, entrance, B | narrow gaps: squeezes (3x3)",
                       "yellow dot: lit, inviting passage | white square: climb (▼ goes down / ▲ goes up) | red ▼: one-way drop",
-                      "red ring: where a drop lands | dashed light blue: crack between the stretches | red/blue line: solution"]
-            el.append(f'<text x="{pad}" y="{H - 62}" font-size="12" fill="#ddd">{title}</text>')
+                      "red ring: where a drop lands | dashed light blue: crack between the stretches | red/blue line: solution (arrows = direction)"]
+            if show:
+                legend.append("numbered tags: level changes in order. \"3↓\" = leave this level here (3rd change); \"3\" = arrive here, then follow the line to \"4↓\" or \"4↑\"")
+            el.append(f'<text x="{pad}" y="{H - 78}" font-size="12" fill="#ddd">{title}</text>')
             for i, line in enumerate(legend):
-                el.append(f'<text x="{pad}" y="{H - 42 + i * 14}" font-size="10" fill="#aaa">{line}</text>')
+                el.append(f'<text x="{pad}" y="{H - 58 + i * 14}" font-size="10" fill="#aaa">{line}</text>')
             el.append("</svg>")
             name = f"level_{lvl + 1}{'_solution' if show else ''}.svg"
             (outdir / name).write_text("\n".join(el), encoding="utf-8")
             files.append(name)
     return files
+
+
+def route_level_changes(path):
+    """The (from, to) cell pairs where a route moves to another level, in order."""
+    return [(c, n) for c, n in zip(path, path[1:]) if c[2] != n[2]]
 
 
 def write_layout(res, path):
@@ -1026,7 +1062,7 @@ def write_report(res, geo, we_counts, ranking, path):
     m = res["metrics"]
     rows = [
         ("Cells", "cells"), ("Shortest route (cells)", "shortest_cells"), ("Dead ends", "dead_ends"),
-        ("Junctions (3+ ways)", "junctions"), ("Passages", "passages"), ("of which loops", "loops"), ("Chambers", "chambers"),
+        ("Junctions (3+ ways)", "junctions"), ("Passages", "passages"), ("of which loops", "loops"), ("Chambers", "chambers"), ("Level changes on the route", "route_level_changes"),
         ("Climbs (two-way)", "shafts"), ("One-way drops", "drops"),
         ("Mapper bot: steps (avg)", "mapper_steps"), ("Mapper / shortest", "mapper_ratio"),
         ("Explorer bot: steps (avg)", "explorer_steps"), ("Explorer / shortest", "explorer_ratio"),
@@ -1058,6 +1094,21 @@ def write_report(res, geo, we_counts, ranking, path):
         lines.append("")
         lines.append(f"Stretch {num}: {len(j)} junctions on the solution path, {mis} of them mislead "
                      f"(the right way is not the most inviting one).")
+    for num in (1, 2):
+        route = res["paths"][num]
+        lines += ["", f"## Stretch {num} route, level by level", ""]
+        start = route[0]
+        lines.append(f"- Start on level {start[2] + 1} at block x {geo.cell_box(start)[0]}, z {geo.cell_box(start)[2]}"
+                     f" ({'entrance' if num == 1 else 'behind gate A'}).")
+        for k, (c, n) in enumerate(route_level_changes(route), start=1):
+            e = next(st for st in res["stretches"] if st.number == num).edges[ekey(c, n)]
+            how = "drop (one-way)" if e["kind"] == "drop" else "climb"
+            way = "down" if n[2] > c[2] else "up"
+            box = geo.cell_box(c)
+            lines.append(f"- **{k}.** {how} {way} from level {c[2] + 1} to level {n[2] + 1} at block x {box[0]}, z {box[2]}.")
+        end = route[-1]
+        lines.append(f"- Finish on level {end[2] + 1} at block x {geo.cell_box(end)[0]}, z {geo.cell_box(end)[2]}"
+                     f" ({'gate A' if num == 1 else 'finish B, the passage to the glass cavern'}).")
     lines += ["", f"WorldEdit checklist: {we_counts[0]} rock edits, then {we_counts[1]} carving edits.", "",
               "## Candidates tried", "", "| Seed | Score | Wall followers solve stretch 1? |", "|---|---|---|"]
     for seed, sc, wall in ranking:
@@ -1083,11 +1134,12 @@ def main():
         except ValueError as err:
             print(f"{seed}: skipped ({err})")
             continue
-        sc = score(res["metrics"])
+        sc = score(res["metrics"], cfg)
         wall = res["metrics"][1]["wall_right"] or res["metrics"][1]["wall_left"]
         ranking.append((seed, sc, wall))
         m = res["metrics"]
-        print(f"{seed}: score {sc:,.0f} | route {m[1]['shortest_cells']}/{m[2]['shortest_cells']} cells | "
+        print(f"{seed}: score {sc:,.0f} | route {m[1]['shortest_cells']}/{m[2]['shortest_cells']} cells, "
+              f"{m[1]['route_level_changes']}/{m[2]['route_level_changes']} level changes | "
               f"mapper {m[1]['mapper_steps']:,.0f}/{m[2]['mapper_steps']:,.0f} | "
               f"explorer {m[1]['explorer_steps']:,.0f}/{m[2]['explorer_steps']:,.0f} "
               f"(finished {m[1]['explorer_success']:.0%}/{m[2]['explorer_success']:.0%}) | wall follower solves 1: {wall}")

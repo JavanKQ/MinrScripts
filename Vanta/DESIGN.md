@@ -232,7 +232,7 @@ A narrator line or player thought after the 3rd collapse can nudge without expla
 - **Co-op tell:** a friend in A sees you vanish. That's a clue, and it fits "co-op, low value": it helps once.
 
 ### The generator, v1 (built 2026-12-16)
-The tool is [tools/maze/vanta_maze.py](tools/maze/vanta_maze.py): plain Python, no packages needed. Run `py vanta_maze.py` in that folder; settings are in `config.json` (anything not set there uses the defaults at the top of the script). Output goes to `tools/maze/out/<seed>/`. The current pick is **`vanta-17`** ([report](tools/maze/out/vanta-17/report.md)).
+The tool is [tools/maze/vanta_maze.py](tools/maze/vanta_maze.py): plain Python, no packages needed. Run `py vanta_maze.py` in that folder; settings are in `config.json` (anything not set there uses the defaults at the top of the script). Output goes to `tools/maze/out/<seed>/`. The current pick is **`vanta-5`** ([report](tools/maze/out/vanta-5/report.md)). The report lists each stretch's route level by level, with every climb and drop numbered in order and its block position.
 
 It was written fresh rather than ported, because the v3 code is tied to the old maze's coordinates and 3x3 corridors. It keeps v3's ideas: plan the layout first, a directed graph with one-way drops, validation, seeds and SVG maps.
 
@@ -240,7 +240,7 @@ It was written fresh rather than ported, because the v3 code is tied to the old 
 - **Roomy corridors** (user, 2026-12-16): 5 wide and 5 tall, with 3 blocks of rock between corridors and 4 between levels. That leaves room for shaping the cave by hand.
 - **No coordinates yet:** everything is relative to the maze's lowest north-west corner. `--origin X,Y,Z` turns the checklist into world coordinates once the region exists. Current size: **163 x 40 x 163 blocks, 4 levels** (set in `grid`). Ask admins for a region a bit bigger than that.
 - **Two stretches, interleaved in 3D**, joined only by the gate at finish A. The entrance is on the top level's edge; A is near the middle of a middle level (so following one wall doesn't work, as the Board asks); B is on the edge of the lowest level, where the passage to the glass cavern starts.
-- **A long correct route** ("spine") in each stretch, about 80 and 95 cells (about 620 and 770 blocks of walking), with long side branches. Loops, chambers and drops are only added if they don't cut the correct route below 85% of its length. That's the Board's warning about new paths creating an easy route.
+- **A long correct route** ("spine") in each stretch, about 80 and 95 cells (in `vanta-5`, about 744 blocks of walking each), with long side branches. It's lengthened mostly sideways: **at most 10 level changes per route** (2026-12-16). The first version yo-yoed between levels 20 to 30 times, which was hard to follow on the map and would feel arbitrary in game. `vanta-5` has 4 (stretch 1) and 7 (stretch 2); the many other climbs and drops in the maze are side routes. Loops, chambers and drops are only added if they don't cut the correct route below 85% of its length. That's the Board's warning about new paths creating an easy route.
 - **Chambers:** 8 to 10 small rooms per stretch (2x2 to 3x3 cells with the inner walls removed), so it isn't all corridors.
 - **Climbs and one-way drops** between levels. No player can get permanently stuck: every place can still reach the finish.
 - **Lures:** each passage is inviting (wide and lit, a yellow dot on the map), normal, or a squeeze (3x3). On the correct route, early stretch 1 is mostly honest, late stretch 1 is mixed, and stretch 2 mostly misleads. In `vanta-17`, 13 of 35 junctions on the route mislead in stretch 1, and 24 of 36 in stretch 2.
@@ -250,10 +250,10 @@ It was written fresh rather than ported, because the v3 code is tied to the old 
   - right- and left-hand **wall followers**
   - a **random walker**
 - **Picking:** 30 candidates; the hardest one whose explorer still finishes both stretches in at least 80% of runs wins. **A realistic player must be able to finish:** candidates where the explorer never finished were hiding a trap, which reads as frustration rather than difficulty. No wall follower may solve stretch 1.
-- **`vanta-17`:** the mapper walks about 15x the correct route in stretch 1 and 11x in stretch 2. The explorer walks about 140x and finishes. Wall followers fail both stretches.
+- **`vanta-5`:** the mapper walks about 11x the correct route in stretch 1 and 8x in stretch 2. The explorer walks about 140x in stretch 1 (finishing in 83% of runs) and 20x in stretch 2. Wall followers fail both stretches. Stretch 2 is the easier one for now; tuning comes with the set pieces.
 
 **Output per maze:**
-- `level_N.svg` and `level_N_solution.svg`: a floor plan per level with block coordinates.
+- `level_N.svg` and `level_N_solution.svg`: a floor plan per level with block coordinates. On the solution maps, arrows show the direction, and **numbered tags mark the level changes in order** (user request, 2026-12-16): "3↓" means leave this level here (the 3rd change), "3" on the other level means arrive here, then follow the line to "4↓" or "4↑".
 - `worldedit.txt`: the checklist. 18 rock fills, then about 1,400 carving boxes, each one `//pos1`, `//pos2` and `//set air` with coordinates.
 - `layout.json`: everything, for later tools.
 - `report.md`: the numbers.
@@ -491,7 +491,7 @@ The Board's guide is in [../Board_Guidelines.md](../Board_Guidelines.md). The us
 - **Barriers:** none planned. Cracks between stretches are visibly too narrow to pass, so nothing looks reachable that isn't.
 
 **Risks to handle:**
-1. **Replaying sections each visit** (position isn't kept). The guide asks for checkpoints after long sections, and forced replays can read as frustration. Option: holding a stretch's key lets you start that stretch at its gate, so a returning player only replays the stretch they were in. **For the user to decide.**
+1. **Replaying sections each visit** (position isn't kept). **Decided: keep the replay** (user, 2026-12-16). Players learn the maze and puzzles and build muscle memory for the parkour, so the replay gets fast; keys don't act as checkpoints.
 2. **Hidden rules** (the collapse trigger, the puzzles' rules, the teleports). The guide frowns on *required* information that's very hard to find unless the map makes clear something must be found. The narrator hints and the "every hidden rule leaves a trace" checks cover this, but only playtesting with people who know nothing can prove it (the guide's "hindsight bias").
 3. **Darkness:** dark is fine when it's meant to be, but players must not struggle in places that should be readable. Build and check at "Moody" brightness with normal gamma.
 4. **Palettes:** a black theme risks monopalettes. Mix blocks everywhere: the rock pattern (deepslate, cobbled deepslate, tuff, blackstone, basalt), the manor, the void rooms, the glass cavern's greys and blacks.
@@ -503,10 +503,9 @@ The Board's guide is in [../Board_Guidelines.md](../Board_Guidelines.md). The us
 
 ## Open decisions
 
-0. Board check, risk 1: should a key let you start its stretch at the gate, so returning players only replay the stretch they were in?
 1. Narrator: react to take 2 (more oblique), and settle the voice.
 2. Puzzle rooms: stretch 1 observation (library?), stretch 2 mechanical (music, clock), stretch 3 finale (mirrored wing). The fit is confirmed. The observation puzzle spans the library plus other rooms (windows, vantage points players find themselves). Next: pick the rooms and vantage points, and design the details and hints.
-3. Maze: look at the v1 maps (`tools/maze/out/vanta-17/`); size and feel; then the set-piece file. Building method (WorldEdit boxes in chunks under 64,000 blocks, then shaping by hand; see "Getting blueprints into the world"), and the set-piece file. Plan in "Building it: a generator". Maze: the layout comes first ("Hard without gimmicks"): pick the habits to train and betray, and start the junction table. Then the collapse timer (stretches 1 and 2 only: one collapse each, or stages?). Stretch 3 is the glass cavern, a separate maze generated on its own. The two-teleport design is set; its open questions are in TESTING.md.
+3. Maze: look at the v1 maps (`tools/maze/out/vanta-5/`); size and feel; then the set-piece file. Building method (WorldEdit boxes in chunks under 64,000 blocks, then shaping by hand; see "Getting blueprints into the world"), and the set-piece file. Plan in "Building it: a generator". Maze: the layout comes first ("Hard without gimmicks"): pick the habits to train and betray, and start the junction table. Then the collapse timer (stretches 1 and 2 only: one collapse each, or stages?). Stretch 3 is the glass cavern, a separate maze generated on its own. The two-teleport design is set; its open questions are in TESTING.md.
 4. Which stats get leaderboards, and where the heads go (finale, hub, the manor's mini parkour).
 5. Settings: void rooms, cave and manor are first ideas, and can change.
 6. Prototyping: later, once the idea is more polished (user).
