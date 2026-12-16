@@ -16,3 +16,5 @@ https://forums.minr.org/threads/scripts-with-rman-6-built-in-complex-data-types.
 WorldEdit (the user's "greenie" rank; summary in WorldEdit_Greenie.md):
 https://forums.minr.org/threads/greenie-worldedit.8301/
 https://worldedit.enginehub.org/en/latest/permissions/
+
+The Board's guide to good map making: summarized in Board_Guidelines.md (pasted by the user, 2026-12-16).

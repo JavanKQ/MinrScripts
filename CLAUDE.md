@@ -15,6 +15,7 @@ New maps get a new folder next to it (e.g. `Sky_Tower/`), with its own `CLAUDE.m
 
 ## Working rules (all maps)
 
+- **The Board's standards come first:** maps go through the Board, which judges aesthetics, gameplay quality and polish. A map that is only frustratingly hard gets sent back; very high quality (looks, detail, scripting) is what gets a hard map accepted. The Board's guide is summarized in [Board_Guidelines.md](Board_Guidelines.md); check designs against it.
 - **The docs are the authority:** https://msc-documentation.readthedocs.io/en/latest/. If the VS Code MSC extension (lightwood13.msc) disagrees, trust the docs. The extension's type list is out of date; for example, it flags `Block.getBlockDataValue` as unknown, but that method works. Namespace variables also show as "not defined" (and `&&` next to them as an operator error) because the extension can't see server-side namespaces.
 - **Testing:** the user tests on the Minr **test server**, which has a single world. Don't hardcode world names; use `block.getWorld()` when a world string is required.
 - **Admins import scripts on the main map**, not the user. Every script needs the standard `#` header block (see any `Ocean_Monument/Ocean_Puzzle_*.msc`): title with (n of N), script type, `Bind to: [FILL IN]`, `Map/area`, import command, what it does, placement notes, setup commands, coordinates used inside the script, and related scripts. Hand-off should need as little back-and-forth with admins as possible.
