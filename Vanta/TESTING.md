@@ -35,5 +35,12 @@ Format: **what** — why it matters — where it's used (section of [DESIGN.md](
 18. **WorldEdit**: *answered* (2026-12-15). The rules are in [../WorldEdit_Greenie.md](../WorldEdit_Greenie.md): 64,000 blocks per edit, max side 100, only in theta/epsilon, no `//schem`, no pressure plates or redstone, gravity blocks off in WE regions. Still worth a quick try: does a random pattern like `//set 60%blackstone,40%deepslate` work?
 19. **Can an admin load a `.schem` file** we generate? — The fastest build route. — Maze: "Getting blueprints into the world". — *ask an admin (the user's rank can't use `//schem`)*
 
+## Maze build (v1 generator)
+20. **Fall damage from one-way drops:** a drop falls about 9 blocks (4 of rock and 5 of corridor). Is fall damage on in Vanta? If so, put water, hay or slime at the landing, or make drops shorter. — Maze v1. — *untested*
+21. **Squeezes (3x3) and climbs:** does a 3x3 squeeze feel right next to 5x5 corridors, and what's the best climb (ladder, vines, scaffolding, stairs) through a 3x3 hole 4 blocks deep? — Maze v1. — *untested*
+
+## Puzzle input
+22. **Case-insensitive answers** (Board rule): is there a lowercase method on MSC Strings (e.g. `toLowerCase()`), or does it have to be done by hand? — Every typed answer. — *untested*
+
 ## General
-20. **`block.getX/Y/Z()`** (Int per the docs). It's used in Ocean's maze chimes but not confirmed in game. — Anything that works out positions from the clicked block. — *untested*
+23. **`block.getX/Y/Z()`** (Int per the docs). It's used in Ocean's maze chimes but not confirmed in game. — Anything that works out positions from the clicked block. — *untested*
