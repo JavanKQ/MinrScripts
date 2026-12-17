@@ -66,6 +66,7 @@ The tables below list every bind, for reference or for importing by hand.
 
 | Script | Type | Bind to |
 |---|---|---|
+| `Story/Story_Start_Bottle.msc` | walk | Starting room, where players look at the boat in a glass bottle, 2 binds: `11443 240 11077` and `11444 240 11077` |
 | `Story/Story_1_Start.msc` | walk | Edge of the drop in the starting room, 2 binds: `11443 240 11070` and `11444 240 11070` |
 | `Story/Story_2_Landing.msc` | walk | Bottom of the drop, 4 binds: `11443 137 11068`, `11444 137 11068`, `11443 137 11069`, `11444 137 11069` |
 | `Story/Story_3_Tunnel_Hum.msc` | walk | Tunnel, 2 binds: `11443 137 11065` and `11444 137 11065` |

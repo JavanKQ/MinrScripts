@@ -1,0 +1,35 @@
+# ==============================================================
+# STORY - START: THE BOTTLE (extra, before Story 1)
+# ==============================================================
+# Script type : walk
+# Bind to     : 2 blocks, one bind each, in the starting room where
+#               the player looks at the finish (the small boat in a
+#               glass bottle):
+#               11443 240 11077 and 11444 240 11077
+#               (fires when the player's feet enter the space above)
+# Map/area    : [FILL IN: map name] - starting room, above the ocean
+# Import      : /script import walk <paste URL>, then click the block
+#
+# What it does:
+#   The player's own thoughts (yellow name, white italic text) on
+#   noticing the boat in a glass bottle, hinting that it may matter
+#   later (the way out at the very end is inside a glass bottle).
+#   Plays once per player; the Reset script (Ocean Puzzle 4) clears
+#   this, so players who leave and re-join the map see it again.
+#
+# Requires: puzzle1 namespace, including:
+#   /variable define puzzle1 relative String story_seen = ""
+#
+# Map coordinates used inside this script: none
+#
+# Related scripts: Story 1-7, Ocean Puzzle Reset (4),
+#   Escape Head (its send-off mentions the glass vessel)
+# ==============================================================
+@using puzzle1
+@if story_seen.contains("[bottle]")
+@return
+@fi
+@var story_seen = story_seen + "[bottle]"
+@player &e{{player.getName()}}: &f&oA little boat, sealed inside a glass bottle... strange thing to find all the way out here.
+@delay 4s
+@player &e{{player.getName()}}: &f&oSomething tells me I should remember it. It might come in handy later.

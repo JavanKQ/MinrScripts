@@ -95,6 +95,7 @@ MAZE_EXTRAS = [
 
 # (section, script path under MainMap, type "i"/"w", [coords])
 BINDS = [
+    ("Story", "Story/Story_Start_Bottle.msc", "w", both(240, 11077)),
     ("Story", "Story/Story_1_Start.msc", "w", both(240, 11070)),
     ("Story", "Story/Story_2_Landing.msc", "w", both(137, 11068) + both(137, 11069)),
     ("Story", "Story/Story_3_Tunnel_Hum.msc", "w", both(137, 11065)),
