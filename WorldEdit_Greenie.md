@@ -19,7 +19,7 @@ Applies to every map in this repo. Use it when planning anything to be built wit
 | What | Limit |
 |---|---|
 | Volume of one edit or selection | **64,000 blocks** |
-| Longest side of one edit | **100 blocks** |
+| Longest side of one edit | ~~100 blocks~~ **Wrong in practice:** on 2026-12-17 the user ran a selection 147 blocks long (56 x 1 x 147) without trouble. Real limit unknown; don't split edits just for length. |
 | Regions one edit may touch | 40 |
 | Generation commands (sphere, cylinder, ...) radius | 20 |
 | Brush radius / brush range | 5 / 100 blocks |
