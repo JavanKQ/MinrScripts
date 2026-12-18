@@ -26,7 +26,7 @@ Applies to every map in this repo. Use it when planning anything to be built wit
 | Nav wand and navigation commands | 100 blocks, and every block in between has to be in your regions |
 | Expression commands (`//generate`, `//deform`) | 3 ms per block, 20 ms per edit |
 
-**Suspected hidden cooldown (2026-12-18, user):** after several edits in a row, commands stopped working properly: a lantern `//replace` changed only 5 and then 0 blocks, and a plain `//replace water air` did nothing. Likely a cooldown or throttle on the rank ("Throttled mode is always on"). If results look wrong after a run of edits, wait and test with a trivial command before suspecting the command itself.
+**Remember to turn `/gmask` off** (plain `/gmask`): with `/gmask air` still on, a `//replace water air` silently did nothing (2026-12-18; at first it looked like a hidden cooldown, but it wasn't).
 
 Known quirks (from the thread): polygonal selections may not fit region borders exactly, and biome or tree commands check a bigger area than the selection. Both are avoided by asking admins for a slightly bigger region than needed.
 
