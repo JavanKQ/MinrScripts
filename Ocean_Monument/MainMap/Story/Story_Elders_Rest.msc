@@ -1,0 +1,44 @@
+# ==============================================================
+# STORY - THE ELDERS' RESTING PLACE (after Room 4)
+# ==============================================================
+# Script type : walk
+# Bind to     : every floor block of the room at the top of the
+#               Room 4 parkour, one bind each (64 binds, same
+#               paste): 11440 171 10987 to 11447 171 10994
+#               (8 x 8; fires when the player's feet enter the
+#               space above any of them)
+# Map/area    : [FILL IN: map name] - the elders' resting place,
+#               above Room 4
+# Import      : /script import walk <paste URL>, then click each block
+#
+# What it does:
+#   The Oracle tells the player they stand in the resting place of
+#   the elders, and that the way on is hidden: they have to find
+#   the escape themselves. Plays once per player (story_seen tag
+#   [elders]); the Reset script (Ocean Puzzle 4) clears it.
+#   The tag is set before the first line, so walking around the
+#   room while the lines play doesn't start them again.
+#
+# Requires: puzzle1 namespace, including:
+#   /variable define puzzle1 relative String story_seen = ""
+#
+# Map coordinates used inside this script: none
+#
+# Related scripts: Room 4 Instrument (the parkour up here),
+#   Ocean Puzzle Finish (11, beyond the hidden way out),
+#   Ocean Puzzle Reset (4)
+# ==============================================================
+@using puzzle1
+@if story_seen.contains("[elders]")
+@return
+@fi
+@var story_seen = story_seen + "[elders]"
+@player &3Oracle: &bYou stand in the resting place of the elders, seeker. Few living feet have touched this stone.
+@delay 4s
+@player &3Oracle: &bHere they lie, and here their song sleeps... Tread softly.
+@delay 4s
+@player &3Oracle: &bThey left this place by a way of their own, hidden from all who came seeking.
+@delay 4s
+@player &3Oracle: &bFind the path they hid, and the deep will let you go.
+@delay 4s
+@player &e{{player.getName()}}: &f&oA hidden way out... There has to be something here that doesn't belong.

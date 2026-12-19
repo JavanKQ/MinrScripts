@@ -124,6 +124,7 @@ Room 3 door (set in the door scripts): prismarine wall, two regions: `11429 160-
 | `Instructions/Ocean_Puzzle_Instructions_Room4.msc` | interact | Room 4 instructions head: `11464 166 10990` |
 | `Doors/Ocean_Puzzle_Door_Room4_Outside.msc` | interact | Head outside the Room 4 door: `11453 161 10992` |
 | `Doors/Ocean_Puzzle_Door_Room4_Inside.msc` | interact | Button inside the Room 4 door: `11458 161 10989` |
+| `Story/Story_Elders_Rest.msc` | walk | The elders' resting place at the top of the Room 4 parkour: every floor block, 64 binds, `11440 171 10987` to `11447 171 10994` |
 | `Ocean_Puzzle_Finish.msc` | walk | `11443 167 10964` and `11444 167 10964` (one bind each) |
 
 ### Escape maze (after the puzzle)

@@ -133,6 +133,8 @@ BINDS = [
     ("Room 3", "Doors/Ocean_Puzzle_Door_Room3_Inside.msc", "i", [(11428, 161, 10992)]),
     ("Room 4 doors", "Doors/Ocean_Puzzle_Door_Room4_Outside.msc", "i", [(11453, 161, 10992)]),
     ("Room 4 doors", "Doors/Ocean_Puzzle_Door_Room4_Inside.msc", "i", [(11458, 161, 10989)]),
+    ("Finish", "Story/Story_Elders_Rest.msc", "w",
+     [(x, 171, z) for x in range(11440, 11448) for z in range(10987, 10995)]),
     ("Finish", "Ocean_Puzzle_Finish.msc", "w", [(11443, 167, 10964), (11444, 167, 10964)]),
 ] + ESCAPE
 
