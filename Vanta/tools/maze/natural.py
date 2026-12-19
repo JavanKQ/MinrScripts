@@ -1245,12 +1245,12 @@ def ledge_path(C, A, blocked=frozenset()):
 
 # --------------------------------------------------------------------------- light
 
-MIN_LIGHT = 3      # the dimmest a walkable spot may be (light level at head height)
-FILL_LIGHT = 6     # the invisible light blocks that top dark spots up to MIN_LIGHT
+MIN_LIGHT = 5      # the dimmest a walkable spot may be (light level at head height; user, 2026-12-19: 3 was too dark)
+FILL_LIGHT = 8     # the invisible light blocks that top dark spots up to MIN_LIGHT
 EMBER_GLOW = 10    # invisible light in front of a magma seam, so the embers light a pool
 LICHEN_GLOW = 11   # invisible light among a patch of glow lichen (lichen alone only gives 7)
-LURE_POOL = 0.6    # chance that a cell or mouth with an inviting (lure +1) way gets a pool of light
-PLAIN_POOL = 0.15  # chance for a plain one; hidden ways (lure -1) get none
+LURE_POOL = 0.75   # chance that a cell or mouth with an inviting (lure +1) way gets a pool of light
+PLAIN_POOL = 0.25  # chance for a plain one; hidden ways (lure -1) get none
 
 
 def light_sources(W):
@@ -1392,7 +1392,7 @@ def light_up(W, S, seed):
                          if W.standable(P(x, y0, z)) and P(x, y0, z) not in W.vine
                          and any(W.solid(P(x, y0, z) + d) for d in H4)]
                 rng.shuffle(spots)
-                want = rng.randint(1, 3)
+                want = rng.randint(2, 4)
                 for p in spots:
                     if want and place_deco(W, p, f"minecraft:black_candle[candles={rng.randint(2, 4)},lit=true]"):
                         want -= 1
@@ -1428,7 +1428,7 @@ def light_up(W, S, seed):
         # natural pools round the cavern: lichen seams and ember cracks in the walls
         wallcols = [q for q in C.fl if C.to_wall(*q) < 2.5]
         crng.shuffle(wallcols)
-        for q in wallcols[:2 + int(C.r // 8)]:
+        for q in wallcols[:3 + int(C.r // 6)]:
             f = C.fl[q]
             near = [(q[0] + a, q[1] + b) for a in range(-3, 4) for b in range(-3, 4)]
             if crng.random() < 0.55:
