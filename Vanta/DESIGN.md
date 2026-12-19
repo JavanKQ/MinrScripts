@@ -268,15 +268,23 @@ A narrator line or player thought after the 3rd collapse can nudge without expla
 **Scale (rough):** per stretch, a Hollow of about 250 x 250 blocks and 40 to 60 tall, with 10 to 15 veins of roughly 50 x 50 x 25. That's bigger than v1's 163 x 40 x 163, but spread out and varied, not one big cube. (v2 came out larger: see below.)
 
 ### The generator, v2: the Hollow and its veins (built 2026-12-16)
-The tool is [tools/maze/vanta_maze2.py](tools/maze/vanta_maze2.py) (`py vanta_maze2.py` in that folder; settings in `config_v2.json`, defaults at the top of the script). It reuses v1 to carve the veins. Output goes to `tools/maze/out/v2-<seed>/`. The current pick is **`hollow-10`** ([report](tools/maze/out/v2-hollow-10/report.md)).
+The tool is [tools/maze/vanta_maze2.py](tools/maze/vanta_maze2.py) (`py vanta_maze2.py` in that folder; settings in `config_v2.json`, defaults at the top of the script). It reuses v1 to carve the veins. Output goes to `tools/maze/out/v2-<seed>/`. The current pick is **`tight-7`** ([report](tools/maze/out/v2-tight-7/report.md)); the first v2 pick, `hollow-10`, is kept for comparison.
+
+**Veins packed against the caverns (Decided, user 2026-12-16).** In `hollow-10` almost half the correct route was spent walking tunnels (typically 50 to 75 blocks, up to almost 200, from a vein to its cavern): filler with no decisions. The fix (the user picked option 1 of 3) is the **tiles layout**, now the default:
+- The plan is a **checkerboard of uneven tiles** (56 to 64 blocks): caverns on one colour, blocks of rock on the other. Each rock block holds **one or two veins** (a low one, and sometimes one stacked above it: the upper layer).
+- A vein only opens into the **caverns on its four sides, straight through the wall**, so tunnels are short (about 16 blocks typical, rarely over 40). What's left of a tunnel is mostly height: a **climb or a drop** where a mouth sits above or below the cavern floor. One-way exits always sit at least 4 blocks above the floor, so they're real drops.
+- **Ledges** are passages where two caverns meet at a corner, dropping from one into the other.
+- Because tunnels no longer eat time, the maze got **more veins instead** (6 x 6 and 6 x 7 tiles, 8 and 9 veins on the route, 26 and 30 veins), so the time comes from decisions.
+- **What changed in feel:** each region is now its own cavern chamber rather than part of one open Hollow you can see across. Windows, cracks and chasms between neighbouring caverns (to see places you can't reach yet) are hand work. Seen from above, the caverns sit in a loose grid; hand-shaping should hide that.
+- `{"layout": "free"}` in the config brings back the first layout (to rebuild `hollow-10`).
 
 **How it's built:**
 - **Regions of the Hollow** are placed on a plan; the correct route runs through neighbouring regions. Each region gets a **rank** (its place along the route). Regions off the route (**decoys**) hang off the rank they're nearest to.
 - **Progress only comes from the correct exit of the correct vein.** Every other exit, and every ledge, lands in a region of the same rank or lower. An exit into a lower rank is always a one-way drop (a two-way one would be a back door that skips ahead). So every wrong way **leads somewhere**, often to a region that looks new, and never to a short dead end. That's "wrong ways designed as if they could be right".
 - **Every region on the route offers at least two veins,** and decoy regions have veins of their own, so a wrong choice can run through several places before it brings you back.
-- **Veins** come in three styles, mixed at random: **corridor grid** (v1's 5-wide corridors, 6x6 cells on 3 levels, about 51 x 31 x 51), **crawlway** (3x3 tunnels, 9x9 on 4 levels, about 47 x 22 x 47) and **shaft maze** (mostly vertical, 5x5 on 6 levels, about 32 x 38 x 32). Each has one entrance and 2 to 4 exits; exits only open into regions within about 110 blocks, so tunnels stay short-ish.
+- **Veins** come in three styles, mixed at random: **corridor grid** (v1's 5-wide corridors, 6x6 cells on 3 levels, about 51 x 31 x 51), **crawlway** (3x3 tunnels, 9x9 on 4 levels, about 47 x 22 x 47) and **shaft maze** (mostly vertical, 5x5 on 6 levels, about 32 x 38 x 32). Each has one entrance and 2 to 4 exits.
 - **Short dead ends are gone inside veins:** any branch under 4 cells is either joined into a loop or removed, so a wrong branch is long or loops round.
-- **Most veins lie under the Hollow** (its floors are at y+24 to y+34), as real underworlds; about a fifth sit higher, in the rock between regions. Height: **75 blocks** per stretch.
+- **Heights (tiles layout):** cavern floors at y+6 to y+13, low veins from y+0, upper veins stacked 3 blocks above them; about 80 blocks tall in all.
 - **Set pieces are placed, not yet built:** the collapse vein (about 70 to 80% along the route), teleport 1 (stretch 1, about 40%) and teleport 2 with its shifting wall (stretch 2, about 50%) are always grid veins on the route; one or two other veins get shifting walls. **Lookalike landings** are marked: wrong exits whose landing should be built to look like the correct exit's.
 - **The collapse:** nothing after the collapse vein can be reached any other way. The reset trigger is in the start region, everything before the collapse can get back to it, there's a viewpoint and a chute (see "The collapse"), and the report gives the **clock**: the learned route from the trigger to the collapse vein's far exit, times 1.3.
 
@@ -285,7 +293,20 @@ The tool is [tools/maze/vanta_maze2.py](tools/maze/vanta_maze2.py) (`py vanta_ma
 - **the cost of a wrong choice:** the mapper's time from leaving the correct route until it's further along than where it left;
 - candidates are scored on hitting the targets (3 h and 5 h for perfect memory), a high cost for big wrong choices, the explorer finishing, a realistic total of at most 30 hours, and no veins crossing.
 
-**`hollow-10`:**
+**`tight-7`** (current pick, tiles layout):
+
+| | Stretch 1 | Stretch 2 |
+|---|---|---|
+| Plan | 361 x 362 blocks, about 80 tall | 366 x 421 blocks, about 80 tall |
+| Caverns / veins (on the route) | 18 / 26 (8) | 21 / 30 (9) |
+| Correct route, knowing the way | 7.4 min | 7.9 min |
+| Perfect memory | 6.3 h | 6.3 h |
+| Realistic player | 6.0 h | 6.6 h |
+| Cost of a big wrong choice (median / mean / worst) | 15 / 43 / 156 min | 13 / 35 / 112 min |
+| Collapse vein on the route | 63 to 77% | 68 to 74% |
+| Collapse clock (learned route x 1.3) | 7.5 min | 8.0 min |
+
+**`hollow-10`** (first v2 pick, free layout, long tunnels):
 
 | | Stretch 1 | Stretch 2 |
 |---|---|---|
@@ -298,13 +319,13 @@ The tool is [tools/maze/vanta_maze2.py](tools/maze/vanta_maze2.py) (`py vanta_ma
 | Collapse vein on the route | 73 to 84% | 61 to 70% |
 | Collapse clock (learned route x 1.3) | 8.5 min | 8.5 min |
 
-**Output:** `viewer.html` (added 2026-12-16, because the SVG plans were too busy to read): an interactive 3D view of both stretches. Open it in a browser (it loads three.js from a CDN, so it needs internet). Orbit around the Hollow; step through the correct route one vein at a time (←/→); click a vein or region to see what it is and where each of its mouths leads; inside a vein, show one level at a time. `py make_viewer.py <seed>` rebuilds it for an existing pick (the generator is deterministic per seed); `vanta_maze2.py` writes it for every new pick. The page is `viewer_template.html` plus the data. Also `plan_stretch1.svg` / `plan_stretch2.svg` (and `_solution`): the Hollow from above with regions, veins (style and height range), mouths (grey = two-way, orange dashed arrow = one-way drop), ledges, chute, entrance, finish, reset trigger, viewpoint and collapse vein; the solution numbers the veins in order. `veins/s<stretch>_V<n>.svg` (and `_solution` for veins on the route): all levels of one vein side by side, with mouths labelled by the region they open into and the route's level changes numbered. `worldedit_stretch1.txt` / `_stretch2.txt`: rock and carving per vein. `report.md`: the numbers, the route step by step, the collapse, set pieces and a table of veins.
+**Output:** `viewer.html` (added 2026-12-16, because the SVG plans were too busy to read): an interactive 3D view of both stretches. Open it in a browser (it loads three.js from a CDN, so it needs internet). Orbit around the Hollow; step through the correct route one vein at a time (←/→); click a vein or region to see what it is and where each of its mouths leads; inside a vein, show one level at a time. `py make_viewer.py <seed>` rebuilds it for an existing pick (the generator is deterministic per seed); `vanta_maze2.py` writes it for every new pick. The page is `viewer_template.html` plus the data. **`vanta_preview.zip`** (added 2026-12-16, so the user can see it as Minecraft without the server): a datapack for a **singleplayer creative world** (Minecraft 26.x; pack format 88 to 200). It builds both stretches at real scale with `/fill` (every command within the vanilla 32,768-block limit, spread over game ticks): solid deepslate, each vein in its style's stone (deepslate bricks = corridor grid, tuff = crawlway, blackstone = shaft maze), caverns roughed in as domes with cobbled deepslate floors, tunnels, chimneys and floor holes, and ledges. Floating labels (`labels_on`/`labels_off`) and a raw-gold trail along the route inside veins (`trail_on_1`/`trail_off_1`) can be switched on. Steps are in its README and at the top of `make_datapack.py`; `py make_datapack.py <seed>` rebuilds it, and the generator writes it for every new pick. It checks its own geometry: every tunnel reaches its cavern, none runs into another vein, none crosses another tunnel, and a flood fill confirms each mouth joins its vein to its cavern. **Not tested in game yet.** It's a preview of the layout, not the build: the chute back to the start is only labelled, drops have no water, and the caverns are plain domes. Also `plan_stretch1.svg` / `plan_stretch2.svg` (and `_solution`): the Hollow from above with regions, veins (style and height range), mouths (grey = two-way, orange dashed arrow = one-way drop), ledges, chute, entrance, finish, reset trigger, viewpoint and collapse vein; the solution numbers the veins in order. `veins/s<stretch>_V<n>.svg` (and `_solution` for veins on the route): all levels of one vein side by side, with mouths labelled by the region they open into and the route's level changes numbered. `worldedit_stretch1.txt` / `_stretch2.txt`: rock and carving **for the veins only** (the caverns, tunnels and ledges are hand work), in Greenie WorldEdit-sized edits. `report.md`: the numbers, the route step by step, the collapse, set pieces and a table of veins.
 
 **Honest limits of v2:**
 - **The bots are a lower bound.** They never miss a mouth in a dark cavern, never mistake one region for a lookalike, and the collapse race, teleports and shifting walls aren't simulated. Real players will be slower, so the realistic-player hours above are the floor, not the forecast.
-- **It's big:** about 350 x 350 x 75 blocks per stretch, so roughly **700 x 350 x 75** for both side by side, or 350 x 350 x 150 stacked. Fewer or smaller veins shrink it, at the cost of time. Ask admins once we've settled the size.
-- **Some tunnels are long** (up to about 100 blocks from a vein to its region), and the plan is busy where many veins meet.
-- **The regions are only circles on the plan.** Their real shapes (chasms, cliffs, ledges, what can be seen from where) are built by hand, and that's where the Hollow's landmarks and lookalikes come from.
+- **It's big:** about 360 x 360 to 370 x 420 blocks per stretch and 80 tall, so roughly **780 x 420 x 80** for both side by side. Fewer or smaller veins shrink it, at the cost of time. Ask admins once we've settled the size.
+- **Upper veins mean tall climbs and drops:** a mouth of a stacked vein can sit up to about 60 blocks above its cavern floor. Drops that high need water or another soft landing, and two-way mouths that high need a climb built into the cavern wall.
+- **The caverns are only shapes on the plan** (domes in the preview). Their real shapes, the views between them, landmarks and lookalikes are built by hand.
 
 ### The generator, v1 (built 2026-12-16)
 The tool is [tools/maze/vanta_maze.py](tools/maze/vanta_maze.py): plain Python, no packages needed. Run `py vanta_maze.py` in that folder; settings are in `config.json` (anything not set there uses the defaults at the top of the script). Output goes to `tools/maze/out/<seed>/`. The current pick is **`vanta-5`** ([report](tools/maze/out/vanta-5/report.md)). The report lists each stretch's route level by level, with every climb and drop numbered in order and its block position.

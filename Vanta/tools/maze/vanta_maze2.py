@@ -51,8 +51,9 @@ DEFAULTS = {
     "targets_hours": {"1": 3, "2": 5},
     "explorer_max_total_hours": 30,
     "stretches": {
-        "1": {"regions": 12, "route_veins": 6, "extra_decoy_veins": 1, "ledges": 3, "shifting_veins": 1, "plan_size": 220},
-        "2": {"regions": 14, "route_veins": 7, "extra_decoy_veins": 1, "ledges": 4, "shifting_veins": 2, "plan_size": 260},
+        # regions and plan_size only matter for the "free" layout; "tiles" takes them from tiles.grid.
+        "1": {"regions": 12, "route_veins": 8, "extra_decoy_veins": 1, "ledges": 3, "shifting_veins": 1, "plan_size": 220},
+        "2": {"regions": 14, "route_veins": 9, "extra_decoy_veins": 1, "ledges": 4, "shifting_veins": 2, "plan_size": 260},
     },
     "region_radius": [16, 28],
     # The Hollow's floors sit above the vein layer, so most veins lie under it (the underworld).
@@ -66,6 +67,12 @@ DEFAULTS = {
     "wrong_exit_to_decoy": 0.5,
     "lookalike_share": 0.5,
     "styles": {"grid": 0.45, "crawl": 0.35, "shafts": 0.2},
+    # "tiles": veins packed against the caverns on a checkerboard (short tunnels; since 2026-12-16).
+    # "free": the first v2 layout (veins pushed around on an open plan; long tunnels), kept so
+    # older picks such as hollow-10 can be rebuilt with {"layout": "free"} in the config.
+    "layout": "tiles",
+    "tiles": {"grid": {"1": [6, 6], "2": [6, 7]}, "pitch": [56, 64], "region_radius": [18, 26],
+              "region_floor": [6, 13], "veins_per_tile": 2, "stack_gap": 3, "two_way_band": [-12, 14]},
     "style_specs": {
         "grid": {"grid": {"nx": 6, "nz": 6, "levels": 3}, "cell": {"width": 5, "height": 5, "wall": 3, "floor_rock": 4},
                  "squeeze": {"width": 3, "height": 3}, "vertical_bias": 0.9, "chambers": 2},
@@ -186,7 +193,14 @@ def prune_and_braid(st, protected, vc, rng):
             del st.edges[k]
 
 
-def build_vein(vid, style, n_mouths, cfg, rng):
+def on_face(c, face, g):
+    x, z, _ = c
+    return {(0, -1): z == 0, (1, 0): x == g["nx"] - 1, (0, 1): z == g["nz"] - 1, (-1, 0): x == 0}[tuple(face)]
+
+
+def build_vein(vid, style, n_mouths, cfg, rng, faces=None, levels=None):
+    """faces/levels (tiles layout): for each mouth, the side of the vein it must open from and the
+    levels it may sit on (so a one-way exit is high enough above its cavern floor to be a drop)."""
     vc = vein_cfg(cfg, style)
     g = vc["grid"]
     vin = cfg["vein"]
@@ -194,6 +208,34 @@ def build_vein(vid, style, n_mouths, cfg, rng):
         try:
             cells = v1.build_lattice(vc, rng)
             border = sorted(c for c in cells if v1.on_border(c, g))
+            if faces:
+                def spots(k):
+                    out = [c for c in border if on_face(c, faces[k], g) and (levels is None or c[2] in levels[k])]
+                    if not out:
+                        raise ValueError("no cell for a mouth")
+                    return out
+                entrance = rng.choice(spots(0))
+                dist = v1.bfs_dist_undirected(cells, entrance)
+                far = sorted(spots(1), key=lambda c: -(dist[c] + rng.random() * 3))
+                primary = rng.choice(far[:5])
+                path = v1.random_path(cells, entrance, primary, rng, vertical_cost=vin["vertical_step_cost"])
+                if path is None:
+                    continue
+                spine = v1.inflate_path(path, cells, int(len(cells) * vin["spine_share"]), rng,
+                                        vertical_share=vin["spine_vertical_detour"])
+                st = v1.Stretch(1, cells, entrance, primary)
+                v1.carve(st, vc, rng, spine)
+                mouths = [entrance, primary]
+                for k in range(2, n_mouths):
+                    cand = [c for c in spots(k) if c not in mouths]
+                    if not cand:
+                        raise ValueError("no cell for a mouth")
+                    mouths.append(max(cand, key=lambda c: min(abs(c[0] - m[0]) + abs(c[1] - m[1]) + 2 * abs(c[2] - m[2])
+                                                              for m in mouths) + rng.random() * 3))
+                prune_and_braid(st, set(mouths), vin, rng)
+                if not st.reach_ok():
+                    continue
+                return Vein(vid, style, vc, st, mouths)
             entrance = rng.choice([c for c in border if c[2] == 0])
             dist = v1.bfs_dist_undirected(cells, entrance)
             far = sorted(border, key=lambda c: -(dist[c] + rng.random() * 3))
@@ -239,14 +281,15 @@ def place_regions(n, size, cfg, rng):
             for x, z in pts]
 
 
-def route_through(regions, K, size, rng, inner_end):
+def route_through(regions, K, size, rng, inner_end, nbr=None):
     n = len(regions)
     pos = [(r["x"], r["z"]) for r in regions]
-    nbr = defaultdict(set)
-    for i in range(n):
-        for j in sorted(range(n), key=lambda j: math.dist(pos[i], pos[j]))[1:5]:
-            nbr[i].add(j)
-            nbr[j].add(i)
+    if nbr is None:
+        nbr = defaultdict(set)
+        for i in range(n):
+            for j in sorted(range(n), key=lambda j: math.dist(pos[i], pos[j]))[1:5]:
+                nbr[i].add(j)
+                nbr[j].add(i)
 
     def border(i):
         x, z = pos[i]
@@ -525,6 +568,229 @@ def layout(macro, veins, cfg, rng):
                 overlaps += 1
     macro["plan"] = (math.ceil(w), math.ceil(d))
     macro["vein_overlaps"] = overlaps
+
+
+# --------------------------------------------------------------------------- tiles layout (veins packed against caverns)
+# The plan is a checkerboard of tiles with uneven sizes: caverns (regions) on one colour, blocks of
+# rock holding one or two veins (a low one and one stacked above it) on the other. A vein only
+# opens into the caverns on its four sides, straight through the wall, so tunnels stay short.
+
+DIRS = [(0, -1), (1, 0), (0, 1), (-1, 0)]
+
+
+def plan_macro_tiles(num, cfg, rng):
+    tc = cfg["tiles"]
+    sc = cfg["stretches"][str(num)]
+    cols, rows = tc["grid"][str(num)]
+    K = sc["route_veins"]
+    wx = [rng.randint(*tc["pitch"]) for _ in range(cols)]
+    wz = [rng.randint(*tc["pitch"]) for _ in range(rows)]
+    xs = [sum(wx[:i]) for i in range(cols + 1)]
+    zs = [sum(wz[:j]) for j in range(rows + 1)]
+    regions, rtile = [], {}
+    for j in range(rows):
+        for i in range(cols):
+            if (i + j) % 2:
+                continue
+            half = min(wx[i], wz[j]) / 2
+            r = min(rng.uniform(*tc["region_radius"]), half - 4)
+            jit = max(0.0, half - 4 - r)
+            rtile[(i, j)] = len(regions)
+            regions.append({"x": (xs[i] + xs[i + 1]) / 2 + rng.uniform(-jit, jit),
+                            "z": (zs[j] + zs[j + 1]) / 2 + rng.uniform(-jit, jit),
+                            "r": r, "floor": rng.randint(*tc["region_floor"]), "tile": [i, j]})
+    vtiles = {}
+    for j in range(rows):
+        for i in range(cols):
+            if (i + j) % 2 == 0:
+                continue
+            adj = {d: rtile[(i + d[0], j + d[1])] for d in DIRS if (i + d[0], j + d[1]) in rtile}
+            if len(adj) >= 2:
+                vtiles[(i, j)] = {"rect": (xs[i], zs[j], xs[i + 1], zs[j + 1]), "adj": adj, "specs": []}
+    nbr = defaultdict(set)
+    for T in vtiles.values():
+        for a in T["adj"].values():
+            for b in T["adj"].values():
+                if a != b:
+                    nbr[a].add(b)
+    route = route_through(regions, K, min(xs[-1], zs[-1]), rng, inner_end=(num == 1), nbr=nbr)
+    c = min(range(1, K + 1), key=lambda i: abs((i - 0.5) / K - cfg["collapse_at"]))
+    for i, r in enumerate(route):
+        regions[r]["rank"] = i
+        regions[r]["route"] = i
+    for reg in regions:
+        if "rank" in reg:
+            continue
+        near = min(route, key=lambda r: math.dist((reg["x"], reg["z"]), (regions[r]["x"], regions[r]["z"])))
+        reg["rank"] = min(regions[near]["rank"], K - 1)
+        reg["route"] = None
+    for reg in regions:
+        reg["side"] = 1 if reg["rank"] >= c else 0
+
+    def lo(rank):
+        return c if rank >= c else 0
+
+    def allowed(rank):
+        return {j for j, r in enumerate(regions) if lo(rank) <= r["rank"] <= rank}
+
+    cap = tc["veins_per_tile"]
+
+    def around(t):
+        return set(vtiles[t]["adj"].values())
+
+    def free_tiles(*must):
+        out = [t for t in vtiles if len(vtiles[t]["specs"]) < cap and all(m in around(t) for m in must)]
+        rng.shuffle(out)
+        out.sort(key=lambda t: len(vtiles[t]["specs"]))
+        return out
+
+    entered = set()
+    specs = []
+    for i in range(1, K + 1):
+        ent, cor = route[i - 1], route[i]
+        ts = free_tiles(ent, cor)
+        if not ts:
+            raise ValueError("no free tile for a route vein")
+        t = ts[0]
+        rank = i - 1
+        ok = sorted(around(t) & allowed(rank) - {ent, cor})
+        rng.shuffle(ok)
+        ok.sort(key=lambda j: (regions[j]["route"] is not None and rng.random() < cfg["wrong_exit_to_decoy"], j in entered))
+        exits = [(cor, "correct")] + [(j, "wrong") for j in ok[: rng.randint(*cfg["exits_per_vein"]) - 1]]
+        entered.update(e[0] for e in exits)
+        sp = {"entrance": ent, "exits": exits, "route_index": i, "tile": t}
+        vtiles[t]["specs"].append(sp)
+        specs.append(sp)
+    # Decoy veins: one from every decoy region, one more from every route region, plus extras.
+    starts = [j for j, r in enumerate(regions) if r["route"] is None] + list(route[:K])
+    for _ in range(sc["extra_decoy_veins"]):
+        starts.append(rng.choice([j for j, r in enumerate(regions) if r["rank"] < K]))
+    for s in starts:
+        rank = regions[s]["rank"]
+
+        def value(t):
+            same = around(t) & allowed(rank) - {s}
+            return len(same) + 2 * len([j for j in same if regions[j]["route"] is None and j not in entered]) + rng.random()
+
+        ts = free_tiles(s)
+        if not ts:
+            continue
+        t = max(ts, key=value)
+        others = around(t) - {s}
+        exits = []
+        back = sorted(others & allowed(rank - 1)) if rank > lo(rank) else []
+        if back:
+            exits.append((rng.choice(back), "back"))
+        opts = sorted(others & allowed(rank) - {e[0] for e in exits})
+        rng.shuffle(opts)
+        opts.sort(key=lambda j: (regions[j]["route"] is not None, j in entered))
+        n_ex = rng.randint(*cfg["exits_per_vein"])
+        exits += [(j, "decoy") for j in opts[: max(0, n_ex - len(exits))]]
+        if not exits:
+            exits.append((s, "loop"))
+        entered.update(e[0] for e in exits)
+        sp = {"entrance": s, "exits": exits, "route_index": None, "tile": t}
+        vtiles[t]["specs"].append(sp)
+        specs.append(sp)
+    # Every decoy region must be reachable: add an exit into it from a vein next to it if needed.
+    for m in [j for j, r in enumerate(regions) if r["route"] is None and j not in entered]:
+        for sp in sorted(specs, key=lambda q: (len(q["exits"]), rng.random())):
+            if m in around(sp["tile"]) and m in allowed(regions[sp["entrance"]]["rank"]) \
+                    and m not in {sp["entrance"]} | {e[0] for e in sp["exits"]} and len(sp["exits"]) < 4:
+                sp["exits"].append((m, "wrong" if sp["route_index"] else "decoy"))
+                entered.add(m)
+                break
+        else:
+            raise ValueError(f"decoy region {m} never entered")
+    for sp in specs:
+        rank = regions[sp["entrance"]]["rank"]
+        used = {sp["entrance"]} | {e[0] for e in sp["exits"]}
+        same = sorted(j for j in around(sp["tile"]) if regions[j]["rank"] == rank and j not in used)
+        sp["extra"] = rng.choice(same) if same and rng.random() < cfg["extra_mouth_share"] else None
+    # Ledges: one-way drops through the rock where two caverns meet at a corner, never forward in rank.
+    diag = [(a, b) for ta, a in rtile.items() for tb, b in rtile.items()
+            if abs(ta[0] - tb[0]) == 1 and abs(ta[1] - tb[1]) == 1 and b in allowed(regions[a]["rank"])]
+    diag.sort(key=lambda p: (regions[p[0]]["floor"] <= regions[p[1]]["floor"], rng.random()))
+    ledges = []
+    for a, b in diag:
+        if len(ledges) >= sc["ledges"]:
+            break
+        if (b, a) not in ledges and not any(a == x for x, _ in ledges):
+            ledges.append((a, b))
+    chute = (route[c - 1], route[0]) if c - 1 > 0 else None
+    return {"regions": regions, "route": route, "K": K, "c": c, "specs": specs, "ledges": ledges,
+            "chute": chute, "size": max(xs[-1], zs[-1]), "tiles": vtiles, "tile_lines": (xs, zs),
+            "plan": (xs[-1], zs[-1]), "vein_overlaps": 0}
+
+
+def build_veins_tiles(macro, num, cfg, rng):
+    regions = macro["regions"]
+    K, c = macro["K"], macro["c"]
+    tc = cfg["tiles"]
+    sc = cfg["stretches"][str(num)]
+    tp_index = min((i for i in range(1, K + 1) if i != c),
+                   key=lambda i: abs((i - 0.5) / K - cfg["teleport_at"][str(num)]))
+    order = sorted(range(len(macro["specs"])),
+                   key=lambda n: macro["tiles"][macro["specs"][n]["tile"]]["specs"].index(macro["specs"][n]))
+    veins = {}
+    below = {}  # tile -> the vein in its low slot
+    for n in order:
+        sp = macro["specs"][n]
+        vid = n + 1
+        t = sp["tile"]
+        T = macro["tiles"][t]
+        tags = []
+        if sp["route_index"] == c:
+            tags.append("collapse")
+        if sp["route_index"] == tp_index:
+            tags.append(f"teleport {num}")
+            if num == 2:
+                tags.append("shifting wall")
+        style = "grid" if any(x.startswith("teleport") for x in tags) else pick_style(cfg, rng)
+        ent_rank = regions[sp["entrance"]]["rank"]
+        plan = [(sp["entrance"], "entrance", False, False)]
+        for r, role in sp["exits"]:
+            one = rng.random() < cfg["one_way_exit_share"] or regions[r]["rank"] < ent_rank
+            plan.append((r, role, one, role == "wrong" and rng.random() < cfg["lookalike_share"]))
+        if sp["extra"] is not None:
+            plan.append((sp["extra"], "side", False, False))
+        geo = v1.Geometry(vein_cfg(cfg, style))
+        y = 0 if t not in below else below[t].y + below[t].size[1] + tc["stack_gap"]
+        lv_floor = {l: y + geo.cell_box((0, 0, l))[1] for l in range(geo.levels)}
+        faces, levels = [], []
+        side = {r: d for d, r in T["adj"].items()}
+        lo_b, hi_b = tc["two_way_band"]
+        for r, role, one, _ in plan:
+            faces.append(side[r])
+            F = regions[r]["floor"]
+            if one:
+                ok = {l for l, fy in lv_floor.items() if fy >= F + 4}
+            else:
+                ok = {l for l, fy in lv_floor.items() if F + lo_b <= fy <= F + hi_b}
+                if not ok:
+                    best = min(abs(fy - F) for fy in lv_floor.values())
+                    ok = {l for l, fy in lv_floor.items() if abs(fy - F) == best}
+            levels.append(ok)
+        v = build_vein(vid, style, len(plan), cfg, rng, faces=faces, levels=levels)
+        v.tags = tags
+        v.route_index = sp["route_index"]
+        for k, (r, role, one, look) in enumerate(plan):
+            v.mouths.append({"cell": v.mouth_cells[k], "region": r, "role": role, "one_way": one,
+                             "lookalike": look, "dir": faces[k]})
+        x0, z0, x1, z1 = T["rect"]
+        v.x = round(x0 + 2 + rng.uniform(0, max(0, (x1 - x0) - v.size[0] - 4)))
+        v.z = round(z0 + 2 + rng.uniform(0, max(0, (z1 - z0) - v.size[2] - 4)))
+        v.y = y
+        v.tile = t
+        if t not in below:
+            below[t] = v
+        veins[vid] = v
+    veins = [veins[k] for k in sorted(veins)]
+    free = [v for v in veins if not v.tags]
+    rng.shuffle(free)
+    for v in free[: sc["shifting_veins"] - (1 if num == 2 else 0)]:
+        v.tags.append("shifting wall")
+    return veins
 
 
 # --------------------------------------------------------------------------- movement graph (seconds)
@@ -921,11 +1187,16 @@ def generate_stretch(num, cfg, seed):
     rng = random.Random(f"{seed}:s{num}")
     for _ in range(20):
         try:
-            macro = plan_macro(num, cfg, rng)
-            veins = build_veins(macro, num, cfg, rng)
+            if cfg.get("layout", "free") == "tiles":
+                macro = plan_macro_tiles(num, cfg, rng)
+                veins = build_veins_tiles(macro, num, cfg, rng)
+            else:
+                macro = plan_macro(num, cfg, rng)
+                veins = build_veins(macro, num, cfg, rng)
         except ValueError:
             continue
-        layout(macro, veins, cfg, rng)
+        if cfg.get("layout", "free") != "tiles":
+            layout(macro, veins, cfg, rng)
         G = build_graph(macro, veins, cfg, rng)
         nodes = G.nodes()
         if reach(G, ("start",)) != nodes or reach(G, ("finish",), reverse=True) != nodes:
@@ -1526,6 +1797,8 @@ def main():
     write_layout(res, outdir / "layout.json")
     import make_viewer  # the interactive 3D viewer (viewer.html)
     make_viewer.write_viewer(res, outdir / "viewer.html")
+    import make_datapack  # the Minecraft preview (vanta_preview.zip)
+    make_datapack.write_pack(res, outdir / "vanta_preview.zip")
     ranking.sort(key=lambda r: -r[1])
     write_report(res, cfg, ranking, outdir / "report.md")
     print(f"Kept {res['seed']}. Output in {outdir}")

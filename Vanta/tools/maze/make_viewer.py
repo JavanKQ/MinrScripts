@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -134,7 +135,7 @@ def stretch_data(S):
                 text += "<br>Its other exits: " + "; ".join(others) + "."
             if "collapse" in v.tags:
                 text += (f"<br><b>The collapse vein.</b> From the trigger it takes {met['collapse_from_trigger_min']:.1f} min "
-                         f"to get through it knowing the way; the clock is {met['collapse_clock_min']:.1f} min.")
+                         f"to get through it knowing the way; the clock is {math.ceil(met['collapse_clock_min'] * 2) / 2:.1f} min.")
             steps.append({"title": f"{k}. V{v.id}", "text": text, "focus": ["vein", v.id],
                           "a": node_at[i - 1] if route[i - 1][0] == "hub" else node_at[i],
                           "b": node_at[j + 1] if j + 1 < len(route) else node_at[j]})
