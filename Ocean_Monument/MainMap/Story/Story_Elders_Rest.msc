@@ -13,8 +13,9 @@
 #
 # What it does:
 #   The Oracle tells the player they stand in the resting place of
-#   the elders, and that the way on is hidden: they have to find
-#   the escape themselves. Plays once per player (story_seen tag
+#   the elders, and that the way onward is somewhat hidden: they
+#   have to find it themselves. (Not the end: another challenge
+#   follows, so the lines don't promise an escape.) Plays once per player (story_seen tag
 #   [elders]); the Reset script (Ocean Puzzle 4) clears it.
 #   The tag is set before the first line, so walking around the
 #   room while the lines play doesn't start them again.
@@ -33,12 +34,12 @@
 @return
 @fi
 @var story_seen = story_seen + "[elders]"
-@player &3Oracle: &bYou stand in the resting place of the elders, seeker. Few living feet have touched this stone.
+@player &3Oracle: &bYou stand in the resting place of the elders, seeker. Few living feet have touched this ground.
 @delay 4s
 @player &3Oracle: &bHere they lie, and here their song sleeps... Tread softly.
 @delay 4s
-@player &3Oracle: &bThey left this place by a way of their own, hidden from all who came seeking.
+@player &3Oracle: &bThey left this place by a way of their own, one not easily seen.
 @delay 4s
-@player &3Oracle: &bFind the path they hid, and the deep will let you go.
+@player &3Oracle: &bFind the way they took, and it will carry you onward.
 @delay 4s
-@player &e{{player.getName()}}: &f&oA hidden way out... There has to be something here that doesn't belong.
+@player &e{{player.getName()}}: &f&oA way onward, somewhere in here... I'll have to look closely.
