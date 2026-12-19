@@ -22,7 +22,8 @@ In game (Minecraft 26.x, also 1.21.9 and later):
      /function vanta_preview:build_2     (stretch 2, built next to it)
      A world built with an older pack: build again in a new world (the old blocks would stay).
   3. /function vanta_preview:goto_1      (teleports you to the start, creative, with night vision)
-     /function vanta_preview:play_1      (the same in adventure mode: get around like a player)
+     /function vanta_preview:play_1      (adventure mode, no night vision: see and move like a player;
+                                          judge darkness at Brightness 50%, Options > Video Settings)
      The finish of each stretch has a 3-tall gold pillar; the reset trigger is a lodestone.
   4. /function vanta_preview:labels_on   and  labels_off
      /function vanta_preview:trail_on_1  and  trail_off_1   (same for _2)
@@ -658,9 +659,10 @@ def write_pack(res, path, style="natural"):
             blurb = ("Each vein's stone shows its style: deepslate bricks = corridor grid, tuff = crawlway, blackstone = shaft maze. "
                      "Caverns have cobbled deepslate floors. The finish has a gold pillar; the reset trigger is a lodestone.")
         files[f"goto_{k}"] = ["gamemode creative @s"] + tp + [say(f"Start of stretch {k}. " + blurb)]
-        files[f"play_{k}"] = ["gamemode adventure @s"] + tp + [
-            say(f"Start of stretch {k}, in adventure mode: no breaking blocks, so this is how a player gets around. "
-                f"/gamemode creative to fly again.")]
+        play_tp = ["effect clear @s minecraft:night_vision"] + tp[1:] if style == "natural" else tp
+        files[f"play_{k}"] = ["gamemode adventure @s"] + play_tp + [
+            say(f"Start of stretch {k}, in adventure mode and without night vision: this is how a player sees and gets around. "
+                f"Judge the darkness at Brightness 50% (Options > Video Settings). /gamemode creative to fly again.")]
         files[f"markers_{k}"] = W["markers"]
         lab = []
         for (x, y, z), text, color, scale in W["labels"]:
