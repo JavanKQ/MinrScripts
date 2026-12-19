@@ -415,8 +415,8 @@ Run thousands of seeds and keep the ones where the bots do worst, while a player
 **Getting blueprints into the world** (Proposed; the user's rank has limited WorldEdit, so we try things):
 1. **By hand from the blueprints** (the default; it always works). One SVG per floor with coordinates printed on it, plus a solution overlay. That's how the user built their earlier maze. The cave look is added while building anyway.
 2. **WorldEdit commands the user can type,** if their rank allows `//pos1`, `//pos2` and `//set` (or `//walls`). The generator can print the wall runs as boxes, merged into as few as possible. Faster than placing blocks, and only needs basic WorldEdit.
-3. **A schematic (`.schem`) loaded by an admin.** The user's rank can't use `//schem`, and players can't upload files, so an admin would have to put the file on the server and paste it. It's the fastest, but it needs admin help, and it's worth asking once.
-4. **A one-time build script** (`@bypass /fill`, as Ocean already uses), imported by an admin, that fills the skeleton walls in chunks with `@delay` between them. Each `/fill` is limited to 32,768 blocks. It's a fallback if 2 and 3 aren't possible.
+3. **RULED OUT (2026-12-19, staff):** Minr doesn't import maps or builds, "including via transferring schematics or by running scripts that set blocks" (https://forums.minr.org/threads/importing-maps-isnt-allowed.8439/). ~~A schematic (`.schem`) loaded by an admin.~~ The user's rank can't use `//schem`, and players can't upload files, so an admin would have to put the file on the server and paste it. It's the fastest, but it needs admin help, and it's worth asking once.
+4. **RULED OUT (2026-12-19, same rule):** ~~A one-time build script~~ (`@bypass /fill`, as Ocean already uses), imported by an admin, that fills the skeleton walls in chunks with `@delay` between them. Each `/fill` is limited to 32,768 blocks. It's a fallback if 2 and 3 aren't possible.
 
 **What the user's WorldEdit allows** (full rules in [../WorldEdit_Greenie.md](../WorldEdit_Greenie.md)): edits of up to **64,000 blocks with no side longer than 100**, touching at most 40 regions, only inside regions where the user is a member and the worldedit flag is on, only in the worlds theta or epsilon. `//set`, `//replace`, `//walls`, `//hollow`, `//copy`/`//paste`, `//stack`, `//move`, `//line`, `//curve`, `//sphere` (radius up to 20), `//smooth`, `//naturalize` and small brushes (radius 5) are all allowed. **No schematics** (`//schem` isn't allowed), so option 3 needs an admin. Option 2 works by **splitting the work into chunks** (e.g. 40x40x40, 100x64x10 or 100x100x6):
 - **Carve, don't build:** a cave is dug out of rock, so (a) fill the whole volume with solid rock in chunks under 64,000 blocks, then (b) carve each corridor run as an air box (`//set air`). Corridors are small boxes, far under the limit.
@@ -426,7 +426,7 @@ Run thousands of seeds and keep the ones where the bots do worst, while a player
 - **Place by hand:** pressure plates and redstone can't be set or copied with GWE.
 - **Gravity blocks don't fall in WorldEdit regions.** If the maze region keeps the worldedit flag, gravel and sand placed by the collapse scripts won't fall (see TESTING.md).
 
-All four start from the same generated data, so we can pick later. What the user's rank can actually do is in TESTING.md.
+Only 1 and 2 are allowed (2026-12-19): everything is built on Zero by the user, by hand or with typed WorldEdit. Staff also said: if a build takes inspiration from someone else's, credit the authors and make it derivative enough not to be plagiarism (our layout is generated from our own design, so this is about decoration ideas). What the user's rank can actually do is in TESTING.md.
 
 **Order of work:**
 1. ~~Port the v3 core, with two finishes (A and B).~~ Done as v1 (fresh code, same ideas).

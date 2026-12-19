@@ -33,7 +33,7 @@ Format: **what** — why it matters — where it's used (section of [DESIGN.md](
 
 ## Building the maze
 18. **WorldEdit**: *answered* (2026-12-15). The rules are in [../WorldEdit_Greenie.md](../WorldEdit_Greenie.md): 64,000 blocks per edit, max side 100, only in theta/epsilon, no `//schem`, no pressure plates or redstone, gravity blocks off in WE regions. Still worth a quick try: does a random pattern like `//set 60%blackstone,40%deepslate` work?
-19. **Can an admin load a `.schem` file** we generate? — The fastest build route. — Maze: "Getting blueprints into the world". — *ask an admin (the user's rank can't use `//schem`)*
+19. *Answered 2026-12-19: NO.* Minr doesn't import builds (schematics or block-setting scripts); everything is built on Zero. **Can an admin load a `.schem` file** we generate? — The fastest build route. — Maze: "Getting blueprints into the world". — *ask an admin (the user's rank can't use `//schem`)*
 
 ## Maze build (v1 generator)
 20. **Fall damage from one-way drops:** a drop falls about 9 blocks (4 of rock and 5 of corridor). Is fall damage on in Vanta? If so, put water, hay or slime at the landing, or make drops shorter. — Maze v1. — *untested*
