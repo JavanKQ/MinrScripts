@@ -43,6 +43,7 @@ Format: **what** — why it matters — where it's used (section of [DESIGN.md](
 24. **Walk stretch 1 in adventure mode** (`/function vanta_preview:play_1`): can you reach every mouth you should, and does nothing let you into a one-way exit? The generator checks this, but only with a model of movement (step up 1, fall 3 or into water or vines, climb vines, jump gaps of up to 4). — Maze. — *untested*
 25. **Twisting vine climbs** up to about 40 blocks, and the 1-wide vine holes in crawlways and shaft mazes: easy enough to use, or a chore? — Maze. — *untested*
 26. **Do the veins feel natural now**, or still like a grid? (Underneath they are still a lattice of cells.) Are hidden mouths (2 x 2 cracks) too hidden or not hidden enough? — Maze. — *untested*
+27a. **Darkness and light** (stage 1, 2026-12-19): is light 3 the right 'dimmest' (it should never feel pitch black, but hidden ways should be easy to miss)? Are the pools (8 to 12) bright and frequent enough? Does near-black read, or do edges and steps vanish? — Maze. — *untested*
 27. **Build time** of the preview (about 144,000 and 163,000 commands per stretch) on the user's machine. — Preview. — *untested*
 
 ## Puzzle input

@@ -453,6 +453,9 @@ def natural_world(S, ox, oz, seed):
             return True
         cmds += [box_cmd(b, mname, " replace " + ROCK) for b in greedy_packed(by[mname], ok, cap=16)]
         done.add(mname)
+    for p in sorted(W.magma):
+        x, y, z = natural.U(p)
+        cmds.append((f"setblock {x + ox} {y} {z + oz} minecraft:magma_block", 1))
     water = set(W.water)
     cmds += [box_cmd(b, "minecraft:water") for b in greedy_packed(water, water.__contains__)]
     # vines bottom-up, one column run at a time: the plant below, the tip on top
@@ -481,6 +484,12 @@ def natural_world(S, ox, oz, seed):
     for p, st in sorted(W.lichen.items()):
         x, y, z = natural.U(p)
         cmds.append((f"setblock {x + ox} {y} {z + oz} {st}", 1))
+    for p, st in sorted(W.deco.items()):
+        x, y, z = natural.U(p)
+        cmds.append((f"setblock {x + ox} {y} {z + oz} {st}", 1))
+    for p, lv in sorted(W.lights.items()):
+        x, y, z = natural.U(p)
+        cmds.append((f"setblock {x + ox} {y} {z + oz} minecraft:light[level={lv}]", 1))
 
     # --- labels, spots, markers, trail
     sp = natural.special_spots(W)
@@ -561,7 +570,7 @@ def natural_world(S, ox, oz, seed):
         trail_on.append(f"setblock {x + ox} {y} {z + oz} {TRAIL}")
         trail_off.append(f"setblock {x + ox} {y} {z + oz} {mats.get(p, ROCK)}")
     C0 = W.caverns[G.region_of[("start",)]]
-    checks = {"problems": probs, "notes": W.notes, "walkable": W.walkable,
+    checks = {"problems": probs, "notes": W.notes, "walkable": W.walkable, "light": W.light_stats,
               "arrivals": dict(sorted(defaultdict(int, {k: sum(1 for C in W.caverns for A in C.arrivals if A.get("kind") == k)
                                                        for k in ("walk", "drop", "pit", "ramp", "vines")}).items()))}
     return {"cmds": cmds, "markers": markers, "labels": labels, "trail_on": trail_on, "trail_off": trail_off,
@@ -698,6 +707,9 @@ def main():
         c = s["checks"]
         if s["style"] == "natural":
             print(f"  mouths: {c['arrivals']}; {c['walkable']} standing spots reachable from the start")
+            L = c["light"]
+            print(f"  light: {L['fill_lights']} invisible fill lights; {L['pooled']} of {L['walkable']} spots in a pool (8+), "
+                  f"{L['still_dark']} below {natural.MIN_LIGHT}")
             print(f"  checks: {len(c['problems'])} problems" + "".join("\n    " + p for p in c["problems"]))
             for n in c["notes"]:
                 print(f"  note: {n}")

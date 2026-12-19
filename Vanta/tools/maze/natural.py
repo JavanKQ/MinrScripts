@@ -45,13 +45,24 @@ N26 = tuple(dx * SX + dz * SZ + dy for dx in (-1, 0, 1) for dz in (-1, 0, 1) for
 # --------------------------------------------------------------------------- blocks
 # Weighted mixes; "deepslate" is the base rock, so it costs nothing to place.
 PALETTES = {
-    "cavern_wall": {"deepslate": 40, "cobbled_deepslate": 15, "tuff": 15, "blackstone": 10,
-                    "smooth_basalt": 8, "basalt": 7, "deepslate_coal_ore": 3, "calcite": 2},
-    "cavern_floor": {"cobbled_deepslate": 30, "deepslate": 20, "tuff": 15, "gravel": 15,
-                     "blackstone": 10, "smooth_basalt": 10},
-    "grid": {"deepslate_bricks": 50, "cracked_deepslate_bricks": 10, "smooth_basalt": 20, "blackstone": 20},
-    "crawl": {"tuff": 55, "deepslate": 15, "cobbled_deepslate": 15, "smooth_basalt": 10, "dripstone_block": 5},
-    "shafts": {"blackstone": 55, "basalt": 20, "smooth_basalt": 15, "deepslate": 10},
+    # Near-black (user, 2026-12-19): black blocks first, dark greys only as the lighter end so
+    # edges and steps still read. Floors and walls/ceilings of each place mix separately.
+    "cavern_wall": {"blackstone": 30, "black_concrete": 16, "basalt": 10, "smooth_basalt": 10, "coal_block": 8,
+                    "obsidian": 6, "deepslate": 10, "cobbled_deepslate": 4, "black_concrete_powder": 6},
+    "cavern_floor": {"black_concrete_powder": 30, "blackstone": 22, "coal_block": 8, "smooth_basalt": 10,
+                     "cobbled_deepslate": 10, "deepslate": 10, "black_concrete": 10},
+    # sunken crypt: dark tiles and bricks
+    "grid_wall": {"polished_blackstone_bricks": 40, "cracked_polished_blackstone_bricks": 15, "black_concrete": 15,
+                  "deepslate_tiles": 15, "cracked_deepslate_tiles": 5, "polished_blackstone": 10},
+    "grid_floor": {"deepslate_tiles": 35, "polished_blackstone": 25, "cracked_deepslate_tiles": 10,
+                   "polished_blackstone_bricks": 20, "black_concrete": 10},
+    # charred mine: coal-black rock
+    "shafts_wall": {"black_concrete": 25, "blackstone": 25, "coal_block": 15, "deepslate_coal_ore": 10,
+                    "black_concrete_powder": 15, "basalt": 10},
+    "shafts_floor": {"black_concrete_powder": 40, "blackstone": 25, "coal_block": 15, "black_concrete": 20},
+    # ash tubes: cooled lava, ash underfoot
+    "crawl_wall": {"basalt": 25, "smooth_basalt": 25, "black_concrete": 25, "blackstone": 15, "obsidian": 10},
+    "crawl_floor": {"black_concrete_powder": 60, "smooth_basalt": 20, "basalt": 10, "black_concrete": 10},
 }
 BASE = "deepslate"
 PATCH = 4  # blocks per patch of one material (bigger patches, fewer commands)
@@ -114,6 +125,9 @@ class World:
         self.vine = set()     # positions holding twisting vines (also in air)
         self.drip = {}        # position -> pointed dripstone state (in air; solid to walk into)
         self.lichen = {}      # position -> glow lichen state (in air; passable)
+        self.deco = {}        # position -> block state of a small block in the air (candle, lantern): in the way
+        self.lights = {}      # position -> level of an invisible light block (in air; passable)
+        self.magma = set()    # rock positions turned to magma (embers; a light source in the wall)
         self.rel = defaultdict(set)
         self.style = {}       # owner -> palette key for the rock around it
         self.bounds = None
@@ -147,7 +161,7 @@ class World:
 
     # movement model -------------------------------------------------------
     def passable(self, p):
-        return (p in self.air and p not in self.drip) or p in self.water
+        return (p in self.air and p not in self.drip and p not in self.deco) or p in self.water
 
     def solid(self, p):
         return not self.passable(p)
@@ -1113,6 +1127,8 @@ def build(S, seed="vanta"):
             del W.lichen[p]
     W.caverns = cav
     W.into = into
+    W.specials = specials
+    light_up(W, S, seed)
     W.ledges = ledges
     W.holes = holes
     W.specials = specials
@@ -1225,6 +1241,227 @@ def ledge_path(C, A, blocked=frozenset()):
                 C.fl[q] = my
             return out
     return None
+
+
+# --------------------------------------------------------------------------- light
+
+MIN_LIGHT = 3      # the dimmest a walkable spot may be (light level at head height)
+FILL_LIGHT = 6     # the invisible light blocks that top dark spots up to MIN_LIGHT
+EMBER_GLOW = 10    # invisible light in front of a magma seam, so the embers light a pool
+LICHEN_GLOW = 11   # invisible light among a patch of glow lichen (lichen alone only gives 7)
+LURE_POOL = 0.6    # chance that a cell or mouth with an inviting (lure +1) way gets a pool of light
+PLAIN_POOL = 0.15  # chance for a plain one; hidden ways (lure -1) get none
+
+
+def light_sources(W):
+    out = dict(W.lights)
+    for p in W.lichen:
+        out[p] = max(out.get(p, 0), 7)
+    for p in W.magma:
+        out[p] = max(out.get(p, 0), 3)
+    for p, st in W.deco.items():
+        if "candle" in st and "lit=true" in st:
+            n = int(st.split("candles=")[1][0])
+            out[p] = max(out.get(p, 0), 3 * n)
+        elif "soul_lantern" in st:
+            out[p] = max(out.get(p, 0), 10)
+    return out
+
+
+def spread(W, lvl, starts):
+    """Minecraft block light: one level less per block, through air and water, not rock."""
+    buckets = defaultdict(list)
+    for p, L in starts:
+        if lvl.get(p, 0) <= L:
+            lvl[p] = L
+            buckets[L].append(p)
+    air, water = W.air, W.water
+    for L in range(15, 1, -1):
+        for p in buckets[L]:
+            if lvl.get(p) != L:
+                continue
+            for d in N6:
+                q = p + d
+                if (q in air or q in water) and lvl.get(q, 0) < L - 1:
+                    lvl[q] = L - 1
+                    buckets[L - 1].append(q)
+    return lvl
+
+
+def place_deco(W, p, st, r=3):
+    """Put a small block (candle, lantern) at p only if every walking spot nearby can still reach
+    all it could before (checked in a box r blocks round p)."""
+    x0, y0, z0 = U(p)
+
+    def local(start):
+        seen = {start}
+        dq = deque([start])
+        while dq:
+            q = dq.popleft()
+            for n, safe in W.moves(q):
+                if n in seen or not safe:
+                    continue
+                x, y, z = U(n)
+                if abs(x - x0) > r or abs(y - y0) > r or abs(z - z0) > r:
+                    continue
+                seen.add(n)
+                dq.append(n)
+        return seen
+
+    starts = [q for q in [p + d + e for d in H4 + (0,) for e in (-1, 0, 1)] if W.standable(q)]
+    before = {q: local(q) for q in starts}
+    W.deco[p] = st
+    for q, seen in before.items():
+        if not W.standable(q):
+            continue
+        after = local(q)
+        if not all(n in after for n in seen if W.standable(n)):
+            del W.deco[p]
+            return False
+    return True
+
+
+def light_up(W, S, seed):
+    """Pools of light by the lure plan, each place lit its own way, then invisible light so that no
+    walkable spot is darker than MIN_LIGHT. Crypt: black candles. Mine: soul lanterns. Ash tubes:
+    magma seams. Caverns: glow lichen and ember cracks."""
+    rng = random.Random(f"{seed}:light")
+    route_cells = {(n[1], n[2]) for n in S["route"] if n[0] == "cell"}
+    lures = S["lures"]
+
+    def wall_spots(cells_xyz, y_lo, y_hi):
+        """Air next to rock (for lichen) inside a set of columns and heights."""
+        out = []
+        for x, z in cells_xyz:
+            for y in range(y_lo, y_hi + 1):
+                p = P(x, y, z)
+                if p in W.air and p not in W.drip and p not in W.deco and p not in W.vine:
+                    for d, face in ((SX, "east"), (-SX, "west"), (SZ, "south"), (-SZ, "north"), (1, "up")):
+                        if W.solid(p + d) and (p + d) not in W.water:
+                            out.append((p, face))
+                            break
+        return out
+
+    def lichen_patch(spots, glow):
+        for p, face in spots:
+            W.lichen[p] = f"minecraft:glow_lichen[{face}=true]"
+        # the glow sits in open air right by the patch, so it looks like the lichen shining
+        free = [p + d for p, _ in spots for d in N6 if (p + d) in W.air and (p + d) not in W.lichen
+                and (p + d) not in W.lights and (p + d) not in W.deco and (p + d) not in W.drip and (p + d) not in W.vine]
+        if free:
+            W.lights[free[len(free) // 2]] = glow
+
+    def ember_seam(cands, n):
+        """Magma in the rock beside the floor (never underfoot), with a glow in front of it."""
+        rng.shuffle(cands)
+        done = 0
+        for p in cands:
+            if done >= n:
+                break
+            for d in H4:
+                q = p + d
+                if q not in W.air and q not in W.water and (q - 1) not in W.air and q not in W.magma:
+                    W.magma.add(q)
+                    done += 1
+                    if p not in W.lights and p not in W.deco and p not in W.drip:
+                        W.lights[p] = max(W.lights.get(p, 0), EMBER_GLOW)
+                    break
+        return done
+
+    # --- veins
+    for v in S["veins"]:
+        ox, oy, oz = round(v.x), round(v.y), round(v.z)
+        lure_at = defaultdict(set)
+        for (a, b), e in v.st.edges.items():
+            lure_at[a].add(e["lure"])
+            lure_at[b].add(e["lure"])
+        for k, m in enumerate(v.mouths):
+            lure_at[m["cell"]].add(lures.mouth[(v.id, k)])
+        for c in sorted(v.st.cells):
+            ls = lure_at[c]
+            chance = LURE_POOL if 1 in ls else (0.0 if -1 in ls else PLAIN_POOL)
+            if (v.id, c) in route_cells:
+                chance *= 0.7
+            if rng.random() >= chance:
+                continue
+            b = v.geo.cell_box(c)
+            x0, y0, z0, x1, y1, z1 = b[0] + ox, b[1] + oy, b[2] + oz, b[3] + ox, b[4] + oy, b[5] + oz
+            if v.style == "grid":
+                # black candles against the walls
+                spots = [P(x, y0, z) for x in range(x0, x1 + 1) for z in range(z0, z1 + 1)
+                         if W.standable(P(x, y0, z)) and P(x, y0, z) not in W.vine
+                         and any(W.solid(P(x, y0, z) + d) for d in H4)]
+                rng.shuffle(spots)
+                want = rng.randint(1, 3)
+                for p in spots:
+                    if want and place_deco(W, p, f"minecraft:black_candle[candles={rng.randint(2, 4)},lit=true]"):
+                        want -= 1
+            elif v.style == "shafts":
+                # a soul lantern hanging from the roof, well above head height
+                spots = [P(x, y, z) for x in range(x0, x1 + 1) for z in range(z0, z1 + 1) for y in range(y0 + 3, y1 + 4)
+                         if P(x, y, z) in W.air and W.solid(P(x, y, z) + 1) and P(x, y, z) not in W.vine]
+                if spots:
+                    cx, cz = (x0 + x1) / 2, (z0 + z1) / 2
+                    for p in sorted(spots, key=lambda q: abs(U(q)[0] - cx) + abs(U(q)[2] - cz))[:6]:
+                        if place_deco(W, p, "minecraft:soul_lantern[hanging=true]"):
+                            break
+            else:
+                # ash tubes: a magma seam along the bottom of the wall
+                cands = [P(x, y0, z) for x in range(x0, x1 + 1) for z in range(z0, z1 + 1) if P(x, y0, z) in W.air]
+                ember_seam(cands, rng.randint(2, 4))
+    # --- caverns
+    for C in W.caverns:
+        crng = random.Random(f"{seed}:light:{C.j}")
+        for A in C.arrivals:
+            lure = A.get("lure", 0)
+            if lure < 0:
+                continue
+            if lure > 0 and crng.random() >= LURE_POOL:
+                continue
+            if lure == 0 and crng.random() >= PLAIN_POOL * 2:
+                continue
+            ax, az = A["centre"]
+            cols = [(x, z) for x in range(math.floor(ax) - 4, math.floor(ax) + 5) for z in range(math.floor(az) - 4, math.floor(az) + 5)]
+            spots = wall_spots(cols, A["my"], A["my"] + A["h"] + 2)
+            crng.shuffle(spots)
+            lichen_patch(spots[:12 if lure > 0 else 6], LICHEN_GLOW + (1 if lure > 0 else -2))
+        # natural pools round the cavern: lichen seams and ember cracks in the walls
+        wallcols = [q for q in C.fl if C.to_wall(*q) < 2.5]
+        crng.shuffle(wallcols)
+        for q in wallcols[:2 + int(C.r // 8)]:
+            f = C.fl[q]
+            near = [(q[0] + a, q[1] + b) for a in range(-3, 4) for b in range(-3, 4)]
+            if crng.random() < 0.55:
+                hy = f + crng.randint(1, 6)
+                spots = wall_spots(near, hy - 2, hy + 2)
+                crng.shuffle(spots)
+                lichen_patch(spots[:crng.randint(6, 14)], LICHEN_GLOW)
+            else:
+                cands = [P(x, C.fl[(x, z)], z) for x, z in near if (x, z) in C.fl]
+                ember_seam(cands, crng.randint(3, 6))
+    for p in list(W.lights):
+        if p in W.lichen or p in W.deco or p in W.drip or p in W.vine or p in W.water or p not in W.air:
+            del W.lights[p]
+    # --- top up anything darker than MIN_LIGHT with invisible light (the "sourceless" glow)
+    lvl = spread(W, {}, light_sources(W).items())
+    sp = special_spots(W)
+    walk = sorted(W.reach_set(P(*sp["start"]), None))
+    added = 0
+    for p in walk:
+        head = p + 1
+        if lvl.get(head, 0) >= MIN_LIGHT:
+            continue
+        for q in (p + 2, head, p):
+            if q in W.air and q not in W.deco and q not in W.drip and q not in W.lights:
+                W.lights[q] = FILL_LIGHT
+                spread(W, lvl, [(q, FILL_LIGHT)])
+                added += 1
+                break
+    W.light = lvl
+    W.fill_lights = added
+    dark = sum(1 for p in walk if lvl.get(p + 1, 0) < MIN_LIGHT)
+    W.light_stats = {"walkable": len(walk), "fill_lights": added, "still_dark": dark,
+                     "pooled": sum(1 for p in walk if lvl.get(p + 1, 0) >= 8)}
 
 
 def spot(W, C, ax, az):
@@ -1383,9 +1620,8 @@ def materials(W):
                 continue
             seen.add(q)
             floor = d == -1
-            key = cls
-            if cls in ("cavern", "tunnel"):
-                key = "cavern_floor" if floor else "cavern_wall"
+            base = "cavern" if cls in ("cavern", "tunnel") else cls
+            key = base + ("_floor" if floor else "_wall")
             names, c = cum[key]
             x, y, z = U(q)
             jx = _hash(x, y, z, sd + 1) * 2
@@ -1394,8 +1630,8 @@ def materials(W):
             while i < len(c) - 1 and u > c[i]:
                 i += 1
             b = names[i]
-            if b == "gravel" and (q - 1) in open_:
-                b = "cobbled_deepslate"
+            if b == "black_concrete_powder" and ((q - 1) in open_ or any((q + e) in W.water for e in N6)):
+                b = "black_concrete"  # powder only with solid under it, and never touching water
             if b != BASE:
                 mats[q] = "minecraft:" + b
     return mats
