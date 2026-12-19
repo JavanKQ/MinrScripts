@@ -16,6 +16,8 @@ In game (Minecraft 26.x, also 1.21.9 and later):
   2. /function vanta_preview:build_1     (stretch 1; watch chat, it takes a minute or two)
      /function vanta_preview:build_2     (stretch 2, built next to it)
   3. /function vanta_preview:goto_1      (teleports you to the start, with night vision)
+     The finish of each stretch has a 3-tall gold pillar; the reset trigger is a lodestone.
+     (Built before 2026-12-19? Reload the new pack, then /function vanta_preview:markers_1 and markers_2.)
   4. /function vanta_preview:labels_on   and  labels_off
      /function vanta_preview:trail_on_1  and  trail_off_1   (same for _2)
      /function vanta_preview:unload      (stops keeping the area loaded when you are done)
@@ -322,9 +324,29 @@ def stretch_world(S, ox, oz):
     if macro["chute"]:
         a, b = macro["chute"]
         labels.append((T(caverns[a].x - 4, caverns[a].floor + 3.5, caverns[a].z), "chute back to the start goes from here (not carved)", "light_purple", 0.9))
-    tx, tz = G.pos[("trigger",)]
+    def spot(j, ax, az):
+        """The standing spot in cavern j nearest to (ax, az): solid floor, two blocks of air above."""
+        cv = caverns[j]
+        F = cv.floor
+        cols = sorted(cv.columns(), key=lambda q: math.dist((q[0] + 0.5, q[1] + 0.5), (ax, az)))
+        for x, z in cols:
+            if (x, F, z) in air and (x, F + 1, z) in air and (x, F - 1, z) not in air and \
+                    all((x + a, F, z + b) in air for a in (-1, 0, 1) for b in (-1, 0, 1)):
+                return x, F, z
+        raise ValueError(f"no standing spot in cavern {regions[j]['name']}")
+
     r0 = G.region_of[("start",)]
-    labels.append((T(tx, regions[r0]["floor"] + 2.5, tz), "reset trigger (collapse)", "aqua", 1.0))
+    rK = G.region_of[("finish",)]
+    c0 = caverns[r0]
+    sx, sz = G.pos[("start",)]
+    st_spot = spot(r0, c0.x + (sx - c0.x) * 0.6, c0.z + (sz - c0.z) * 0.6)
+    tx, tz = G.pos[("trigger",)]
+    tr_spot = spot(r0, tx, tz)
+    fin_spot = spot(rK, caverns[rK].x, caverns[rK].z)
+    labels.append((T(tr_spot[0] + 0.5, tr_spot[1] + 2.5, tr_spot[2] + 0.5), "reset trigger (collapse)", "aqua", 1.0))
+    labels.append((T(fin_spot[0] + 0.5, fin_spot[1] + 4.2, fin_spot[2] + 0.5), "FINISH of this stretch", "gold", 1.4))
+    markers = [f"fill {fin_spot[0] + ox} {fin_spot[1]} {fin_spot[2] + oz} {fin_spot[0] + ox} {fin_spot[1] + 2} {fin_spot[2] + oz} minecraft:gold_block",
+               f"setblock {tr_spot[0] + ox} {tr_spot[1]} {tr_spot[2] + oz} minecraft:lodestone"]
     trail = []
     vby = {v.id: v for v in veins}
     seq = [n for n in S["route"] if n[0] == "cell"]
@@ -337,9 +359,9 @@ def stretch_world(S, ox, oz):
         xa, za = v.x + (ba[0] + ba[3]) // 2, v.z + (ba[2] + ba[5]) // 2
         xb, zb = v.x + (bb[0] + bb[3]) // 2, v.z + (bb[2] + bb[5]) // 2
         trail.append((xa + ox, y, za + oz, xb + ox, y, zb + oz, v.style))
-    sx, sz = G.pos[("start",)]
-    start = T(sx, regions[r0]["floor"], sz)
-    return {"rock": cmds_rock, "vein": cmds_vein, "floor": cmds_floor, "air": cmds_air, "labels": labels,
+    start = T(st_spot[0] + 0.5, st_spot[1], st_spot[2] + 0.5)
+    look = T(c0.x, c0.floor + 1.6, c0.z)
+    return {"markers": markers, "look": look, "rock": cmds_rock, "vein": cmds_vein, "floor": cmds_floor, "air": cmds_air, "labels": labels,
             "trail": trail, "start": start, "area": (lo_x + ox, lo_z + oz, W + ox, D + oz), "width": W - lo_x,
             "size": (W - lo_x + 1, top - lo_y + 1, D - lo_z + 1), "corner": (lo_x + ox, lo_y, lo_z + oz),
             "checks": checks, "_air": air, "_tunnels": tunnels, "_arrivals": arrivals, "_caverns": caverns}
@@ -396,6 +418,7 @@ def write_pack(res, path):
             if i < n:
                 body.append(f"schedule function {NS}:s{k}/p{i + 1:03d} 3t")
             else:
+                body.append(f"function {NS}:markers_{k}")
                 body.append(say(f"Stretch {k} is built. /function {NS}:goto_{k} takes you to the start; "
                                 f"/function {NS}:labels_on shows labels, /function {NS}:trail_on_{k} the route.", "gold"))
             files[f"s{k}/p{i:03d}"] = body
@@ -405,9 +428,11 @@ def write_pack(res, path):
                 f"in {n} parts. Keep the game open until it says it is built.", "gold"),
             f"schedule function {NS}:s{k}/p001 40t"]
         files[f"goto_{k}"] = [f"gamemode creative @s", "effect give @s minecraft:night_vision infinite 0 true",
-                              f"tp @s {sx:.1f} {sy + 0.1:.1f} {sz:.1f}",
+                              f"tp @s {sx:.1f} {sy:.1f} {sz:.1f} facing {W['look'][0]:.1f} {W['look'][1]:.1f} {W['look'][2]:.1f}",
                               say(f"Start of stretch {k}. Each vein's stone shows its style: deepslate bricks = corridor grid, "
-                                  f"tuff = crawlway, blackstone = shaft maze. Caverns have cobbled deepslate floors.")]
+                                  f"tuff = crawlway, blackstone = shaft maze. Caverns have cobbled deepslate floors. "
+                                  f"The finish has a gold pillar; the reset trigger is a lodestone.")]
+        files[f"markers_{k}"] = W["markers"]
         lab = []
         for (x, y, z), text, color, scale in W["labels"]:
             comp = '{"text":' + json.dumps(text, ensure_ascii=False) + ',"color":"' + color + '"}'
