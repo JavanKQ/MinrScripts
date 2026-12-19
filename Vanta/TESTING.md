@@ -51,3 +51,4 @@ Format: **what** — why it matters — where it's used (section of [DESIGN.md](
 
 ## General
 29. **`block.getX/Y/Z()`** (Int per the docs). It's used in Ocean's maze chimes but not confirmed in game. — Anything that works out positions from the clicked block. — *untested*
+28. **How big a build script can MSC run on Test?** (2026-12-19) — Plan for building the maze on Test with scripts. Paste limit found: about 400 KB (about 6,000 `/fill` lines). Still to test on Test (stand still, click once each): 1,000 lines `https://paste.minr.org/eboxubamip`, 5,000 `https://paste.minr.org/uloguxobem`, 5,937 (the most one paste holds) `https://paste.minr.org/urecoxiyik`. Note for each: does it import, does it reach "done", how many seconds, any lag. Made by `tools/maze/msc_limit_test.py`.
