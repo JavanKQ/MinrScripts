@@ -39,8 +39,14 @@ Format: **what** — why it matters — where it's used (section of [DESIGN.md](
 20. **Fall damage from one-way drops:** a drop falls about 9 blocks (4 of rock and 5 of corridor). Is fall damage on in Vanta? If so, put water, hay or slime at the landing, or make drops shorter. — Maze v1. — *untested*
 21. **Squeezes (3x3) and climbs:** does a 3x3 squeeze feel right next to 5x5 corridors, and what's the best climb (ladder, vines, scaffolding, stairs) through a 3x3 hole 4 blocks deep? — Maze v1. — *untested*
 
+## Maze preview, natural build (2026-12-19)
+24. **Walk stretch 1 in adventure mode** (`/function vanta_preview:play_1`): can you reach every mouth you should, and does nothing let you into a one-way exit? The generator checks this, but only with a model of movement (step up 1, fall 3 or into water or vines, climb vines, jump gaps of up to 4). — Maze. — *untested*
+25. **Twisting vine climbs** up to about 40 blocks, and the 1-wide vine holes in crawlways and shaft mazes: easy enough to use, or a chore? — Maze. — *untested*
+26. **Do the veins feel natural now**, or still like a grid? (Underneath they are still a lattice of cells.) Are hidden mouths (2 x 2 cracks) too hidden or not hidden enough? — Maze. — *untested*
+27. **Build time** of the preview (about 144,000 and 163,000 commands per stretch) on the user's machine. — Preview. — *untested*
+
 ## Puzzle input
-22. **Case-insensitive answers** (Board rule): is there a lowercase method on MSC Strings (e.g. `toLowerCase()`), or does it have to be done by hand? — Every typed answer. — *untested*
+28. **Case-insensitive answers** (Board rule): is there a lowercase method on MSC Strings (e.g. `toLowerCase()`), or does it have to be done by hand? — Every typed answer. — *untested*
 
 ## General
-23. **`block.getX/Y/Z()`** (Int per the docs). It's used in Ocean's maze chimes but not confirmed in game. — Anything that works out positions from the clicked block. — *untested*
+29. **`block.getX/Y/Z()`** (Int per the docs). It's used in Ocean's maze chimes but not confirmed in game. — Anything that works out positions from the clicked block. — *untested*

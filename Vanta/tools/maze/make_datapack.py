@@ -1,23 +1,29 @@
-"""Minecraft preview of a v2 cave maze pick: a datapack for a singleplayer creative world.
+"""Minecraft preview of a v2 cave maze pick: a datapack for a singleplayer world.
 
-Run:  py make_datapack.py tight-7        (writes out/v2-tight-7/vanta_preview.zip)
+Run:  py make_datapack.py tight-7          (writes out/v2-tight-7/vanta_preview.zip)
+      py make_datapack.py tight-7 --boxy   (the first, plain preview: boxes, one stone per vein style)
 
-The pack builds both stretches at real scale with /fill: solid rock, every vein carved (each
-vein style in its own stone so you can tell where you are), the caverns roughed in as domes,
-the tunnels from each vein mouth to its cavern, and the ledges. Floating labels and a gold
-trail along the correct route can be switched on and off. This is a preview of the layout,
-not the build: cavern shapes, chasms, lighting and decoration are still hand work, and the
-chute back to the start is only marked, not carved.
+The pack builds both stretches at real scale, the natural way (natural.py): the same maze, worn
+into a cave. Veins have uneven walls, narrower doorways, rubble and alcoves; climbs are holes
+choked with twisting vines (hold jump to climb); one-way drops land in water. Caverns have uneven
+floors and domed ceilings, dripstone, pools and boulders. Mouths above the floor are reached by a
+path up the cavern wall or by vines; hidden mouths end in a narrow crack, inviting ones glow with
+lichen. A one-way exit's tunnel has a 3-block step down in it, so it can't be climbed back. Every
+surface mixes several blocks (each vein style keeps its main stone). It is checked like an
+adventure-mode player would move, so everything can be done without breaking blocks.
+Not in it: lighting (use night vision), the set pieces (teleports, collapse, shifting walls), and
+the chute back to the start (only marked).
 
 In game (Minecraft 26.x, also 1.21.9 and later):
   1. Create a new world: Creative, World Type "Superflat", preset "The Void", cheats on.
      On the Create World screen, Data Packs: drop vanta_preview.zip in (or later, copy it to
      <world>/datapacks/ and run /reload).
-  2. /function vanta_preview:build_1     (stretch 1; watch chat, it takes a minute or two)
+  2. /function vanta_preview:build_1     (stretch 1; watch chat, it takes a few minutes)
      /function vanta_preview:build_2     (stretch 2, built next to it)
-  3. /function vanta_preview:goto_1      (teleports you to the start, with night vision)
+     A world built with an older pack: build again in a new world (the old blocks would stay).
+  3. /function vanta_preview:goto_1      (teleports you to the start, creative, with night vision)
+     /function vanta_preview:play_1      (the same in adventure mode: get around like a player)
      The finish of each stretch has a 3-tall gold pillar; the reset trigger is a lodestone.
-     (Built before 2026-12-19? Reload the new pack, then /function vanta_preview:markers_1 and markers_2.)
   4. /function vanta_preview:labels_on   and  labels_off
      /function vanta_preview:trail_on_1  and  trail_off_1   (same for _2)
      /function vanta_preview:unload      (stops keeping the area loaded when you are done)
@@ -39,6 +45,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+import natural  # noqa: E402
 import vanta_maze as v1  # noqa: E402
 import vanta_maze2 as m2  # noqa: E402
 
@@ -367,6 +374,203 @@ def stretch_world(S, ox, oz):
             "checks": checks, "_air": air, "_tunnels": tunnels, "_arrivals": arrivals, "_caverns": caverns}
 
 
+# --------------------------------------------------------------------------- the natural build (natural.py)
+
+def greedy_packed(seeds, ok, cap=32):
+    """Cover the seed voxels (packed ints, see natural.P) with boxes that only take in voxels where
+    ok(p) holds. No side over `cap`, so each box is one /fill. Returns (x0, y0, z0, x1, y1, z1) boxes."""
+    left = set(seeds)
+    out = []
+    SX, SZ = natural.SX, natural.SZ
+    for p in sorted(seeds):
+        if p not in left:
+            continue
+        ny = 1
+        while ny < cap and ok(p + ny):
+            ny += 1
+        nz = 1
+        while nz < cap and all(ok(p + nz * SZ + dy) for dy in range(ny)):
+            nz += 1
+        nx = 1
+        while nx < cap and all(ok(p + nx * SX + dz * SZ + dy) for dz in range(nz) for dy in range(ny)):
+            nx += 1
+        for a in range(nx):
+            for b in range(nz):
+                for c in range(ny):
+                    left.discard(p + a * SX + b * SZ + c)
+        x, y, z = natural.U(p)
+        out.append((x, y, z, x + nx - 1, y + ny - 1, z + nz - 1))
+    return out
+
+
+def natural_world(S, ox, oz, seed):
+    """Everything to place for one stretch, built the natural way (natural.py), world coordinates."""
+    W = natural.build(S, seed)
+    probs, anchors = natural.check(W, S)
+    mats = natural.materials(W)
+    regions, veins, macro, G = S["macro"]["regions"], S["veins"], S["macro"], S["G"]
+    air = W.air
+    xs, ys, zs = [], [], []
+    for p in air:
+        x, y, z = natural.U(p)
+        xs.append(x)
+        ys.append(y)
+        zs.append(z)
+    lo_x = min(xs + [round(v.x) for v in veins]) - 4
+    lo_y = min(ys + [round(v.y) for v in veins]) - 4
+    lo_z = min(zs + [round(v.z) for v in veins]) - 4
+    hi_x = max(xs + [round(v.x) + v.size[0] for v in veins]) + 4
+    hi_y = max(ys + [round(v.y) + v.size[1] for v in veins]) + 4
+    hi_z = max(zs + [round(v.z) + v.size[2] for v in veins]) + 4
+    T = lambda x, y, z: (x + ox, y, z + oz)
+
+    def box_cmd(b, block, extra=""):
+        x0, y0, z0, x1, y1, z1 = b
+        return (f"fill {x0 + ox} {y0} {z0 + oz} {x1 + ox} {y1} {z1 + oz} {block}{extra}",
+                (x1 - x0 + 1) * (y1 - y0 + 1) * (z1 - z0 + 1))
+
+    cmds = [box_cmd(c[:6], ROCK) for c in chunks((lo_x, lo_y, lo_z, hi_x, hi_y, hi_z), None)]
+    cmds += [box_cmd(b, "minecraft:air") for b in greedy_packed(air, air.__contains__)]
+    # surface blocks: each material in boxes that may run through air, hidden rock and blocks
+    # already placed, but never over a surface block meant to be something else
+    open_ = air | set(W.water)
+    surface = set()
+    for p in open_:
+        for d in natural.N6:
+            if p + d not in open_:
+                surface.add(p + d)
+    by = defaultdict(list)
+    for p, mname in mats.items():
+        by[mname].append(p)
+    done = set()
+    for mname in sorted(by, key=lambda k: -len(by[k])):
+        def ok(q, mname=mname):
+            if q in open_:
+                return True
+            if q in surface:
+                mq = mats.get(q)
+                return mq == mname or mq in done
+            return True
+        cmds += [box_cmd(b, mname, " replace " + ROCK) for b in greedy_packed(by[mname], ok, cap=16)]
+        done.add(mname)
+    water = set(W.water)
+    cmds += [box_cmd(b, "minecraft:water") for b in greedy_packed(water, water.__contains__)]
+    # vines bottom-up, one column run at a time: the plant below, the tip on top
+    cols = defaultdict(list)
+    for p in W.vine:
+        x, y, z = natural.U(p)
+        cols[(x, z)].append(y)
+    for (x, z), yl in sorted(cols.items()):
+        yl.sort()
+        runs, a = [], yl[0]
+        for i in range(1, len(yl) + 1):
+            if i == len(yl) or yl[i] != yl[i - 1] + 1:
+                runs.append((a, yl[i - 1]))
+                if i < len(yl):
+                    a = yl[i]
+        for y0, y1 in runs:
+            if y1 > y0:
+                cmds.append(box_cmd((x, y0, z, x, y1 - 1, z), natural.VINE_BODY))
+            cmds.append((f"setblock {x + ox} {y1} {z + oz} {natural.VINE_TIP}", 1))
+    # dripstone in support order: hanging ones from the top down, standing ones from the bottom up
+    drips = sorted(W.drip.items(), key=lambda t: (natural.U(t[0])[0], natural.U(t[0])[2],
+                                                  -natural.U(t[0])[1] if "down" in t[1] else natural.U(t[0])[1]))
+    for p, st in drips:
+        x, y, z = natural.U(p)
+        cmds.append((f"setblock {x + ox} {y} {z + oz} {st}", 1))
+    for p, st in sorted(W.lichen.items()):
+        x, y, z = natural.U(p)
+        cmds.append((f"setblock {x + ox} {y} {z + oz} {st}", 1))
+
+    # --- labels, spots, markers, trail
+    sp = natural.special_spots(W)
+    labels = []
+    for j, reg in enumerate(regions):
+        C = W.caverns[j]
+        title = reg["name"] + (f"  ·  route stop {reg['route'] + 1}" if reg["route"] is not None else "  ·  off route")
+        notes = [f"rank {reg['rank']} of {macro['K']}"]
+        if j == G.region_of[("start",)]:
+            notes.append("START + reset trigger")
+        if j == G.region_of[("finish",)]:
+            notes.append("FINISH")
+        if j == S["metrics"]["viewpoint"]:
+            notes.append("viewpoint: the collapse should be visible from here")
+        if reg["side"]:
+            notes.append("past the collapse")
+        col = "gold" if reg["route"] is not None else "white"
+        labels.append((T(C.x, C.F + 6, C.z), title, col, 2.0))
+        labels.append((T(C.x, C.F + 4.8, C.z), " · ".join(notes), "gray", 1.2))
+    route_mouths = {(n[1], n[2]) for n in S["route"] if n[0] == "mouth"}
+    arrivals = {(A["vein"], A["k"]): A for C in W.caverns for A in C.arrivals}
+    kinds = {"walk": "", "drop": ", drop in", "pit": ", vines up out of a pit", "ramp": ", path up the wall",
+             "vines": ", vines up the wall"}
+    for v in veins:
+        for k, m in enumerate(v.mouths):
+            A = arrivals[(v.id, k)]
+            ax = sum(x for x, _ in A["lip"]) / len(A["lip"])
+            az = sum(z for _, z in A["lip"]) / len(A["lip"])
+            rn = regions[m["region"]]["name"]
+            on = (v.id, k) in route_mouths
+            how = kinds.get(A.get("kind"), "")
+            if m["role"] == "entrance":
+                txt, col = f"V{v.id} entrance ({v.style}{how})", "aqua"
+            else:
+                txt = f"V{v.id} exit x{k} comes out here" + (" (one-way)" if m["one_way"] else "")
+                col = "green" if m["role"] == "correct" else "gray"
+            if on:
+                txt += "  [ROUTE]"
+                col = "gold"
+            labels.append((T(ax + 0.5, A["my"] + 3.2, az + 0.5), txt, col, 1.0))
+            b = v.geo.cell_box(m["cell"])
+            inside = f"V{v.id}: " + ("entrance from " + rn if m["role"] == "entrance" else
+                                     f"exit x{k} → {rn} ({m['role']}{', one-way' if m['one_way'] else ''})")
+            labels.append((T(round(v.x) + (b[0] + b[3] + 1) / 2, round(v.y) + b[1] + 2.2, round(v.z) + (b[2] + b[5] + 1) / 2),
+                           inside, "gold" if on else "white", 0.8))
+    for L in W.ledges:
+        if "cols" in L:
+            (x, z), hh = L["cols"][0]
+            labels.append((T(x + 0.5, hh + 2.5, z + 0.5), f"ledge to {regions[L['b']]['name']} (one way)", "gold", 0.9))
+    if macro["chute"]:
+        a, b = macro["chute"]
+        C = W.caverns[a]
+        labels.append((T(C.x - 4, C.F + 3.5, C.z), "chute back to the start goes from here (not carved)", "light_purple", 0.9))
+    tr, fin, st = sp["trigger"], sp["finish"], sp["start"]
+    labels.append((T(tr[0] + 0.5, tr[1] + 2.5, tr[2] + 0.5), "reset trigger (collapse)", "aqua", 1.0))
+    labels.append((T(fin[0] + 0.5, fin[1] + 4.2, fin[2] + 0.5), "FINISH of this stretch", "gold", 1.4))
+    markers = [f"fill {fin[0] + ox} {fin[1]} {fin[2] + oz} {fin[0] + ox} {fin[1] + 2} {fin[2] + oz} minecraft:gold_block",
+               f"setblock {tr[0] + ox} {tr[1]} {tr[2] + oz} minecraft:lodestone"]
+    trail_on, trail_off = [], []
+    vby = {v.id: v for v in veins}
+    seq = [n for n in S["route"] if n[0] == "cell"]
+    tv = []
+    for a, b in zip(seq, seq[1:]):
+        if a[1] != b[1] or a[2][2] != b[2][2]:
+            continue
+        v = vby[a[1]]
+        ba, bb = v.geo.cell_box(a[2]), v.geo.cell_box(b[2])
+        y = round(v.y) + ba[1] - 1
+        xa, za = round(v.x) + (ba[0] + ba[3]) // 2, round(v.z) + (ba[2] + ba[5]) // 2
+        xb, zb = round(v.x) + (bb[0] + bb[3]) // 2, round(v.z) + (bb[2] + bb[5]) // 2
+        for x in range(min(xa, xb), max(xa, xb) + 1):
+            for z in range(min(za, zb), max(za, zb) + 1):
+                p = natural.P(x, y, z)
+                if p not in open_ and p + 1 in air:
+                    tv.append(p)
+    for p in sorted(set(tv)):
+        x, y, z = natural.U(p)
+        trail_on.append(f"setblock {x + ox} {y} {z + oz} {TRAIL}")
+        trail_off.append(f"setblock {x + ox} {y} {z + oz} {mats.get(p, ROCK)}")
+    C0 = W.caverns[G.region_of[("start",)]]
+    checks = {"problems": probs, "notes": W.notes, "walkable": W.walkable,
+              "arrivals": dict(sorted(defaultdict(int, {k: sum(1 for C in W.caverns for A in C.arrivals if A.get("kind") == k)
+                                                       for k in ("walk", "drop", "pit", "ramp", "vines")}).items()))}
+    return {"cmds": cmds, "markers": markers, "labels": labels, "trail_on": trail_on, "trail_off": trail_off,
+            "start": T(st[0] + 0.5, st[1], st[2] + 0.5), "look": T(C0.x, C0.F + 1.6, C0.z),
+            "area": (lo_x + ox, lo_z + oz, hi_x + ox, hi_z + oz), "width": hi_x - lo_x,
+            "size": (hi_x - lo_x + 1, hi_y - lo_y + 1, hi_z - lo_z + 1), "corner": (lo_x + ox, lo_y, lo_z + oz),
+            "checks": checks, "_W": W}
+
+
 # --------------------------------------------------------------------------- the pack
 
 def fill(c):
@@ -381,15 +585,26 @@ def say(text, color="gray"):
     return 'tellraw @a {"text":' + json.dumps(text, ensure_ascii=False) + ',"color":"' + color + '"}'
 
 
-def write_pack(res, path):
+def write_pack(res, path, style="natural"):
+    """style "natural" (natural.py: worn veins, vines, pools, mixed blocks, walkable in adventure mode)
+    or "boxy" (the first preview: every vein in one stone, caverns as plain domes)."""
     files = {}
     seed = res["seed"]
     ox = ORIGIN_X
     info = {}
     for k in ("1", "2"):
         S = res[k]
-        W = stretch_world(S, ox, 0)
+        if style == "natural":
+            W = natural_world(S, ox, 0, seed)
+            cmd_list = W["cmds"]
+            trail_on, trail_off = W["trail_on"], W["trail_off"]
+        else:
+            W = stretch_world(S, ox, 0)
+            cmd_list = [(fill(c), vol(c)) for c in W["rock"] + W["vein"] + W["floor"] + W["air"]]
+            trail_on = [f"fill {a} {y} {b} {c} {y} {d} {TRAIL}" for a, y, b, c, _, d, _ in W["trail"]]
+            trail_off = [f"fill {a} {y} {b} {c} {y} {d} {STYLE_STONE[s]}" for a, y, b, c, _, d, s in W["trail"]]
         info[k] = W
+        W["fills"] = len(cmd_list)
         ox += W["width"] + GAP
         # forceload in pieces of at most 16 x 16 chunks
         x0, z0, x1, z1 = W["area"]
@@ -397,13 +612,9 @@ def write_pack(res, path):
         for cx in range(x0 >> 4, (x1 >> 4) + 1, 16):
             for cz in range(z0 >> 4, (z1 >> 4) + 1, 16):
                 fl.append(f"forceload add {cx * 16} {cz * 16} {min(cx + 15, x1 >> 4) * 16} {min(cz + 15, z1 >> 4) * 16}")
-        # parts: rock, vein stone + carving, cavern floors, cavern and tunnel air
-        cmds = [fill(c) for c in W["rock"]] + [fill(c) for c in W["vein"]] + \
-               [fill(c) for c in W["floor"]] + [fill(c) for c in W["air"]]
-        vols = [vol(c) for c in W["rock"] + W["vein"] + W["floor"] + W["air"]]
         parts, cur, budget = [], [], 0
-        for c, vv in zip(cmds, vols):
-            if cur and (budget + vv > 400_000 or len(cur) >= 400):
+        for c, vv in cmd_list:
+            if cur and (budget + vv > 400_000 or len(cur) >= 600):
                 parts.append(cur)
                 cur, budget = [], 0
             cur.append(c)
@@ -413,25 +624,34 @@ def write_pack(res, path):
         n = len(parts)
         for i, p in enumerate(parts, start=1):
             body = list(p)
-            if i % 5 == 0 or i == n:
+            if i % 20 == 0 or i == n:
                 body.append(say(f"Vanta preview: stretch {k}, part {i} of {n}"))
             if i < n:
-                body.append(f"schedule function {NS}:s{k}/p{i + 1:03d} 3t")
+                body.append(f"schedule function {NS}:s{k}/p{i + 1:04d} 2t")
             else:
                 body.append(f"function {NS}:markers_{k}")
-                body.append(say(f"Stretch {k} is built. /function {NS}:goto_{k} takes you to the start; "
-                                f"/function {NS}:labels_on shows labels, /function {NS}:trail_on_{k} the route.", "gold"))
-            files[f"s{k}/p{i:03d}"] = body
+                body.append(say(f"Stretch {k} is built. /function {NS}:goto_{k} takes you to the start (creative), "
+                                f"/function {NS}:play_{k} the same in adventure mode; /function {NS}:labels_on shows labels, "
+                                f"/function {NS}:trail_on_{k} the route.", "gold"))
+            files[f"s{k}/p{i:04d}"] = body
         sx, sy, sz = W["start"]
         files[f"build_{k}"] = fl + [
             say(f"Vanta preview ({seed}): building stretch {k}, {W['size'][0]} x {W['size'][2]} blocks and {W['size'][1]} tall, "
                 f"in {n} parts. Keep the game open until it says it is built.", "gold"),
-            f"schedule function {NS}:s{k}/p001 40t"]
-        files[f"goto_{k}"] = [f"gamemode creative @s", "effect give @s minecraft:night_vision infinite 0 true",
-                              f"tp @s {sx:.1f} {sy:.1f} {sz:.1f} facing {W['look'][0]:.1f} {W['look'][1]:.1f} {W['look'][2]:.1f}",
-                              say(f"Start of stretch {k}. Each vein's stone shows its style: deepslate bricks = corridor grid, "
-                                  f"tuff = crawlway, blackstone = shaft maze. Caverns have cobbled deepslate floors. "
-                                  f"The finish has a gold pillar; the reset trigger is a lodestone.")]
+            f"schedule function {NS}:s{k}/p0001 40t"]
+        tp = [f"effect give @s minecraft:night_vision infinite 0 true",
+              f"tp @s {sx:.1f} {sy:.1f} {sz:.1f} facing {W['look'][0]:.1f} {W['look'][1]:.1f} {W['look'][2]:.1f}"]
+        if style == "natural":
+            blurb = ("Each vein style has its own mix of stone: mostly deepslate bricks = corridor grid, mostly tuff = crawlway, "
+                     "mostly blackstone = shaft maze. Climb twisting vines by holding jump; drops land in water. "
+                     "The finish has a gold pillar; the reset trigger is a lodestone.")
+        else:
+            blurb = ("Each vein's stone shows its style: deepslate bricks = corridor grid, tuff = crawlway, blackstone = shaft maze. "
+                     "Caverns have cobbled deepslate floors. The finish has a gold pillar; the reset trigger is a lodestone.")
+        files[f"goto_{k}"] = ["gamemode creative @s"] + tp + [say(f"Start of stretch {k}. " + blurb)]
+        files[f"play_{k}"] = ["gamemode adventure @s"] + tp + [
+            say(f"Start of stretch {k}, in adventure mode: no breaking blocks, so this is how a player gets around. "
+                f"/gamemode creative to fly again.")]
         files[f"markers_{k}"] = W["markers"]
         lab = []
         for (x, y, z), text, color, scale in W["labels"]:
@@ -440,22 +660,21 @@ def write_pack(res, path):
                        f"see_through:1b,view_range:3.0f,Tags:[\"{NS}\"],transformation:{{left_rotation:[0f,0f,0f,1f],"
                        f"right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[{scale}f,{scale}f,{scale}f]}}}}")
         files[f"labels_{k}"] = lab
-        files[f"trail_on_{k}"] = [f"fill {a} {y} {b} {c} {y} {d} {TRAIL}" for a, y, b, c, _, d, _ in W["trail"]]
-        files[f"trail_off_{k}"] = [f"fill {a} {y} {b} {c} {y} {d} {STYLE_STONE[s]}" for a, y, b, c, _, d, s in W["trail"]]
+        files[f"trail_on_{k}"] = trail_on
+        files[f"trail_off_{k}"] = trail_off
         files[f"unload_{k}"] = [l.replace("forceload add", "forceload remove") for l in fl]
     files["labels_on"] = [f"kill @e[type=minecraft:text_display,tag={NS}]", f"function {NS}:labels_1", f"function {NS}:labels_2"]
     files["labels_off"] = [f"kill @e[type=minecraft:text_display,tag={NS}]"]
     files["unload"] = [f"function {NS}:unload_1", f"function {NS}:unload_2"]
-    mcmeta = {"pack": {"description": f"Vanta cave maze preview ({seed})", "min_format": 88, "max_format": 200}}
+    mcmeta = {"pack": {"description": f"Vanta cave maze preview ({seed}, {style})", "min_format": 88, "max_format": 200}}
     readme = (__doc__ or "").strip() + "\n"
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("pack.mcmeta", json.dumps(mcmeta, indent=2) + "\n")
         z.writestr("README.txt", readme)
         for name, lines in files.items():
             z.writestr(f"data/{NS}/function/{name}.mcfunction", "\n".join(lines) + "\n")
-    return {k: {"fills": len(info[k]["rock"]) + len(info[k]["vein"]) + len(info[k]["floor"]) + len(info[k]["air"]),
-                "size": info[k]["size"], "corner": info[k]["corner"], "labels": len(info[k]["labels"]),
-                "checks": info[k]["checks"]} for k in info}
+    return {k: {"fills": info[k]["fills"], "size": info[k]["size"], "corner": info[k]["corner"], "labels": len(info[k]["labels"]),
+                "checks": info[k]["checks"], "style": style} for k in info}
 
 
 def main():
@@ -463,6 +682,7 @@ def main():
     ap.add_argument("seed", help="The pick's seed, e.g. tight-7.")
     ap.add_argument("--config", type=Path, default=HERE / "config_v2.json")
     ap.add_argument("--out", type=Path, default=HERE / "out")
+    ap.add_argument("--boxy", action="store_true", help="The first preview: plain boxes, one stone per vein style.")
     args = ap.parse_args()
     cfg = m2.DEFAULTS
     if args.config.exists():
@@ -471,15 +691,21 @@ def main():
            "2": m2.generate_stretch(2, cfg, args.seed)}
     outdir = args.out / f"v2-{args.seed}"
     outdir.mkdir(parents=True, exist_ok=True)
-    stats = write_pack(res, outdir / "vanta_preview.zip")
+    stats = write_pack(res, outdir / "vanta_preview.zip", "boxy" if args.boxy else "natural")
     for k, s in stats.items():
-        print(f"stretch {k}: {s['fills']} fills, {s['size'][0]} x {s['size'][2]} x {s['size'][1]} tall, "
+        print(f"stretch {k}: {s['fills']} commands, {s['size'][0]} x {s['size'][2]} x {s['size'][1]} tall, "
               f"corner {s['corner']}, {s['labels']} labels")
         c = s["checks"]
-        print(f"  checks: {c['tunnels']} tunnels, {len(c['failed'])} never reached their cavern {c['failed']}, "
-              f"{c['blocked_voxels']} cavern/ledge air blocks kept out of veins, "
-              f"{len(c['tunnels_into_other_veins'])} tunnels running into another vein {c['tunnels_into_other_veins'][:6]}, "
-              f"{len(c['crossings'])} crossings {c['crossings'][:6]}")
+        if s["style"] == "natural":
+            print(f"  mouths: {c['arrivals']}; {c['walkable']} standing spots reachable from the start")
+            print(f"  checks: {len(c['problems'])} problems" + "".join("\n    " + p for p in c["problems"]))
+            for n in c["notes"]:
+                print(f"  note: {n}")
+        else:
+            print(f"  checks: {c['tunnels']} tunnels, {len(c['failed'])} never reached their cavern {c['failed']}, "
+                  f"{c['blocked_voxels']} cavern/ledge air blocks kept out of veins, "
+                  f"{len(c['tunnels_into_other_veins'])} tunnels running into another vein {c['tunnels_into_other_veins'][:6]}, "
+                  f"{len(c['crossings'])} crossings {c['crossings'][:6]}")
     print(f"Wrote {outdir / 'vanta_preview.zip'}")
 
 
