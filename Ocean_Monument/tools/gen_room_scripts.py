@@ -538,9 +538,36 @@ INSTRUMENT = """# ==============================================================
 @define String mine = tune[symbol - 1]
 @if visual_mode
 @define String[] colors = @COLORS@
-@bypass /particle minecraft:note ^-0.3 ^1.7 ^1.3 {{colors[Int(mine)]}} 0 0 1 0 force {{player.getName()}}
-@bypass /particle minecraft:note ^ ^1.7 ^1.3 {{colors[Int(mine)]}} 0 0 1 0 force {{player.getName()}}
-@bypass /particle minecraft:note ^0.3 ^1.7 ^1.3 {{colors[Int(mine)]}} 0 0 1 0 force {{player.getName()}}
+# Shown 1 block out from the clicked block, toward the player
+@define Double cx = Double("{{block.getX()}}") + 0.5D
+@define Double cy = Double("{{block.getY()}}") + 0.2D
+@define Double cz = Double("{{block.getZ()}}") + 0.5D
+@define Double cdx = player.getX() - cx
+@define Double cdz = player.getZ() - cz
+@define Double cax = cdx
+@if cax < 0.0D
+@var cax = 0.0D - cax
+@fi
+@define Double caz = cdz
+@if caz < 0.0D
+@var caz = 0.0D - caz
+@fi
+@if cax >= caz
+@if cdx > 0.0D
+@var cx = cx + 1.0D
+@else
+@var cx = cx - 1.0D
+@fi
+@else
+@if cdz > 0.0D
+@var cz = cz + 1.0D
+@else
+@var cz = cz - 1.0D
+@fi
+@fi
+@bypass /particle minecraft:note {{cx}} {{cy + 0.0D}} {{cz}} {{colors[Int(mine)]}} 0 0 1 0 force {{player.getName()}}
+@bypass /particle minecraft:note {{cx}} {{cy + 0.3D}} {{cz}} {{colors[Int(mine)]}} 0 0 1 0 force {{player.getName()}}
+@bypass /particle minecraft:note {{cx}} {{cy + 0.6D}} {{cz}} {{colors[Int(mine)]}} 0 0 1 0 force {{player.getName()}}
 @else
 @bypass /playsound minecraft:block.note_block.chime record {{player.getName()}} ~ ~ ~ 1 {{pitches[Int(mine)]}}
 @fi
@@ -698,9 +725,36 @@ TUNE = """# ==============================================================
 @var inst_tune = joined
 @if visual_mode
 @define String[] colors = @COLORS@
-@bypass /particle minecraft:note ^-0.3 ^1.7 ^1.3 {{colors[pos]}} 0 0 1 0 force {{player.getName()}}
-@bypass /particle minecraft:note ^ ^1.7 ^1.3 {{colors[pos]}} 0 0 1 0 force {{player.getName()}}
-@bypass /particle minecraft:note ^0.3 ^1.7 ^1.3 {{colors[pos]}} 0 0 1 0 force {{player.getName()}}
+# Shown 1 block out from the clicked block, toward the player
+@define Double cx = Double("{{block.getX()}}") + 0.5D
+@define Double cy = Double("{{block.getY()}}") + 0.2D
+@define Double cz = Double("{{block.getZ()}}") + 0.5D
+@define Double cdx = player.getX() - cx
+@define Double cdz = player.getZ() - cz
+@define Double cax = cdx
+@if cax < 0.0D
+@var cax = 0.0D - cax
+@fi
+@define Double caz = cdz
+@if caz < 0.0D
+@var caz = 0.0D - caz
+@fi
+@if cax >= caz
+@if cdx > 0.0D
+@var cx = cx + 1.0D
+@else
+@var cx = cx - 1.0D
+@fi
+@else
+@if cdz > 0.0D
+@var cz = cz + 1.0D
+@else
+@var cz = cz - 1.0D
+@fi
+@fi
+@bypass /particle minecraft:note {{cx}} {{cy + 0.0D}} {{cz}} {{colors[pos]}} 0 0 1 0 force {{player.getName()}}
+@bypass /particle minecraft:note {{cx}} {{cy + 0.3D}} {{cz}} {{colors[pos]}} 0 0 1 0 force {{player.getName()}}
+@bypass /particle minecraft:note {{cx}} {{cy + 0.6D}} {{cz}} {{colors[pos]}} 0 0 1 0 force {{player.getName()}}
 @else
 @bypass /playsound minecraft:block.note_block.chime record {{player.getName()}} ~ ~ ~ 1 {{pitches[pos]}}
 @fi
@@ -754,9 +808,36 @@ R1_PLAY = """# ==============================================================
 @define Int pos = Int(tune[symbol - 1])
 @if visual_mode
 @define String[] colors = @COLORS@
-@bypass /particle minecraft:note ^-0.3 ^1.7 ^1.3 {{colors[pos]}} 0 0 1 0 force {{player.getName()}}
-@bypass /particle minecraft:note ^ ^1.7 ^1.3 {{colors[pos]}} 0 0 1 0 force {{player.getName()}}
-@bypass /particle minecraft:note ^0.3 ^1.7 ^1.3 {{colors[pos]}} 0 0 1 0 force {{player.getName()}}
+# Shown 1 block out from the clicked block, toward the player
+@define Double cx = Double("{{block.getX()}}") + 0.5D
+@define Double cy = Double("{{block.getY()}}") + 0.2D
+@define Double cz = Double("{{block.getZ()}}") + 0.5D
+@define Double cdx = player.getX() - cx
+@define Double cdz = player.getZ() - cz
+@define Double cax = cdx
+@if cax < 0.0D
+@var cax = 0.0D - cax
+@fi
+@define Double caz = cdz
+@if caz < 0.0D
+@var caz = 0.0D - caz
+@fi
+@if cax >= caz
+@if cdx > 0.0D
+@var cx = cx + 1.0D
+@else
+@var cx = cx - 1.0D
+@fi
+@else
+@if cdz > 0.0D
+@var cz = cz + 1.0D
+@else
+@var cz = cz - 1.0D
+@fi
+@fi
+@bypass /particle minecraft:note {{cx}} {{cy + 0.0D}} {{cz}} {{colors[pos]}} 0 0 1 0 force {{player.getName()}}
+@bypass /particle minecraft:note {{cx}} {{cy + 0.3D}} {{cz}} {{colors[pos]}} 0 0 1 0 force {{player.getName()}}
+@bypass /particle minecraft:note {{cx}} {{cy + 0.6D}} {{cz}} {{colors[pos]}} 0 0 1 0 force {{player.getName()}}
 @else
 @bypass /playsound minecraft:block.note_block.chime record {{player.getName()}} ~ ~ ~ 1 {{pitches[pos]}}
 @fi
@@ -819,9 +900,36 @@ R1_TUNE = """# ==============================================================
 @var r1_tune = joined
 @if visual_mode
 @define String[] colors = @COLORS@
-@bypass /particle minecraft:note ^-0.3 ^1.7 ^1.3 {{colors[pos]}} 0 0 1 0 force {{player.getName()}}
-@bypass /particle minecraft:note ^ ^1.7 ^1.3 {{colors[pos]}} 0 0 1 0 force {{player.getName()}}
-@bypass /particle minecraft:note ^0.3 ^1.7 ^1.3 {{colors[pos]}} 0 0 1 0 force {{player.getName()}}
+# Shown 1 block out from the clicked block, toward the player
+@define Double cx = Double("{{block.getX()}}") + 0.5D
+@define Double cy = Double("{{block.getY()}}") + 0.2D
+@define Double cz = Double("{{block.getZ()}}") + 0.5D
+@define Double cdx = player.getX() - cx
+@define Double cdz = player.getZ() - cz
+@define Double cax = cdx
+@if cax < 0.0D
+@var cax = 0.0D - cax
+@fi
+@define Double caz = cdz
+@if caz < 0.0D
+@var caz = 0.0D - caz
+@fi
+@if cax >= caz
+@if cdx > 0.0D
+@var cx = cx + 1.0D
+@else
+@var cx = cx - 1.0D
+@fi
+@else
+@if cdz > 0.0D
+@var cz = cz + 1.0D
+@else
+@var cz = cz - 1.0D
+@fi
+@fi
+@bypass /particle minecraft:note {{cx}} {{cy + 0.0D}} {{cz}} {{colors[pos]}} 0 0 1 0 force {{player.getName()}}
+@bypass /particle minecraft:note {{cx}} {{cy + 0.3D}} {{cz}} {{colors[pos]}} 0 0 1 0 force {{player.getName()}}
+@bypass /particle minecraft:note {{cx}} {{cy + 0.6D}} {{cz}} {{colors[pos]}} 0 0 1 0 force {{player.getName()}}
 @else
 @bypass /playsound minecraft:block.note_block.chime record {{player.getName()}} ~ ~ ~ 1 {{pitches[pos]}}
 @fi

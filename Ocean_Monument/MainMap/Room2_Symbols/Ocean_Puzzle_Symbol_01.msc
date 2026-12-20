@@ -27,7 +27,8 @@
 #
 # Colour mode (2026-12-20, for deaf players): a player who opted in at
 #   the Hearing block (visual_mode) sees three note particles in this
-#   pitch's colour (note-block colours) instead of hearing the chime.
+#   pitch's colour (note-block colours), 1 block out from the clicked
+#   block on the player's side, instead of hearing the chime.
 #
 # Requires: puzzle1 namespace (incl. relative Boolean visual_mode = false) (see Submit script header),
 #   including: /variable define puzzle1 relative Long chime_ready_at = 0L
@@ -48,9 +49,36 @@
 @define String pitch = pitches[Int(notes[slot])]
 @if visual_mode
 @define String[] colors = String["0.000000", "0.041667", "0.083333", "0.125000", "0.166667", "0.208333", "0.250000", "0.291667", "0.333333", "0.375000", "0.416667", "0.458333", "0.500000", "0.541667", "0.583333", "0.625000", "0.666667", "0.708333", "0.750000", "0.791667", "0.833333", "0.875000", "0.916667", "0.958333", "1.000000"]
-@bypass /particle minecraft:note ^-0.3 ^1.7 ^1.3 {{colors[Int(notes[slot])]}} 0 0 1 0 force {{player.getName()}}
-@bypass /particle minecraft:note ^ ^1.7 ^1.3 {{colors[Int(notes[slot])]}} 0 0 1 0 force {{player.getName()}}
-@bypass /particle minecraft:note ^0.3 ^1.7 ^1.3 {{colors[Int(notes[slot])]}} 0 0 1 0 force {{player.getName()}}
+# Shown 1 block out from the clicked block, toward the player
+@define Double cx = Double("{{block.getX()}}") + 0.5D
+@define Double cy = Double("{{block.getY()}}") + 0.2D
+@define Double cz = Double("{{block.getZ()}}") + 0.5D
+@define Double cdx = player.getX() - cx
+@define Double cdz = player.getZ() - cz
+@define Double cax = cdx
+@if cax < 0.0D
+@var cax = 0.0D - cax
+@fi
+@define Double caz = cdz
+@if caz < 0.0D
+@var caz = 0.0D - caz
+@fi
+@if cax >= caz
+@if cdx > 0.0D
+@var cx = cx + 1.0D
+@else
+@var cx = cx - 1.0D
+@fi
+@else
+@if cdz > 0.0D
+@var cz = cz + 1.0D
+@else
+@var cz = cz - 1.0D
+@fi
+@fi
+@bypass /particle minecraft:note {{cx}} {{cy + 0.0D}} {{cz}} {{colors[Int(notes[slot])]}} 0 0 1 0 force {{player.getName()}}
+@bypass /particle minecraft:note {{cx}} {{cy + 0.3D}} {{cz}} {{colors[Int(notes[slot])]}} 0 0 1 0 force {{player.getName()}}
+@bypass /particle minecraft:note {{cx}} {{cy + 0.6D}} {{cz}} {{colors[Int(notes[slot])]}} 0 0 1 0 force {{player.getName()}}
 @else
 @bypass /playsound minecraft:block.note_block.chime record {{player.getName()}} ~ ~ ~ 1 {{pitch}}
 @fi
