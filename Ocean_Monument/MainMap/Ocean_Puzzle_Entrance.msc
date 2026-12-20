@@ -106,7 +106,7 @@
 @if p != null
 @var answer[p] = song
 @var r1_wrong[p] = 0
-@var p.sendMessage("§3Oracle: §b{{player.getName()}} was carried back to the threshold... the elders have composed a new song for you all.")
+@var p.sendMessage("§3Oracle: §b{{player.getName()}} was claimed by the deep... the elders have composed a new song for you all.")
 @fi
 @fi
 @done

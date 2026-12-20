@@ -11,16 +11,17 @@
 #   TUNE/PLAY buttons, stored per player in r1_tune; 2026-12-14,
 #   no note blocks any more) against this player's answer.
 #   Wrong = one of 5 attempts used (r1_wrong); the Oracle says
-#   how many remain. The 5th wrong submit rewrites the song
-#   (new answer, count back to 0; no health is ever touched,
-#   2026-12-20). The Oracle says how many notes are wrong (but not
+#   how many remain. The 5th wrong submit kills the player
+#   (and online teammates) and rewrites the song (new answer,
+#   count back to 0). Health is not touched before that
+#   (2026-12-20; natural regen can't be turned off). The Oracle says how many notes are wrong (but not
 #   which), and green sparkles appear over the right voices
 #   and smoke over the wrong ones, shown only to the player and
 #   their teammates. Correct = player is marked solved and the
 #   stairway is opened. On a team, the attempts are shared: a
 #   wrong answer uses one for every online teammate (they get
 #   the count message plus the particles; on the 5th, the whole
-#   team gets the new song), and a correct answer marks every
+#   team dies and gets the new song), and a correct answer marks every
 #   teammate solved. Teammates who are offline or have joined
 #   another team are dropped from the team first (no attempts
 #   used, no credit), and the rest are told who left.
@@ -264,7 +265,7 @@
 @define Int left = 5 - r1_wrong
 @define String song = ""
 @if left <= 0
-# 5th wrong offering: the song is rewritten (used to be death)
+# 5th wrong offering: new song, count back to 0, and the player dies (after the team loop)
 @define Int[] pool = list::range(0, 25)
 @var pool.shuffle()
 @define String[] notes = String[]
@@ -274,8 +275,7 @@
 @var song = notes.join(",")
 @var answer = song
 @var r1_wrong = 0
-@player &3Oracle: &bA fifth false offering... The elders' patience is spent.
-@player &3Oracle: &bThe song is rewritten, and all you learned sinks into the deep.
+@player &3Oracle: &bA fifth false offering... The elders' patience is spent. The sea reclaims you.
 @else
 @if wrong == 1
 @player &3Oracle: &bOne note still strays from the song of the elders... Listen closely, and try again.
@@ -296,6 +296,9 @@
 @fi
 @fi
 @if team == ""
+@if left <= 0
+@var player.setHealth(0.0D)
+@fi
 @return
 @fi
 @for String id in stay.split(",")
@@ -305,7 +308,8 @@
 @var r1_wrong[p] = r1_wrong
 @if left <= 0
 @var answer[p] = song
-@var p.sendMessage("§3Oracle: §b{{player.getName()}} made a fifth false offering... the song is rewritten for you all, and all you learned sinks into the deep.")
+@var p.sendMessage("§3Oracle: §b{{player.getName()}} made a fifth false offering... The sea reclaims you all.")
+@var p.setHealth(0.0D)
 @else
 @var p.sendMessage("§3Oracle: §b{{player.getName()}}'s offering was false... {{wrong}} of the notes stray. The elders will forgive {{left}} more.")
 @for Int j in list::range(0, 10)
@@ -319,3 +323,6 @@
 @fi
 @fi
 @done
+@if left <= 0
+@var player.setHealth(0.0D)
+@fi

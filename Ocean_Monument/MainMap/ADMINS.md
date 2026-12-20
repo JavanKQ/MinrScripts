@@ -171,5 +171,5 @@ Room 1 voice N (PLAY/TUNE pair N, counting left to right) is the voice whose not
 | Room 4 melody time limit (after Start) | 15 s |
 | Parkour stays up | 30 s |
 | Doors stay open / door click cooldown | 5 s / 5 s |
-| Wrong Room 1 submit | 1 of 5 attempts (the 5th rewrites the song), 10 s cooldown |
+| Wrong Room 1 submit | 1 of 5 attempts (the 5th kills and rewrites the song), 10 s cooldown |
 | Entrance (new song) | ignores repeats for 5 s |
