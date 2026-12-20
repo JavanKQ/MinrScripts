@@ -298,8 +298,16 @@ def upload(text, cache, dry):
 
 
 def main():
+    global WORLD, AREA_SCRIPTS
     args = sys.argv[1:]
     dry = "--dry-run" in args
+    # --world NAME: the same binds for another world, e.g. the test server
+    # (everyone has admin there). Area scripts don't exist there, so they
+    # are bound as plain walk scripts; output goes to IMPORT_<PART>_TEST.msc.
+    test = "--world" in args
+    if test:
+        WORLD = args[args.index("--world") + 1]
+        AREA_SCRIPTS = {}
     part = "room4" if "room4" in args else "update" if "update" in args else "all"
     UPDATE_SETUP = []
     if part == "update":
@@ -314,7 +322,7 @@ def main():
              "all": "everything"}[part]
     lines = [
         "# ==============================================================",
-        f"# OCEAN PUZZLE - ADMIN IMPORT ({title})",
+        f"# OCEAN PUZZLE - ADMIN IMPORT ({title}{', world ' + WORLD if test else ''})",
         "# ==============================================================",
         "# Import this on any spare block, click it once, then remove it:",
         "#   /s i i <this paste's URL>, click a block, click it again to run,",
@@ -357,7 +365,7 @@ def main():
             lines.append(f"@command /s i {typ} {x} {y} {z} {WORLD} {url}")
     out = "\n".join(lines) + "\n"
     os.makedirs(os.path.join(MAIN, "Import"), exist_ok=True)
-    out_path = os.path.join(MAIN, "Import", f"IMPORT_{part.upper()}.msc")
+    out_path = os.path.join(MAIN, "Import", f"IMPORT_{part.upper()}{'_TEST' if test else ''}.msc")
     open(out_path, "w", encoding="utf-8", newline="\n").write(out)
     if not dry:
         json.dump(cache, open(CACHE, "w"), indent=1, sort_keys=True)
