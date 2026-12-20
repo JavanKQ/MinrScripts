@@ -38,6 +38,10 @@
 #     teammates are marked as having played it (solved4, which
 #     Finish checks). Then the course disappears again.
 #     Failing the parkour means playing the melody again.
+#     (Main map: the ceiling above the course, 11441 170 10988 to
+#     11446 171 10993, opens with it and closes with it, refilled with
+#     waxed oxidized cut copper and a sea lantern block at 11443-11444
+#     170-171 10990-10991; anyone inside is lifted onto 11442 171 10989.)
 #     Completing it leads to the Finish script (11), which
 #     clears all progress and the team.
 #   Only players who solved Rooms 1 and 3 can perform.
@@ -170,6 +174,8 @@
 @return
 @fi
 @var parkour_close_at = closeAt
+# Open the ceiling hatch into the elders' resting place (before the panes)
+@bypass /fill 11441 170 10988 11446 171 10993 minecraft:air
 @for String c in course.split(";")
 @bypass /setblock {{c}}
 @done
@@ -180,4 +186,18 @@
 @var xyz = c.split(" ")
 @bypass /setblock {{xyz[0]}} {{xyz[1]}} {{xyz[2]}} air
 @done
+# Close the hatch: lift anyone inside it onto the floor first
+@define Double hx = 0.0D
+@define Double hy = 0.0D
+@define Double hz = 0.0D
+@for Player q in Region(11440, 168, 10987, 11447, 172, 10994, block.getWorld()).getPlayersInside()
+@var hx = q.getX()
+@var hy = q.getY()
+@var hz = q.getZ()
+@if hx > 11440.7D && hx < 11447.3D && hy > 168.2D && hy < 172.0D && hz > 10987.7D && hz < 10994.3D
+@bypass /tp {{q.getName()}} 11442.5 172 10989.5
+@fi
+@done
+@bypass /fill 11441 170 10988 11446 171 10993 minecraft:waxed_oxidized_cut_copper
+@bypass /fill 11443 170 10990 11444 171 10991 minecraft:sea_lantern
 @fi

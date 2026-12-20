@@ -192,6 +192,9 @@ PARKOUR_BLOCKS = [
     "-1830 87 1558",
 ]
 PARKOUR_MATERIAL = "minecraft:sea_lantern"
+# Ceiling hatch opened with the course and closed with it (main map only)
+PARKOUR_HATCH_OPEN = ""
+PARKOUR_HATCH_CLOSE = ""
 # Seconds a player must wait between clicks on any door head.
 DOOR_COOLDOWN = 5
 # ---- MAIN MAP settings (py tools/gen_room_scripts.py main -> MainMap/) ----
@@ -214,6 +217,23 @@ MAIN = {
         "11445 170 10990 minecraft:cyan_stained_glass_pane",
     ],
     "PARKOUR_MATERIAL": "minecraft:sea_lantern",
+    # 2026-12-20: the ceiling above the course (the elders' room floor)
+    # opens with the course and closes with it: air while open, then
+    # waxed oxidized cut copper with a sea lantern block in the middle.
+    # Anyone in the hatch at closing is lifted to stand on 11442 171 10989.
+    "PARKOUR_HATCH_OPEN": (
+        "# Open the ceiling hatch into the elders' resting place (before the panes)\n"
+        "@bypass /fill 11441 170 10988 11446 171 10993 minecraft:air\n"),
+    "PARKOUR_HATCH_CLOSE": (
+        "# Close the hatch: lift anyone inside it onto the floor first\n"
+        "@define Double hx = 0.0D\n@define Double hy = 0.0D\n@define Double hz = 0.0D\n"
+        "@for Player q in Region(11440, 168, 10987, 11447, 172, 10994, block.getWorld()).getPlayersInside()\n"
+        "@var hx = q.getX()\n@var hy = q.getY()\n@var hz = q.getZ()\n"
+        "@if hx > 11440.7D && hx < 11447.3D && hy > 168.2D && hy < 172.0D && hz > 10987.7D && hz < 10994.3D\n"
+        "@bypass /tp {{q.getName()}} 11442.5 172 10989.5\n"
+        "@fi\n@done\n"
+        "@bypass /fill 11441 170 10988 11446 171 10993 minecraft:waxed_oxidized_cut_copper\n"
+        "@bypass /fill 11443 170 10990 11444 171 10991 minecraft:sea_lantern\n"),
     # Room 3 and 4 doors (2026-11-25): two regions each, separated by ;
     "DOOR_CORNERS": {"3": "11429 161 10990 11429 160 10991;11431 161 10991 11431 160 10990",
                      "4": "11457 162 10990 11457 160 10991;11454 162 10990 11454 160 10991"},
@@ -470,6 +490,10 @@ INSTRUMENT = """# ==============================================================
 #     teammates are marked as having played it (solved4, which
 #     Finish checks). Then the course disappears again.
 #     Failing the parkour means playing the melody again.
+#     (Main map: the ceiling above the course, 11441 170 10988 to
+#     11446 171 10993, opens with it and closes with it, refilled with
+#     waxed oxidized cut copper and a sea lantern block at 11443-11444
+#     170-171 10990-10991; anyone inside is lifted onto 11442 171 10989.)
 #     Completing it leads to the Finish script (11), which
 #     clears all progress and the team.
 #   Only players who solved Rooms 1 and 3 can perform.
@@ -602,7 +626,7 @@ INSTRUMENT = """# ==============================================================
 @return
 @fi
 @var parkour_close_at = closeAt
-@for String c in course.split(";")
+@HATCH_OPEN@@for String c in course.split(";")
 @bypass /setblock {{c}}
 @done
 @delay @PSECS@s
@@ -612,7 +636,7 @@ INSTRUMENT = """# ==============================================================
 @var xyz = c.split(" ")
 @bypass /setblock {{xyz[0]}} {{xyz[1]}} {{xyz[2]}} air
 @done
-@fi
+@HATCH_CLOSE@@fi
 """
 
 TUNE = """# ==============================================================
@@ -819,6 +843,8 @@ if len(sys.argv) > 1 and sys.argv[1] == "main":
     PARKOUR_SECONDS = MAIN["PARKOUR_SECONDS"]
     PARKOUR_BLOCKS = MAIN["PARKOUR_BLOCKS"]
     PARKOUR_MATERIAL = MAIN["PARKOUR_MATERIAL"]
+    PARKOUR_HATCH_OPEN = MAIN["PARKOUR_HATCH_OPEN"]
+    PARKOUR_HATCH_CLOSE = MAIN["PARKOUR_HATCH_CLOSE"]
     DOOR_CORNERS = MAIN["DOOR_CORNERS"]
     DOOR_MATERIAL = MAIN["DOOR_MATERIAL"]
     DOOR_SPAN = MAIN["DOOR_SPAN"]
@@ -837,7 +863,7 @@ def write(folder, name, text):
 def fill_inst(t):
     return (t.replace("@ORDINALS@", ORDINALS).replace("@SECS@", str(INST_SECONDS))
             .replace("@MS@", str(INST_SECONDS * 1000)).replace("@PSECS@", str(PARKOUR_SECONDS))
-            .replace("@PITCHES@", PITCHES).replace("@UNTUNED@", UNTUNED).replace("@COLORS@", COLORS)
+            .replace("@HATCH_OPEN@", PARKOUR_HATCH_OPEN).replace("@HATCH_CLOSE@", PARKOUR_HATCH_CLOSE).replace("@PITCHES@", PITCHES).replace("@UNTUNED@", UNTUNED).replace("@COLORS@", COLORS)
             .replace("@PMS@", str(PARKOUR_SECONDS * 1000)).replace("@COURSE@", ";".join(
                 b if len(b.split()) == 4 else b + " " + PARKOUR_MATERIAL for b in PARKOUR_BLOCKS)))
 

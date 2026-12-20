@@ -38,6 +38,10 @@
 #     teammates are marked as having played it (solved4, which
 #     Finish checks). Then the course disappears again.
 #     Failing the parkour means playing the melody again.
+#     (Main map: the ceiling above the course, 11441 170 10988 to
+#     11446 171 10993, opens with it and closes with it, refilled with
+#     waxed oxidized cut copper and a sea lantern block at 11443-11444
+#     170-171 10990-10991; anyone inside is lifted onto 11442 171 10989.)
 #     Completing it leads to the Finish script (11), which
 #     clears all progress and the team.
 #   Only players who solved Rooms 1 and 3 can perform.
