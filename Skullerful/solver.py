@@ -117,7 +117,7 @@ LEVEL = """
 #.M#
 #.##
 """
-GIVEN = {"Y": 1, "L": 1, "P": 1}
+GIVEN = {"Y": 1, "L": 1, "P": 4}
 
 if __name__ == "__main__":
     grid = [list(line) for line in LEVEL.strip().splitlines()]

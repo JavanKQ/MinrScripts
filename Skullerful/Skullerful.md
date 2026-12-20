@@ -72,12 +72,12 @@ Y> M  #  #
 ....
 #.M#
 #.##
-Given: 1 yellow, 1 lime, 1 magenta
+Given: 1 yellow, 1 lime, 4 magenta
 ```
-There are 3 solutions; this is the one given to the user:
+Only one way to place them (the yellow can face any direction):
 ```
-#  M  Y< .
-.  .  Pv L<
-#  .  M  #
-#  .  #  #
+#  M  P< L<
+.  P^ Pv .
+#  P> M  #
+#  Y^ #  #
 ```
