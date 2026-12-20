@@ -173,6 +173,7 @@ Staff import a whole map at once: one script of `@command /s i <i|w> x y z Theta
 
 ## Next up
 
+0. **Before submitting (2026-12-20, machine switch):** (a) admins import `https://paste.minr.org/uyeqenunon` (attempts instead of hearts, Entrance 5 s guard, colour mode; 4 defines), then set `UPDATE_SINCE` in `tools/build_import.py` to the commit of that link; (b) test: 5 wrong submits solo and on a team (only the submitter dies, the team gets the new song), dropping between two Entrance blocks (one message); (c) the user plays the whole map through in adventure mode; (d) final update that removes the 5 tester heads (`UPDATE_REMOVE`, coordinates in `MainMap/Testing/` headers) and drops `TESTING` from the full import.
 1. **Main map coordinates:** as the user fills `MainMap/ADMINS.md`, copy each value into the `MainMap/` scripts and headers. Doors and parkour are settled (`/fill` and `/setblock` both fine).
 2. **Still-to-write scripts** (below; next is the random maze Oracle quotes + chimes): for each one, ask for the text or idea, the speaker, how it fires (walk or interact), how often, and its coordinates.
 3. **Room 4 instructions:** line 3 ("Wake it") may need to point at the Start object once its look is decided.
