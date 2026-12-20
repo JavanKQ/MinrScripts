@@ -634,6 +634,7 @@ def build_tunnel(W, v, k, cav, seed, lure=0):
     crack = lure < 0 and w >= 3
     c_start = max(drop_i + 1 if m["one_way"] else 1, n_out - 2)
     floor, ceil = {}, {}
+    skel = []  # the tunnel before it is worn: one box per brush (build_plan.py carves these)
     for i, (bx, bz) in enumerate(brushes):
         f = lo if i >= drop_i else my
         if crack and i >= c_start:
@@ -646,6 +647,7 @@ def build_tunnel(W, v, k, cav, seed, lure=0):
         for q in foot:
             floor[q] = min(floor.get(q, 999), f)
             ceil[q] = max(ceil.get(q, -999), top)
+        skel.append((foot[0][0], f, foot[0][1], foot[-1][0], top, foot[-1][1]))
     centre = {(bx + w // 2, bz + w // 2) for bx, bz in brushes}
     inside = {q for q in floor if cav.inside(*q)}
     outside = set(floor) - inside
@@ -675,7 +677,7 @@ def build_tunnel(W, v, k, cav, seed, lure=0):
     arr = {"vein": v.id, "k": k, "who": who, "cols": inside, "lip": lip or list(inside), "my": lo, "my_up": my,
            "h": 2 if crack else h + my - lo, "crack": crack,
            "w": w, "one_way": m["one_way"], "role": m["role"], "dir": (dx, dz), "outside": outside, "refused": refused,
-           "upper": {q for q in outside if floor[q] == my},
+           "upper": {q for q in outside if floor[q] == my}, "skel": skel,
            "centre": (sum(x for x, _ in inside) / max(1, len(inside)), sum(z for _, z in inside) / max(1, len(inside)))}
     cav.arrivals.append(arr)
     return arr

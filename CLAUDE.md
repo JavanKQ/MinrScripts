@@ -1,6 +1,6 @@
 # MinrScripts
 
-MSC 2.0 scripts for maps on zero.minr.org (Minecraft). See [References.md](References.md) for doc links. What the user's WorldEdit rank can do (64,000-block edits, max side 100, only in theta/epsilon, gravity blocks off in WE regions, no schematics, no pressure plates) is in [WorldEdit_Greenie.md](WorldEdit_Greenie.md).
+MSC 2.0 scripts for maps on zero.minr.org (Minecraft). See [References.md](References.md) for doc links. What the user's WorldEdit rank can do (125,000-block edits, max side 200, only in theta/epsilon, gravity blocks off in WE regions, no schematics, no pressure plates) is in [WorldEdit_Greenie.md](WorldEdit_Greenie.md).
 
 ## Layout (2026-12-14)
 

@@ -18,13 +18,15 @@ Applies to every map in this repo. Use it when planning anything to be built wit
 ## Size limits
 | What | Limit |
 |---|---|
-| Volume of one edit or selection | **64,000 blocks** |
-| Longest side of one edit | ~~100 blocks~~ **Wrong in practice:** on 2026-12-17 the user ran a selection 147 blocks long (56 x 1 x 147) without trouble. Real limit unknown; don't split edits just for length. |
+| Volume of one edit or selection | **125,000 blocks** (found by the user 2026-12-20; the forum thread said 64,000) |
+| Longest side of one edit | **200 blocks** (found by the user 2026-12-20; the thread said 100, and a 147-long selection worked on 2026-12-17) |
 | Regions one edit may touch | 40 |
 | Generation commands (sphere, cylinder, ...) radius | 20 |
 | Brush radius / brush range | 5 / 100 blocks |
 | Nav wand and navigation commands | 100 blocks, and every block in between has to be in your regions |
 | Expression commands (`//generate`, `//deform`) | 3 ms per block, 20 ms per edit |
+
+**Masks in commands** (from the WorldEdit docs, untested on Zero): a space between masks means "all of these", and `<` means "directly below", so `//replace "!air <air" <pattern>` changes only the top of every floor. `//pos x,y,z x,y,z` may set both corners in one command (WorldEdit 7.3 lists `//pos`; untested).
 
 **Remember to turn `/gmask` off** (plain `/gmask`): with `/gmask air` still on, a `//replace water air` silently did nothing (2026-12-18; at first it looked like a hidden cooldown, but it wasn't).
 

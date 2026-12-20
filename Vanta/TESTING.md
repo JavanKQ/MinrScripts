@@ -32,8 +32,15 @@ Format: **what** — why it matters — where it's used (section of [DESIGN.md](
 17. **Several clocks ticking for one player at different rates:** can one script run play overlapping `@delay` sequences, or does it need one script run per clock? — Clock room. — *untested*
 
 ## Building the maze
-18. **WorldEdit**: *answered* (2026-12-15). The rules are in [../WorldEdit_Greenie.md](../WorldEdit_Greenie.md): 64,000 blocks per edit, max side 100, only in theta/epsilon, no `//schem`, no pressure plates or redstone, gravity blocks off in WE regions. Still worth a quick try: does a random pattern like `//set 60%blackstone,40%deepslate` work?
+18. **WorldEdit**: *answered* (2026-12-15). The rules are in [../WorldEdit_Greenie.md](../WorldEdit_Greenie.md): 125,000 blocks per edit, max side 200 (found 2026-12-20; the thread said 64,000 and 100), only in theta/epsilon, no `//schem`, no pressure plates or redstone, gravity blocks off in WE regions. Still worth a quick try: does a random pattern like `//set 60%blackstone,40%deepslate` work?
 19. *Answered 2026-12-19: NO.* Minr doesn't import builds (schematics or block-setting scripts); everything is built on Zero. **Can an admin load a `.schem` file** we generate? — The fastest build route. — Maze: "Getting blueprints into the world". — *ask an admin (the user's rank can't use `//schem`)*
+31. **The build plan's commands on Zero** (2026-12-20; `tools/maze/build_plan.py`, `out/v2-<seed>/build/stretchN.txt`). Try each once in a test spot inside your region, then `//undo`:
+    - (a) `//pos 0,0,0 4,4,4` (both corners in one command) then `//size`: is it a 5 x 5 x 5 box? If yes, run the helper with `--two-corner` (2 pastes per edit instead of 3).
+    - (b) `//replace "!air <air" 40%black_concrete_powder,60%blackstone` on a box with some air in it: does it change only the top of each floor? (The plan uses this for every floor mix.)
+    - (c) A full-size edit with a long mix: `//set` with the 9-block cavern mix on a 125,000-block box: any refusal or long lag?
+    - (d) `/gmask` with nothing after it turns the mask off (it's the plan's first command).
+    — The whole maze build. — *untested*
+32. **`build_helper.py` in game:** F8 copies the next command, F7 goes back, F6 copies again, while Minecraft has focus. Does F6, F7 or F8 do anything in Minecraft itself? (They should be unbound; if not, the keys can be changed in `KEYS`.) — The whole maze build. — *untested*
 
 ## Maze build (v1 generator)
 20. **Fall damage from one-way drops:** a drop falls about 9 blocks (4 of rock and 5 of corridor). Is fall damage on in Vanta? If so, put water, hay or slime at the landing, or make drops shorter. — Maze v1. — *untested*

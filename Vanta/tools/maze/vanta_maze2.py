@@ -23,8 +23,8 @@ The layered design from DESIGN.md ("v1 is too easy: the layered direction"):
   after `explorer_memory_min` minutes). Times are reported in minutes and hours, and so is the
   cost of a wrong choice: the time from leaving the correct route until back on it.
 - Output (out/v2-<seed>/): a plan per stretch (with and without the solution), a map per vein
-  (all levels side by side), a WorldEdit checklist per stretch for the veins, layout.json and
-  report.md.
+  (all levels side by side), layout.json, report.md, viewer.html, the Minecraft preview
+  (vanta_preview.zip, make_datapack.py) and the WorldEdit build plan (build/, build_plan.py).
 """
 
 from __future__ import annotations
@@ -90,8 +90,6 @@ DEFAULTS = {
     "mislead": {"early": 0.25, "late": 0.6, "stretch2": 0.75, "early_fraction": 0.4},
     "offpath_lure": {"plus": 0.25, "minus": 0.2},
     "bots": {"mapper_runs": 3, "explorer_runs": 6, "explorer_memory_min": 60, "cap_hours": 60},
-    "worldedit": {"max_volume": 64000, "max_side": 100,
-                  "rock_pattern": "30%deepslate,20%cobbled_deepslate,15%tuff,15%blackstone,10%basalt,10%smooth_basalt"},
 }
 
 
@@ -1578,35 +1576,6 @@ def vein_air_boxes(v):
     return out
 
 
-def write_worldedit(S, cfg, origin, path):
-    we = cfg["worldedit"]
-    num = S["num"]
-    lines = [f"# Vanta cave maze v2: WorldEdit checklist for the veins of stretch {num}",
-             f"# Origin {origin} = the plan's lowest north-west corner (relative until set with --origin).",
-             f"# Every edit is under {we['max_volume']:,} blocks with no side over {we['max_side']}.",
-             "# The Hollow's regions and the tunnels from each mouth to its region are shaped by hand (see the plan).",
-             "# Per vein: fill its box with rock, then carve the air.", ""]
-    n = 0
-    total = 0
-    for v in S["veins"]:
-        o = (origin[0] + v.x, origin[1] + v.y, origin[2] + v.z)
-        chunks = v1.rock_chunks(v.geo, we["max_volume"], we["max_side"])
-        boxes = v1.merge_boxes(vein_air_boxes(v), we["max_volume"], we["max_side"])
-        boxes.sort(key=lambda b: (-b[4], b[0], b[2]))
-        lines.append(f"## V{v.id} ({v.style}{', ' + ', '.join(v.tags) if v.tags else ''}): "
-                     f"{len(chunks)} rock edits, {len(boxes)} carving edits")
-        for b in chunks:
-            n += 1
-            lines += [f"[{n}] //pos1 {v1.fmt(b[:3], o)}", f"    //pos2 {v1.fmt(b[3:], o)}", f"    //set {we['rock_pattern']}"]
-        for b in boxes:
-            n += 1
-            lines += [f"[{n}] //pos1 {v1.fmt(b[:3], o)}", f"    //pos2 {v1.fmt(b[3:], o)}", "    //set air"]
-        lines.append("")
-        total += len(chunks) + len(boxes)
-    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    return total
-
-
 def describe_route(S):
     G, route, veins = S["G"], S["route"], {v.id: v for v in S["veins"]}
     regions = S["macro"]["regions"]
@@ -1715,8 +1684,8 @@ def write_report(res, cfg, ranking, path):
                 for kk, mm in enumerate(v.mouths))
             lines.append(f"| V{v.id} | {v.style} | {v.size[0]} x {v.size[1]} x {v.size[2]} | {v.x}, {v.z}, {v.y} | "
                          f"{len(v.st.cells)} | {mouths} | {', '.join(v.tags)} |")
-    lines += ["", f"WorldEdit checklists: stretch 1 {res['we']['1']:,} edits, stretch 2 {res['we']['2']:,} edits "
-                  "(veins only; the Hollow is shaped by hand).", "",
+    lines += ["", f"WorldEdit build plan (build/stretchN.txt): stretch 1 {res['we']['1']['edits']:,} edits, "
+                  f"stretch 2 {res['we']['2']['edits']:,} edits (veins and tunnels exact, caverns roughed out).", "",
               "## Candidates tried", "", "| Seed | Score | Mapper h (1 / 2) | Explorer h (1 / 2) | Big wrong choice, median min (1 / 2) |",
               "|---|---|---|---|---|"]
     for seed, sc, mm in ranking:
@@ -1787,18 +1756,18 @@ def main():
     res["cfg"] = cfg
     outdir = args.out / f"v2-{res['seed']}"
     outdir.mkdir(parents=True, exist_ok=True)
-    res["we"] = {}
     for k in ("1", "2"):
         S = res[k]
         S["hollow_height"] = cfg["hollow_height"]
         write_plan(S, outdir, res["seed"])
         write_vein_svgs(S, outdir)
-        res["we"][k] = write_worldedit(S, cfg, origin, outdir / f"worldedit_stretch{k}.txt")
     write_layout(res, outdir / "layout.json")
     import make_viewer  # the interactive 3D viewer (viewer.html)
     make_viewer.write_viewer(res, outdir / "viewer.html")
     import make_datapack  # the Minecraft preview (vanta_preview.zip)
     make_datapack.write_pack(res, outdir / "vanta_preview.zip")
+    import build_plan  # the WorldEdit build plan (build/stretchN.txt)
+    res["we"] = build_plan.write_plans(res, outdir, {"1": origin, "2": origin})
     ranking.sort(key=lambda r: -r[1])
     write_report(res, cfg, ranking, outdir / "report.md")
     print(f"Kept {res['seed']}. Output in {outdir}")

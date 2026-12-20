@@ -149,7 +149,7 @@ The cost of a wrong choice is the mapper's time from leaving the correct route u
 | V29 | grid | 51 x 31 x 51 | 189, 6, 0 | 87 | in ⇄R5; x1 ↓R1 |  |
 | V30 | crawl | 47 x 22 x 47 | 70, 132, 34 | 267 | in ⇄R8; x1 ↓R10; x2 ⇄R7 |  |
 
-WorldEdit checklists: stretch 1 3,562 edits, stretch 2 4,165 edits (veins only; the Hollow is shaped by hand).
+WorldEdit build plan (build/stretchN.txt): stretch 1 3,979 edits, stretch 2 4,713 edits (veins and tunnels exact, caverns roughed out).
 
 ## Candidates tried
 
