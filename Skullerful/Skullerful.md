@@ -12,6 +12,8 @@ The solver is [solver.py](solver.py): put a level in `LEVEL` / `GIVEN`, then run
 
 ## Rules
 
+Rules carry over from level to level: every rule and colour learned so far applies to all later levels.
+
 **Main rules**
 1. Place every skull you're given.
 2. Each placed skull must meet its colour's rule.
@@ -28,7 +30,7 @@ Skulls face only north, east, south or west, never diagonally. Right-click place
 |---|---|
 | Lime | Faces exactly one skull. |
 | Yellow | Next to (orthogonally adjacent to) exactly one skull. |
-| Green | Not known yet. |
+| Green | None given (first seen in level 2). If the game shows one, add it here and to `COLOUR_RULES` in the solver. |
 
 ## Solutions
 
@@ -48,7 +50,7 @@ M  .  .
 L^ .  #
 ```
 
-### Level 2 (waiting for green's rule)
+### Level 2 (not yet confirmed in game)
 ```
 ##.1
 #.M.
@@ -56,4 +58,10 @@ L^ .  #
 .M..
 Given: 3 yellow, 2 green
 ```
-When green has no rule, there are 132 solutions, so green's rule is needed to narrow it down.
+No rule for green was given. Without one there are 132 solutions; this is the one given to the user:
+```
+#  #  .  1
+#  Y> M  Y<
+Y^ Gv .  G^
+.  M  .  .
+```
