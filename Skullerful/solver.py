@@ -8,7 +8,7 @@ Grid characters:
   #  wall
   M  magnet
   0-9 number (that many skulls must face it)
-Skull colours: L lime, Y yellow, G green (add new ones in COLOUR_RULES).
+Skull colours: L lime, Y yellow (add new ones in COLOUR_RULES).
 Directions: ^ up(north) > right v down < left.
 """
 import itertools
@@ -46,7 +46,6 @@ def neighbours(r, c):
 COLOUR_RULES = {
     "L": lambda g, s, pos, d: skulls_seen(g, s, *pos, d) == 1,      # faces exactly one skull
     "Y": lambda g, s, pos, d: sum(n in s for n in neighbours(*pos)) == 1,  # next to exactly one skull
-    "G": lambda g, s, pos, d: True,                                 # rule not known yet
 }
 
 
@@ -117,7 +116,7 @@ LEVEL = """
 ....
 .M..
 """
-GIVEN = {"Y": 3, "G": 2}
+GIVEN = {"Y": 3, "L": 2}
 
 if __name__ == "__main__":
     grid = [list(line) for line in LEVEL.strip().splitlines()]

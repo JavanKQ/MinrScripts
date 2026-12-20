@@ -8,7 +8,7 @@ The solver is [solver.py](solver.py): put a level in `LEVEL` / `GIVEN`, then run
 - Grids are written row by row, with north/"top" at the top. Rows and columns are counted from 1, starting at the top left.
 - Board: `.` empty square, `#` wall, `M` magnet, a digit is a number square. Magnets and numbers take up a square.
 - Skulls: a colour letter followed by a direction: `^` up/north, `>` right/east, `v` down/south, `<` left/west.
-- Colours: `L` lime, `Y` yellow, `G` green.
+- Colours: `L` lime, `Y` yellow.
 
 ## Rules
 
@@ -30,7 +30,6 @@ Skulls face only north, east, south or west, never diagonally. Right-click place
 |---|---|
 | Lime | Faces exactly one skull. |
 | Yellow | Next to (orthogonally adjacent to) exactly one skull. |
-| Green | None given (first seen in level 2). If the game shows one, add it here and to `COLOUR_RULES` in the solver. |
 
 ## Solutions
 
@@ -56,12 +55,12 @@ L^ .  #
 #.M.
 ....
 .M..
-Given: 3 yellow, 2 green
+Given: 3 yellow, 2 lime
 ```
-No rule for green was given. Without one there are 132 solutions; this is the one given to the user:
+There are 10 solutions; this is the one given to the user:
 ```
 #  #  .  1
-#  Y> M  Y<
-Y^ Gv .  G^
-.  M  .  .
+#  Y> M  .
+.  Yv .  Y^
+L> M  .  L<
 ```
