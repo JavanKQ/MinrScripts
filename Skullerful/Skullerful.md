@@ -66,7 +66,7 @@ Lv Yv .  L^
 Y> M  #  #
 ```
 
-### Level 3 (not yet confirmed in game)
+### Level 3 (solved in game)
 ```
 #M..
 ....
