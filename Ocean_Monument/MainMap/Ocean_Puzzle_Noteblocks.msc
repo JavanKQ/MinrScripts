@@ -12,7 +12,8 @@
 #   no note blocks any more) against this player's answer.
 #   Wrong = one of 5 attempts used (r1_wrong); the Oracle says
 #   how many remain. The 5th wrong submit kills the player
-#   (and online teammates) and rewrites the song (new answer,
+#   (and online teammates inside the WorldGuard region
+#   wocz-ocean; teammates elsewhere only lose the song) and rewrites the song (new answer,
 #   count back to 0). Health is not touched before that
 #   (2026-12-20; natural regen can't be turned off). The Oracle says how many notes are wrong (but not
 #   which), and green sparkles appear over the right voices
@@ -301,6 +302,8 @@
 @fi
 @return
 @fi
+# Only teammates inside the map's WorldGuard region die; anyone on another map just loses the song
+@define Region ocean = Region("wocz-ocean", block.getWorld())
 @for String id in stay.split(",")
 @if id != me
 @var p = Player(id)
@@ -308,8 +311,12 @@
 @var r1_wrong[p] = r1_wrong
 @if left <= 0
 @var answer[p] = song
+@if ocean.containsPlayer(p)
 @var p.sendMessage("§3Oracle: §b{{player.getName()}} made a fifth false offering... The sea reclaims you all.")
 @var p.setHealth(0.0D)
+@else
+@var p.sendMessage("§3Oracle: §b{{player.getName()}} made a fifth false offering... The elders' song is rewritten for you all.")
+@fi
 @else
 @var p.sendMessage("§3Oracle: §b{{player.getName()}}'s offering was false... {{wrong}} of the notes stray. The elders will forgive {{left}} more.")
 @for Int j in list::range(0, 10)
