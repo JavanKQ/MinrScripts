@@ -176,7 +176,9 @@ TESTING = [
 # wowegolebi (Room 4) or later, so everything since the 2026-12-05
 # inasajukow round (commit 5cdc621) goes in one update.
 # 2026-12-16: the admins imported canemituku (commit 5d73311).
-UPDATE_SINCE = "5d73311"
+# 2026-12-20: the admins imported cucuqayaqu (commit fbcd84f). They said
+# importing over a block replaces its script, so updates no longer remove first.
+UPDATE_SINCE = "fbcd84f"
 
 
 def _git(*args, input=None):
@@ -222,15 +224,21 @@ def _setup_since(rev):
 # Binds to take away for good (script type, coords), emitted as removes
 # at the top of the next update. Clear an entry once the admins have
 # imported an update that contains it.
-UPDATE_REMOVE = [
-    # 2026-12-16: Maze End moved up one block, to 11443 150 10988
-    ("interact", [(11443, 149, 10988)]),
-]
+UPDATE_REMOVE = []
+
+# Scripts the admins run as ONE area script (a region that fires when a
+# player enters it) instead of many walk binds. Never emit walk binds for
+# these; the import lists the paste link for the admins to re-import into
+# their area script instead. (2026-12-20: the admins converted the 64
+# elders' binds and recommended area scripts for big walk areas.)
+AREA_SCRIPTS = {
+    "Story/Story_Elders_Rest.msc": "area 11440 171 10987 to 11447 171 10994 (set up by the admins)",
+}
 
 
 def update_parts():
     changed = _changed_since(UPDATE_SINCE)
-    binds = [(sec, path, typ, coords, True) for sec, path, typ, coords in BINDS + ROOM4 + TESTING
+    binds = [(sec, path, typ, coords, False) for sec, path, typ, coords in BINDS + ROOM4 + TESTING
              if path in changed]
     return _setup_since(UPDATE_SINCE), binds
 
@@ -300,7 +308,7 @@ def main():
     if not binds:
         sys.exit("Nothing to import yet (Room 4 coordinates aren't set in this tool).")
     cache = json.load(open(CACHE)) if os.path.exists(CACHE) else {}
-    n_binds = sum(len(c) for _, _, _, c, _ in binds)
+    n_binds = sum(len(c) for _, p, _, c, _ in binds if p not in AREA_SCRIPTS)
     title = {"room4": "Room 4 only", "update": "changed scripts only",
              "all": "everything"}[part]
     lines = [
@@ -327,8 +335,7 @@ def main():
             for x, y, z in coords:
                 lines.append(f"@command /script remove {typ} {x} {y} {z} {WORLD}")
     if part == "update":
-        lines += ["# Each changed block's old script is removed first, then the",
-                  "# new one is bound. Blocks marked (new) had no script before.",
+        lines += ["# Importing onto a block replaces its old script (no remove needed).",
                   "# ==============================================================",]
     section = None
     for sec, path, typ, coords, replace in binds:
@@ -338,6 +345,10 @@ def main():
         text = open(os.path.join(MAIN, path), encoding="utf-8").read()
         url = upload(text, cache, dry)
         lines.append(f"# {path}")
+        if path in AREA_SCRIPTS:
+            lines.append(f"# AREA SCRIPT: re-import into the {AREA_SCRIPTS[path]}:")
+            lines.append(f"#   {url}")
+            continue
         long_type = {"i": "interact", "w": "walk"}[typ]
         for x, y, z in coords:
             if replace:
