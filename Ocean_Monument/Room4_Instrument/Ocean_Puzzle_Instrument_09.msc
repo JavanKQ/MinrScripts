@@ -51,6 +51,9 @@
 #   /variable define puzzle1 relative Long inst_started_at = 0L
 #   /variable define puzzle1 relative Int inst_wrong = 0
 #   /variable define puzzle1 relative String inst_tune = ""
+#   /variable define puzzle1 relative Boolean visual_mode = false
+#   (visual_mode: colour mode for deaf players, set at the Hearing
+#   block; shows the pitch as coloured note particles instead of sound)
 #   /variable define puzzle1 relative Boolean solved4 = false
 #   /variable define puzzle1 Long parkour_close_at = 0L
 #   (parkour_close_at is NOT relative: shared by all)
@@ -77,7 +80,14 @@
 @fi
 @define String[] ordinals = String["1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th", "10th", "11th", "12th", "13th", "14th", "15th", "16th", "17th", "18th", "19th", "20th", "21st", "22nd", "23rd", "24th", "25th"]
 @define String mine = tune[symbol - 1]
+@if visual_mode
+@define String[] colors = String["0.000000", "0.041667", "0.083333", "0.125000", "0.166667", "0.208333", "0.250000", "0.291667", "0.333333", "0.375000", "0.416667", "0.458333", "0.500000", "0.541667", "0.583333", "0.625000", "0.666667", "0.708333", "0.750000", "0.791667", "0.833333", "0.875000", "0.916667", "0.958333", "1.000000"]
+@bypass /particle minecraft:note ^-0.3 ^1.7 ^1.3 {{colors[Int(mine)]}} 0 0 1 0 force {{player.getName()}}
+@bypass /particle minecraft:note ^ ^1.7 ^1.3 {{colors[Int(mine)]}} 0 0 1 0 force {{player.getName()}}
+@bypass /particle minecraft:note ^0.3 ^1.7 ^1.3 {{colors[Int(mine)]}} 0 0 1 0 force {{player.getName()}}
+@else
 @bypass /playsound minecraft:block.note_block.chime record {{player.getName()}} ~ ~ ~ 1 {{pitches[Int(mine)]}}
+@fi
 @player &f&oThe voice sings at its {{ordinals[Int(mine)]}} position.
 # --- Only counts during a performance ---
 @if inst_started_at == 0L || !solved || !solved3 || answer == ""

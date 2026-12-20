@@ -25,6 +25,10 @@
 # Requires: puzzle1 namespace (reads solved, door_ready_at; see
 #   the Submit script header), including:
 #   /variable define puzzle1 Long stair_close_at = 0L
+# Refill since 2026-12-20: prismarine bricks/stairs, except the middle
+#   columns (x 11443-11444): waxed oxidized cut copper (stairs facing
+#   north at z 10980, blocks at 163 10976-10979 and 160-162 10976).
+#
 # Related scripts: Submit (1), Doors (8)
 # ==============================================================
 @using puzzle1
@@ -68,4 +72,8 @@
 @bypass /fill 11445 162 10976 11442 160 10976 prismarine_bricks
 @bypass /fill 11445 163 10976 11442 163 10979 prismarine_bricks
 @bypass /fill 11445 163 10980 11442 163 10980 prismarine_stairs[facing=north]
+# The middle two columns are copper (redesign 2026-12-20)
+@bypass /fill 11443 163 10980 11444 163 10980 minecraft:waxed_oxidized_cut_copper_stairs[facing=north]
+@bypass /fill 11443 163 10976 11444 163 10979 minecraft:waxed_oxidized_cut_copper
+@bypass /fill 11443 160 10976 11444 162 10976 minecraft:waxed_oxidized_cut_copper
 @fi

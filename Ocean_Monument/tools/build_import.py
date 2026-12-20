@@ -120,6 +120,7 @@ BINDS = [
     ("Room 1", "Ocean_Puzzle_Stairway.msc", "i", [(11440, 161, 10975)]),
     ("Room 1", "Instructions/Ocean_Puzzle_Instructions_Room1.msc", "i", [(11459, 161, 10971)]),
     ("Room 1", "Ocean_Puzzle_TeamConduit.msc", "i", [(11460, 161, 10979)]),
+    ("Room 1", "Ocean_Puzzle_Hearing.msc", "i", [(11460, 161, 10966)]),
     ("Room 1", "Ocean_Puzzle_Forget.msc", "i", [(11444, 161, 10999)]),
 ] + [
     ("Room 2", f"Room2_Symbols/Ocean_Puzzle_Symbol_{n:02d}.msc", "i", [SYMBOL_HEADS[n - 1]])

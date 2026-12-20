@@ -9,7 +9,8 @@
 # What it does:
 #   The Oracle explains the symbol value grid puzzle in metaphor
 #   (see Ocean_Puzzle_Room3_Grids.md for the real rules).
-#   Speech lasts about 16 seconds. Can be replayed once every
+#   Speech lasts about 20 seconds. The last line (2026-12-20) says the
+#   altar takes the signs from the least value to the greatest. Can be replayed once every
 #   45 seconds per player.
 #
 # Requires: puzzle1 namespace (see Submit script header)
@@ -36,3 +37,5 @@
 @player &3Oracle: &bThe currents never change from wall to wall. What binds one binds all.
 @delay 4s
 @player &3Oracle: &bDo not mistake a pattern for a law until every wall agrees.
+@delay 4s
+@player &3Oracle: &bWhen every worth is known, wake the signs upon the altar, from the least to the greatest.

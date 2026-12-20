@@ -44,6 +44,8 @@ The tables below list every bind, for reference or for importing by hand.
 /variable define puzzle1 relative Int inst_wrong = 0
 /variable define puzzle1 relative String inst_tune = ""
 /variable define puzzle1 relative String r1_tune = ""
+/variable define puzzle1 relative Boolean visual_mode = false
+/variable define puzzle1 relative Int visual_toggles = 0
 /variable define puzzle1 relative Boolean solved4 = false
 /variable define puzzle1 relative Boolean finished = false
 /variable define puzzle1 relative Long door_ready_at = 0L
@@ -91,10 +93,11 @@ The tables below list every bind, for reference or for importing by hand.
 | `Ocean_Puzzle_Noteblocks.msc` (Submit) | interact | Submit block: `11474 163 10978` |
 | `Ocean_Puzzle_Stairway.msc` | interact | Stairway head (reopens the stairway for players who already solved Room 1): `11440 161 10975` |
 | `Instructions/Ocean_Puzzle_Instructions_Room1.msc` | interact | Room 1 instructions head: `11459 161 10971` |
+| `Ocean_Puzzle_Hearing.msc` | interact | Hearing-accessibility block (colour mode for deaf players): `11460 161 10966`. A sign by it, e.g. "Deaf or hard of hearing? Click here." |
 | `Ocean_Puzzle_TeamConduit.msc` | interact | Team Conduit: `11460 161 10979` |
 | `Ocean_Puzzle_Forget.msc` | interact | Forget block: `11444 161 10999` |
 
-Room 1 stairway (set in the Submit and Stairway scripts; opened by Submit or the Stairway head, closes itself 10 s after the last opening): prismarine bricks at `11445 162 10976` to `11442 160 10976` and `11445 163 10976` to `11442 163 10979`, plus prismarine stairs (facing north) at `11445 163 10980` to `11442 163 10980`.
+Room 1 stairway (set in the Submit and Stairway scripts; opened by Submit or the Stairway head, closes itself 10 s after the last opening): prismarine bricks at `11445 162 10976` to `11442 160 10976` and `11445 163 10976` to `11442 163 10979`, plus prismarine stairs (facing north) at `11445 163 10980` to `11442 163 10980`; except the middle columns (x `11443`-`11444`), which are waxed oxidized cut copper (stairs facing north at z `10980`).
 
 ### Room 2
 

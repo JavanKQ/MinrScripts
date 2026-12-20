@@ -483,6 +483,9 @@ INSTRUMENT = """# ==============================================================
 #   /variable define puzzle1 relative Long inst_started_at = 0L
 #   /variable define puzzle1 relative Int inst_wrong = 0
 #   /variable define puzzle1 relative String inst_tune = ""
+#   /variable define puzzle1 relative Boolean visual_mode = false
+#   (visual_mode: colour mode for deaf players, set at the Hearing
+#   block; shows the pitch as coloured note particles instead of sound)
 #   /variable define puzzle1 relative Boolean solved4 = false
 #   /variable define puzzle1 Long parkour_close_at = 0L
 #   (parkour_close_at is NOT relative: shared by all)
@@ -509,7 +512,14 @@ INSTRUMENT = """# ==============================================================
 @fi
 @define String[] ordinals = @ORDINALS@
 @define String mine = tune[symbol - 1]
+@if visual_mode
+@define String[] colors = @COLORS@
+@bypass /particle minecraft:note ^-0.3 ^1.7 ^1.3 {{colors[Int(mine)]}} 0 0 1 0 force {{player.getName()}}
+@bypass /particle minecraft:note ^ ^1.7 ^1.3 {{colors[Int(mine)]}} 0 0 1 0 force {{player.getName()}}
+@bypass /particle minecraft:note ^0.3 ^1.7 ^1.3 {{colors[Int(mine)]}} 0 0 1 0 force {{player.getName()}}
+@else
 @bypass /playsound minecraft:block.note_block.chime record {{player.getName()}} ~ ~ ~ 1 {{pitches[Int(mine)]}}
+@fi
 @player &f&oThe voice sings at its {{ordinals[Int(mine)]}} position.
 # --- Only counts during a performance ---
 @if inst_started_at == 0L || !solved || !solved3 || answer == ""
@@ -627,6 +637,9 @@ TUNE = """# ==============================================================
 # Requires: puzzle1 namespace (see Submit script header),
 #   including:
 #   /variable define puzzle1 relative String inst_tune = ""
+#   /variable define puzzle1 relative Boolean visual_mode = false
+#   (visual_mode: colour mode for deaf players, set at the Hearing
+#   block; shows the pitch as coloured note particles instead of sound)
 #   (also reads inst_started_at, inst_seq)
 #
 # Map coordinates used inside this script: none
@@ -659,7 +672,14 @@ TUNE = """# ==============================================================
 @fi
 @done
 @var inst_tune = joined
+@if visual_mode
+@define String[] colors = @COLORS@
+@bypass /particle minecraft:note ^-0.3 ^1.7 ^1.3 {{colors[pos]}} 0 0 1 0 force {{player.getName()}}
+@bypass /particle minecraft:note ^ ^1.7 ^1.3 {{colors[pos]}} 0 0 1 0 force {{player.getName()}}
+@bypass /particle minecraft:note ^0.3 ^1.7 ^1.3 {{colors[pos]}} 0 0 1 0 force {{player.getName()}}
+@else
 @bypass /playsound minecraft:block.note_block.chime record {{player.getName()}} ~ ~ ~ 1 {{pitches[pos]}}
+@fi
 @player &f&oThe note shifts to its {{ordinals[pos]}} position.
 @if inst_started_at != 0L
 @var inst_started_at = 0L
@@ -690,6 +710,9 @@ R1_PLAY = """# ==============================================================
 # Requires: puzzle1 namespace (see Submit script header),
 #   including:
 #   /variable define puzzle1 relative String r1_tune = ""
+#   /variable define puzzle1 relative Boolean visual_mode = false
+#   (visual_mode: colour mode for deaf players, set at the Hearing
+#   block; shows the pitch as coloured note particles instead of sound)
 #
 # Map coordinates used inside this script: none
 #
@@ -705,7 +728,14 @@ R1_PLAY = """# ==============================================================
 @var tune = r1_tune.split(",")
 @fi
 @define Int pos = Int(tune[symbol - 1])
+@if visual_mode
+@define String[] colors = @COLORS@
+@bypass /particle minecraft:note ^-0.3 ^1.7 ^1.3 {{colors[pos]}} 0 0 1 0 force {{player.getName()}}
+@bypass /particle minecraft:note ^ ^1.7 ^1.3 {{colors[pos]}} 0 0 1 0 force {{player.getName()}}
+@bypass /particle minecraft:note ^0.3 ^1.7 ^1.3 {{colors[pos]}} 0 0 1 0 force {{player.getName()}}
+@else
 @bypass /playsound minecraft:block.note_block.chime record {{player.getName()}} ~ ~ ~ 1 {{pitches[pos]}}
+@fi
 @player &f&oThe voice sings at its {{ordinals[pos]}} position.
 """
 
@@ -730,6 +760,9 @@ R1_TUNE = """# ==============================================================
 # Requires: puzzle1 namespace (see Submit script header),
 #   including:
 #   /variable define puzzle1 relative String r1_tune = ""
+#   /variable define puzzle1 relative Boolean visual_mode = false
+#   (visual_mode: colour mode for deaf players, set at the Hearing
+#   block; shows the pitch as coloured note particles instead of sound)
 #
 # Map coordinates used inside this script: none
 #
@@ -760,7 +793,14 @@ R1_TUNE = """# ==============================================================
 @fi
 @done
 @var r1_tune = joined
+@if visual_mode
+@define String[] colors = @COLORS@
+@bypass /particle minecraft:note ^-0.3 ^1.7 ^1.3 {{colors[pos]}} 0 0 1 0 force {{player.getName()}}
+@bypass /particle minecraft:note ^ ^1.7 ^1.3 {{colors[pos]}} 0 0 1 0 force {{player.getName()}}
+@bypass /particle minecraft:note ^0.3 ^1.7 ^1.3 {{colors[pos]}} 0 0 1 0 force {{player.getName()}}
+@else
 @bypass /playsound minecraft:block.note_block.chime record {{player.getName()}} ~ ~ ~ 1 {{pitches[pos]}}
+@fi
 @player &f&oThe note shifts to its {{ordinals[pos]}} position.
 """
 
@@ -768,6 +808,7 @@ PITCHES = ('String["0.5", "0.529732", "0.561231", "0.594604", "0.629961", "0.667
            '"0.749154", "0.793701", "0.840896", "0.890899", "0.943874", "1.0", "1.059463", "1.122462", '
            '"1.189207", "1.259921", "1.334840", "1.414214", "1.498307", "1.587401", "1.681793", '
            '"1.781797", "1.887749", "2.0"]')
+COLORS = 'String["0.000000", "0.041667", "0.083333", "0.125000", "0.166667", "0.208333", "0.250000", "0.291667", "0.333333", "0.375000", "0.416667", "0.458333", "0.500000", "0.541667", "0.583333", "0.625000", "0.666667", "0.708333", "0.750000", "0.791667", "0.833333", "0.875000", "0.916667", "0.958333", "1.000000"]'   # note particle colour per position (note / 24)
 UNTUNED = 'String["0", "0", "0", "0", "0", "0", "0", "0", "0", "0"]'
 
 import sys
@@ -796,7 +837,7 @@ def write(folder, name, text):
 def fill_inst(t):
     return (t.replace("@ORDINALS@", ORDINALS).replace("@SECS@", str(INST_SECONDS))
             .replace("@MS@", str(INST_SECONDS * 1000)).replace("@PSECS@", str(PARKOUR_SECONDS))
-            .replace("@PITCHES@", PITCHES).replace("@UNTUNED@", UNTUNED)
+            .replace("@PITCHES@", PITCHES).replace("@UNTUNED@", UNTUNED).replace("@COLORS@", COLORS)
             .replace("@PMS@", str(PARKOUR_SECONDS * 1000)).replace("@COURSE@", ";".join(
                 b if len(b.split()) == 4 else b + " " + PARKOUR_MATERIAL for b in PARKOUR_BLOCKS)))
 

@@ -42,6 +42,8 @@
 #   /variable define puzzle1 relative Int inst_wrong = 0
 #   /variable define puzzle1 relative String inst_tune = ""
 #   /variable define puzzle1 relative String r1_tune = ""
+#   /variable define puzzle1 relative Boolean visual_mode = false
+#   /variable define puzzle1 relative Int visual_toggles = 0
 #   /variable define puzzle1 relative Boolean solved4 = false
 #   /variable define puzzle1 relative Boolean finished = false
 #   /variable define puzzle1 relative Long door_ready_at = 0L
@@ -65,6 +67,9 @@
 #     11445 162 10976 to 11442 160 10976
 #   (includes the prismarine stairs at 11442-11445 163 10980,
 #   which go back in as prismarine stairs facing north)
+#   Since 2026-12-20 the middle columns (x 11443-11444) go back in
+#   as waxed oxidized cut copper (stairs facing north at z 10980);
+#   the outer columns stay prismarine.
 #   (the 2 /fill lines appear in 2 places below; the Stairway
 #   head script opens the same regions)
 #   The stairway closes itself 10 seconds after the LAST time it
@@ -111,6 +116,10 @@
 @bypass /fill 11445 162 10976 11442 160 10976 prismarine_bricks
 @bypass /fill 11445 163 10976 11442 163 10979 prismarine_bricks
 @bypass /fill 11445 163 10980 11442 163 10980 prismarine_stairs[facing=north]
+# The middle two columns are copper (redesign 2026-12-20)
+@bypass /fill 11443 163 10980 11444 163 10980 minecraft:waxed_oxidized_cut_copper_stairs[facing=north]
+@bypass /fill 11443 163 10976 11444 163 10979 minecraft:waxed_oxidized_cut_copper
+@bypass /fill 11443 160 10976 11444 162 10976 minecraft:waxed_oxidized_cut_copper
 @fi
 @return
 @fi
@@ -239,6 +248,10 @@
 @bypass /fill 11445 162 10976 11442 160 10976 prismarine_bricks
 @bypass /fill 11445 163 10976 11442 163 10979 prismarine_bricks
 @bypass /fill 11445 163 10980 11442 163 10980 prismarine_stairs[facing=north]
+# The middle two columns are copper (redesign 2026-12-20)
+@bypass /fill 11443 163 10980 11444 163 10980 minecraft:waxed_oxidized_cut_copper_stairs[facing=north]
+@bypass /fill 11443 163 10976 11444 163 10979 minecraft:waxed_oxidized_cut_copper
+@bypass /fill 11443 160 10976 11444 162 10976 minecraft:waxed_oxidized_cut_copper
 @fi
 @return
 @fi
