@@ -190,6 +190,7 @@
 @var team[p] = teamId
 @var team_members[p] = members
 @var answer[p] = song
+@var r1_wrong[p] = 0
 @var solved[p] = false
 @var solved3[p] = false
 @if p.isOnline()

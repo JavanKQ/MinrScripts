@@ -10,17 +10,20 @@
 #   Checks this player's tuning of the 10 Room 1 voices (the
 #   TUNE/PLAY buttons, stored per player in r1_tune; 2026-12-14,
 #   no note blocks any more) against this player's answer.
-#   Wrong = player loses 2 hearts (5 wrong submits is
-#   death). The Oracle says how many notes are wrong (but not
+#   Wrong = one of 5 attempts used (r1_wrong); the Oracle says
+#   how many remain. The 5th wrong submit rewrites the song
+#   (new answer, count back to 0; no health is ever touched,
+#   2026-12-20). The Oracle says how many notes are wrong (but not
 #   which), and green sparkles appear over the right voices
 #   and smoke over the wrong ones, shown only to the player and
 #   their teammates. Correct = player is marked solved and the
-#   stairway is opened. On a team, a wrong answer costs every
-#   online teammate 2 hearts (they get the same count message
-#   plus the particles), and a correct answer marks every
+#   stairway is opened. On a team, the attempts are shared: a
+#   wrong answer uses one for every online teammate (they get
+#   the count message plus the particles; on the 5th, the whole
+#   team gets the new song), and a correct answer marks every
 #   teammate solved. Teammates who are offline or have joined
-#   another team are dropped from the team first (no hearts,
-#   no credit), and the rest are told who left.
+#   another team are dropped from the team first (no attempts
+#   used, no credit), and the rest are told who left.
 #   10 second cooldown between submissions.
 #
 # Requires (run once, before importing any Ocean Puzzle script):
@@ -28,6 +31,7 @@
 #   /variable define puzzle1 relative String answer = ""
 #   /variable define puzzle1 relative Boolean solved = false
 #   /variable define puzzle1 relative Long submit_ready_at = 0L
+#   /variable define puzzle1 relative Long entrance_ready_at = 0L
 #   /variable define puzzle1 relative Long oracle_ready_at = 0L
 #   /variable define puzzle1 relative Long chime_ready_at = 0L
 #   /variable define puzzle1 relative String chime_spot = ""
@@ -42,6 +46,7 @@
 #   /variable define puzzle1 relative Int inst_wrong = 0
 #   /variable define puzzle1 relative String inst_tune = ""
 #   /variable define puzzle1 relative String r1_tune = ""
+#   /variable define puzzle1 relative Int r1_wrong = 0
 #   /variable define puzzle1 relative Boolean visual_mode = false
 #   /variable define puzzle1 relative Int visual_toggles = 0
 #   /variable define puzzle1 relative Boolean solved4 = false
@@ -255,8 +260,22 @@
 @fi
 @return
 @fi
-@if player.getHealth() <= 4.0D
-@player &3Oracle: &bThe elders' patience is spent... The sea reclaims you.
+@var r1_wrong = r1_wrong + 1
+@define Int left = 5 - r1_wrong
+@define String song = ""
+@if left <= 0
+# 5th wrong offering: the song is rewritten (used to be death)
+@define Int[] pool = list::range(0, 25)
+@var pool.shuffle()
+@define String[] notes = String[]
+@for Int i in list::range(0, 10)
+@var notes.append(String(pool[i]))
+@done
+@var song = notes.join(",")
+@var answer = song
+@var r1_wrong = 0
+@player &3Oracle: &bA fifth false offering... The elders' patience is spent.
+@player &3Oracle: &bThe song is rewritten, and all you learned sinks into the deep.
 @else
 @if wrong == 1
 @player &3Oracle: &bOne note still strays from the song of the elders... Listen closely, and try again.
@@ -270,8 +289,12 @@
 @bypass /particle minecraft:smoke 11476.5 163.5 {{10968 + i}}.5 0.2 0.2 0.2 0.01 15 force {{player.getName()}}
 @fi
 @done
+@if left == 1
+@player &3Oracle: &bThe elders will forgive one more false offering. Never another.
+@else
+@player &3Oracle: &bThe elders will forgive {{left}} more false offerings.
 @fi
-@var player.setHealth(math::maxDouble(player.getHealth() - 4.0D, 0.0D))
+@fi
 @if team == ""
 @return
 @fi
@@ -279,7 +302,12 @@
 @if id != me
 @var p = Player(id)
 @if p != null
-@var p.sendMessage("§3Oracle: §b{{player.getName()}}'s offering was false... {{wrong}} of the notes stray, and the elders' displeasure falls upon you all.")
+@var r1_wrong[p] = r1_wrong
+@if left <= 0
+@var answer[p] = song
+@var p.sendMessage("§3Oracle: §b{{player.getName()}} made a fifth false offering... the song is rewritten for you all, and all you learned sinks into the deep.")
+@else
+@var p.sendMessage("§3Oracle: §b{{player.getName()}}'s offering was false... {{wrong}} of the notes stray. The elders will forgive {{left}} more.")
 @for Int j in list::range(0, 10)
 @if marks[j] == "1"
 @bypass /particle minecraft:happy_villager 11476.5 163.5 {{10968 + j}}.5 0.25 0.2 0.25 0 12 force {{p.getName()}}
@@ -287,7 +315,7 @@
 @bypass /particle minecraft:smoke 11476.5 163.5 {{10968 + j}}.5 0.2 0.2 0.2 0.01 15 force {{p.getName()}}
 @fi
 @done
-@var p.setHealth(math::maxDouble(p.getHealth() - 4.0D, 0.0D))
+@fi
 @fi
 @fi
 @done

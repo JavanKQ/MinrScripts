@@ -80,6 +80,7 @@
 @var inst_started_at = 0L
 @var inst_seq = ""
 @var answer = ""
+@var r1_wrong = 0
 @var team = ""
 @var team_members = ""
 # Intro story lines (Story 1-7) play again on the next run

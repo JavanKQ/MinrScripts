@@ -10,7 +10,7 @@
 #   For players who solved Room 1 but didn't write down their
 #   notes (which Room 4 needs). After typing "forget" in chat to
 #   confirm, the player gets a NEW song and Room 1 becomes
-#   unsolved, so they re-solve Room 1 (hearts and all) and can
+#   unsolved, so they re-solve Room 1 (all 5 attempts) and can
 #   note the positions this time. Room 3 stays solved (its
 #   answer never changes). Any Room 4 melody progress is cleared.
 #   If the player is on a team, they leave it: their online
@@ -89,6 +89,7 @@
 @var notes.append(String(pool[i]))
 @done
 @var answer = notes.join(",")
+@var r1_wrong = 0
 @var solved = false
 @var solved4 = false
 @var inst_started_at = 0L

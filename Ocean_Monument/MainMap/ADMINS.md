@@ -44,6 +44,8 @@ The tables below list every bind, for reference or for importing by hand.
 /variable define puzzle1 relative Int inst_wrong = 0
 /variable define puzzle1 relative String inst_tune = ""
 /variable define puzzle1 relative String r1_tune = ""
+/variable define puzzle1 relative Int r1_wrong = 0
+/variable define puzzle1 relative Long entrance_ready_at = 0L
 /variable define puzzle1 relative Boolean visual_mode = false
 /variable define puzzle1 relative Int visual_toggles = 0
 /variable define puzzle1 relative Boolean solved4 = false
@@ -169,4 +171,5 @@ Room 1 voice N (PLAY/TUNE pair N, counting left to right) is the voice whose not
 | Room 4 melody time limit (after Start) | 15 s |
 | Parkour stays up | 30 s |
 | Doors stay open / door click cooldown | 5 s / 5 s |
-| Wrong Room 1 submit | -2 hearts, 10 s cooldown |
+| Wrong Room 1 submit | 1 of 5 attempts (the 5th rewrites the song), 10 s cooldown |
+| Entrance (new song) | ignores repeats for 5 s |

@@ -76,6 +76,7 @@
 @var inst_started_at = 0L
 @var inst_seq = ""
 @var answer = ""
+@var r1_wrong = 0
 @var team = ""
 @var team_members = ""
 @var echo1 = false

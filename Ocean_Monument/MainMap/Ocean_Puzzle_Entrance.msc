@@ -13,7 +13,10 @@
 #
 # What it does:
 #   Gives the player a new random answer (10 different notes)
-#   each time they enter the puzzle area. Skipped if the
+#   each time they enter the puzzle area, and 5 fresh submit
+#   attempts (r1_wrong = 0). Repeats within 5 s are ignored
+#   (entrance_ready_at), since falling between two bound blocks
+#   fires both. Skipped if the
 #   player has already solved the puzzle. If the player is on
 #   a team (see Team Conduit), every teammate gets the same new
 #   song and a message. Teammates who are offline or have
@@ -32,6 +35,12 @@
 @if solved
 @return
 @fi
+# Falling between two bound blocks fires twice; ignore repeats for 5 s
+@define Long enteredAt = system::currentTimeMillis()
+@if entrance_ready_at > enteredAt
+@return
+@fi
+@var entrance_ready_at = enteredAt + 5000L
 @define Int[] pool = list::range(0, 25)
 @var pool.shuffle()
 @define String[] notes = String[]
@@ -40,6 +49,7 @@
 @done
 @define String song = notes.join(",")
 @var answer = song
+@var r1_wrong = 0
 @player &3Oracle: &bThe tides shift... the elders' song is sung anew.
 # --- Team check: drop teammates who are offline or on another team ---
 @define String me = player.getUniqueId()
@@ -95,7 +105,8 @@
 @var p = Player(id)
 @if p != null
 @var answer[p] = song
-@var p.sendMessage("§3Oracle: §b{{player.getName()}} was claimed by the deep... the elders have composed a new song for you all.")
+@var r1_wrong[p] = 0
+@var p.sendMessage("§3Oracle: §b{{player.getName()}} was carried back to the threshold... the elders have composed a new song for you all.")
 @fi
 @fi
 @done

@@ -8,8 +8,8 @@
 #
 # What it does:
 #   The Oracle explains the note block / symbol matching puzzle,
-#   the heart cost of wrong answers, and that dying resets the
-#   song. Ends with a grey out-of-character note for co-op
+#   that only four wrong answers are forgiven, and that the
+#   fifth rewrites the song. Ends with a grey out-of-character note for co-op
 #   players that each player's answer is different.
 #   Can be replayed once every 60 seconds per player.
 #
@@ -44,7 +44,7 @@
 @delay 4s
 @player &3Oracle: &bThe elders forgive four false offerings. Never a fifth.
 @delay 4s
-@player &3Oracle: &bIf the deep takes you, the song is rewritten, and all you learned sinks with you.
+@player &3Oracle: &bOffer a fifth, and the song is rewritten, and all you learned sinks into the deep.
 @delay 4s
 @player &3Oracle: &bNor does the song end when the monument wakes. What each sign remembers, so too must you.
 @delay 4s
