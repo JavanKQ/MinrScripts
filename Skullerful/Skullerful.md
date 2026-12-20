@@ -54,13 +54,13 @@ L^ .  #
 ##.1
 #.M.
 ....
-.M..
+.M##
 Given: 3 yellow, 2 lime
 ```
-There are 10 solutions; this is the one given to the user:
+There are 4 solutions; this is the one given to the user:
 ```
 #  #  .  1
-#  Y> M  .
-.  Yv .  Y^
-L> M  .  L<
+#  .  M  Y<
+Lv Yv .  L^
+Y> M  #  #
 ```
