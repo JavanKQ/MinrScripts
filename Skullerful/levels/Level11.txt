@@ -1,0 +1,16 @@
+name Level 11
+status unconfirmed
+given O4 B3
+board
+xM..x
+.....
+..M..
+....M
+xM..x
+solution
+x  M  .  .  x
+B> .  Bv B< .
+.  .  M  .  .
+.  .  O^ O> M
+x  M  O< Ov x
+note The only solution.

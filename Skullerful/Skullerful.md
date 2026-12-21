@@ -180,7 +180,7 @@ L^ x  .  Lv B<
 x  x  .  B^ L<
 ```
 
-### Level 10 (not yet confirmed in game)
+### Level 10 (solved in game)
 ```
 ..xx###
 ...xx##
@@ -200,4 +200,22 @@ The only solution. First 7x7 board, and first with two numbers.
 #  x  B> O^ O> 3  x
 #  #  #  x  B^ L< .
 #  #  #  x  x  L^ .
+```
+
+### Level 11 (not yet confirmed in game)
+```
+xM..x
+.....
+..M..
+....M
+xM..x
+Given: 4 orange, 3 blue
+```
+The only solution.
+```
+x  M  .  .  x
+B> .  Bv B< .
+.  .  M  .  .
+.  .  O^ O> M
+x  M  O< Ov x
 ```
