@@ -1001,7 +1001,7 @@ Ov Y> .  Y^
 x  .  AM Y<
 ```
 
-#### Level 24: Generator Greenery (not yet confirmed in game)
+#### Level 24: Generator Greenery (solved in game)
 ```
 . . . x
 . . . .

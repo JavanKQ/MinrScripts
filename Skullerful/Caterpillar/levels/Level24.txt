@@ -1,5 +1,5 @@
 name Level 24: Generator Greenery
-status unconfirmed
+status solved
 given O4 B3 L1
 board
 . . . x
