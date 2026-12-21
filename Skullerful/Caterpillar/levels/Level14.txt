@@ -1,5 +1,5 @@
 name Level 14: Head Empty
-status unconfirmed
+status solved
 given L4 O1
 board
 x A1 A . x

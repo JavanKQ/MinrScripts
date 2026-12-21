@@ -821,7 +821,7 @@ A0 B> O> O^
 O< Ov 0  Y>
 ```
 
-#### Level 14: Head Empty (not yet confirmed in game)
+#### Level 14: Head Empty (solved in game)
 ```
 x A1 A . x
 . . x . .
@@ -837,4 +837,20 @@ x  A1 A  .  x
 .  L^ x  L< Ov
 x  .  .  x  .
 x  x  .  .  A2
+```
+
+#### Level 15: Tectonic Climax (not yet confirmed in game)
+```
+. x . A .
+. A3 . . .
+A . . . A
+. . A2 . .
+Given: 4 orange, 4 blue
+```
+10 solutions, all needing adhesive to reach side squares only (none would work with diagonals).
+```
+Bv x  .  A  .
+B> A3 Ov B< .
+A  .  .  O< A
+O> O^ A2 B^ .
 ```

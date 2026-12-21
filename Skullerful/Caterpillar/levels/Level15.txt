@@ -1,0 +1,14 @@
+name Level 15: Tectonic Climax
+status unconfirmed
+given O4 B4
+board
+. x . A .
+. A3 . . .
+A . . . A
+. . A2 . .
+solution
+Bv x  .  A  .
+B> A3 Ov B< .
+A  .  .  O< A
+O> O^ A2 B^ .
+note 10 solutions, all needing adhesive to reach side squares only (none would work with diagonals).
