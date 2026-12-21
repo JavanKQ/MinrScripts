@@ -1,0 +1,14 @@
+name Level 7: Island 2, Level 1
+status unconfirmed
+given Y2 O2
+board
+...
+xxx
+...
+.x.
+solution
+.  .  .
+x  x  x
+O< O> Y<
+Y> x  .
+note 288 solutions: no numbers or magnets, only the colour rules. First level on island 2.

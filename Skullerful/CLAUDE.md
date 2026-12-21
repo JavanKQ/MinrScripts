@@ -49,6 +49,12 @@ The map has three sections, one folder each. Rules and colours carry over betwee
 - **Sight passes through everything:** walls, decorations (coral fans, candles), magnets, numbers. Only the board edge ends a line. Confirmed on Bee Canyon 15 (2026-12-21), so `WALLS_BLOCK_SIGHT = False`. The solver still reports how many answers there would be if walls blocked; that's just a sanity check now.
 - The first three Bee Canyon levels the user sent were really levels 3, 4 and 5 (renumbered 2026-12-21).
 
+## Caterpillar: the search parts
+
+Between islands the user has to find and walk over artifacts (30 on island 1). Claude can only help from screenshots (the user can paste them; Claude reads images).
+- **Island 1, the artifact in a 2-high side pocket 4 blocks down a shaft (no floor in front of it):** stepping off misses it, because at about 0.7 blocks per tick the 0.2-block window a standing player (1.8 tall) needs gets skipped. What worked (2026-12-21): stand on the rim above the pocket facing away from the pit, press S + jump together to hop backward off, then immediately hold W + shift all the way down. The jump shifts the fall's tick heights so one lands in the window, crouching (1.5 tall) widens the window to 0.5 blocks, and W keeps you against the wall. The user's toggle sprint was on; turn it off for drops like this.
+- Caterpillar levels have names; from island 2 on the user gives them as "Island N - Level M". Files stay numbered in the order sent (`LevelN.txt`) with the name in the `name` line.
+
 ## The solver
 
 `solve()` decides squares one at a time in reading order: empty, or a colour + direction. It backs out as soon as a skull, number or magnet can no longer be satisfied, meaning too many skulls are already there or too few undecided squares are left. It also backs out when the numbers together need more facings than the skulls still to place can give (`enough()`); without that, Ant Hill 16 (12 skulls on 30 squares, three 4s) ran for over 10 minutes, with it 0.5 s. Every level takes under a second except Ant Hill 12 (about 12 s, 110 answers). `solve(..., limit=N)` stops after N answers. Tried and dropped (no faster): deciding the most constrained square first, and deciding squares in line with numbers first. Earlier versions (brute force, then "pick the filled squares first") gave the same answers on every level.

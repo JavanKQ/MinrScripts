@@ -691,7 +691,7 @@ B> .  O^ O<
 x  Yv B^ x
 ```
 
-#### Level 6: Woodpecker Outdoors (not yet confirmed in game)
+#### Level 6: Woodpecker Outdoors (solved in game)
 ```
 .x2x
 ....
@@ -705,4 +705,20 @@ Bv x  2  x
 Lv O< Y^ .
 2  .  x  .
 B> O> L^ 2
+```
+
+#### Level 7: Island 2, Level 1 (not yet confirmed in game)
+```
+...
+xxx
+...
+.x.
+Given: 2 yellow, 2 orange
+```
+288 solutions: no numbers or magnets, only the colour rules. First level on island 2.
+```
+.  .  .
+x  x  x
+O< O> Y<
+Y> x  .
 ```

@@ -1,5 +1,5 @@
 name Level 6: Woodpecker Outdoors
-status unconfirmed
+status solved
 given B2 L2 O2 Y1
 board
 .x2x
