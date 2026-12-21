@@ -1,0 +1,16 @@
+name Level 8
+status unconfirmed
+given L4 B4
+board
+....
+xx..
+x..2
+xx..
+....
+solution
+B> Bv B< .
+x  x  .  Lv
+x  L> L^ 2
+x  x  .  .
+.  B^ .  L<
+note 322 solutions (only one number and no magnets, so the board is loose).

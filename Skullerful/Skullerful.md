@@ -427,7 +427,7 @@ x  .  2  .
 x  x  L^ .
 ```
 
-#### Level 7 (not yet confirmed in game)
+#### Level 7 (solved in game)
 ```
 .x.
 ...
@@ -441,6 +441,24 @@ L> x  L<
 B> Lv Bv
 B^ L^ B<
 Y< x  Y>
+```
+
+#### Level 8 (not yet confirmed in game)
+```
+....
+xx..
+x..2
+xx..
+....
+Given: 4 lime, 4 blue
+```
+322 solutions (only one number and no magnets, so the board is loose).
+```
+B> Bv B< .
+x  x  .  Lv
+x  L> L^ 2
+x  x  .  .
+.  B^ .  L<
 ```
 
 ### Caterpillar
