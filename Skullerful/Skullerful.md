@@ -303,3 +303,21 @@ x  O> 2  x  x  M  O< x
 x  Ov B> M  Y< .  B^ x
 x  x  x  .  Y> x  x  x
 ```
+
+### Level 16 (not yet confirmed in game)
+```
+xxxx.
+...M.
+M....
+..M..
+....M
+Given: 3 yellow, 4 lime, 4 orange, 4 blue
+```
+2 solutions: the yellow at 1,5 can face right or up; everything else is fixed.
+```
+x  x  x  x  Y>
+Bv .  L> M  Y<
+M  O< Lv O^ .
+L^ B> M  B< Yv
+Ov L< B^ O> M
+```

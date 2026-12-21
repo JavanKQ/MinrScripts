@@ -1,0 +1,16 @@
+name Level 16
+status unconfirmed
+given Y3 L4 O4 B4
+board
+xxxx.
+...M.
+M....
+..M..
+....M
+solution
+x  x  x  x  Y>
+Bv .  L> M  Y<
+M  O< Lv O^ .
+L^ B> M  B< Yv
+Ov L< B^ O> M
+note 2 solutions: the yellow at 1,5 can face right or up; everything else is fixed.
