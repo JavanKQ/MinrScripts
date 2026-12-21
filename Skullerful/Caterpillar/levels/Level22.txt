@@ -1,5 +1,5 @@
 name Level 22: Metallic Madness
-status unconfirmed
+status solved
 given Y3 O1 L3
 board
 x . . x

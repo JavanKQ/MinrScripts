@@ -969,7 +969,7 @@ L> AM .  M  L<
 B^ L^ B< O^ .
 ```
 
-#### Level 22: Metallic Madness (not yet confirmed in game)
+#### Level 22: Metallic Madness (solved in game)
 ```
 x . . x
 . M A .
@@ -983,4 +983,20 @@ x  Yv Lv x
 L> M  A  O<
 Y> x  AM .
 x  Y^ L^ x
+```
+
+#### Level 23: Gemerald Geode (not yet confirmed in game)
+```
+. . . AM
+A0 . . .
+. . . .
+x . AM .
+Given: 4 yellow, 4 orange
+```
+Island 4. 14 solutions. Three separate adhesive pieces: AM at 1,4, A0 at 2,1, AM at 4,3.
+```
+O< O^ O> AM
+A0 .  Yv .
+Ov Y> .  Y^
+x  .  AM Y<
 ```

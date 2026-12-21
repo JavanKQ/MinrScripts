@@ -1,0 +1,14 @@
+name Level 23: Gemerald Geode
+status unconfirmed
+given Y4 O4
+board
+. . . AM
+A0 . . .
+. . . .
+x . AM .
+solution
+O< O^ O> AM
+A0 .  Yv .
+Ov Y> .  Y^
+x  .  AM Y<
+note Island 4. 14 solutions. Three separate adhesive pieces: AM at 1,4, A0 at 2,1, AM at 4,3.
