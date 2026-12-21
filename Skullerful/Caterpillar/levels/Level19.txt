@@ -12,9 +12,10 @@ x..M
 solution
 x  x  A  A
 A  A  A  x
-B> Bv B< .
-L> .  .  L<
-.  M  O< L^
-.  O^ Lv Ov
-x  B^ O> M
+B> O< .  B<
+L^ Lv Bv Ov
+L> M  L< .
+O> B^ O^ .
+x  .  .  M
 note Island 4, level 1. 3790 solutions. The adhesive group links 3,1 3,2 and 3,3.
+note The first answer given had every orange beside a magnet, and the game said each orange had 3 skulls next to it, as if magnets counted (they never did before: about 40 accepted yellows/oranges sat beside magnets). Possibly a bug in this level. Saved instead one of the 252 answers with no orange beside a magnet, which works either way.
