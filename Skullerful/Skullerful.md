@@ -475,7 +475,7 @@ Ov O> O^ .
 4  x  O< Y<
 ```
 
-#### Level 10 (not yet confirmed in game)
+#### Level 10 (solved in game)
 ```
 #1.xx
 x...1
@@ -491,6 +491,22 @@ x  O> Bv .  1
 B> O^ 4  B< #
 1  x  O< Ov #
 x  x  B^ 1  #
+```
+
+#### Level 11 (not yet confirmed in game)
+```
+x..2#
+1....
+.....
+x3..x
+Given: 4 yellow, 2 orange
+```
+4 solutions.
+```
+x  Ov Y> 2  #
+1  O< .  .  .
+.  Yv .  Y^ .
+x  3  .  Y< x
 ```
 
 ### Caterpillar

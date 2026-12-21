@@ -1,5 +1,5 @@
 name Level 10
-status unconfirmed
+status solved
 given B4 O4
 board
 #1.xx

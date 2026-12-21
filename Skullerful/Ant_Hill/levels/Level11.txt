@@ -1,0 +1,14 @@
+name Level 11
+status unconfirmed
+given Y4 O2
+board
+x..2#
+1....
+.....
+x3..x
+solution
+x  Ov Y> 2  #
+1  O< .  .  .
+.  Yv .  Y^ .
+x  3  .  Y< x
+note 4 solutions.
