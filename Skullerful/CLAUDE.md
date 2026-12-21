@@ -37,4 +37,4 @@ Each level page has an **Answer** mode (step through the saved solution) and a *
 
 ## Status (2026-12-21)
 
-Levels 3–5 solved in game; levels 1, 2 and 6 solved, waiting for the user to confirm. The first three levels the user sent turned out to be levels 3, 4 and 5 (renumbered 2026-12-21); the real levels 1 and 2 came later. Practice saves in the browser are keyed by file name AND board, so a renumbered level never loads another level's practice board. Colours so far: lime, yellow, orange. Board pieces so far: magnets and numbers.
+Levels 3–6 solved in game; levels 1, 2 and 7 solved, waiting for the user to confirm. The first three levels the user sent turned out to be levels 3, 4 and 5 (renumbered 2026-12-21); the real levels 1 and 2 came later. Practice saves in the browser are keyed by file name AND board, so a renumbered level never loads another level's practice board. Colours so far: lime, yellow, orange. Board pieces so far: magnets, numbers, and `x` flat floor where no skull can go (level 7: the user said it isn't a raised block, so sight passes over it; `#` stays for raised blocks).

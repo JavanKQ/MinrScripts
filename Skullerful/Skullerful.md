@@ -6,7 +6,8 @@ Each level lives in [levels/](levels/) (`LevelN.txt`); the Solutions section bel
 ## Notation
 
 - Grids are written row by row, with north/"top" at the top. Rows and columns are counted from 1, starting at the top left.
-- Board: `.` empty square, `#` wall, `M` magnet, a digit is a number square. Magnets and numbers take up a square.
+- Board: `.` empty square, `#` wall (a raised block), `x` flat floor where no skull can go (sight passes over it), `M` magnet, a digit is a number square. Magnets and numbers take up a square.
+- Walls in levels 1–6 were written `#` before `x` existed (2026-12-21); none of those answers depend on whether they block sight.
 - Skulls: a colour letter followed by a direction: `^` up/north, `>` right/east, `v` down/south, `<` left/west.
 - Colours: `L` lime, `Y` yellow, `O` orange. The user may write lime as "g" (green).
 
@@ -112,7 +113,7 @@ Only one placement; the yellow can face any direction. First level with orange (
 #  Y^ #  #
 ```
 
-### Level 6 (not yet confirmed in game)
+### Level 6 (solved in game)
 ```
 M...
 #.M.
@@ -126,4 +127,22 @@ M  O< Lv .
 #  L> M  L<
 #  O> O^ Ov
 #  #  #  M
+```
+
+### Level 7 (not yet confirmed in game)
+```
+#..#
+.M..
+.x..
+..3.
+#.M#
+Given: 1 yellow, 2 lime, 2 orange
+```
+One placement; the orange at 3,4 may face up, right or left. First level with a flat unplayable square (x).
+```
+#  .  .  #
+.  M  Y< .
+.  x  Ov O^
+L> .  3  L<
+#  .  M  #
 ```

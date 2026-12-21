@@ -11,7 +11,7 @@ Level file (levels/LevelN.txt):
     status unconfirmed            # or: solved (once it worked in game)
     given Y3 L2                   # colour letter + count
     board
-    ##.1                          # . empty  # wall  M magnet  digit = number square
+    ##.1                          # . empty  # wall (raised block)  x flat but unplayable  M magnet  digit = number
     #.M.
     solution                      # written by --save; same grid, skulls as colour + direction
     #  #  .  1
@@ -41,7 +41,8 @@ COLOURS = {
 }
 RULE_TEXT = {"faces": "faces exactly {n} skull{s}", "next": "is next to exactly {n} skull{s}"}
 
-# Unknown so far: do walls block a skull's line of sight? The answers so far never depended on it;
+# 'x' squares are flat floor where no skull can go: sight always passes over them, like magnets.
+# Unknown so far: do walls (raised blocks, '#') block a skull's line of sight? The answers so far never depended on it;
 # the solver reports both so we notice when one does.
 WALLS_BLOCK_SIGHT = True
 

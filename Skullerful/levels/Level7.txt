@@ -1,0 +1,16 @@
+name Level 7
+status unconfirmed
+given Y1 L2 O2
+board
+#..#
+.M..
+.x..
+..3.
+#.M#
+solution
+#  .  .  #
+.  M  Y< .
+.  x  Ov O^
+L> .  3  L<
+#  .  M  #
+note One placement; the orange at 3,4 may face up, right or left. First level with a flat unplayable square (x).
