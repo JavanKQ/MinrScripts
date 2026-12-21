@@ -1,5 +1,5 @@
 name Level 7
-status unconfirmed
+status solved
 given Y1 L2 O2
 board
 #..#

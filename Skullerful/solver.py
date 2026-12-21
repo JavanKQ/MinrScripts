@@ -103,17 +103,37 @@ def valid(grid, skulls):
     return True
 
 
+def placements(spots, given):
+    """Every way to put the given skulls on the spots: a dict cell -> colour."""
+    cols = list(given.items())
+
+    def place(i, free, done):
+        if i == len(cols):
+            yield dict(done)
+            return
+        col, n = cols[i]
+        for cells in itertools.combinations(free, n):
+            rest = [s for s in free if s not in cells]
+            yield from place(i + 1, rest, done + [(c, col) for c in cells])
+
+    yield from place(0, spots, [])
+
+
 def solve(grid, given):
     spots = [(r, c) for r, row in enumerate(grid) for c, ch in enumerate(row) if ch == "."]
-    pieces = [col for col, n in given.items() for _ in range(n)]
     sols = []
-    for cells in itertools.permutations(spots, len(pieces)):
-        if any(pieces[i] == pieces[i + 1] and cells[i] > cells[i + 1] for i in range(len(pieces) - 1)):
-            continue  # same-colour skulls in another order: already tried
-        for dirs in itertools.product(DIRS, repeat=len(pieces)):
-            skulls = {cells[i]: (pieces[i], dirs[i]) for i in range(len(pieces))}
+    for where in placements(spots, given):
+        # "next" rules depend only on where skulls are, so test them before trying directions.
+        if any(COLOURS[col][2] == "next" and sum(n in where for n in neighbours(*pos)) != COLOURS[col][3]
+               for pos, col in where.items()):
+            continue
+        groups = [[pos for pos in where if where[pos] == col] for col in given]
+        # Rule 3: within a colour every skull faces a different way, so try permutations only.
+        for dirsets in itertools.product(*[itertools.permutations(DIRS, len(g)) for g in groups]):
+            skulls = {pos: (where[pos], d) for g, ds in zip(groups, dirsets) for pos, d in zip(g, ds)}
             if valid(grid, skulls):
                 sols.append(skulls)
+    sols.sort(key=lambda s: sorted(s.items()))
     return sols
 
 

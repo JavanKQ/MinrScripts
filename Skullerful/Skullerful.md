@@ -129,7 +129,7 @@ M  O< Lv .
 #  #  #  M
 ```
 
-### Level 7 (not yet confirmed in game)
+### Level 7 (solved in game)
 ```
 #..#
 .M..
@@ -145,4 +145,20 @@ One placement; the orange at 3,4 may face up, right or left. First level with a 
 .  x  Ov O^
 L> .  3  L<
 #  .  M  #
+```
+
+### Level 8 (not yet confirmed in game)
+```
+xM.xx
+#....
+M...M
+xxM..
+Given: 1 yellow, 3 lime, 4 orange
+```
+The only solution.
+```
+x  M  .  x  x
+#  O^ Ov L> Lv
+M  Y< .  O> M
+x  x  M  O< L^
 ```

@@ -1,0 +1,14 @@
+name Level 8
+status unconfirmed
+given Y1 L3 O4
+board
+xM.xx
+#....
+M...M
+xxM..
+solution
+x  M  .  x  x
+#  O^ Ov L> Lv
+M  Y< .  O> M
+x  x  M  O< L^
+note The only solution.
