@@ -1,0 +1,12 @@
+name Level 9
+status unconfirmed
+given Y1 L1 O4
+board
+...#
+....
+4x..
+solution
+Lv .  .  #
+Ov O> O^ .
+4  x  O< Y<
+note 4 solutions: the lime and yellow can swap (1,1 and 3,4), and the oranges at 2,2 and 2,3 can swap directions. The user first sent row 1 one square short.

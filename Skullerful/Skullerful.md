@@ -443,7 +443,7 @@ B^ L^ B<
 Y< x  Y>
 ```
 
-#### Level 8 (not yet confirmed in game)
+#### Level 8 (solved in game)
 ```
 ....
 xx..
@@ -459,6 +459,20 @@ x  x  .  Lv
 x  L> L^ 2
 x  x  .  .
 .  B^ .  L<
+```
+
+#### Level 9 (not yet confirmed in game)
+```
+...#
+....
+4x..
+Given: 1 yellow, 1 lime, 4 orange
+```
+4 solutions: the lime and yellow can swap (1,1 and 3,4), and the oranges at 2,2 and 2,3 can swap directions. The user first sent row 1 one square short.
+```
+Lv .  .  #
+Ov O> O^ .
+4  x  O< Y<
 ```
 
 ### Caterpillar
