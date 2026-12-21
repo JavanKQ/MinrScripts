@@ -1,0 +1,14 @@
+name Level 6
+status unconfirmed
+given L4 B2
+board
+..x#
+.2..
+x.2.
+xx..
+solution
+L> L< x  #
+B> 2  Lv B<
+x  .  2  .
+x  x  L^ .
+note The only solution.

@@ -395,7 +395,7 @@ Yv L^ Y^ .
 1  .  x  x
 ```
 
-#### Level 5 (not yet confirmed in game)
+#### Level 5 (solved in game)
 ```
 ...x
 ...2
@@ -409,6 +409,22 @@ The only solution.
 .  .  Y> 2
 #  .  .  .
 #  #  B^ Y^
+```
+
+#### Level 6 (not yet confirmed in game)
+```
+..x#
+.2..
+x.2.
+xx..
+Given: 4 lime, 2 blue
+```
+The only solution.
+```
+L> L< x  #
+B> 2  Lv B<
+x  .  2  .
+x  x  L^ .
 ```
 
 ### Caterpillar

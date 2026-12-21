@@ -1,5 +1,5 @@
 name Level 5
-status unconfirmed
+status solved
 given Y2 B2
 board
 ...x
