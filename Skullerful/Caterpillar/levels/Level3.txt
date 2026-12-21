@@ -1,0 +1,14 @@
+name Level 3
+status unconfirmed
+given L2 B3
+board
+x.x.
+...1
+x...
+..xx
+solution
+x  .  x  .
+B> L< B< 1
+x  L^ .  .
+.  B^ x  x
+note 2 solutions: the lime at 3,2 can face up or down.

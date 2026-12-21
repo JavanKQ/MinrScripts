@@ -629,7 +629,7 @@ Yv O< B<
 L^ .  x
 ```
 
-#### Level 2 (not yet confirmed in game)
+#### Level 2 (solved in game)
 ```
 ..1x
 M...
@@ -641,4 +641,20 @@ The only solution.
 Yv Y> 1  x
 M  .  Y< .
 x  Y^ O> M
+```
+
+#### Level 3 (not yet confirmed in game)
+```
+x.x.
+...1
+x...
+..xx
+Given: 2 lime, 3 blue
+```
+2 solutions: the lime at 3,2 can face up or down.
+```
+x  .  x  .
+B> L< B< 1
+x  L^ .  .
+.  B^ x  x
 ```
