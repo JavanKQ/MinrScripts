@@ -13,4 +13,4 @@ x  .  A1 L> L<
 Lv .  A0 .  .
 L^ .  A1 O< x
 x  .  A  x  x
-note 48 solutions; all of them also work if adhesive reached diagonals. The five heads down column 3 form one group linking every square on both sides of it.
+note 48 solutions. The five heads down column 3 form one group linking every square on both sides of it.

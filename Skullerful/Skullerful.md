@@ -25,7 +25,7 @@ Skulls face only north, east, south or west, never diagonally. Right-click place
 
 **"Facing" (confirmed by the user):** a skull faces *every* skull straight ahead of it, not only the first one. Magnets don't block the line. **Nothing blocks it:** not walls (`#`), not decorations such as coral fans or candles (`x`). Confirmed on level 15 (2026-12-21) with an answer that only works if a skull sees through a wall block and a coral fan. Only the board edge ends a line.
 
-**Adhesive heads (Caterpillar island 2, 2026-12-21):** some heads on the board have purple adhesive. Every square around an adhesive head (up, down, left, right) counts as *next to* every other square around it, so it links skulls on opposite sides for the yellow and orange rules. Adhesive heads that touch each other stick together into one group, linking every square around the whole group. Skulls can't go on them. Only squares sharing a side with a head count, not diagonals (the rule says "adjacent"). Assumed: adhesive doesn't affect sight, like magnets.
+**Adhesive heads (Caterpillar island 2, 2026-12-21):** some heads on the board have purple adhesive. Every square around an adhesive head (up, down, left, right) counts as *next to* every other square around it, so it links skulls on opposite sides for the yellow and orange rules. Adhesive heads that touch each other stick together into one group, linking every square around the whole group. Skulls can't go on them. Only squares sharing a side with a head count: the map defines adjacent as one block horizontally or vertically, never diagonally. Assumed: adhesive doesn't affect sight, like magnets.
 
 **Numbered adhesive heads (Caterpillar island 3, 2026-12-21):** an adhesive head can carry a number (`A0`). It is both at once: it links the squares around it like any adhesive head, and exactly that many skulls must face it, like a number square.
 
@@ -847,7 +847,7 @@ A . . . A
 . . A2 . .
 Given: 4 orange, 4 blue
 ```
-10 solutions, all needing adhesive to reach side squares only (none would work with diagonals).
+10 solutions.
 ```
 Bv x  .  A  .
 B> A3 Ov B< .
@@ -882,7 +882,7 @@ A . . . .
 A A . . M
 Given: 2 yellow, 4 orange, 2 lime, 2 blue
 ```
-253 solutions (none would work if adhesive reached diagonals). Two adhesive groups: the four heads top right (1,4 1,5 2,5 A1 at 3,5) and the four bottom left (A1 at 3,1, 4,1, 5,1, 5,2).
+253 solutions. Two adhesive groups: the four heads top right (1,4 1,5 2,5 A1 at 3,5) and the four bottom left (A1 at 3,1, 4,1, 5,1, 5,2).
 ```
 M  Y< Bv A  A
 O^ .  Lv .  A
@@ -900,7 +900,7 @@ x . A1 . .
 x . A x x
 Given: 4 lime, 1 orange, 1 blue
 ```
-48 solutions; all of them also work if adhesive reached diagonals. The five heads down column 3 form one group linking every square on both sides of it.
+48 solutions. The five heads down column 3 form one group linking every square on both sides of it.
 ```
 x  x  A  Bv x
 x  .  A1 L> L<
@@ -920,7 +920,7 @@ AAAx
 x..M
 Given: 4 lime, 4 blue, 4 orange
 ```
-Island 4, level 1. 3790 solutions (2219 of them would also work if adhesive reached diagonals; the saved one does). The adhesive group links 3,1 3,2 and 3,3.
+Island 4, level 1. 3790 solutions. The adhesive group links 3,1 3,2 and 3,3.
 ```
 x  x  A  A
 A  A  A  x

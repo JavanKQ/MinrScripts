@@ -11,4 +11,4 @@ Bv x  .  A  .
 B> A3 Ov B< .
 A  .  .  O< A
 O> O^ A2 B^ .
-note 10 solutions, all needing adhesive to reach side squares only (none would work with diagonals).
+note 10 solutions.

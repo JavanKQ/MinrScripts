@@ -74,9 +74,8 @@ def neighbours(r, c):
 
 
 # Adhesive heads ('A', Caterpillar island 2): a group of touching adhesive heads makes every square
-# around the group "next to" every other square around it. "Around" means sharing a side (the rule
-# says adjacent); ADHESIVE_REACH = "all8" (diagonals too) is only a fallback if that turns out wrong.
-ADHESIVE_REACH = "sides"
+# around the group "next to" every other square around it. "Around" means sharing a side: the map
+# defines adjacent as one block horizontally or vertically, never diagonally.
 _ADJ_CACHE = {}
 
 
@@ -102,8 +101,7 @@ def adhesive_groups(grid):
     H, W = len(grid), len(grid[0])
     inside = lambda q: 0 <= q[0] < H and 0 <= q[1] < W
     out = []
-    around = [(dr, dc) for dr in (-1, 0, 1) for dc in (-1, 0, 1) if (dr or dc)] if ADHESIVE_REACH == "all8" \
-        else list(DIRS.values())
+    around = list(DIRS.values())
     seen = set()
     for r in range(H):
         for c in range(W):
@@ -124,7 +122,7 @@ def adhesive_groups(grid):
 
 def adjacency(grid):
     """For every square, the set of squares that count as next to it (sides, plus adhesive links)."""
-    key = (ADHESIVE_REACH, tuple(map(tuple, grid)))
+    key = tuple(map(tuple, grid))
     if key in _ADJ_CACHE:
         return _ADJ_CACHE[key]
     H, W = len(grid), len(grid[0])

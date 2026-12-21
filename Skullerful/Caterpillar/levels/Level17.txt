@@ -13,4 +13,4 @@ O^ .  Lv .  A
 A1 O< 2  O> A1
 A  B> Ov L^ .
 A  A  .  Y> M
-note 253 solutions (none would work if adhesive reached diagonals). Two adhesive groups: the four heads top right (1,4 1,5 2,5 A1 at 3,5) and the four bottom left (A1 at 3,1, 4,1, 5,1, 5,2).
+note 253 solutions. Two adhesive groups: the four heads top right (1,4 1,5 2,5 A1 at 3,5) and the four bottom left (A1 at 3,1, 4,1, 5,1, 5,2).
