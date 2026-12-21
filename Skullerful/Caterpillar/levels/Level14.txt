@@ -1,0 +1,16 @@
+name Level 14: Head Empty
+status unconfirmed
+given L4 O1
+board
+x A1 A . x
+. . x . .
+. . x . .
+x . . x .
+x x . . A2
+solution
+x  A1 A  .  x
+.  L> x  .  Lv
+.  L^ x  L< Ov
+x  .  .  x  .
+x  x  .  .  A2
+note 3 solutions. Saved the one where the orange does not need the adhesive link (in the other two, the orange at 5,4 is next to the lime at 4,5 only through A2).

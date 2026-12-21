@@ -820,3 +820,21 @@ Island 3, level 1. New: an adhesive head can carry a number (A0 = adhesive head 
 A0 B> O> O^
 O< Ov 0  Y>
 ```
+
+#### Level 14: Head Empty (not yet confirmed in game)
+```
+x A1 A . x
+. . x . .
+. . x . .
+x . . x .
+x x . . A2
+Given: 4 lime, 1 orange
+```
+3 solutions. Saved the one where the orange does not need the adhesive link (in the other two, the orange at 5,4 is next to the lime at 4,5 only through A2).
+```
+x  A1 A  .  x
+.  L> x  .  Lv
+.  L^ x  L< Ov
+x  .  .  x  .
+x  x  .  .  A2
+```
