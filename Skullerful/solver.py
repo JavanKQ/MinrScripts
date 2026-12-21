@@ -72,8 +72,8 @@ def neighbours(r, c):
 
 
 # Adhesive heads ('A', Caterpillar island 2): a group of touching adhesive heads makes every square
-# around the group "next to" every other square around it. ADHESIVE_REACH says which squares count as
-# around a head: "sides" (up/down/left/right) or "all8" (diagonals too).
+# around the group "next to" every other square around it. "Around" means sharing a side (the rule
+# says adjacent); ADHESIVE_REACH = "all8" (diagonals too) is only a fallback if that turns out wrong.
 ADHESIVE_REACH = "sides"
 _ADJ_CACHE = {}
 

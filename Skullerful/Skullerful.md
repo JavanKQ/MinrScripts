@@ -25,7 +25,7 @@ Skulls face only north, east, south or west, never diagonally. Right-click place
 
 **"Facing" (confirmed by the user):** a skull faces *every* skull straight ahead of it, not only the first one. Magnets don't block the line. **Nothing blocks it:** not walls (`#`), not decorations such as coral fans or candles (`x`). Confirmed on level 15 (2026-12-21) with an answer that only works if a skull sees through a wall block and a coral fan. Only the board edge ends a line.
 
-**Adhesive heads (Caterpillar island 2, 2026-12-21):** some heads on the board have purple adhesive. Every square around an adhesive head (up, down, left, right) counts as *next to* every other square around it, so it links skulls on opposite sides for the yellow and orange rules. Adhesive heads that touch each other stick together into one group, linking every square around the whole group. Skulls can't go on them. Unconfirmed details: whether diagonal squares count as "around" (no answer has depended on it yet; the solver's `ADHESIVE_REACH` switches it) and whether adhesive affects sight (assumed not, like magnets).
+**Adhesive heads (Caterpillar island 2, 2026-12-21):** some heads on the board have purple adhesive. Every square around an adhesive head (up, down, left, right) counts as *next to* every other square around it, so it links skulls on opposite sides for the yellow and orange rules. Adhesive heads that touch each other stick together into one group, linking every square around the whole group. Skulls can't go on them. Only squares sharing a side with a head count, not diagonals (the rule says "adjacent"). Assumed: adhesive doesn't affect sight, like magnets.
 
 **Colours**
 | Colour | Rule |
@@ -709,7 +709,7 @@ Lv O< Y^ .
 B> O> L^ 2
 ```
 
-#### Level 7: Island 2, Level 1 (not yet confirmed in game)
+#### Level 7: Island 2, Level 1 (solved in game)
 ```
 ...
 AAA
@@ -723,4 +723,20 @@ Given: 2 yellow, 2 orange
 A  A  A
 O< .  O>
 Y< x  Y>
+```
+
+#### Level 8: Controlling the Center (not yet confirmed in game)
+```
+x...
+.AA.
+.AA.
+....
+Given: 1 lime, 3 orange, 1 blue
+```
+48 solutions. A 2x2 adhesive block in the middle links the 8 squares around it.
+```
+x  .  O< O>
+.  A  A  O^
+.  A  A  .
+L> .  .  B^
 ```

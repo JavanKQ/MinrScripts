@@ -1,0 +1,14 @@
+name Level 8: Controlling the Center
+status unconfirmed
+given L1 O3 B1
+board
+x...
+.AA.
+.AA.
+....
+solution
+x  .  O< O>
+.  A  A  O^
+.  A  A  .
+L> .  .  B^
+note 48 solutions. A 2x2 adhesive block in the middle links the 8 squares around it.

@@ -48,7 +48,7 @@ The map has three sections, one folder each. Rules and colours carry over betwee
 
 - **Sight passes through everything:** walls, decorations (coral fans, candles), magnets, numbers. Only the board edge ends a line. Confirmed on Bee Canyon 15 (2026-12-21), so `WALLS_BLOCK_SIGHT = False`. The solver still reports how many answers there would be if walls blocked; that's just a sanity check now.
 - The first three Bee Canyon levels the user sent were really levels 3, 4 and 5 (renumbered 2026-12-21).
-- **Adhesive heads** (`A`, Caterpillar island 2): every square around a group of touching adhesive heads counts as next to every other square around it. In code: `adjacency()` / `adhesive_groups()` in `solver.py` (used by `colour_ok()` and `solve()`), passed to the pages as `LV.adj` / `LV.glue`. Whether diagonals count is unknown (`ADHESIVE_REACH`); try both when a level might depend on it, and prefer an answer that works either way.
+- **Adhesive heads** (`A`, Caterpillar island 2): every square around a group of touching adhesive heads counts as next to every other square around it. In code: `adjacency()` / `adhesive_groups()` in `solver.py` (used by `colour_ok()` and `solve()`), passed to the pages as `LV.adj` / `LV.glue`. Only squares sharing a side count, not diagonals: the user's rule says "adjacent", which in this game always means sharing a side (2026-12-21). `ADHESIVE_REACH = "all8"` is kept only as a fallback if that ever turns out wrong.
 
 ## Caterpillar: the search parts
 
