@@ -1,13 +1,12 @@
 # Skullerful: rules and solutions
 
 Skullerful is a puzzle map the user is **playing** (not building). This file keeps every rule and every level's solution.
-Each level lives in [levels/](levels/) (`LevelN.txt`); the Solutions section below is generated from those files by [viewer.py](viewer.py), which also builds the viewer ([viewer/index.html](viewer/index.html)). See [CLAUDE.md](CLAUDE.md) for the workflow.
+The map has three sections: **Bee Canyon** (16 levels, all solved), **Ant Hill** (16) and **Caterpillar** (39). Each level lives in `<Section>/levels/LevelN.txt` (e.g. [Bee_Canyon/levels/](Bee_Canyon/levels/)); the Solutions section below is generated from those files by [viewer.py](viewer.py), which also builds the viewer ([index.html](index.html)). See [CLAUDE.md](CLAUDE.md) for the workflow.
 
 ## Notation
 
 - Grids are written row by row, with north/"top" at the top. Rows and columns are counted from 1, starting at the top left.
 - Board: `.` empty square, `#` wall (a raised block), `x` flat floor where no skull can go (sight passes over it), `M` magnet, a digit is a number square. Magnets and numbers take up a square.
-- Walls in levels 1–6 were written `#` before `x` existed (2026-12-21); none of those answers depend on whether they block sight.
 - Skulls: a colour letter followed by a direction: `^` up/north, `>` right/east, `v` down/south, `<` left/west.
 - Colours: `L` lime, `Y` yellow, `O` orange, `B` blue. The user may write lime as "g" (green).
 
@@ -36,9 +35,13 @@ Skulls face only north, east, south or west, never diagonally. Right-click place
 
 ## Solutions
 
-Generated from `levels/*.txt` by `viewer.py`: edit the level files, not this section.
+Generated from `<Section>/levels/*.txt` by `viewer.py`: edit the level files, not this section.
 
-### Level 1 (not yet confirmed in game)
+### Bee Canyon
+
+Pure puzzle. All 16 levels solved in game (2026-12-21).
+
+#### Level 1 (solved in game)
 ```
 ..M#
 #...
@@ -50,7 +53,7 @@ L> Y> M  #
 #  .  Y^ L<
 ```
 
-### Level 2 (not yet confirmed in game)
+#### Level 2 (solved in game)
 ```
 ##..
 1...
@@ -66,7 +69,7 @@ Given: 4 yellow
 #  #  #  .
 ```
 
-### Level 3 (solved in game)
+#### Level 3 (solved in game)
 ```
 ..#
 M..
@@ -82,7 +85,7 @@ M  .  .
 L^ .  #
 ```
 
-### Level 4 (solved in game)
+#### Level 4 (solved in game)
 ```
 ##.1
 #.M.
@@ -98,7 +101,7 @@ Lv Yv .  L^
 Y> M  #  #
 ```
 
-### Level 5 (solved in game)
+#### Level 5 (solved in game)
 ```
 #M..
 ....
@@ -114,7 +117,7 @@ Only one placement; the yellow can face any direction. First level with orange (
 #  Y^ #  #
 ```
 
-### Level 6 (solved in game)
+#### Level 6 (solved in game)
 ```
 M...
 #.M.
@@ -130,7 +133,7 @@ M  O< Lv .
 #  #  #  M
 ```
 
-### Level 7 (solved in game)
+#### Level 7 (solved in game)
 ```
 #..#
 .M..
@@ -148,7 +151,7 @@ L> .  3  L<
 #  .  M  #
 ```
 
-### Level 8 (solved in game)
+#### Level 8 (solved in game)
 ```
 xM.xx
 #....
@@ -164,7 +167,7 @@ M  Y< .  O> M
 x  x  M  O< L^
 ```
 
-### Level 9 (solved in game)
+#### Level 9 (solved in game)
 ```
 x.Mxx
 ....x
@@ -180,7 +183,7 @@ L^ x  .  Lv B<
 x  x  .  B^ L<
 ```
 
-### Level 10 (solved in game)
+#### Level 10 (solved in game)
 ```
 ..xx###
 ...xx##
@@ -202,7 +205,7 @@ The only solution. First 7x7 board, and first with two numbers.
 #  #  #  x  x  L^ .
 ```
 
-### Level 11 (solved in game)
+#### Level 11 (solved in game)
 ```
 xM..x
 .....
@@ -220,7 +223,7 @@ B> .  Bv B< .
 x  M  O< Ov x
 ```
 
-### Level 12 (solved in game)
+#### Level 12 (solved in game)
 ```
 x..3..
 1....M
@@ -240,7 +243,7 @@ x  .  .  L^ B^ x
 x  #  .  .  #  x
 ```
 
-### Level 13 (solved in game)
+#### Level 13 (solved in game)
 ```
 2.xx#
 ...#x
@@ -260,7 +263,7 @@ x  Y^ O> M  .
 #  #  x  .  .
 ```
 
-### Level 14 (solved in game)
+#### Level 14 (solved in game)
 ```
 x.M..x
 ....M.
@@ -270,7 +273,7 @@ M.xx..
 .Mxxxx
 Given: 4 yellow, 1 lime, 2 blue
 ```
-The only solution. 3,4 is a candle and 4,3 a coral fan (written x); whether they block sight is unknown, but this answer holds either way and is the only one that does. The user wrote the magnet at 2,5 as a lowercase m.
+The only solution. 3,4 is a candle and 4,3 a coral fan (written x). This answer holds whether or not they block sight (level 15 later showed nothing blocks sight). The user wrote the magnet at 2,5 as a lowercase m.
 ```
 x  B> M  L< Bv x
 .  .  .  .  M  .
@@ -280,7 +283,7 @@ M  Y< x  x  Y^ .
 .  M  x  x  x  x
 ```
 
-### Level 15 (solved in game)
+#### Level 15 (solved in game)
 ```
 x#x..x##
 xM.....x
@@ -304,7 +307,7 @@ x  Ov B> M  Y< .  B^ x
 x  x  x  .  Y> x  x  x
 ```
 
-### Level 16 (not yet confirmed in game)
+#### Level 16 (solved in game)
 ```
 xxxx.
 ...M.
@@ -321,3 +324,11 @@ M  O< Lv O^ .
 L^ B> M  B< Yv
 Ov L< B^ O> M
 ```
+
+### Ant Hill
+
+Pure puzzle. No levels yet.
+
+### Caterpillar
+
+Mainly puzzles, plus searching the map (Claude can only help with the puzzles). No levels yet.

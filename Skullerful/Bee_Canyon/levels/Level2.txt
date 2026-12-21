@@ -1,5 +1,5 @@
 name Level 2
-status unconfirmed
+status solved
 given Y4
 board
 ##..

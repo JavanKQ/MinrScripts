@@ -1,12 +1,12 @@
-"""Brute-force solver for Skullerful puzzles (zero.minr.org map). Rules are in Skullerful.md.
+"""Solver for Skullerful puzzles (zero.minr.org map). Rules are in Skullerful.md.
 
 Usage (from the repo root):
-    py Skullerful/solver.py Skullerful/levels/Level4.txt            # list the solutions
-    py Skullerful/solver.py Skullerful/levels/Level4.txt --save 1   # write solution 1 into the level file
-    py Skullerful/solver.py Skullerful/levels/Level4.txt --check    # check the saved solution
+    py Skullerful/solver.py Skullerful/Bee_Canyon/levels/Level4.txt            # list the solutions
+    py Skullerful/solver.py Skullerful/Bee_Canyon/levels/Level4.txt --save 1   # write solution 1 into the file
+    py Skullerful/solver.py Skullerful/Bee_Canyon/levels/Level4.txt --check    # check the saved solution
 Then run  py Skullerful/viewer.py  to rebuild the viewer pages and the solutions in Skullerful.md.
 
-Level file (levels/LevelN.txt):
+Level file (<Section>/levels/LevelN.txt):
     name Level 4
     status unconfirmed            # or: solved (once it worked in game)
     given Y3 L2                   # colour letter + count

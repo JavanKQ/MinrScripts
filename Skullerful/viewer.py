@@ -1,8 +1,10 @@
-"""Builds the Skullerful viewer: one page per level plus an index, and the Solutions section of
-Skullerful.md, all from levels/*.txt.
+"""Builds the Skullerful viewer: one page per level, the index (split by section), and the Solutions
+section of Skullerful.md, all from <Section>/levels/*.txt.
 
 Usage (from the repo root):  py Skullerful/viewer.py
-Then open Skullerful/viewer/index.html in a browser (works offline, no downloads).
+Then open Skullerful/index.html in a browser (works offline, no downloads).
+The map has three sections, listed in SECTIONS below; each has a folder holding its level pages
+(<Section>/LevelN.html) and its level files (<Section>/levels/LevelN.txt).
 
 Each level page has two modes:
   Answer (A)   the saved solution, placed one skull at a time (Right/Left, Space = play).
@@ -24,8 +26,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import solver  # noqa: E402
 
-OUT = os.path.join(HERE, "viewer")
 MD = os.path.join(HERE, "Skullerful.md")
+
+# (folder, name, number of levels in game, note shown on the index)
+SECTIONS = [
+    ("Bee_Canyon", "Bee Canyon", 16, "Pure puzzle. All 16 levels solved in game (2026-12-21)."),
+    ("Ant_Hill", "Ant Hill", 16, "Pure puzzle."),
+    ("Caterpillar", "Caterpillar", 39, "Mainly puzzles, plus searching the map (Claude can only help with the puzzles)."),
+]
 
 MAIN_RULES = [
     "Place every skull you're given.",
@@ -36,7 +44,7 @@ MAIN_RULES = [
 ]
 FACING_NOTE = ("A skull faces every square straight ahead of it, to the edge of the board: all skulls on "
                "that line count, not just the first. Magnets and numbers don't block the line. "
-               "Walls: unknown (the viewer treats them as blocking; no answer so far depends on it).")
+               "Nothing blocks it: not walls, not decorations (confirmed on Bee Canyon level 15).")
 STATUS = {"solved": "solved in game", "unconfirmed": "not yet confirmed in game"}
 
 
@@ -58,19 +66,19 @@ def page_file(lv):
     return os.path.splitext(os.path.basename(lv["path"]))[0] + ".html"
 
 
-def write_level(lv, prev, nxt):
+def write_level(lv, prev, nxt, sec):
     sol = sorted([r, c, col, d] for (r, c), (col, d) in (lv["solution"] or {}).items())
     data = {
-        "name": lv["name"], "file": page_file(lv), "status": lv["status"] if sol else "unsolved",
+        "name": lv["name"], "section": sec[1], "file": sec[0] + "/" + page_file(lv), "status": lv["status"] if sol else "unsolved",
         "board": ["".join(r) for r in lv["board"]], "given": lv["given"], "solution": sol,
         "notes": lv["notes"], "colours": colour_table(), "wallsBlock": solver.WALLS_BLOCK_SIGHT,
         "rules": MAIN_RULES, "facing": FACING_NOTE,
         "prev": page_file(prev) if prev else None, "next": page_file(nxt) if nxt else None,
         "prevName": prev["name"] if prev else "", "nextName": nxt["name"] if nxt else "",
     }
-    text = PAGE.replace("__TITLE__", html.escape(lv["name"])).replace(
+    text = PAGE.replace("__TITLE__", html.escape("%s · %s" % (lv["name"], sec[1]))).replace(
         "__DATA__", json.dumps(data).replace("</", "<\\/"))
-    with open(os.path.join(OUT, page_file(lv)), "w", encoding="utf-8") as f:
+    with open(os.path.join(HERE, sec[0], page_file(lv)), "w", encoding="utf-8") as f:
         f.write(text)
 
 
@@ -85,63 +93,91 @@ def mini_board(lv):
         len(lv["board"][0]), "".join(cells))
 
 
-def write_index(levels):
-    cards = []
+def write_index(sections):
+    parts = []
+    for (folder, name, count, note), levels in sections:
+        solved = sum(1 for lv in levels if lv["solution"] and lv["status"] == "solved")
+        parts.append('<section><div class="shead"><h2 class="sec">%s</h2><span class="count">%d of %d solved</span></div>'
+                     '<p class="snote">%s</p>' % (html.escape(name), solved, count, html.escape(note)))
+        parts.append('<div class="grid">%s</div></section>' % "".join(cards(folder, levels))
+                     if levels else '<p class="empty">Not started yet.</p></section>')
+    colours = "".join('<li><span class="dot" style="background:%s"></span> <b>%s</b>: %s.</li>'
+                      % (hx, name.capitalize(), solver.rule_text(l))
+                      for l, (name, hx, _, _) in solver.COLOURS.items())
+    rules = "".join("<li>%s</li>" % html.escape(r) for r in MAIN_RULES)
+    text = (INDEX.replace("__SECTIONS__", "".join(parts)).replace("__COLOURS__", colours)
+            .replace("__RULES__", rules).replace("__FACING__", html.escape(FACING_NOTE)))
+    with open(os.path.join(HERE, "index.html"), "w", encoding="utf-8") as f:
+        f.write(text)
+
+
+def cards(folder, levels):
+    out = []
     for lv in levels:
         st = lv["status"] if lv["solution"] else "unsolved"
         label = STATUS.get(st, "no answer yet")
         dots = " ".join('<span class="chip"><span class="dot" style="background:%s"></span>%d %s</span>'
                         % (solver.COLOURS[l][1], n, solver.COLOURS[l][0]) for l, n in lv["given"].items())
         notes = "".join("<p>%s</p>" % html.escape(n) for n in lv["notes"])
-        links = ('<a href="%s">Answer</a> <a href="%s#practice">Practice</a>' % (page_file(lv), page_file(lv))
-                 if lv["solution"] else '<a href="%s#practice">Practice</a>' % page_file(lv))
-        cards.append('<div class="card"><div class="top"><h2>%s</h2><span class="badge %s">%s</span></div>'
+        page = folder + "/" + page_file(lv)
+        links = ('<a href="%s">Answer</a> <a href="%s#practice">Practice</a>' % (page, page)
+                 if lv["solution"] else '<a href="%s#practice">Practice</a>' % page)
+        out.append('<div class="card"><div class="top"><h2>%s</h2><span class="badge %s">%s</span></div>'
                      '%s<div class="given">%s</div>%s<div class="links">%s</div></div>'
                      % (html.escape(lv["name"]), st, label, mini_board(lv), dots, notes, links))
-    colours = "".join('<li><span class="dot" style="background:%s"></span> <b>%s</b>: %s.</li>'
-                      % (hx, name.capitalize(), solver.rule_text(l))
-                      for l, (name, hx, _, _) in solver.COLOURS.items())
-    rules = "".join("<li>%s</li>" % html.escape(r) for r in MAIN_RULES)
-    text = (INDEX.replace("__CARDS__", "".join(cards)).replace("__COLOURS__", colours)
-            .replace("__RULES__", rules).replace("__FACING__", html.escape(FACING_NOTE)))
-    with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
-        f.write(text)
+    return out
 
 
-def write_md(levels):
+def write_md(sections):
     """Rewrite the Solutions section of Skullerful.md (everything from '## Solutions' on)."""
     out = ["## Solutions", "",
-           "Generated from `levels/*.txt` by `viewer.py`: edit the level files, not this section.", ""]
-    for lv in levels:
-        st = lv["status"] if lv["solution"] else "unsolved"
-        out += ["### %s (%s)" % (lv["name"], STATUS.get(st, "no answer yet")), "```"]
-        out += ["".join(r) for r in lv["board"]]
-        out += ["Given: " + given_text(lv["given"]), "```"]
-        out += [n for n in lv["notes"]]
-        if lv["solution"]:
-            out += ["```", solver.show(lv["board"], lv["solution"]), "```"]
-        out.append("")
+           "Generated from `<Section>/levels/*.txt` by `viewer.py`: edit the level files, not this section.", ""]
+    for (folder, name, count, note), levels in sections:
+        out += ["### %s" % name, "", note + (" No levels yet." if not levels else ""), ""]
+        out += md_levels(levels)
     text = open(MD, encoding="utf-8").read()
     i = text.index("## Solutions")
     with open(MD, "w", encoding="utf-8") as f:
         f.write(text[:i] + "\n".join(out))
 
 
+def md_levels(levels):
+    out = []
+    for lv in levels:
+        st = lv["status"] if lv["solution"] else "unsolved"
+        out += ["#### %s (%s)" % (lv["name"], STATUS.get(st, "no answer yet")), "```"]
+        out += ["".join(r) for r in lv["board"]]
+        out += ["Given: " + given_text(lv["given"]), "```"]
+        out += [n for n in lv["notes"]]
+        if lv["solution"]:
+            out += ["```", solver.show(lv["board"], lv["solution"]), "```"]
+        out.append("")
+    return out
+
+
 def main():
-    paths = sorted(glob.glob(os.path.join(HERE, "levels", "*.txt")), key=level_key)
-    levels = [solver.load(p) for p in paths]
+    sections = []
+    for sec in SECTIONS:
+        paths = sorted(glob.glob(os.path.join(HERE, sec[0], "levels", "*.txt")), key=level_key)
+        sections.append((sec, [solver.load(p) for p in paths]))
+    total = 0
+    for sec, levels in sections:
+        check(levels)
+        for i, lv in enumerate(levels):
+            write_level(lv, levels[i - 1] if i else None, levels[i + 1] if i + 1 < len(levels) else None, sec)
+        total += len(levels)
+    write_index(sections)
+    write_md(sections)
+    print("wrote %d level page(s) in the section folders, index.html, and the solutions in Skullerful.md" % total)
+
+
+def check(levels):
     for lv in levels:
         if lv["solution"] and not solver.valid(lv["board"], lv["solution"]):
             sys.exit("%s: the saved solution breaks a rule (check with solver.py --check)" % lv["path"])
         if lv["solution"] and sorted(c for c, _ in lv["solution"].values()) != sorted(
                 c for c, n in lv["given"].items() for _ in range(n)):
             sys.exit("%s: the saved solution doesn't use exactly the given skulls" % lv["path"])
-    os.makedirs(OUT, exist_ok=True)
-    for i, lv in enumerate(levels):
-        write_level(lv, levels[i - 1] if i else None, levels[i + 1] if i + 1 < len(levels) else None)
-    write_index(levels)
-    write_md(levels)
-    print("wrote %d level page(s) + index.html in %s, and the solutions in Skullerful.md" % (len(levels), OUT))
 
 
 INDEX = r"""<!DOCTYPE html>
@@ -168,14 +204,18 @@ h2{margin:0;font-size:17px}
 .dot{width:12px;height:12px;border-radius:3px;display:inline-block;vertical-align:-1px}
 .card p{color:#99a;font-size:12.5px;margin:8px 0 0}
 .links{margin-top:10px;display:flex;gap:14px;font-weight:600}
+section{margin-bottom:34px}
+.shead{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid #2f333d;padding-bottom:6px;margin-bottom:6px}
+h2.sec{font-size:21px;margin:0}.count{color:#99a;font-size:13px}
+.snote{color:#99a;margin:0 0 14px;font-size:13px}.empty{color:#6c7180;font-style:italic}
 .rules{margin-top:30px;background:#1c1f26;border:1px solid #2f333d;border-radius:10px;padding:14px 20px;color:#ccd}
 .rules h3{margin:6px 0;font-size:13px;color:#8fb3ff;text-transform:uppercase;letter-spacing:.04em}
 .rules ul{list-style:none;padding-left:0}.rules li{margin:3px 0}
 .rules p{color:#99a;font-size:13px}
 </style></head><body><main>
 <h1>Skullerful</h1>
-<p class="sub">Every level of the Skullerful puzzle map with its answer and a practice board. Built by <code>Skullerful/viewer.py</code> from <code>Skullerful/levels/</code>.</p>
-<div class="grid">__CARDS__</div>
+<p class="sub">Every level of the Skullerful puzzle map with its answer and a practice board, by section. Built by <code>Skullerful/viewer.py</code> from each section's <code>levels/</code> folder.</p>
+__SECTIONS__
 <div class="rules">
 <h3>Main rules</h3><ol>__RULES__</ol>
 <h3>Skull colours</h3><ul>__COLOURS__</ul>
@@ -249,7 +289,7 @@ details ol,details ul{margin:6px 0;padding-left:20px}details li{margin:2px 0}det
 <body>
 <div id="side">
   <div id="head">
-    <div id="nav"><span id="prev"></span><a href="index.html">All levels</a><span id="next"></span></div>
+    <div id="nav"><span id="prev"></span><a href="../index.html">All levels</a><span id="next"></span></div>
     <h1><span id="title"></span><span id="badge" class="badge"></span></h1>
     <div id="given"></div>
     <div id="notes"></div>
@@ -420,7 +460,7 @@ function hint(){
 }
 function copyBoard(){
   const t=B.map((row,r)=>[...row].map((ch,c)=>{const s=S.get(key(r,c));return s?s.c+s.d:ch+' ';}).join(' ').trimEnd()).join('\n');
-  const o=$('copyout');o.style.display='block';o.value=LV.name+'\n'+t;o.select();
+  const o=$('copyout');o.style.display='block';o.value=LV.section+' '+LV.name+'\n'+t;o.select();
   (navigator.clipboard?navigator.clipboard.writeText(o.value):Promise.reject()).then(()=>msg('Board copied as text.','ok'),()=>{try{document.execCommand('copy');msg('Board copied as text.','ok');}catch(e){msg('Copy the text below.','dim');}});
 }
 
@@ -432,7 +472,7 @@ function setMode(m){if(m==='answer'&&!SOL.length)return;mode=m;hl=null;flashK=nu
   history.replaceState(null,'',m==='practice'?'#practice':'#'+step);render();}
 
 // ---------- setup ----------
-$('title').textContent=LV.name;
+$('title').textContent=LV.section+' · '+LV.name;
 const bdg=$('badge');bdg.className='badge '+LV.status;bdg.textContent={solved:'solved in game',unconfirmed:'not yet confirmed',unsolved:'no answer yet'}[LV.status]||LV.status;
 $('prev').innerHTML=LV.prev?`<a href="${LV.prev}">&larr; ${esc(LV.prevName)}</a>`:'';
 $('next').innerHTML=LV.next?`<a href="${LV.next}">${esc(LV.nextName)} &rarr;</a>`:'';

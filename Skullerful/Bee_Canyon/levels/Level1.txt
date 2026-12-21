@@ -1,5 +1,5 @@
 name Level 1
-status unconfirmed
+status solved
 given Y2 L2
 board
 ..M#
