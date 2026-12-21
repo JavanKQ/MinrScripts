@@ -12,7 +12,7 @@ All scripts are MSC 2.0 in the namespace `puzzle1`. **Only use the files in this
 
 ## One-click import
 
-Every script is in one import script, `Import/IMPORT_ALL.msc`. It runs the setup commands below, then binds all 182 scripts in Theta (including the 5 testers' heads below). Import it on any spare block (`/s i i <link>`), click the block once, then remove it (`/script remove interact`, click the block). The link is given separately; it changes whenever a script changes. After the first import, changes come as small update imports (`Import/IMPORT_UPDATE.msc`).
+Every script is in one import script, `Import/IMPORT_ALL.msc`. It runs the setup commands below, then binds all 182 scripts in Theta (including the 5 testers' heads below). Import it on any spare block (`/s i i <link>`) and click the block once; it removes itself from the block when it's done (if it's ever still bound: `/script remove interact`, click the block). The link is given separately; it changes whenever a script changes. After the first import, changes come as small update imports (`Import/IMPORT_UPDATE.msc`).
 
 **Testers' heads (included in the one-click import):** 5 heads that let the map team skip puzzle stages while testing. They only work for the names listed in each script; anyone else gets a note and nothing happens. **Remove them before release** (`/script remove interact` and click each): `11447 167 11001`, `11447 167 11002`, `11444 167 11003`, `11443 167 11003`, `11440 167 11002`.
 
