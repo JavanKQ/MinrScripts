@@ -759,7 +759,7 @@ x  x  A  x  .  L> 3  O<
 x  x  x  x  .  O^ Y^ x
 ```
 
-#### Level 10: Queens High Royalty (not yet confirmed in game)
+#### Level 10: Queens High Royalty (solved in game)
 ```
 ..AA
 ....
@@ -773,4 +773,20 @@ L> Y< A  A
 L^ .  .  .
 Lv A  L< Y>
 Y^ x  Yv x
+```
+
+#### Level 11: King of the Castle (not yet confirmed in game)
+```
+A..A
+..2.
+.3..
+A..x
+Given: 2 lime, 4 orange
+```
+5 solutions. Three single adhesive heads in corners, each linking the two squares beside it.
+```
+A  O^ .  A
+O> Ov 2  .
+.  3  O< L<
+A  .  L^ x
 ```

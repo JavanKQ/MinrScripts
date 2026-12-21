@@ -1,0 +1,14 @@
+name Level 11: King of the Castle
+status unconfirmed
+given L2 O4
+board
+A..A
+..2.
+.3..
+A..x
+solution
+A  O^ .  A
+O> Ov 2  .
+.  3  O< L<
+A  .  L^ x
+note 5 solutions. Three single adhesive heads in corners, each linking the two squares beside it.

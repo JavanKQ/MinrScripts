@@ -1,5 +1,5 @@
 name Level 10: Queens High Royalty
-status unconfirmed
+status solved
 given Y4 L4
 board
 ..AA
