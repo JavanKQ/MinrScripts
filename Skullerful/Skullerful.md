@@ -1001,7 +1001,7 @@ Ov Y> .  Y^
 x  .  AM Y<
 ```
 
-#### Level 24 (not yet confirmed in game)
+#### Level 24: Generator Greenery (not yet confirmed in game)
 ```
 . . . x
 . . . .
@@ -1009,7 +1009,7 @@ x  .  AM Y<
 . . . x
 Given: 4 orange, 3 blue, 1 lime
 ```
-Island 4. Sent without a name. 212 solutions.
+Island 4. 212 solutions.
 ```
 B> Bv O< x
 O> Lv Ov .

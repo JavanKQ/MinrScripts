@@ -1,4 +1,4 @@
-name Level 24
+name Level 24: Generator Greenery
 status unconfirmed
 given O4 B3 L1
 board
@@ -11,4 +11,4 @@ B> Bv O< x
 O> Lv Ov .
 .  AM .  .
 B^ O^ .  x
-note Island 4. Sent without a name. 212 solutions.
+note Island 4. 212 solutions.
