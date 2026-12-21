@@ -1,0 +1,14 @@
+name Level 10: Queens High Royalty
+status unconfirmed
+given Y4 L4
+board
+..AA
+....
+.A..
+.x.x
+solution
+L> Y< A  A
+L^ .  .  .
+Lv A  L< Y>
+Y^ x  Yv x
+note 600 solutions: no numbers or magnets, so the board is loose. Two adhesive groups.

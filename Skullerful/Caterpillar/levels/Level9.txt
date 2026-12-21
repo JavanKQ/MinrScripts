@@ -1,5 +1,5 @@
 name Level 9: Opposition
-status unconfirmed
+status solved
 given Y2 O3 L2
 board
 x...xxxx

@@ -741,7 +741,7 @@ x  .  O< O>
 L> .  .  B^
 ```
 
-#### Level 9: Opposition (not yet confirmed in game)
+#### Level 9: Opposition (solved in game)
 ```
 x...xxxx
 .2..xAxx
@@ -757,4 +757,20 @@ O> 2  .  .  x  A  x  x
 A  A  A  A  A  A  A  A
 x  x  A  x  .  L> 3  O<
 x  x  x  x  .  O^ Y^ x
+```
+
+#### Level 10: Queens High Royalty (not yet confirmed in game)
+```
+..AA
+....
+.A..
+.x.x
+Given: 4 yellow, 4 lime
+```
+600 solutions: no numbers or magnets, so the board is loose. Two adhesive groups.
+```
+L> Y< A  A
+L^ .  .  .
+Lv A  L< Y>
+Y^ x  Yv x
 ```
