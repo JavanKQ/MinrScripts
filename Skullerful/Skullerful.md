@@ -343,7 +343,7 @@ Given: 2 yellow, 2 lime
 .  Y> 1
 ```
 
-#### Level 2 (not yet confirmed in game)
+#### Level 2 (solved in game)
 ```
 #..2
 ....
@@ -357,6 +357,24 @@ Given: 4 yellow, 1 lime
 .  Yv .  Y^
 2  .  Y< L<
 x  1  .  x
+```
+
+#### Level 3 (not yet confirmed in game)
+```
+#...x
+...3.
+2.x..
+...xx
+x..xx
+Given: 4 yellow, 1 lime
+```
+3 solutions.
+```
+#  .  .  Lv x
+Yv Y> .  3  .
+2  .  x  Y^ Y<
+.  .  .  x  x
+x  .  .  x  x
 ```
 
 ### Caterpillar

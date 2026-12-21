@@ -1,0 +1,16 @@
+name Level 3
+status unconfirmed
+given Y4 L1
+board
+#...x
+...3.
+2.x..
+...xx
+x..xx
+solution
+#  .  .  Lv x
+Yv Y> .  3  .
+2  .  x  Y^ Y<
+.  .  .  x  x
+x  .  .  x  x
+note 3 solutions.
