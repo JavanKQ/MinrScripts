@@ -179,7 +179,8 @@ TESTING = [
 # 2026-12-16: the admins imported canemituku (commit 5d73311).
 # 2026-12-20: the admins imported cucuqayaqu (commit fbcd84f). They said
 # importing over a block replaces its script, so updates no longer remove first.
-UPDATE_SINCE = "fbcd84f"
+# 2026-12-21: the admins imported uyeqenunon (commit 4a1bb09).
+UPDATE_SINCE = "4a1bb09"
 
 
 def _git(*args, input=None):
