@@ -377,7 +377,7 @@ Yv Y> .  3  .
 x  .  .  x  x
 ```
 
-#### Level 4 (not yet confirmed in game)
+#### Level 4 (solved in game)
 ```
 #1xx
 ....
@@ -393,6 +393,22 @@ Given: 2 yellow, 4 lime
 x  L> 4  L<
 Yv L^ Y^ .
 1  .  x  x
+```
+
+#### Level 5 (not yet confirmed in game)
+```
+...x
+...2
+#...
+##..
+Given: 2 yellow, 2 blue
+```
+The only solution.
+```
+.  .  Bv x
+.  .  Y> 2
+#  .  .  .
+#  #  B^ Y^
 ```
 
 ### Caterpillar

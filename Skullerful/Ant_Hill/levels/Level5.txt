@@ -1,0 +1,14 @@
+name Level 5
+status unconfirmed
+given Y2 B2
+board
+...x
+...2
+#...
+##..
+solution
+.  .  Bv x
+.  .  Y> 2
+#  .  .  .
+#  #  B^ Y^
+note The only solution.
