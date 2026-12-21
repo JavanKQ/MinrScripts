@@ -1,0 +1,20 @@
+name Level 19: Handsaw
+status unconfirmed
+given L4 B4 O4
+board
+xxAA
+AAAx
+....
+....
+.M..
+....
+x..M
+solution
+x  x  A  A
+A  A  A  x
+B> Bv B< .
+L> .  .  L<
+.  M  O< L^
+.  O^ Lv Ov
+x  B^ O> M
+note Island 4, level 1. 3790 solutions (2219 of them would also work if adhesive reached diagonals; the saved one does). The adhesive group links 3,1 3,2 and 3,3.

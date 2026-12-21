@@ -908,3 +908,25 @@ Lv .  A0 .  .
 L^ .  A1 O< x
 x  .  A  x  x
 ```
+
+#### Level 19: Handsaw (not yet confirmed in game)
+```
+xxAA
+AAAx
+....
+....
+.M..
+....
+x..M
+Given: 4 lime, 4 blue, 4 orange
+```
+Island 4, level 1. 3790 solutions (2219 of them would also work if adhesive reached diagonals; the saved one does). The adhesive group links 3,1 3,2 and 3,3.
+```
+x  x  A  A
+A  A  A  x
+B> Bv B< .
+L> .  .  L<
+.  M  O< L^
+.  O^ Lv Ov
+x  B^ O> M
+```
