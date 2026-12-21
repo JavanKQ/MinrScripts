@@ -1,5 +1,5 @@
 name Level 13: Seeing Seashells
-status unconfirmed
+status solved
 given O4 B1 Y1
 note Island 3, level 1. New: an adhesive head can carry a number (A0 = adhesive head with a 0 on it). It links the squares around it like any adhesive head, and exactly that many skulls must face it.
 board

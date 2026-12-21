@@ -809,7 +809,7 @@ Y< A  .  A  O^
 x  A  .  A  Y>
 ```
 
-#### Level 13: Seeing Seashells (not yet confirmed in game)
+#### Level 13: Seeing Seashells (solved in game)
 ```
 A0 . . .
 . . 0 .
