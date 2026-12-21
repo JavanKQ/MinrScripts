@@ -1,0 +1,16 @@
+name Level 12
+status unconfirmed
+given Y1 L3 O4
+board
+x...#
+.2...
+..2..
+.2.2.
+x...x
+solution
+x  Lv O> O^ #
+.  2  .  Ov L<
+.  L> 2  .  O<
+.  2  .  2  Y<
+x  .  .  .  x
+note 110 solutions.

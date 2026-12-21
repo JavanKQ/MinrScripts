@@ -493,7 +493,7 @@ B> O^ 4  B< #
 x  x  B^ 1  #
 ```
 
-#### Level 11 (not yet confirmed in game)
+#### Level 11 (solved in game)
 ```
 x..2#
 1....
@@ -507,6 +507,24 @@ x  Ov Y> 2  #
 1  O< .  .  .
 .  Yv .  Y^ .
 x  3  .  Y< x
+```
+
+#### Level 12 (not yet confirmed in game)
+```
+x...#
+.2...
+..2..
+.2.2.
+x...x
+Given: 1 yellow, 3 lime, 4 orange
+```
+110 solutions.
+```
+x  Lv O> O^ #
+.  2  .  Ov L<
+.  L> 2  .  O<
+.  2  .  2  Y<
+x  .  .  .  x
 ```
 
 ### Caterpillar

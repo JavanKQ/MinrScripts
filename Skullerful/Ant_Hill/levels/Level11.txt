@@ -1,5 +1,5 @@
 name Level 11
-status unconfirmed
+status solved
 given Y4 O2
 board
 x..2#
