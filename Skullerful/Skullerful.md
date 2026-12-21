@@ -775,7 +775,7 @@ Lv A  L< Y>
 Y^ x  Yv x
 ```
 
-#### Level 11: King of the Castle (not yet confirmed in game)
+#### Level 11: King of the Castle (solved in game)
 ```
 A..A
 ..2.
@@ -789,4 +789,20 @@ A  O^ .  A
 O> Ov 2  .
 .  3  O< L<
 A  .  L^ x
+```
+
+#### Level 12: Crown Jewels (not yet confirmed in game)
+```
+xxA.A
+A.A.A
+.A.A.
+xA.A.
+Given: 2 yellow, 3 orange
+```
+288 solutions. Five adhesive groups, several squares linked by two of them.
+```
+x  x  A  O< A
+A  O> A  .  A
+Y< A  .  A  O^
+x  A  .  A  Y>
 ```
