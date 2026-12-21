@@ -327,7 +327,21 @@ Ov L< B^ O> M
 
 ### Ant Hill
 
-Pure puzzle. No levels yet.
+Pure puzzle.
+
+#### Level 1 (not yet confirmed in game)
+```
+11.
+1..
+..1
+Given: 2 yellow, 2 lime
+```
+4 solutions. Four number squares; the user wrote the two 1s side by side as (1)(1) so they would not read as 11.
+```
+1  1  Y<
+1  L> L<
+.  Y> 1
+```
 
 ### Caterpillar
 
