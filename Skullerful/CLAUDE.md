@@ -8,7 +8,7 @@ The map has three sections, one folder each. Rules and colours carry over betwee
 |---|---|---|---|
 | Bee Canyon | [Bee_Canyon/](Bee_Canyon/) | 16, pure puzzle | **All 16 solved in game** (2026-12-21) |
 | Ant Hill | [Ant_Hill/](Ant_Hill/) | 16, pure puzzle | **All 16 solved in game** (2026-12-21) |
-| Caterpillar | [Caterpillar/](Caterpillar/) | 39: mainly puzzles, plus searching the map, which Claude can't help with | Islands 1–3 all solved in game (2026-12-21): island 1 = levels 1–6, island 2 = 7–12, island 3 = 13–18. 18 of 39 done. Island 4 started at level 19: **Level 19 "Handsaw" answered but not yet confirmed** (when the user says it worked, set it `status solved`). Open world: puzzles can be played in any order and have names (given from level 5 on); levels 1–4 came in order |
+| Caterpillar | [Caterpillar/](Caterpillar/) | 39: mainly puzzles, plus searching the map, which Claude can't help with | Islands 1–3 all solved in game (2026-12-21): island 1 = levels 1–6, island 2 = 7–12, island 3 = 13–18. 18 of 39 done before island 4. Island 4: level 19 solved; **Level 20 "Cloudy Prospects" answered but not yet confirmed** (when the user says it worked, set it `status solved`). Open world: puzzles can be played in any order and have names (given from level 5 on); levels 1–4 came in order |
 
 | File | What |
 |---|---|
@@ -49,6 +49,7 @@ The map has three sections, one folder each. Rules and colours carry over betwee
 - **Sight passes through everything:** walls, decorations (coral fans, candles), magnets, numbers. Only the board edge ends a line. Confirmed on Bee Canyon 15 (2026-12-21), so `WALLS_BLOCK_SIGHT = False`. The solver still reports how many answers there would be if walls blocked; that's just a sanity check now.
 - The first three Bee Canyon levels the user sent were really levels 3, 4 and 5 (renumbered 2026-12-21).
 - **Adhesive heads** (`A`, Caterpillar island 2): every square around a group of touching adhesive heads counts as next to every other square around it. In code: `adjacency()` / `adhesive_groups()` in `solver.py` (used by `colour_ok()` and `solve()`), passed to the pages as `LV.adj` / `LV.glue`. **Adjacent means sharing a side, never diagonal:** the map defines adjacent as one block horizontally or vertically. This is settled; don't check or mention diagonal readings (the user had to repeat it, 2026-12-21).
+- **Magnets don't count as neighbours** for yellow/orange: 17 accepted levels (most of Bee Canyon, Caterpillar 2, 4, 17) had a yellow or orange beside a magnet that would have failed otherwise. On Handsaw (Caterpillar 19) the game showed each orange as having 3 next to it when all four touched a magnet; the user thinks that's a bug. The accepted Handsaw answer kept oranges away from magnets, so it settled nothing.
 - **Numbered adhesive heads** (`A0`, island 3): a square can now be more than one character, so a board row with one is written with spaces between squares (`A0 . . .`); `load()` splits it. Use `is_adhesive()` / `number_of()` in `solver.py` and `ADH()` / `NUM()` in the page script, never `== "A"` or `isdigit()` on a square.
 
 ## Caterpillar: the search parts

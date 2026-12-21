@@ -909,7 +909,7 @@ L^ .  A1 O< x
 x  .  A  x  x
 ```
 
-#### Level 19: Handsaw (not yet confirmed in game)
+#### Level 19: Handsaw (solved in game)
 ```
 xxAA
 AAAx
@@ -930,4 +930,22 @@ L^ Lv Bv Ov
 L> M  L< .
 O> B^ O^ .
 x  .  .  M
+```
+
+#### Level 20: Cloudy Prospects (not yet confirmed in game)
+```
+xxx..x
+xx.M..
+......
+.M...x
+x..xMx
+Given: 4 blue, 2 yellow, 2 orange
+```
+16 solutions, every one with a yellow or orange beside a magnet, so this level depends on magnets not counting as neighbours (they never have: 17 accepted levels rely on it). If magnets counted there would be 14 different answers instead, e.g. row 1 Bv at 1,4 / Yv at 1,5, Y> at 2,3, B> at 3,1, O^ at 3,4, B< at 3,6, O< at 4,3, B^ at 4,4.
+```
+x  x  x  Bv Y< x
+x  x  .  M  .  .
+.  .  B> O^ .  B<
+.  M  O< B^ Yv x
+x  .  .  x  M  x
 ```
