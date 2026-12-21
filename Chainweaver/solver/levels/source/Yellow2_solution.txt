@@ -1,0 +1,34 @@
+# Yellow 2 solution (0 bamboo, 27 clicks); every click is on an open face or touches air reachable from one; reordered for speed (reorder.py): 27 -> 27 actions, 23 -> 14 switches between blocks
+# The idea: the red pair walks straight toward the wall, on its own layer and column, into the sea lantern's spot.
+# Clicks 1-18 clear that tunnel, working from the red toward the wall; click 19 walks the red down it (9 clicks).
+# == Near the red (1-3 toward the wall): clear its right side and underneath
+c YL6R9C6
+c YL6R9C7
+c YL7R8C5
+c YL7R7C5
+c YL6R8C6
+# == Middle (4-5 toward the wall): push 2 chains left, lift 1 pair, clear 1 junction above
+c YL4R6C3
+c YL5R5C5
+c YL4R6C5
+c YL6R6C3
+# == Far end (7-9 toward the wall): clear the pile above and beside the end of the tunnel
+c YL5R3C5
+c YL5R2C5
+c YL5R1C5
+c YL6R2C5
+c YL6R3C4
+c YL5R2C5
+c YL4R2C5
+c YL4R1C6
+c YL5R1C5
+# == Walk the red pair 9 toward the wall into the sea lantern's spot
+c YL6R10C5
+c YL6R9C5
+c YL6R8C5
+c YL6R7C5
+c YL6R6C5
+c YL6R5C5
+c YL6R4C5
+c YL6R3C5
+c YL6R2C5

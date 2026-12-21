@@ -1,0 +1,17 @@
+// Level 5 - single wall grid, 2 bamboo.  Sea lantern below the floor under column 6;
+// the empty cell above it (R12C6) is the target.
+bamboo 2
+grid R
+W.Ww.wWW.wW
+wwWW.r.W.WW
+WWr..WwWwRR
+W..WWw...w.
+..WW.W.wWWW
+W.ww.WwWW..
+WWWWrr.W.wW
+.wr...r.W.W
+W..W.w...w.
+.wWW.WW.WW.
+..Ww..W.w..
+#####.#####
+#####SEA#####

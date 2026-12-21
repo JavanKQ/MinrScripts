@@ -1,0 +1,16 @@
+// Level 2 - single wall grid, click-only (0 bamboo).  X in the typed map = wall (#).
+// Sea lantern at row 1, column 5, above the empty cell R2C5.  m = magenta, l = lime.
+// Row 6 was typed one cell short on the left; the missing cell is one of the empty cells in columns 4-7.
+bamboo 0
+grid R
+####SEA###############
+####.################
+BK........###WBKOPpppP
+bk....LllL###wBKo..G..
+bkBNbnbnBN...BL###w.o..g..
+BK.P....PKbl###W.OBN.g..
+..p....pkbl......bn.GRR
+..P.rA.pkBL###PKY.BNAA..
+GggGra.PK.###pky...L..
+WwW.RaOoO###pkyMmMl..
+.....A...###PKY...L..

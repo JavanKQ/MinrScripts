@@ -1,0 +1,159 @@
+Level 4 - walkthrough (0 bamboo)
+
+How to read this: rows are counted from the top (row 1) and columns from the left
+(column 1), the same as the layout you typed in.  "(6 clicks)" means click the end, then click it
+again where it moved to, 6 clicks in all.  A chain slides toward the end you click.  The [...]
+line under each step gives the exact cells (R<row>C<column>) if you need to check one.
+
+Pictures: each one is the board BEFORE the step, drawn the way you typed it (row numbers down
+the left, column numbers along the top).  Lowercase = glass, UPPERCASE = concrete, . = empty,
+# = wall, SEA = sea lantern.  [bl] = use bamboo on this block.  (BL) = click this block.
+
+PART 1: Clear row 5 between the red pair and the sea lantern
+  1. Click the white block on row 6, column 5 - it is a corner where two white chains meet, so both move at once: one left and one down.
+       [click R6C5]
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   W   w   .   .   W   W   W   .
+       2  #   #   .   .   W   w   .   W   w   .
+       3  #   #   .   W   w   w   W   W   .   W
+       4  #   #   w   W   W   W   .   W   .   .
+       5 SEA  .   W   w   W   .   w   .   R   R
+       6  #   #   w   .  (W)  W   w   w   W   .
+       7  #   #   .   W   .   .   W   W   .   .
+       8  #   #   .   .   .   W   .   .   .   .
+
+  2. Click the white block on row 7, column 5 - it is a corner where two white chains meet, so both move at once: one right and one down.
+       [click R7C5]
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   W   w   .   .   W   W   W   .
+       2  #   #   .   .   W   w   .   W   w   .
+       3  #   #   .   W   w   w   W   W   .   W
+       4  #   #   w   W   W   W   .   W   .   .
+       5 SEA  .   W   w   .   .   w   .   R   R
+       6  #   #   w   W   W   .   w   w   W   .
+       7  #   #   .   W  (W)  .   W   W   .   .
+       8  #   #   .   .   .   W   .   .   .   .
+
+  3. Click the bottom end of the white chain you moved in step 1: it slides 1 row down.
+       [click R6C4]
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   W   w   .   .   W   W   W   .
+       2  #   #   .   .   W   w   .   W   w   .
+       3  #   #   .   W   w   w   W   W   .   W
+       4  #   #   w   W   W   W   .   W   .   .
+       5 SEA  .   W   w   .   .   w   .   R   R
+       6  #   #   w  (W)  .   .   w   w   W   .
+       7  #   #   .   .   W   W   W   W   .   .
+       8  #   #   .   .   W   W   .   .   .   .
+
+  4. Click that same end again - it is now a corner where two white chains meet, so both move at once: one left and one down.
+       [click R7C4]
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   W   w   .   .   W   W   W   .
+       2  #   #   .   .   W   w   .   W   w   .
+       3  #   #   .   W   w   w   W   W   .   W
+       4  #   #   w   .   W   W   .   W   .   .
+       5 SEA  .   W   W   .   .   w   .   R   R
+       6  #   #   w   w   .   .   w   w   W   .
+       7  #   #   .  (W)  W   W   W   W   .   .
+       8  #   #   .   .   W   W   .   .   .   .
+
+  5. Click the bottom end of the same white chain: it slides 1 row down, all the way to the bottom.
+       [click R7C3]
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   W   w   .   .   W   W   W   .
+       2  #   #   .   .   W   w   .   W   w   .
+       3  #   #   .   W   w   w   W   W   .   W
+       4  #   #   w   .   W   W   .   W   .   .
+       5 SEA  .   W   .   .   .   w   .   R   R
+       6  #   #   w   W   .   .   w   w   W   .
+       7  #   #  (W)  w   .   W   W   W   .   .
+       8  #   #   .   W   W   W   .   .   .   .
+
+  6. Click the right end of the 2-long white chain lying left-right in row 4: it slides 1 column right.
+       [click R4C6]
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   W   w   .   .   W   W   W   .
+       2  #   #   .   .   W   w   .   W   w   .
+       3  #   #   .   W   w   w   W   W   .   W
+       4  #   #   w   .   W  (W)  .   W   .   .
+       5 SEA  .   .   .   .   .   w   .   R   R
+       6  #   #   W   W   .   .   w   w   W   .
+       7  #   #   w   w   .   W   W   W   .   .
+       8  #   #   W   W   W   W   .   .   .   .
+
+  7. Click the white block on row 7, column 6 - it is a corner where two white chains meet, so both move at once: one left and one up.
+       [click R7C6]
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   W   w   .   .   W   W   W   .
+       2  #   #   .   .   W   w   .   W   w   .
+       3  #   #   .   W   w   w   W   W   .   W
+       4  #   #   w   .   .   W   W   W   .   .
+       5 SEA  .   .   .   .   .   w   .   R   R
+       6  #   #   W   W   .   .   w   w   W   .
+       7  #   #   w   w   .  (W)  W   W   .   .
+       8  #   #   W   W   W   W   .   .   .   .
+
+  8. Click the right end of the same white chain: it slides 1 column right, all the way to the right edge.
+       [click R6C9]
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   W   w   .   .   W   W   W   .
+       2  #   #   .   .   W   w   .   W   w   .
+       3  #   #   .   W   w   w   W   W   .   W
+       4  #   #   w   .   .   W   W   W   .   .
+       5 SEA  .   .   .   .   .   w   .   R   R
+       6  #   #   W   W   .   W   w   w  (W)  .
+       7  #   #   w   w   W   W   .   W   .   .
+       8  #   #   W   W   W   .   .   .   .   .
+
+  9. Click the white block on row 6, column 7 - it is a corner where two white chains meet, so both move at once: one left and one down.
+       [click R6C7]
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   W   w   .   .   W   W   W   .
+       2  #   #   .   .   W   w   .   W   w   .
+       3  #   #   .   W   w   w   W   W   .   W
+       4  #   #   w   .   .   W   W   W   .   .
+       5 SEA  .   .   .   .   .   w   .   R   R
+       6  #   #   W   W   .   .  (W)  w   w   W
+       7  #   #   w   w   W   W   .   W   .   .
+       8  #   #   W   W   W   .   .   .   .   .
+
+ 10. Click the bottom end of the same white chain: it slides 1 row down, all the way to the bottom.
+       [click R7C7]
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   W   w   .   .   W   W   W   .
+       2  #   #   .   .   W   w   .   W   w   .
+       3  #   #   .   W   w   w   W   W   .   W
+       4  #   #   w   .   .   W   .   W   .   .
+       5 SEA  .   .   .   .   .   W   .   R   R
+       6  #   #   W   W   .   W   w   w   W   .
+       7  #   #   w   w   W   W  (W)  W   .   .
+       8  #   #   W   W   W   .   .   .   .   .
+
+
+PART 2: Slide the red pair into the sea lantern's gap
+ 11. Click the left end of the 2-long red chain lying left-right in row 5 (7 clicks): it slides 7 columns left, all the way to the left edge.
+       [click R5C9 x7 (to R5C3)]
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   W   w   .   .   W   W   W   .
+       2  #   #   .   .   W   w   .   W   w   .
+       3  #   #   .   W   w   w   W   W   .   W
+       4  #   #   w   .   .   W   .   W   .   .
+       5 SEA  .   .   .   .   .   .   .  (R)  R
+       6  #   #   W   W   .   W   W   w   W   .
+       7  #   #   w   w   W   W   w   W   .   .
+       8  #   #   W   W   W   .   W   .   .   .
+
+
+Result: WON, 0 bamboo of 0.
+
+FINAL BOARD - won
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   W   w   .   .   W   W   W   .
+       2  #   #   .   .   W   w   .   W   w   .
+       3  #   #   .   W   w   w   W   W   .   W
+       4  #   #   w   .   .   W   .   W   .   .
+       5 SEA  R   R   .   .   .   .   .   .   .
+       6  #   #   W   W   .   W   W   w   W   .
+       7  #   #   w   w   W   W   w   W   .   .
+       8  #   #   W   W   W   .   W   .   .   .

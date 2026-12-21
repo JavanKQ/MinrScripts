@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Blue 2 - Chainweaver viewer</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#15171c;color:#e8e8e8;font:14px/1.45 system-ui,"Segoe UI",sans-serif}
+#side{position:absolute;left:0;top:0;bottom:0;width:390px;display:flex;flex-direction:column;background:#1c1f26;border-right:1px solid #2f333d}
+#view{position:absolute;left:390px;right:0;top:0;bottom:0}
+#head{padding:12px 16px 10px}
+h1{font-size:19px;margin:0}
+#sub{color:#99a;font-size:12.5px}
+#bar{height:4px;background:#2a2e38}#barin{height:4px;background:#4a8cff;width:0}
+#now{padding:12px 16px;background:#232834;border-bottom:1px solid #2f333d}
+#part{color:#8fb3ff;font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+#stepno{font-weight:700;font-size:15px;margin:3px 0 6px}
+#steptext div{margin:3px 0}
+#steptext .ex{color:#99a;font-size:12.5px}
+#steptext .res{color:#9fd6a0;font-size:12.5px}
+#steptext .hv{color:#a8ff8f;font-size:12.5px}
+#next{margin-top:9px;padding:7px 9px;background:#2e3442;border-left:3px solid #fff04a;border-radius:3px;font-size:12.5px}
+#next.b{border-left-color:#4cff6a}
+#btns{padding:10px 16px 9px;background:#1f232c;border-bottom:1px solid #2f333d}
+#btns .row{display:flex;gap:6px;align-items:center;height:30px}#btns button{white-space:nowrap}#pbtns button{padding:5px 7px}#btns .row+.row{margin-top:6px}
+#speed{font-size:12.5px;color:#99a}#speed input{flex:1}#spdv{min-width:44px;text-align:right;color:#e8e8e8;font-variant-numeric:tabular-nums}
+#btns #pbtns{display:none}.practice #btns #pbtns{display:flex}.practice #btns #speed{display:none}
+button{background:#2e3442;color:#eee;border:1px solid #454c5c;border-radius:4px;padding:5px 10px;cursor:pointer;font:inherit;font-size:13px}
+button:hover{background:#3a4254}button.on{background:#3d5a8c;border-color:#5b7fc0}
+#list{flex:1;overflow:auto;padding:4px 0 10px}
+.pt{padding:10px 16px 3px;color:#8fb3ff;font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.st{padding:4px 16px 4px 22px;cursor:pointer;font-size:12.5px;color:#aab;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st:hover{background:#262b36}.st.cur{background:#34405a;color:#fff}.st.done{color:#6c7180}
+#ctl{padding:8px 16px 10px;border-top:1px solid #2f333d;font-size:12px;color:#99a}
+#ctl .row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+#slices label{display:grid;grid-template-columns:62px 1fr 1fr 54px;gap:6px;align-items:center;margin:1px 0}
+#slices input{width:100%}
+#tip{position:absolute;pointer-events:none;background:#000d;padding:3px 7px;border-radius:3px;font-size:12px;display:none;z-index:5}
+#legend{position:absolute;right:12px;top:10px;font-size:12px;color:#99a;text-align:right;pointer-events:none}
+#err{position:absolute;left:420px;top:20px;color:#f88;display:none}
+#prac{display:none;margin-top:4px;font-size:12.5px}
+#pout{display:none;width:100%;height:110px;margin-top:6px;background:#0d0f13;color:#cfe;border:1px solid #445;font:11px monospace}
+#pstat{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+#pmsg{min-height:18px;margin-top:4px;color:#e8e8e8}#pmsg.ok{color:#9fd6a0}#pmsg.bad{color:#ffb0b0}#pmsg.dim{color:#99a}
+#bret{display:none;margin:4px 0 2px;font-size:12px;padding:3px 8px}
+#pbest,#phelp{color:#99a;font-size:12px;margin-top:4px}
+#bprev,#bnext{min-width:70px}
+.practice #prac{display:block}
+.practice #steptext{display:none}.practice #bplay{visibility:hidden}
+.practice .st .tx{filter:blur(4px)}.practice .st:hover .tx{filter:none}
+</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<div id="side">
+  <div id="head"><h1 id="title"></h1><div id="sub"></div></div>
+  <div id="bar"><div id="barin"></div></div>
+  <div id="btns">
+    <div class="row"><button id="bprev">&#9664; Back</button><button id="bnext">Next &#9654;</button><button id="bplay">Play</button><button id="bprac">Practice (P)</button></div>
+    <div class="row" id="speed">Speed <input id="spd" type="range" min="0.4" max="10" step="0.1" value="1.3"><span id="spdv"></span></div>
+    <div class="row" id="pbtns"><button id="bchk">Check (K)</button><button id="bhint">Hint (H)</button><button id="brst">Restart (R)</button><button id="bexp" title="Copy my moves as plan text, to paste to Claude">Copy moves (M)</button></div>
+  </div>
+  <div id="now">
+    <div id="part"></div><div id="stepno"></div><div id="steptext"></div>
+    <div id="next"></div>
+    <div id="prac"><div id="pstat"></div><div id="pmsg"></div><button id="bret">Undo back to the route (U)</button>
+      <textarea id="pout" readonly></textarea>
+      <div id="pbest"></div><div id="phelp"></div></div>
+  </div>
+  <div id="list"></div>
+  <div id="ctl">
+    <div class="row"><button id="bfocus">Focus (F)</button><button id="bwalls">Walls (W)</button><button id="bcam">Reset view (C)</button><button id="beye" style="display:none">Eye view (E)</button></div>
+    <div id="slices"></div>
+    <div>&rarr;/&larr; click by click &middot; Shift+&rarr;/&larr; whole steps &middot; Space play &middot; P practice &middot; E eye view (3D levels with hover spots) &middot; drag rotate &middot; right-drag pan &middot; wheel zoom</div>
+  </div>
+</div>
+<div id="view"></div><div id="tip"></div>
+<div id="legend"></div>
+<div id="err">Could not load three.js (needs an internet connection the first time).</div>
+<script id="data" type="application/json">{"title":"Blue 2","sub":"110 clicks, 49 bamboo","view":"iso","cube":false,"cells":[[1,0,-5],[2,0,-5],[3,0,-5],[4,0,-5],[5,0,-5],[6,0,-5],[7,0,-5],[8,0,-5],[9,0,-5],[10,0,-5],[1,0,-4],[2,0,-4],[3,0,-4],[4,0,-4],[5,0,-4],[6,0,-4],[7,0,-4],[8,0,-4],[9,0,-4],[10,0,-4],[1,0,-3],[2,0,-3],[3,0,-3],[4,0,-3],[5,0,-3],[6,0,-3],[7,0,-3],[8,0,-3],[9,0,-3],[10,0,-3],[1,0,-2],[2,0,-2],[3,0,-2],[4,0,-2],[5,0,-2],[6,0,-2],[7,0,-2],[8,0,-2],[9,0,-2],[10,0,-2],[1,0,-1],[2,0,-1],[3,0,-1],[4,0,-1],[5,0,-1],[6,0,-1],[7,0,-1],[8,0,-1],[9,0,-1],[10,0,-1],[1,0,0],[2,0,0],[3,0,0],[4,0,0],[5,0,0],[6,0,0],[7,0,0],[8,0,0],[9,0,0],[10,0,0],[1,0,1],[2,0,1],[3,0,1],[4,0,1],[5,0,1],[6,0,1],[7,0,1],[8,0,1],[9,0,1],[10,0,1],[1,0,2],[2,0,2],[3,0,2],[4,0,2],[5,0,2],[6,0,2],[7,0,2],[8,0,2],[9,0,2],[10,0,2],[1,0,3],[2,0,3],[3,0,3],[4,0,3],[5,0,3],[6,0,3],[7,0,3],[8,0,3],[9,0,3],[10,0,3],[1,0,4],[2,0,4],[3,0,4],[4,0,4],[5,0,4],[6,0,4],[7,0,4],[8,0,4],[9,0,4],[10,0,4],[1,0,5],[2,0,5],[3,0,5],[4,0,5],[5,0,5],[6,0,5],[7,0,5],[8,0,5],[9,0,5],[10,0,5],[5,5,0],[1,4,0],[2,4,0],[3,4,0],[4,4,0],[5,4,0],[6,4,0],[7,4,0],[8,4,0],[9,4,0],[10,4,0],[1,3,0],[2,3,0],[3,3,0],[4,3,0],[5,3,0],[6,3,0],[7,3,0],[8,3,0],[9,3,0],[10,3,0],[1,2,0],[2,2,0],[3,2,0],[4,2,0],[5,2,0],[6,2,0],[7,2,0],[8,2,0],[9,2,0],[10,2,0],[1,1,0],[2,1,0],[3,1,0],[4,1,0],[5,1,0],[6,1,0],[7,1,0],[8,1,0],[9,1,0],[10,1,0],[1,-1,0],[2,-1,0],[3,-1,0],[4,-1,0],[5,-1,0],[6,-1,0],[7,-1,0],[8,-1,0],[9,-1,0],[10,-1,0],[1,-2,0],[2,-2,0],[3,-2,0],[4,-2,0],[5,-2,0],[6,-2,0],[7,-2,0],[8,-2,0],[9,-2,0],[10,-2,0],[1,-3,0],[2,-3,0],[3,-3,0],[4,-3,0],[5,-3,0],[6,-3,0],[7,-3,0],[8,-3,0],[9,-3,0],[10,-3,0],[1,-4,0],[2,-4,0],[3,-4,0],[4,-4,0],[5,-4,0],[6,-4,0],[7,-4,0],[8,-4,0],[9,-4,0],[10,-4,0],[1,-5,0],[2,-5,0],[3,-5,0],[4,-5,0],[5,-5,0],[6,-5,0],[7,-5,0],[8,-5,0],[9,-5,0],[10,-5,0]],"names":["grid A, row 1, column 1","grid A, row 1, column 2","grid A, row 1, column 3","grid A, row 1, column 4","grid A, row 1, column 5","grid A, row 1, column 6","grid A, row 1, column 7","grid A, row 1, column 8","grid A, row 1, column 9","grid A, row 1, column 10","grid A, row 2, column 1","grid A, row 2, column 2","grid A, row 2, column 3","grid A, row 2, column 4","grid A, row 2, column 5","grid A, row 2, column 6","grid A, row 2, column 7","grid A, row 2, column 8","grid A, row 2, column 9","grid A, row 2, column 10","grid A, row 3, column 1","grid A, row 3, column 2","grid A, row 3, column 3","grid A, row 3, column 4","grid A, row 3, column 5","grid A, row 3, column 6","grid A, row 3, column 7","grid A, row 3, column 8","grid A, row 3, column 9","grid A, row 3, column 10","grid A, row 4, column 1","grid A, row 4, column 2","grid A, row 4, column 3","grid A, row 4, column 4","grid A, row 4, column 5","grid A, row 4, column 6","grid A, row 4, column 7","grid A, row 4, column 8","grid A, row 4, column 9","grid A, row 4, column 10","grid A, row 5, column 1","grid A, row 5, column 2","grid A, row 5, column 3","grid A, row 5, column 4","grid A, row 5, column 5","grid A, row 5, column 6","grid A, row 5, column 7","grid A, row 5, column 8","grid A, row 5, column 9","grid A, row 5, column 10","grid A, row 6, column 1","grid A, row 6, column 2","grid A, row 6, column 3","grid A, row 6, column 4","grid A, row 6, column 5","grid A, row 6, column 6","grid A, row 6, column 7","grid A, row 6, column 8","grid A, row 6, column 9","grid A, row 6, column 10","grid A, row 7, column 1","grid A, row 7, column 2","grid A, row 7, column 3","grid A, row 7, column 4","grid A, row 7, column 5","grid A, row 7, column 6","grid A, row 7, column 7","grid A, row 7, column 8","grid A, row 7, column 9","grid A, row 7, column 10","grid A, row 8, column 1","grid A, row 8, column 2","grid A, row 8, column 3","grid A, row 8, column 4","grid A, row 8, column 5","grid A, row 8, column 6","grid A, row 8, column 7","grid A, row 8, column 8","grid A, row 8, column 9","grid A, row 8, column 10","grid A, row 9, column 1","grid A, row 9, column 2","grid A, row 9, column 3","grid A, row 9, column 4","grid A, row 9, column 5","grid A, row 9, column 6","grid A, row 9, column 7","grid A, row 9, column 8","grid A, row 9, column 9","grid A, row 9, column 10","grid A, row 10, column 1","grid A, row 10, column 2","grid A, row 10, column 3","grid A, row 10, column 4","grid A, row 10, column 5","grid A, row 10, column 6","grid A, row 10, column 7","grid A, row 10, column 8","grid A, row 10, column 9","grid A, row 10, column 10","grid A, row 11, column 1","grid A, row 11, column 2","grid A, row 11, column 3","grid A, row 11, column 4","grid A, row 11, column 5","grid A, row 11, column 6","grid A, row 11, column 7","grid A, row 11, column 8","grid A, row 11, column 9","grid A, row 11, column 10","grid B, row 2, column 5","grid B, row 3, column 1","grid B, row 3, column 2","grid B, row 3, column 3","grid B, row 3, column 4","grid B, row 3, column 5","grid B, row 3, column 6","grid B, row 3, column 7","grid B, row 3, column 8","grid B, row 3, column 9","grid B, row 3, column 10","grid B, row 4, column 1","grid B, row 4, column 2","grid B, row 4, column 3","grid B, row 4, column 4","grid B, row 4, column 5","grid B, row 4, column 6","grid B, row 4, column 7","grid B, row 4, column 8","grid B, row 4, column 9","grid B, row 4, column 10","grid B, row 5, column 1","grid B, row 5, column 2","grid B, row 5, column 3","grid B, row 5, column 4","grid B, row 5, column 5","grid B, row 5, column 6","grid B, row 5, column 7","grid B, row 5, column 8","grid B, row 5, column 9","grid B, row 5, column 10","grid B, row 6, column 1","grid B, row 6, column 2","grid B, row 6, column 3","grid B, row 6, column 4","grid B, row 6, column 5","grid B, row 6, column 6","grid B, row 6, column 7","grid B, row 6, column 8","grid B, row 6, column 9","grid B, row 6, column 10","grid B, row 8, column 1","grid B, row 8, column 2","grid B, row 8, column 3","grid B, row 8, column 4","grid B, row 8, column 5","grid B, row 8, column 6","grid B, row 8, column 7","grid B, row 8, column 8","grid B, row 8, column 9","grid B, row 8, column 10","grid B, row 9, column 1","grid B, row 9, column 2","grid B, row 9, column 3","grid B, row 9, column 4","grid B, row 9, column 5","grid B, row 9, column 6","grid B, row 9, column 7","grid B, row 9, column 8","grid B, row 9, column 9","grid B, row 9, column 10","grid B, row 10, column 1","grid B, row 10, column 2","grid B, row 10, column 3","grid B, row 10, column 4","grid B, row 10, column 5","grid B, row 10, column 6","grid B, row 10, column 7","grid B, row 10, column 8","grid B, row 10, column 9","grid B, row 10, column 10","grid B, row 11, column 1","grid B, row 11, column 2","grid B, row 11, column 3","grid B, row 11, column 4","grid B, row 11, column 5","grid B, row 11, column 6","grid B, row 11, column 7","grid B, row 11, column 8","grid B, row 11, column 9","grid B, row 11, column 10","grid B, row 12, column 1","grid B, row 12, column 2","grid B, row 12, column 3","grid B, row 12, column 4","grid B, row 12, column 5","grid B, row 12, column 6","grid B, row 12, column 7","grid B, row 12, column 8","grid B, row 12, column 9","grid B, row 12, column 10"],"raw":["A1C1","A1C2","A1C3","A1C4","A1C5","A1C6","A1C7","A1C8","A1C9","A1C10","A2C1","A2C2","A2C3","A2C4","A2C5","A2C6","A2C7","A2C8","A2C9","A2C10","A3C1","A3C2","A3C3","A3C4","A3C5","A3C6","A3C7","A3C8","A3C9","A3C10","A4C1","A4C2","A4C3","A4C4","A4C5","A4C6","A4C7","A4C8","A4C9","A4C10","A5C1","A5C2","A5C3","A5C4","A5C5","A5C6","A5C7","A5C8","A5C9","A5C10","A6C1*","A6C2*","A6C3*","A6C4*","A6C5*","A6C6*","A6C7*","A6C8*","A6C9*","A6C10*","A7C1","A7C2","A7C3","A7C4","A7C5","A7C6","A7C7","A7C8","A7C9","A7C10","A8C1","A8C2","A8C3","A8C4","A8C5","A8C6","A8C7","A8C8","A8C9","A8C10","A9C1","A9C2","A9C3","A9C4","A9C5","A9C6","A9C7","A9C8","A9C9","A9C10","A10C1","A10C2","A10C3","A10C4","A10C5","A10C6","A10C7","A10C8","A10C9","A10C10","A11C1","A11C2","A11C3","A11C4","A11C5","A11C6","A11C7","A11C8","A11C9","A11C10","B2C5","B3C1","B3C2","B3C3","B3C4","B3C5","B3C6","B3C7","B3C8","B3C9","B3C10","B4C1","B4C2","B4C3","B4C4","B4C5","B4C6","B4C7","B4C8","B4C9","B4C10","B5C1","B5C2","B5C3","B5C4","B5C5","B5C6","B5C7","B5C8","B5C9","B5C10","B6C1","B6C2","B6C3","B6C4","B6C5","B6C6","B6C7","B6C8","B6C9","B6C10","B8C1","B8C2","B8C3","B8C4","B8C5","B8C6","B8C7","B8C8","B8C9","B8C10","B9C1","B9C2","B9C3","B9C4","B9C5","B9C6","B9C7","B9C8","B9C9","B9C10","B10C1","B10C2","B10C3","B10C4","B10C5","B10C6","B10C7","B10C8","B10C9","B10C10","B11C1","B11C2","B11C3","B11C4","B11C5","B11C6","B11C7","B11C8","B11C9","B11C10","B12C1","B12C2","B12C3","B12C4","B12C5","B12C6","B12C7","B12C8","B12C9","B12C10"],"fixed":[[1,6,0,"#"],[2,6,0,"#"],[3,6,0,"#"],[4,6,0,"#"],[5,6,0,"SEA"],[6,6,0,"#"],[7,6,0,"#"],[8,6,0,"#"],[9,6,0,"#"],[10,6,0,"#"],[1,5,0,"#"],[2,5,0,"#"],[3,5,0,"#"],[4,5,0,"#"],[6,5,0,"#"],[7,5,0,"#"],[8,5,0,"#"],[9,5,0,"#"],[10,5,0,"#"]],"targets":[110],"pal":{"2":{"c":"#26262b","k":"glass","n":"black glass"},"3":{"c":"#26262b","k":"conc","n":"black concrete"},"4":{"c":"#835432","k":"glass","n":"brown glass"},"5":{"c":"#835432","k":"conc","n":"brown concrete"},"6":{"c":"#3c44aa","k":"glass","n":"blue glass"},"7":{"c":"#3c44aa","k":"conc","n":"blue concrete"},"8":{"c":"#f38baa","k":"glass","n":"pink glass"},"9":{"c":"#f38baa","k":"conc","n":"pink concrete"},"10":{"c":"#80c71f","k":"glass","n":"lime glass"},"11":{"c":"#80c71f","k":"conc","n":"lime concrete"},"12":{"c":"#c0302a","k":"glass","n":"red glass"},"13":{"c":"#c0302a","k":"conc","n":"red concrete"},"14":{"c":"#8932b8","k":"glass","n":"purple glass"},"15":{"c":"#8932b8","k":"conc","n":"purple concrete"},"16":{"c":"#f9801d","k":"glass","n":"orange glass"},"17":{"c":"#f9801d","k":"conc","n":"orange concrete"},"18":{"c":"#fed83d","k":"glass","n":"yellow glass"},"19":{"c":"#fed83d","k":"conc","n":"yellow concrete"},"20":{"c":"#5e7c16","k":"glass","n":"green glass"},"21":{"c":"#5e7c16","k":"conc","n":"green concrete"}},"init":[10,12,0,8,8,8,0,0,10,10,0,0,0,0,0,16,0,14,0,12,0,14,0,0,0,16,0,0,0,0,0,0,0,0,0,18,0,0,0,18,10,0,14,0,0,18,2,0,0,0,10,0,0,0,0,18,2,0,0,0,0,2,16,16,16,16,12,0,0,0,0,2,12,0,0,4,0,0,0,0,0,2,0,0,6,4,8,8,8,8,12,0,0,0,6,4,0,0,12,0,10,10,0,0,12,4,18,0,12,0,0,4,4,10,0,0,0,0,14,0,0,4,0,10,4,16,16,0,14,0,0,20,20,0,0,18,18,18,0,18,18,0,0,0,0,4,0,0,0,14,14,0,0,4,20,12,2,12,0,0,0,0,4,0,20,0,0,16,16,16,16,16,0,0,20,0,0,0,12,0,0,0,0,14,0,12,0,20,0,0,4,0,0,14,14,18,0,20,0,0,4],"actions":[{"a":"b","x":61,"df":[[61,2,3]],"mv":[],"p":0,"d":"Bamboo grid A, row 7, column 2 (black glass)"},{"a":"b","x":62,"df":[[62,16,17]],"mv":[],"p":0,"d":"Bamboo grid A, row 7, column 3 (orange glass)"},{"a":"b","x":72,"df":[[72,12,13]],"mv":[],"p":0,"d":"Bamboo grid A, row 8, column 3 (red glass)"},{"a":"b","x":81,"df":[[81,2,3]],"mv":[],"p":0,"d":"Bamboo grid A, row 9, column 2 (black glass)"},{"a":"c","x":81,"df":[[61,3,0],[71,2,3],[81,3,2],[91,0,3]],"mv":[[[81,71,61],4]],"p":0,"d":"Click grid A, row 9, column 2 (black concrete) - the chain of 3 moves 1 toward you"},{"a":"b","x":66,"df":[[66,12,13]],"mv":[],"p":0,"d":"Bamboo grid A, row 7, column 7 (red glass)"},{"a":"b","x":56,"df":[[56,2,3]],"mv":[],"p":0,"d":"Bamboo grid A, row 6, column 7 (black glass)"},{"a":"b","x":55,"df":[[55,18,19]],"mv":[],"p":0,"d":"Bamboo grid A, row 6, column 6 (yellow glass)"},{"a":"b","x":65,"df":[[65,16,17]],"mv":[],"p":0,"d":"Bamboo grid A, row 7, column 6 (orange glass)"},{"a":"b","x":75,"df":[[75,4,5]],"mv":[],"p":0,"d":"Bamboo grid A, row 8, column 6 (brown glass)"},{"a":"b","x":85,"df":[[85,4,5]],"mv":[],"p":0,"d":"Bamboo grid A, row 9, column 6 (brown glass)"},{"a":"b","x":86,"df":[[86,8,9]],"mv":[],"p":0,"d":"Bamboo grid A, row 9, column 7 (pink glass)"},{"a":"b","x":155,"df":[[155,12,13]],"mv":[],"p":0,"d":"Bamboo grid B, row 8, column 5 (red glass)"},{"a":"b","x":154,"df":[[154,20,21]],"mv":[],"p":0,"d":"Bamboo grid B, row 8, column 4 (green glass)"},{"a":"b","x":153,"df":[[153,4,5]],"mv":[],"p":0,"d":"Bamboo grid B, row 8, column 3 (brown glass)"},{"a":"c","x":62,"df":[[61,0,17],[62,17,16],[64,16,17],[65,17,0]],"mv":[[[62,63,64,65],1]],"p":0,"d":"Click grid A, row 7, column 3 (orange concrete) - the chain of 4 moves 1 left"},{"a":"c","x":61,"df":[[60,0,17],[61,17,16],[63,16,17],[64,17,0]],"mv":[[[61,62,63,64],1]],"p":0,"d":"Click grid A, row 7, column 2 (orange concrete) - the chain of 4 moves 1 left"},{"a":"b","x":61,"df":[[61,16,17]],"mv":[],"p":0,"d":"Bamboo grid A, row 7, column 2 (orange glass)"},{"a":"c","x":75,"df":[[65,0,5],[85,5,0]],"mv":[[[75,85],5]],"p":0,"d":"Click grid A, row 8, column 6 (brown concrete) - the pair moves 1 away from you"},{"a":"b","x":88,"df":[[88,8,9]],"mv":[],"p":0,"d":"Bamboo grid A, row 9, column 9 (pink glass)"},{"a":"b","x":98,"df":[[98,12,13]],"mv":[],"p":0,"d":"Bamboo grid A, row 10, column 9 (red glass)"},{"a":"b","x":108,"df":[[108,12,13]],"mv":[],"p":0,"d":"Bamboo grid A, row 11, column 9 (red glass)"},{"a":"c","x":86,"df":[[85,0,9],[86,9,8],[87,8,9],[88,9,0]],"mv":[[[86,87,88],1]],"p":0,"d":"Click grid A, row 9, column 7 (pink concrete) - the chain of 3 moves 1 left"},{"a":"c","x":98,"df":[[88,0,13],[108,13,0]],"mv":[[[98,108],5]],"p":0,"d":"Click grid A, row 10, column 9 (red concrete) - the pair moves 1 away from you"},{"a":"c","x":88,"df":[[78,0,13],[98,13,0]],"mv":[[[88,98],5]],"p":0,"d":"Click grid A, row 9, column 9 (red concrete) - the pair moves 1 away from you"},{"a":"c","x":78,"df":[[68,0,13],[88,13,0]],"mv":[[[78,88],5]],"p":0,"d":"Click grid A, row 8, column 9 (red concrete) - the pair moves 1 away from you"},{"a":"c","x":68,"df":[[58,0,13],[78,13,0]],"mv":[[[68,78],5]],"p":0,"d":"Click grid A, row 7, column 9 (red concrete) - the pair moves 1 away from you"},{"a":"c","x":58,"df":[[48,0,13],[68,13,0]],"mv":[[[58,68],5]],"p":0,"d":"Click grid A, row 6, column 9 (red concrete) - the pair moves 1 away from you"},{"a":"c","x":48,"df":[[38,0,13],[58,13,0]],"mv":[[[48,58],5]],"p":0,"d":"Click grid A, row 5, column 9 (red concrete) - the pair moves 1 away from you"},{"a":"c","x":38,"df":[[28,0,13],[48,13,0]],"mv":[[[38,48],5]],"p":0,"d":"Click grid A, row 4, column 9 (red concrete) - the pair moves 1 away from you"},{"a":"c","x":28,"df":[[18,0,13],[38,13,0]],"mv":[[[28,38],5]],"p":0,"d":"Click grid A, row 3, column 9 (red concrete) - the pair moves 1 away from you"},{"a":"b","x":17,"df":[[17,14,15]],"mv":[],"p":0,"d":"Bamboo grid A, row 2, column 8 (purple glass)"},{"a":"b","x":19,"df":[[19,12,13]],"mv":[],"p":0,"d":"Bamboo grid A, row 2, column 10 (red glass)"},{"a":"c","x":87,"df":[[85,9,0],[86,8,9],[87,9,8],[88,0,9]],"mv":[[[87,86,85],0]],"p":0,"d":"Click grid A, row 9, column 8 (pink concrete) - the chain of 3 moves 1 right"},{"a":"b","x":1,"df":[[1,12,13]],"mv":[],"p":0,"d":"Bamboo grid A, row 1, column 2 (red glass)"},{"a":"b","x":185,"df":[[185,12,13]],"mv":[],"p":0,"d":"Bamboo grid B, row 11, column 5 (red glass)"},{"a":"b","x":174,"df":[[174,20,21]],"mv":[],"p":0,"d":"Bamboo grid B, row 10, column 4 (green glass)"},{"a":"c","x":174,"df":[[154,21,0],[164,20,21],[174,21,20],[184,0,21]],"mv":[[[174,164,154],3]],"p":0,"d":"Click grid B, row 10, column 4 (green concrete) - the chain of 3 moves 1 down"},{"a":"b","x":145,"df":[[145,4,5]],"mv":[],"p":0,"d":"Bamboo grid B, row 6, column 5 (brown glass)"},{"a":"b","x":135,"df":[[135,18,19]],"mv":[],"p":0,"d":"Bamboo grid B, row 5, column 5 (yellow glass)"},{"a":"b","x":125,"df":[[125,16,17]],"mv":[],"p":0,"d":"Bamboo grid B, row 4, column 5 (orange glass)"},{"a":"b","x":124,"df":[[124,4,5]],"mv":[],"p":0,"d":"Bamboo grid B, row 4, column 4 (brown glass)"},{"a":"b","x":123,"df":[[123,10,11]],"mv":[],"p":0,"d":"Bamboo grid B, row 4, column 3 (lime glass)"},{"a":"b","x":113,"df":[[113,10,11]],"mv":[],"p":0,"d":"Bamboo grid B, row 3, column 3 (lime glass)"},{"a":"b","x":112,"df":[[112,4,5]],"mv":[],"p":0,"d":"Bamboo grid B, row 3, column 2 (brown glass)"},{"a":"b","x":111,"df":[[111,4,5]],"mv":[],"p":0,"d":"Bamboo grid B, row 3, column 1 (brown glass)"},{"a":"b","x":126,"df":[[126,16,17]],"mv":[],"p":0,"d":"Bamboo grid B, row 4, column 6 (orange glass)"},{"a":"c","x":126,"df":[[125,17,0],[127,0,17]],"mv":[[[126,125],0]],"p":0,"d":"Click grid B, row 4, column 6 (orange concrete) - the pair moves 1 right"},{"a":"b","x":137,"df":[[137,18,19]],"mv":[],"p":0,"d":"Bamboo grid B, row 5, column 7 (yellow glass)"},{"a":"c","x":137,"df":[[135,19,0],[136,18,19],[137,19,18],[138,0,19]],"mv":[[[137,136,135],0]],"p":0,"d":"Click grid B, row 5, column 7 (yellow concrete) - the chain of 3 moves 1 right"},{"a":"b","x":5,"df":[[5,8,9]],"mv":[],"p":0,"d":"Bamboo grid A, row 1, column 6 (pink glass)"},{"a":"b","x":15,"df":[[15,16,17]],"mv":[],"p":0,"d":"Bamboo grid A, row 2, column 6 (orange glass)"},{"a":"b","x":25,"df":[[25,16,17]],"mv":[],"p":0,"d":"Bamboo grid A, row 3, column 6 (orange glass)"},{"a":"b","x":35,"df":[[35,18,19]],"mv":[],"p":0,"d":"Bamboo grid A, row 4, column 6 (yellow glass)"},{"a":"b","x":3,"df":[[3,8,9]],"mv":[],"p":0,"d":"Bamboo grid A, row 1, column 4 (pink glass)"},{"a":"c","x":3,"df":[[2,0,9],[3,9,8],[4,8,9],[5,9,0]],"mv":[[[3,4,5],1]],"p":0,"d":"Click grid A, row 1, column 4 (pink concrete) - the chain of 3 moves 1 left"},{"a":"c","x":15,"df":[[5,0,17],[25,17,0]],"mv":[[[15,25],5]],"p":0,"d":"Click grid A, row 2, column 6 (orange concrete) - the pair moves 1 away from you"},{"a":"c","x":123,"df":[[113,11,0],[133,0,11]],"mv":[[[123,113],3]],"p":0,"d":"Click grid B, row 4, column 3 (lime concrete) - the pair moves 1 down"},{"a":"c","x":112,"df":[[111,5,0],[113,0,5]],"mv":[[[112,111],0]],"p":0,"d":"Click grid B, row 3, column 2 (brown concrete) - the pair moves 1 right"},{"a":"c","x":113,"df":[[112,5,0],[114,0,5]],"mv":[[[113,112],0]],"p":0,"d":"Click grid B, row 3, column 3 (brown concrete) - the pair moves 1 right"},{"a":"c","x":124,"df":[[114,5,0],[134,0,5]],"mv":[[[124,114],3]],"p":0,"d":"Click grid B, row 4, column 4 (brown concrete) - the pair moves 1 down"},{"a":"c","x":134,"df":[[124,5,0],[144,0,5]],"mv":[[[134,124],3]],"p":0,"d":"Click grid B, row 5, column 4 (brown concrete) - the pair moves 1 down"},{"a":"c","x":144,"df":[[53,0,5],[134,5,0],[143,0,5],[145,5,0]],"mv":[[[144,145],1],[[144,134],3]],"p":0,"d":"Click grid B, row 6, column 4 (brown concrete) - 2 chains move at once: left, down"},{"a":"c","x":53,"df":[[144,5,0],[154,0,5]],"mv":[[[53,144],3]],"p":0,"d":"Click grid A, row 6, column 4 (brown concrete) - the pair moves 1 down"},{"a":"c","x":153,"df":[[152,0,5],[154,5,0]],"mv":[[[153,154],1]],"p":0,"d":"Click grid B, row 8, column 3 (brown concrete) - the pair moves 1 left"},{"a":"c","x":152,"df":[[151,0,5],[153,5,0]],"mv":[[[152,153],1]],"p":0,"d":"Click grid B, row 8, column 2 (brown concrete) - the pair moves 1 left"},{"a":"b","x":183,"df":[[183,14,15]],"mv":[],"p":0,"d":"Bamboo grid B, row 11, column 3 (purple glass)"},{"a":"b","x":193,"df":[[193,14,15]],"mv":[],"p":0,"d":"Bamboo grid B, row 12, column 3 (purple glass)"},{"a":"c","x":183,"df":[[173,0,15],[193,15,0]],"mv":[[[183,193],2]],"p":0,"d":"Click grid B, row 11, column 3 (purple concrete) - the pair moves 1 up"},{"a":"c","x":173,"df":[[163,0,15],[183,15,0]],"mv":[[[173,183],2]],"p":0,"d":"Click grid B, row 10, column 3 (purple concrete) - the pair moves 1 up"},{"a":"c","x":163,"df":[[153,0,15],[173,15,0]],"mv":[[[163,173],2]],"p":0,"d":"Click grid B, row 9, column 3 (purple concrete) - the pair moves 1 up"},{"a":"c","x":153,"df":[[52,0,15],[163,15,0]],"mv":[[[153,163],2]],"p":0,"d":"Click grid B, row 8, column 3 (purple concrete) - the pair moves 1 up"},{"a":"b","x":42,"df":[[42,14,15]],"mv":[],"p":0,"d":"Bamboo grid A, row 5, column 3 (purple glass)"},{"a":"c","x":42,"df":[[32,0,15],[52,15,0]],"mv":[[[42,52],5]],"p":0,"d":"Click grid A, row 5, column 3 (purple concrete) - the pair moves 1 away from you"},{"a":"c","x":32,"df":[[22,0,15],[42,15,0]],"mv":[[[32,42],5]],"p":0,"d":"Click grid A, row 4, column 3 (purple concrete) - the pair moves 1 away from you"},{"a":"c","x":22,"df":[[12,0,15],[32,15,0]],"mv":[[[22,32],5]],"p":0,"d":"Click grid A, row 3, column 3 (purple concrete) - the pair moves 1 away from you"},{"a":"b","x":21,"df":[[21,14,15]],"mv":[],"p":0,"d":"Bamboo grid A, row 3, column 2 (purple glass)"},{"a":"c","x":22,"df":[[12,15,0],[21,15,0],[23,0,15],[32,0,15]],"mv":[[[22,21],0],[[22,12],4]],"p":0,"d":"Click grid A, row 3, column 3 (purple concrete) - 2 chains move at once: right, toward you"},{"a":"c","x":23,"df":[[22,15,0],[24,0,15]],"mv":[[[23,22],0]],"p":0,"d":"Click grid A, row 3, column 4 (purple concrete) - the pair moves 1 right"},{"a":"c","x":24,"df":[[23,15,0],[25,0,15]],"mv":[[[24,23],0]],"p":0,"d":"Click grid A, row 3, column 5 (purple concrete) - the pair moves 1 right"},{"a":"c","x":25,"df":[[24,15,0],[26,0,15]],"mv":[[[25,24],0]],"p":0,"d":"Click grid A, row 3, column 6 (purple concrete) - the pair moves 1 right"},{"a":"c","x":26,"df":[[25,15,0],[27,0,15]],"mv":[[[26,25],0]],"p":0,"d":"Click grid A, row 3, column 7 (purple concrete) - the pair moves 1 right"},{"a":"c","x":27,"df":[[17,15,0],[37,0,15]],"mv":[[[27,17],4]],"p":0,"d":"Click grid A, row 3, column 8 (purple concrete) - the pair moves 1 toward you"},{"a":"c","x":75,"df":[[65,5,0],[85,0,5]],"mv":[[[75,65],4]],"p":0,"d":"Click grid A, row 8, column 6 (brown concrete) - the pair moves 1 toward you"},{"a":"c","x":55,"df":[[35,19,0],[45,18,19],[55,19,18],[65,0,19]],"mv":[[[55,45,35],4]],"p":0,"d":"Click grid A, row 6, column 6 (yellow concrete) - the chain of 3 moves 1 toward you"},{"a":"b","x":46,"df":[[46,2,3]],"mv":[],"p":0,"d":"Bamboo grid A, row 5, column 7 (black glass)"},{"a":"c","x":46,"df":[[36,0,3],[56,3,0]],"mv":[[[46,56],5]],"p":0,"d":"Click grid A, row 5, column 7 (black concrete) - the pair moves 1 away from you"},{"a":"c","x":15,"df":[[5,17,0],[25,0,17]],"mv":[[[15,5],4]],"p":0,"d":"Click grid A, row 2, column 6 (orange concrete) - the pair moves 1 toward you"},{"a":"c","x":25,"df":[[15,17,0],[35,0,17]],"mv":[[[25,15],4]],"p":0,"d":"Click grid A, row 3, column 6 (orange concrete) - the pair moves 1 toward you"},{"a":"b","x":100,"df":[[100,10,11]],"mv":[],"p":0,"d":"Bamboo grid A, row 11, column 1 (lime glass)"},{"a":"b","x":101,"df":[[101,10,11]],"mv":[],"p":0,"d":"Bamboo grid A, row 11, column 2 (lime glass)"},{"a":"c","x":101,"df":[[100,11,0],[102,0,11]],"mv":[[[101,100],0]],"p":0,"d":"Click grid A, row 11, column 2 (lime concrete) - the pair moves 1 right"},{"a":"c","x":102,"df":[[101,11,0],[103,0,11]],"mv":[[[102,101],0]],"p":0,"d":"Click grid A, row 11, column 3 (lime concrete) - the pair moves 1 right"},{"a":"c","x":91,"df":[[71,3,0],[81,2,3],[91,3,2],[101,0,3]],"mv":[[[91,81,71],4]],"p":0,"d":"Click grid A, row 10, column 2 (black concrete) - the chain of 3 moves 1 toward you"},{"a":"c","x":63,"df":[[61,17,0],[62,16,17],[63,17,16],[64,0,17]],"mv":[[[63,62,61],0]],"p":0,"d":"Click grid A, row 7, column 4 (orange concrete) - the chain of 3 moves 1 right"},{"a":"c","x":18,"df":[[17,0,13],[19,13,0]],"mv":[[[18,19],1]],"p":0,"d":"Click grid A, row 2, column 9 (red concrete) - the pair moves 1 left"},{"a":"c","x":17,"df":[[16,0,13],[18,13,0]],"mv":[[[17,18],1]],"p":0,"d":"Click grid A, row 2, column 8 (red concrete) - the pair moves 1 left"},{"a":"c","x":16,"df":[[15,0,13],[17,13,0]],"mv":[[[16,17],1]],"p":0,"d":"Click grid A, row 2, column 7 (red concrete) - the pair moves 1 left"},{"a":"c","x":15,"df":[[14,0,13],[16,13,0]],"mv":[[[15,16],1]],"p":0,"d":"Click grid A, row 2, column 6 (red concrete) - the pair moves 1 left"},{"a":"c","x":14,"df":[[13,0,13],[15,13,0]],"mv":[[[14,15],1]],"p":0,"d":"Click grid A, row 2, column 5 (red concrete) - the pair moves 1 left"},{"a":"c","x":13,"df":[[12,0,13],[14,13,0]],"mv":[[[13,14],1]],"p":0,"d":"Click grid A, row 2, column 4 (red concrete) - the pair moves 1 left"},{"a":"c","x":12,"df":[[11,0,13],[13,13,0]],"mv":[[[12,13],1]],"p":0,"d":"Click grid A, row 2, column 3 (red concrete) - the pair moves 1 left"},{"a":"c","x":11,"df":[[1,13,0],[10,0,13],[12,13,0],[21,0,13]],"mv":[[[11,12],1],[[11,1],4]],"p":0,"d":"Click grid A, row 2, column 2 (red concrete) - 2 chains move at once: left, toward you"},{"a":"c","x":21,"df":[[11,13,0],[31,0,13]],"mv":[[[21,11],4]],"p":0,"d":"Click grid A, row 3, column 2 (red concrete) - the pair moves 1 toward you"},{"a":"c","x":31,"df":[[21,13,0],[41,0,13]],"mv":[[[31,21],4]],"p":0,"d":"Click grid A, row 4, column 2 (red concrete) - the pair moves 1 toward you"},{"a":"c","x":41,"df":[[31,13,0],[51,0,13]],"mv":[[[41,31],4]],"p":0,"d":"Click grid A, row 5, column 2 (red concrete) - the pair moves 1 toward you"},{"a":"c","x":51,"df":[[41,13,0],[61,0,13]],"mv":[[[51,41],4]],"p":0,"d":"Click grid A, row 6, column 2 (red concrete) - the pair moves 1 toward you"},{"a":"c","x":61,"df":[[51,13,0],[71,0,13]],"mv":[[[61,51],4]],"p":0,"d":"Click grid A, row 7, column 2 (red concrete) - the pair moves 1 toward you"},{"a":"c","x":25,"df":[[15,0,17],[35,17,0]],"mv":[[[25,35],5]],"p":0,"d":"Click grid A, row 3, column 6 (orange concrete) - the pair moves 1 away from you"},{"a":"c","x":15,"df":[[5,0,17],[25,17,0]],"mv":[[[15,25],5]],"p":0,"d":"Click grid A, row 2, column 6 (orange concrete) - the pair moves 1 away from you"},{"a":"c","x":45,"df":[[35,0,19],[45,19,18],[55,18,19],[65,19,0]],"mv":[[[45,55,65],5]],"p":0,"d":"Click grid A, row 5, column 6 (yellow concrete) - the chain of 3 moves 1 away from you"},{"a":"c","x":35,"df":[[25,0,19],[35,19,18],[45,18,19],[55,19,0]],"mv":[[[35,45,55],5]],"p":0,"d":"Click grid A, row 4, column 6 (yellow concrete) - the chain of 3 moves 1 away from you"},{"a":"c","x":75,"df":[[65,0,5],[85,5,0]],"mv":[[[75,85],5]],"p":0,"d":"Click grid A, row 8, column 6 (brown concrete) - the pair moves 1 away from you"},{"a":"c","x":65,"df":[[55,0,5],[75,5,0]],"mv":[[[65,75],5]],"p":0,"d":"Click grid A, row 7, column 6 (brown concrete) - the pair moves 1 away from you"},{"a":"c","x":72,"df":[[71,13,0],[73,0,13]],"mv":[[[72,71],0]],"p":0,"d":"Click grid A, row 8, column 3 (red concrete) - the pair moves 1 right"},{"a":"c","x":73,"df":[[72,13,0],[74,0,13]],"mv":[[[73,72],0]],"p":0,"d":"Click grid A, row 8, column 4 (red concrete) - the pair moves 1 right"},{"a":"c","x":74,"df":[[73,13,0],[75,0,13]],"mv":[[[74,73],0]],"p":0,"d":"Click grid A, row 8, column 5 (red concrete) - the pair moves 1 right"},{"a":"c","x":75,"df":[[74,13,0],[76,0,13]],"mv":[[[75,74],0]],"p":0,"d":"Click grid A, row 8, column 6 (red concrete) - the pair moves 1 right"},{"a":"c","x":76,"df":[[75,13,0],[77,0,13]],"mv":[[[76,75],0]],"p":0,"d":"Click grid A, row 8, column 7 (red concrete) - the pair moves 1 right"},{"a":"c","x":66,"df":[[56,0,13],[76,13,0]],"mv":[[[66,76],5]],"p":0,"d":"Click grid A, row 7, column 7 (red concrete) - the pair moves 1 away from you"},{"a":"c","x":65,"df":[[55,5,0],[75,0,5]],"mv":[[[65,55],4]],"p":0,"d":"Click grid A, row 7, column 6 (brown concrete) - the pair moves 1 toward you"},{"a":"c","x":45,"df":[[25,19,0],[35,18,19],[45,19,18],[55,0,19]],"mv":[[[45,35,25],4]],"p":0,"d":"Click grid A, row 5, column 6 (yellow concrete) - the chain of 3 moves 1 toward you"},{"a":"c","x":26,"df":[[25,0,15],[27,15,0]],"mv":[[[26,27],1]],"p":0,"d":"Click grid A, row 3, column 7 (purple concrete) - the pair moves 1 left"},{"a":"c","x":25,"df":[[24,0,15],[26,15,0]],"mv":[[[25,26],1]],"p":0,"d":"Click grid A, row 3, column 6 (purple concrete) - the pair moves 1 left"},{"a":"c","x":24,"df":[[23,0,15],[25,15,0]],"mv":[[[24,25],1]],"p":0,"d":"Click grid A, row 3, column 5 (purple concrete) - the pair moves 1 left"},{"a":"c","x":23,"df":[[22,0,15],[24,15,0]],"mv":[[[23,24],1]],"p":0,"d":"Click grid A, row 3, column 4 (purple concrete) - the pair moves 1 left"},{"a":"c","x":32,"df":[[22,15,0],[42,0,15]],"mv":[[[32,22],4]],"p":0,"d":"Click grid A, row 4, column 3 (purple concrete) - the pair moves 1 toward you"},{"a":"c","x":42,"df":[[32,15,0],[52,0,15]],"mv":[[[42,32],4]],"p":0,"d":"Click grid A, row 5, column 3 (purple concrete) - the pair moves 1 toward you"},{"a":"c","x":153,"df":[[52,15,0],[163,0,15]],"mv":[[[153,52],3]],"p":0,"d":"Click grid B, row 8, column 3 (purple concrete) - the pair moves 1 down"},{"a":"c","x":163,"df":[[153,15,0],[173,0,15]],"mv":[[[163,153],3]],"p":0,"d":"Click grid B, row 9, column 3 (purple concrete) - the pair moves 1 down"},{"a":"c","x":173,"df":[[163,15,0],[183,0,15]],"mv":[[[173,163],3]],"p":0,"d":"Click grid B, row 10, column 3 (purple concrete) - the pair moves 1 down"},{"a":"c","x":152,"df":[[151,5,0],[153,0,5]],"mv":[[[152,151],0]],"p":0,"d":"Click grid B, row 8, column 2 (brown concrete) - the pair moves 1 right"},{"a":"c","x":153,"df":[[152,5,0],[154,0,5]],"mv":[[[153,152],0]],"p":0,"d":"Click grid B, row 8, column 3 (brown concrete) - the pair moves 1 right"},{"a":"c","x":53,"df":[[144,0,5],[154,5,0]],"mv":[[[53,154],2]],"p":0,"d":"Click grid A, row 6, column 4 (brown concrete) - the pair moves 1 up"},{"a":"c","x":144,"df":[[53,5,0],[134,0,5],[143,5,0],[145,0,5]],"mv":[[[144,143],0],[[144,53],2]],"p":0,"d":"Click grid B, row 6, column 4 (brown concrete) - 2 chains move at once: right, up"},{"a":"c","x":145,"df":[[144,5,0],[146,0,5]],"mv":[[[145,144],0]],"p":0,"d":"Click grid B, row 6, column 5 (brown concrete) - the pair moves 1 right"},{"a":"c","x":146,"df":[[145,5,0],[147,0,5]],"mv":[[[146,145],0]],"p":0,"d":"Click grid B, row 6, column 6 (brown concrete) - the pair moves 1 right"},{"a":"c","x":164,"df":[[154,0,21],[164,21,20],[174,20,21],[184,21,0]],"mv":[[[164,174,184],2]],"p":0,"d":"Click grid B, row 9, column 4 (green concrete) - the chain of 3 moves 1 up"},{"a":"c","x":154,"df":[[53,0,21],[154,21,20],[164,20,21],[174,21,0]],"mv":[[[154,164,174],2]],"p":0,"d":"Click grid B, row 8, column 4 (green concrete) - the chain of 3 moves 1 up"},{"a":"c","x":53,"df":[[53,21,20],[144,0,21],[154,20,21],[164,21,0]],"mv":[[[53,154,164],2]],"p":0,"d":"Click grid A, row 6, column 4 (green concrete) - the chain of 3 moves 1 up"},{"a":"b","x":157,"df":[[157,12,13]],"mv":[],"p":0,"d":"Bamboo grid B, row 8, column 7 (red glass)"},{"a":"b","x":167,"df":[[167,16,17]],"mv":[],"p":0,"d":"Bamboo grid B, row 9, column 7 (orange glass)"},{"a":"b","x":168,"df":[[168,16,17]],"mv":[],"p":0,"d":"Bamboo grid B, row 9, column 8 (orange glass)"},{"a":"b","x":178,"df":[[178,12,13]],"mv":[],"p":0,"d":"Bamboo grid B, row 10, column 8 (red glass)"},{"a":"c","x":167,"df":[[166,0,17],[168,17,0]],"mv":[[[167,168],1]],"p":0,"d":"Click grid B, row 9, column 7 (orange concrete) - the pair moves 1 left"},{"a":"c","x":166,"df":[[165,0,17],[167,17,0]],"mv":[[[166,167],1]],"p":0,"d":"Click grid B, row 9, column 6 (orange concrete) - the pair moves 1 left"},{"a":"c","x":165,"df":[[164,0,17],[166,17,0]],"mv":[[[165,166],1]],"p":0,"d":"Click grid B, row 9, column 5 (orange concrete) - the pair moves 1 left"},{"a":"c","x":164,"df":[[163,0,17],[165,17,0]],"mv":[[[164,165],1]],"p":0,"d":"Click grid B, row 9, column 4 (orange concrete) - the pair moves 1 left"},{"a":"c","x":157,"df":[[56,13,0],[167,0,13]],"mv":[[[157,56],3]],"p":0,"d":"Click grid B, row 8, column 7 (red concrete) - the pair moves 1 down"},{"a":"c","x":167,"df":[[157,13,0],[177,0,13]],"mv":[[[167,157],3]],"p":0,"d":"Click grid B, row 9, column 7 (red concrete) - the pair moves 1 down"},{"a":"c","x":177,"df":[[176,0,13],[178,13,0]],"mv":[[[177,178],1]],"p":0,"d":"Click grid B, row 10, column 7 (red concrete) - the pair moves 1 left"},{"a":"c","x":176,"df":[[175,0,13],[177,13,0]],"mv":[[[176,177],1]],"p":0,"d":"Click grid B, row 10, column 6 (red concrete) - the pair moves 1 left"},{"a":"c","x":175,"df":[[165,0,13],[174,0,13],[176,13,0],[185,13,0]],"mv":[[[175,176],1],[[175,185],2]],"p":0,"d":"Click grid B, row 10, column 5 (red concrete) - 2 chains move at once: left, up"},{"a":"c","x":155,"df":[[54,0,13],[165,13,0]],"mv":[[[155,165],2]],"p":0,"d":"Click grid B, row 8, column 5 (red concrete) - the pair moves 1 up"},{"a":"c","x":54,"df":[[145,0,13],[155,13,0]],"mv":[[[54,155],2]],"p":0,"d":"Click grid A, row 6, column 5 (red concrete) - the pair moves 1 up"},{"a":"c","x":145,"df":[[54,13,0],[135,0,13]],"mv":[[[145,54],2]],"p":0,"d":"Click grid B, row 6, column 5 (red concrete) - the pair moves 1 up"},{"a":"c","x":135,"df":[[125,0,13],[145,13,0]],"mv":[[[135,145],2]],"p":0,"d":"Click grid B, row 5, column 5 (red concrete) - the pair moves 1 up"},{"a":"c","x":125,"df":[[115,0,13],[135,13,0]],"mv":[[[125,135],2]],"p":0,"d":"Click grid B, row 4, column 5 (red concrete) - the pair moves 1 up"},{"a":"c","x":115,"df":[[110,0,13],[125,13,0]],"mv":[[[115,125],2]],"p":0,"d":"Click grid B, row 3, column 5 (red concrete) - the pair moves 1 up"}],"steps":[{"t":["Bamboo 2 of the clump of 3 black glass on the 6th layer from the top, rows 7-9 from the wall, the 2nd column from the left: the wall-side one and the front one; and 1 of the clump of 4 orange glass on the 6th layer from the top, the 5th row from the front, columns 3-6 from the left: the leftmost one; and the lone red glass on the 6th layer from the top, the 4th row from the front, the 3rd column from the left. Then click the front one of the black clump: it slides 1 row toward the front."],"a":0,"n":5,"p":0},{"t":["Bamboo the lone red glass on the 6th layer from the top, the 5th row from the front, the 4th column from the right; and 1 of the clump of 2 black glass on the 6th layer from the top, rows 5-6 from the wall, the 4th column from the right: the front one; and 1 of the clump of 3 yellow glass on the 6th layer from the top, rows 4-6 from the wall, the 5th column from the right: the front one; and 1 of the clump of 3 orange glass on the 6th layer from the top, the 5th row from the front, columns 4-6 from the left: the right one; and 2 of the clump of 4 brown glass on the 6th layer from the top, the front 4 rows, the 5th column from the right: the wall-side one and the 2nd-from-wall-side one; and 1 of the clump of 4 pink glass on the 6th layer from the top, the 3rd row from the front, the right 4 columns: the leftmost one; and the lone red glass on the 5th layer from the bottom, the 6th row from the wall, the 5th column from the left; and 1 of the clump of 3 green glass on layers 7-9 from the top, the 6th row from the wall, the 4th column from the left: the upper one; and the lone brown glass on the 5th layer from the bottom, the 6th row from the wall, the 3rd column from the left. Then click the left end of that new chain (2 clicks): it slides 2 columns left, all the way to the left edge."],"a":5,"n":12,"p":0},{"t":["Bamboo 1 of the clump of 2 orange glass on the 6th layer from the top, the 5th row from the front, columns 2-3 from the left: the left one."],"a":17,"n":1,"p":0},{"t":["Click the wall-side end of the 2-long brown chain running toward the wall on the 6th layer from the top, the 5th column from the right: it slides 1 row toward the wall."],"a":18,"n":1,"p":0},{"t":["Bamboo 1 of the clump of 3 pink glass on the 6th layer from the top, the 3rd row from the front, the right 3 columns: the middle one; and all of the clump of 2 red glass on the 6th layer from the top, the front 2 rows, the 2nd column from the right. Then click the left end of that new chain: it slides 1 column left."],"a":19,"n":4,"p":0},{"t":["Click the wall-side end of the 2-long red chain running toward the wall on the 6th layer from the top, the 2nd column from the right (8 clicks): it slides 8 rows toward the wall."],"a":23,"n":8,"p":0},{"t":["Bamboo the lone purple glass 1 left from where that chain's end stopped; and the lone red glass 1 right from where that chain's end stopped."],"a":31,"n":2,"p":0},{"t":["Click the right end of the pink chain you moved in step 5: it slides 1 column right."],"a":33,"n":1,"p":0},{"t":["Bamboo the lone red glass on the 6th layer from the top, the row against the wall, the 2nd column from the left; and the lone red glass on the 2nd layer from the bottom, the 6th row from the wall, the 5th column from the left; and 1 of the clump of 2 green glass on layers 8-9 from the top, the 6th row from the wall, the 4th column from the left: the lower one. Then click the lower one of the green clump: it slides 1 layer down."],"a":34,"n":4,"p":0},{"t":["Bamboo the lone brown glass on the 5th layer from the top, the 6th row from the wall, the 5th column from the left; and 1 of the clump of 3 yellow glass on the 4th layer from the top, the 6th row from the wall, columns 5-7 from the left: the left one; and all of the clump of 2 orange glass on the 3rd layer from the top, the 6th row from the wall, columns 5-6 from the left; and the lone brown glass on the 3rd layer from the top, the 6th row from the wall, the 4th column from the left; and all of the clump of 2 lime glass on layers 2-3 from the top, the 6th row from the wall, the 3rd column from the left; and 2 of the clump of 3 brown glass on layers 2-3 from the top, the 6th row from the wall, the left 2 columns: the 2 on the upper layer. Then click the right one of the orange clump: it slides 1 column right."],"a":38,"n":10,"p":0},{"t":["Bamboo 1 of the clump of 2 yellow glass on the 4th layer from the top, the 6th row from the wall, columns 6-7 from the left: the right one. Then click the right one: it slides 1 column right."],"a":48,"n":2,"p":0},{"t":["Bamboo 2 of the clump of 3 pink glass on the 6th layer from the top, the row against the wall, columns 4-6 from the left: the left one and the right one; and all of the clump of 2 orange glass on the 6th layer from the top, rows 2-3 from the wall, the 5th column from the right; and 1 of the clump of 2 yellow glass on the 6th layer from the top, rows 4-5 from the wall, the 5th column from the right: the wall-side one. Then click the left one of the pink clump: it slides 1 column left."],"a":50,"n":6,"p":0},{"t":["Click the wall-side end of the 2-long orange chain running toward the wall on the 6th layer from the top, the 5th column from the right: it slides 1 row toward the wall, all the way to the wall."],"a":56,"n":1,"p":0},{"t":["Click the bottom end of the 2-long lime chain standing upright in the 6th row from the wall, the 3rd column from the left: it slides 1 layer down."],"a":57,"n":1,"p":0},{"t":["Click the right end of the 2-long brown chain lying left-right on the 2nd layer from the top, the 6th row from the wall (2 clicks): it slides 2 columns right."],"a":58,"n":2,"p":0},{"t":["Click the bottom end of the same brown chain (2 clicks): it slides 2 layers down."],"a":60,"n":2,"p":0},{"t":["Click that same end again - it is now a corner where two brown chains meet, so both move at once: one left and one down."],"a":62,"n":1,"p":0},{"t":["Click the bottom end of the same brown chain: it slides 1 layer down."],"a":63,"n":1,"p":0},{"t":["Click the left end of the same brown chain (2 clicks): it slides 2 columns left, all the way to the left edge."],"a":64,"n":2,"p":0},{"t":["Bamboo 2 of the clump of 3 purple glass on the bottom 2 layers, the 6th row from the wall, columns 3-4 from the left: the 2 in the left column. Then click the upper one (4 clicks): it slides 4 layers up."],"a":66,"n":6,"p":0},{"t":["Bamboo the lone purple glass 1 toward the wall from where that chain's end stopped. Then click it (3 clicks): it slides 3 rows toward the wall."],"a":72,"n":4,"p":0},{"t":["Bamboo the lone purple glass 1 left and 1 toward the front from where that chain's end stopped. Click the purple block on the 6th layer from the top, the 3rd row from the wall, the 3rd column from the left - it is a corner where two purple chains meet, so both move at once: one right and one toward the front."],"a":76,"n":2,"p":0},{"t":["Click the right end of the same purple chain (4 clicks): it slides 4 columns right."],"a":78,"n":4,"p":0},{"t":["Click the front end of the same purple chain: it slides 1 row toward the front."],"a":82,"n":1,"p":0},{"t":["Click the front end of the brown chain you moved in step 4: it slides 1 row toward the front."],"a":83,"n":1,"p":0},{"t":["Click the front end of the 3-long yellow chain running toward the wall on the 6th layer from the top, the 5th column from the right: it slides 1 row toward the front."],"a":84,"n":1,"p":0},{"t":["Bamboo the lone black glass 1 right and 2 toward the wall from where that chain's end stopped. Then click it: it slides 1 row toward the wall."],"a":85,"n":2,"p":0},{"t":["Click the front end of the orange chain you moved in step 13 (2 clicks): it slides 2 rows toward the front."],"a":87,"n":2,"p":0},{"t":["Bamboo all of the clump of 2 lime glass on the 6th layer from the top, the front row, the left 2 columns. Then click the right one (2 clicks): it slides 2 columns right."],"a":89,"n":4,"p":0},{"t":["Click the front end of the black chain you moved in step 1: it slides 1 row toward the front, all the way to the front."],"a":93,"n":1,"p":0},{"t":["Click the right end of the 3-long orange chain lying left-right on the 6th layer from the top, the 5th row from the front: it slides 1 column right."],"a":94,"n":1,"p":0},{"t":["Click the left end of the 2-long red chain lying left-right on the 6th layer from the top, the 2nd row from the wall (7 clicks): it slides 7 columns left."],"a":95,"n":7,"p":0},{"t":["Click that same end again - it is now a corner where two red chains meet, so both move at once: one left and one toward the front."],"a":102,"n":1,"p":0},{"t":["Click the front end of the same red chain (5 clicks): it slides 5 rows toward the front."],"a":103,"n":5,"p":0},{"t":["Click the wall-side end of the orange chain you moved in step 28 (2 clicks): it slides 2 rows toward the wall, all the way to the wall."],"a":108,"n":2,"p":0},{"t":["Click the wall-side end of the yellow chain you moved in step 26 (2 clicks): it slides 2 rows toward the wall."],"a":110,"n":2,"p":0},{"t":["Click the wall-side end of the brown chain you moved in step 25 (2 clicks): it slides 2 rows toward the wall."],"a":112,"n":2,"p":0},{"t":["Click the right end of the red chain you moved in step 34 (5 clicks): it slides 5 columns right."],"a":114,"n":5,"p":0},{"t":["Click the wall-side end of the 2-long red chain running toward the wall on the 6th layer from the top, the 4th column from the right: it slides 1 row toward the wall."],"a":119,"n":1,"p":0},{"t":["Click the front end of the brown chain you moved in step 37: it slides 1 row toward the front."],"a":120,"n":1,"p":0},{"t":["Click the front end of the yellow chain you moved in step 36: it slides 1 row toward the front."],"a":121,"n":1,"p":0},{"t":["Click the left end of the purple chain you moved in step 23 (4 clicks): it slides 4 columns left."],"a":122,"n":4,"p":0},{"t":["Click the front end of the same purple chain (2 clicks): it slides 2 rows toward the front."],"a":126,"n":2,"p":0},{"t":["Click the bottom end of the same purple chain (3 clicks): it slides 3 layers down."],"a":128,"n":3,"p":0},{"t":["Click the right end of the brown chain you moved in step 19 (2 clicks): it slides 2 columns right."],"a":131,"n":2,"p":0},{"t":["Click the top end of the same brown chain: it slides 1 layer up."],"a":133,"n":1,"p":0},{"t":["Click that same end again - it is now a corner where two brown chains meet, so both move at once: one right and one up."],"a":134,"n":1,"p":0},{"t":["Click the right end of the same brown chain (2 clicks): it slides 2 columns right."],"a":135,"n":2,"p":0},{"t":["Click the top end of the green chain you moved in step 9 (3 clicks): it slides 3 layers up."],"a":137,"n":3,"p":0},{"t":["Bamboo the lone red glass on the 5th layer from the bottom, the 6th row from the wall, the 4th column from the right; and 2 of the clump of 4 orange glass on the 4th layer from the bottom, the 6th row from the wall, the right 4 columns: the leftmost one and the 2nd-from-left one; and the lone red glass on the 3rd layer from the bottom, the 6th row from the wall, the 3rd column from the right. Then click the leftmost one of the orange clump (4 clicks): it slides 4 columns left."],"a":140,"n":8,"p":0},{"t":["Click the bottom end of the 2-long red chain standing upright in the 6th row from the wall, the 4th column from the right (2 clicks): it slides 2 layers down."],"a":148,"n":2,"p":0},{"t":["Click the left end of the same red chain (2 clicks): it slides 2 columns left."],"a":150,"n":2,"p":0},{"t":["Click that same end again - it is now a corner where two red chains meet, so both move at once: one left and one up."],"a":152,"n":1,"p":0},{"t":["Click the top end of the same red chain (6 clicks): it slides 6 layers up, all the way to the top."],"a":153,"n":6,"p":0}],"parts":["Plan"],"nb":[[1,-1,-1,-1,10,-1],[2,0,-1,-1,11,-1],[3,1,-1,-1,12,-1],[4,2,-1,-1,13,-1],[5,3,-1,-1,14,-1],[6,4,-1,-1,15,-1],[7,5,-1,-1,16,-1],[8,6,-1,-1,17,-1],[9,7,-1,-1,18,-1],[-1,8,-1,-1,19,-1],[11,-1,-1,-1,20,0],[12,10,-1,-1,21,1],[13,11,-1,-1,22,2],[14,12,-1,-1,23,3],[15,13,-1,-1,24,4],[16,14,-1,-1,25,5],[17,15,-1,-1,26,6],[18,16,-1,-1,27,7],[19,17,-1,-1,28,8],[-1,18,-1,-1,29,9],[21,-1,-1,-1,30,10],[22,20,-1,-1,31,11],[23,21,-1,-1,32,12],[24,22,-1,-1,33,13],[25,23,-1,-1,34,14],[26,24,-1,-1,35,15],[27,25,-1,-1,36,16],[28,26,-1,-1,37,17],[29,27,-1,-1,38,18],[-1,28,-1,-1,39,19],[31,-1,-1,-1,40,20],[32,30,-1,-1,41,21],[33,31,-1,-1,42,22],[34,32,-1,-1,43,23],[35,33,-1,-1,44,24],[36,34,-1,-1,45,25],[37,35,-1,-1,46,26],[38,36,-1,-1,47,27],[39,37,-1,-1,48,28],[-1,38,-1,-1,49,29],[41,-1,-1,-1,50,30],[42,40,-1,-1,51,31],[43,41,-1,-1,52,32],[44,42,-1,-1,53,33],[45,43,-1,-1,54,34],[46,44,-1,-1,55,35],[47,45,-1,-1,56,36],[48,46,-1,-1,57,37],[49,47,-1,-1,58,38],[-1,48,-1,-1,59,39],[51,-1,141,151,60,40],[52,50,142,152,61,41],[53,51,143,153,62,42],[54,52,144,154,63,43],[55,53,145,155,64,44],[56,54,146,156,65,45],[57,55,147,157,66,46],[58,56,148,158,67,47],[59,57,149,159,68,48],[-1,58,150,160,69,49],[61,-1,-1,-1,70,50],[62,60,-1,-1,71,51],[63,61,-1,-1,72,52],[64,62,-1,-1,73,53],[65,63,-1,-1,74,54],[66,64,-1,-1,75,55],[67,65,-1,-1,76,56],[68,66,-1,-1,77,57],[69,67,-1,-1,78,58],[-1,68,-1,-1,79,59],[71,-1,-1,-1,80,60],[72,70,-1,-1,81,61],[73,71,-1,-1,82,62],[74,72,-1,-1,83,63],[75,73,-1,-1,84,64],[76,74,-1,-1,85,65],[77,75,-1,-1,86,66],[78,76,-1,-1,87,67],[79,77,-1,-1,88,68],[-1,78,-1,-1,89,69],[81,-1,-1,-1,90,70],[82,80,-1,-1,91,71],[83,81,-1,-1,92,72],[84,82,-1,-1,93,73],[85,83,-1,-1,94,74],[86,84,-1,-1,95,75],[87,85,-1,-1,96,76],[88,86,-1,-1,97,77],[89,87,-1,-1,98,78],[-1,88,-1,-1,99,79],[91,-1,-1,-1,100,80],[92,90,-1,-1,101,81],[93,91,-1,-1,102,82],[94,92,-1,-1,103,83],[95,93,-1,-1,104,84],[96,94,-1,-1,105,85],[97,95,-1,-1,106,86],[98,96,-1,-1,107,87],[99,97,-1,-1,108,88],[-1,98,-1,-1,109,89],[101,-1,-1,-1,-1,90],[102,100,-1,-1,-1,91],[103,101,-1,-1,-1,92],[104,102,-1,-1,-1,93],[105,103,-1,-1,-1,94],[106,104,-1,-1,-1,95],[107,105,-1,-1,-1,96],[108,106,-1,-1,-1,97],[109,107,-1,-1,-1,98],[-1,108,-1,-1,-1,99],[-1,-1,-1,115,-1,-1],[112,-1,-1,121,-1,-1],[113,111,-1,122,-1,-1],[114,112,-1,123,-1,-1],[115,113,-1,124,-1,-1],[116,114,110,125,-1,-1],[117,115,-1,126,-1,-1],[118,116,-1,127,-1,-1],[119,117,-1,128,-1,-1],[120,118,-1,129,-1,-1],[-1,119,-1,130,-1,-1],[122,-1,111,131,-1,-1],[123,121,112,132,-1,-1],[124,122,113,133,-1,-1],[125,123,114,134,-1,-1],[126,124,115,135,-1,-1],[127,125,116,136,-1,-1],[128,126,117,137,-1,-1],[129,127,118,138,-1,-1],[130,128,119,139,-1,-1],[-1,129,120,140,-1,-1],[132,-1,121,141,-1,-1],[133,131,122,142,-1,-1],[134,132,123,143,-1,-1],[135,133,124,144,-1,-1],[136,134,125,145,-1,-1],[137,135,126,146,-1,-1],[138,136,127,147,-1,-1],[139,137,128,148,-1,-1],[140,138,129,149,-1,-1],[-1,139,130,150,-1,-1],[142,-1,131,50,-1,-1],[143,141,132,51,-1,-1],[144,142,133,52,-1,-1],[145,143,134,53,-1,-1],[146,144,135,54,-1,-1],[147,145,136,55,-1,-1],[148,146,137,56,-1,-1],[149,147,138,57,-1,-1],[150,148,139,58,-1,-1],[-1,149,140,59,-1,-1],[152,-1,50,161,-1,-1],[153,151,51,162,-1,-1],[154,152,52,163,-1,-1],[155,153,53,164,-1,-1],[156,154,54,165,-1,-1],[157,155,55,166,-1,-1],[158,156,56,167,-1,-1],[159,157,57,168,-1,-1],[160,158,58,169,-1,-1],[-1,159,59,170,-1,-1],[162,-1,151,171,-1,-1],[163,161,152,172,-1,-1],[164,162,153,173,-1,-1],[165,163,154,174,-1,-1],[166,164,155,175,-1,-1],[167,165,156,176,-1,-1],[168,166,157,177,-1,-1],[169,167,158,178,-1,-1],[170,168,159,179,-1,-1],[-1,169,160,180,-1,-1],[172,-1,161,181,-1,-1],[173,171,162,182,-1,-1],[174,172,163,183,-1,-1],[175,173,164,184,-1,-1],[176,174,165,185,-1,-1],[177,175,166,186,-1,-1],[178,176,167,187,-1,-1],[179,177,168,188,-1,-1],[180,178,169,189,-1,-1],[-1,179,170,190,-1,-1],[182,-1,171,191,-1,-1],[183,181,172,192,-1,-1],[184,182,173,193,-1,-1],[185,183,174,194,-1,-1],[186,184,175,195,-1,-1],[187,185,176,196,-1,-1],[188,186,177,197,-1,-1],[189,187,178,198,-1,-1],[190,188,179,199,-1,-1],[-1,189,180,200,-1,-1],[192,-1,181,-1,-1,-1],[193,191,182,-1,-1,-1],[194,192,183,-1,-1,-1],[195,193,184,-1,-1,-1],[196,194,185,-1,-1,-1],[197,195,186,-1,-1,-1],[198,196,187,-1,-1,-1],[199,197,188,-1,-1,-1],[200,198,189,-1,-1,-1],[-1,199,190,-1,-1,-1]],"lamps":[],"bamboo":49,"powder":false,"collide":"overwrite"}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const DIRS = [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+const N = D.actions.length;
+let ANIM = 260;
+$('title').textContent = D.title; $('sub').textContent = D.sub;
+
+// ---------------------------------------------------------------- scene
+const view = $('view');
+const renderer = new THREE.WebGLRenderer({antialias: true});
+renderer.setPixelRatio(window.devicePixelRatio);
+view.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x15171c);
+const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 2000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.15;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x50586a, 2.2));
+const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(0.4, 0.8, 0.5); camera.add(sun); scene.add(camera);
+
+const all = D.cells.concat(D.fixed.map(f => f.slice(0, 3)));
+const lo = [0,1,2].map(i => Math.min(...all.map(p => p[i]))), hi = [0,1,2].map(i => Math.max(...all.map(p => p[i])));
+const center = new THREE.Vector3((lo[0]+hi[0])/2, (lo[1]+hi[1])/2, (lo[2]+hi[2])/2);
+const size = Math.max(hi[0]-lo[0], hi[1]-lo[1], hi[2]-lo[2], 4) + 1;
+function resetCam() {
+  const dist = size * (D.view === 'flat' ? 2.0 : D.view === 'above' ? 2.6 : 2.3);
+  if (D.view === 'above') camera.position.set(center.x, center.y + dist*0.85, center.z + dist*0.5);   // front wall at the top of the screen
+  else if (D.view === 'iso') camera.position.set(center.x + dist*0.35, center.y + dist*0.55, center.z + dist*0.8);
+  else if (D.view === 'wall') camera.position.set(center.x + dist*0.18, center.y + dist*0.38, center.z + dist);
+  else camera.position.set(center.x, center.y, center.z + dist);
+  controls.target.copy(center); controls.update();
+}
+function resize() { const w = view.clientWidth, h = view.clientHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(view); resize(); resetCam();
+
+// ---------------------------------------------------------------- fixed parts: walls, lanterns, lamps, targets
+const G = new THREE.BoxGeometry(0.92, 0.92, 0.92), GP = new THREE.BoxGeometry(0.72, 0.72, 0.72);
+const EG = new THREE.EdgesGeometry(G), EGP = new THREE.EdgesGeometry(GP);
+const walls = D.fixed.filter(f => f[3] === '#');
+const wallMat = new THREE.MeshLambertMaterial({color: 0x5a5f6b, transparent: true, opacity: D.cube ? 0.10 : 0.55, depthWrite: !D.cube});
+const wallMesh = new THREE.InstancedMesh(G, wallMat, Math.max(walls.length, 1));
+const mtx = new THREE.Matrix4();
+walls.forEach((f, i) => { mtx.makeTranslation(f[0], f[1], f[2]); wallMesh.setMatrixAt(i, mtx); });
+wallMesh.count = walls.length; scene.add(wallMesh);
+let wallsOn = !D.cube; wallMesh.visible = wallsOn;
+const pickables = [];
+for (const f of D.fixed) {
+  if (f[3] === '#') continue;
+  const sea = f[3] === 'SEA';
+  const m = new THREE.Mesh(G, new THREE.MeshLambertMaterial({color: sea ? 0x9fe8e0 : 0xffb347, emissive: sea ? 0x2a8a85 : 0x8a4a00}));
+  m.position.set(f[0], f[1], f[2]); m.userData = {fixed: sea ? 'sea lantern' : 'redstone lamp'};
+  scene.add(m); pickables.push(m);
+}
+for (const t of D.targets) {
+  const e = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.0, 1.0, 1.0)),
+                                   new THREE.LineBasicMaterial({color: 0xffd700, transparent: true, opacity: 0.8}));
+  e.position.set(...D.cells[t]); scene.add(e);
+}
+
+// ---------------------------------------------------------------- axis labels
+function label(text, pos, scale = 0.55, color = '#8a93a6') {
+  const c = document.createElement('canvas'); c.width = 128; c.height = 64;
+  const g = c.getContext('2d'); g.fillStyle = color; g.font = 'bold 40px system-ui,sans-serif';
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 64, 32);
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({map: new THREE.CanvasTexture(c), transparent: true, depthTest: false}));
+  s.position.set(...pos); s.scale.set(scale * 2, scale, 1); scene.add(s); return s;
+}
+const xs = [...new Set(D.cells.map(p => p[0]))].sort((a, b) => a - b);
+const ys = [...new Set(D.cells.map(p => p[1]))].sort((a, b) => a - b);
+const zs = [...new Set(D.cells.map(p => p[2]))].sort((a, b) => a - b);
+if (D.cube) {
+  for (const x of xs) label('C' + x, D.view === 'above' ? [x, hi[1] + 1.2, lo[2] - 1.3] : [x, hi[1] + 1.3, hi[2] + 0.6]);
+  for (const y of ys) label('L' + (-y), [lo[0] - 1.6, y, hi[2] + 0.6]);
+  for (const z of zs) label('R' + z, D.view === 'above' ? [lo[0] - 1.6, hi[1] + 1.2, z] : [hi[0] + 1.4, lo[1] - 1.2, z], 0.45);
+} else if (D.view === 'flat') {
+  for (const x of xs) label(String(x), [x, hi[1] + 1.1, 0]);
+  for (const y of ys) label(String(-y), [lo[0] - 1.3, y, 0]);
+}
+$('legend').innerHTML = D.cube ? (D.view === 'above' ? 'Seen from above &middot; L = layer (L1 top) &middot; R = row (R1 front) &middot; C = column'
+                                                       : 'Facing the wall &middot; L = layer (L1 top) &middot; R = row (R1 at the wall) &middot; C = column')
+                               : 'Solid = concrete &middot; see-through = glass &middot; gold outline = target';
+if (D.view === 'flat') { $('legend').style.top = 'auto'; $('legend').style.bottom = '10px'; }
+
+// ---------------------------------------------------------------- blocks
+let state = Uint8Array.from(D.init), ai = 0;
+const blocks = new Map(), group = new THREE.Group(); scene.add(group);
+function makeBlock(k, v) {
+  const p = D.pal[v], glass = p.k === 'glass', water = p.k === 'water', pw = p.k === 'powder';
+  const mat = new THREE.MeshLambertMaterial({color: p.c, transparent: true, opacity: glass ? 0.38 : water ? 0.3 : 1,
+                                             depthWrite: !(glass || water)});
+  const m = new THREE.Mesh(pw ? GP : G, mat);
+  const e = new THREE.LineSegments(pw ? EGP : EG, new THREE.LineBasicMaterial({color: glass ? p.c : 0x000000, transparent: true, opacity: glass ? 0.95 : 0.4}));
+  m.add(e); m.position.set(...D.cells[k]);
+  m.userData = {k, v, base: mat.opacity, ebase: e.material.opacity, edge: e};
+  group.add(m); blocks.set(k, m); pickables.push(m);
+}
+function dropBlock(k) {
+  const m = blocks.get(k); group.remove(m); m.material.dispose(); m.userData.edge.material.dispose();
+  blocks.delete(k); pickables.splice(pickables.indexOf(m), 1);
+}
+function sync() {
+  for (let k = 0; k < state.length; k++) {
+    const v = state[k], b = blocks.get(k);
+    if (b && b.userData.v !== v) dropBlock(k);
+    if (v && !blocks.has(k)) makeBlock(k, v);
+  }
+  applyVis();
+}
+
+// ---------------------------------------------------------------- visibility: focus + slices
+let focusOn = !!D.cube, focusCells = [];
+const ranges = {0: [lo[0], hi[0]], 1: [lo[1], hi[1]], 2: [lo[2], hi[2]]};
+function applyVis() {
+  for (const m of blocks.values()) {
+    const p = m.position, k = m.userData.k, c = D.cells[k];
+    let vis = true;
+    for (const i of [0,1,2]) if (c[i] < ranges[i][0] || c[i] > ranges[i][1]) vis = false;
+    m.visible = vis;
+    let far = false;
+    if (focusOn && focusCells.length) {
+      let best = 99;
+      for (const f of focusCells) { const q = D.cells[f]; best = Math.min(best, Math.max(Math.abs(q[0]-c[0]), Math.abs(q[1]-c[1]), Math.abs(q[2]-c[2]))); }
+      far = best > 2;
+    }
+    m.material.opacity = far ? 0.1 : m.userData.base;
+    m.material.depthWrite = !far && m.userData.base === 1;
+    m.userData.edge.material.opacity = far ? 0.04 : m.userData.ebase;
+  }
+}
+if (D.cube || D.view === 'iso') {
+  const names = D.cube ? ['Columns', 'Layers', 'Rows'] : ['X', 'Y', 'Z'];
+  const disp = (i, v) => (D.cube && i === 1) ? -v : v;
+  for (const i of [0, 1, 2]) {
+    if (lo[i] === hi[i]) continue;
+    const lab = document.createElement('label');
+    const a = document.createElement('input'), b = document.createElement('input'), out = document.createElement('span');
+    for (const inp of [a, b]) { inp.type = 'range'; inp.min = lo[i]; inp.max = hi[i]; inp.step = 1; }
+    a.value = lo[i]; b.value = hi[i];
+    const upd = () => {
+      let x = +a.value, y = +b.value; if (x > y) [x, y] = [y, x];
+      ranges[i] = [x, y];
+      const s = [disp(i, x), disp(i, y)].sort((p, q) => p - q); out.textContent = s[0] + '-' + s[1];
+      applyVis();
+    };
+    a.oninput = b.oninput = upd;
+    lab.append(Object.assign(document.createElement('span'), {textContent: names[i]}), a, b, out);
+    $('slices').append(lab); upd();
+  }
+}
+
+// ---------------------------------------------------------------- highlight of the next action
+const hl = new THREE.Group(); scene.add(hl);
+let glow = [];
+function clearHL() { while (hl.children.length) hl.remove(hl.children[0]); glow = []; }
+function outline(k, color, s, opacity = 1) {
+  const e = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(s, s, s)),
+                                   new THREE.LineBasicMaterial({color, transparent: true, opacity, depthTest: false}));
+  e.position.set(...D.cells[k]); e.renderOrder = 998; hl.add(e); return e;
+}
+function showNext() {
+  if (!practice) return drawHL(ai < N ? D.actions[ai] : null);
+  drawHL(pHint);
+  for (const k of pMarks) {
+    outline(k, 0xff3cdc, 1.1);
+    const f = new THREE.Mesh(new THREE.BoxGeometry(1.04, 1.04, 1.04), new THREE.MeshBasicMaterial({color: 0xff3cdc, transparent: true, opacity: 0.22, depthTest: false}));
+    f.position.set(...D.cells[k]); f.renderOrder = 997; hl.add(f);
+  }
+}
+function drawHL(act) {
+  clearHL(); focusCells = [];
+  if (!act) { applyVis(); return; }
+  const col = act.a === 'b' ? 0x4cff6a : 0xfff04a;
+  const box = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.1, 1.1), new THREE.MeshBasicMaterial({color: col, transparent: true, opacity: 0.3, depthTest: false}));
+  box.position.set(...D.cells[act.x]); box.renderOrder = 999; hl.add(box); glow.push(box);
+  outline(act.x, col, 1.14);
+  focusCells = [act.x];
+  if (act.eye && !practice) {        // where to hover: a player-sized column, eye dot and sight line
+    const [ex, ey, ez] = act.eye;
+    if (!eyeView) {
+      const body = new THREE.Mesh(new THREE.BoxGeometry(0.6, 1.8, 0.6), new THREE.MeshBasicMaterial({color: 0x7dff5a, transparent: true, opacity: 0.32, depthTest: false}));
+      body.position.set(ex, ey - 0.72, ez); body.renderOrder = 996; hl.add(body);
+      const be = new THREE.LineSegments(new THREE.EdgesGeometry(body.geometry), new THREE.LineBasicMaterial({color: 0x7dff5a, depthTest: false}));
+      be.position.copy(body.position); be.renderOrder = 996; hl.add(be);
+      const dot = new THREE.Mesh(new THREE.SphereGeometry(0.13, 12, 8), new THREE.MeshBasicMaterial({color: 0xffffff, depthTest: false}));
+      dot.position.set(ex, ey, ez); dot.renderOrder = 996; hl.add(dot);
+    }
+    const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(ex, ey, ez), new THREE.Vector3(...act.aim)]),
+                              new THREE.LineDashedMaterial({color: 0x7dff5a, dashSize: 0.25, gapSize: 0.15, depthTest: false}));
+    ln.computeLineDistances(); ln.renderOrder = 996; if (!eyeView) hl.add(ln);
+  }
+  for (const [path, d] of act.mv) {
+    for (const q of path) { if (q !== act.x) outline(q, 0xffa640, 1.04, 0.95); focusCells.push(q); }
+    const ar = new THREE.ArrowHelper(new THREE.Vector3(...DIRS[d]), new THREE.Vector3(...D.cells[act.x]), 1.7, 0x40e0ff, 0.5, 0.32);
+    ar.traverse(o => { if (o.material) { o.material.depthTest = false; o.material.transparent = true; } o.renderOrder = 1000; });
+    hl.add(ar);
+  }
+  applyVis();
+}
+
+// ---------------------------------------------------------------- eye view: stand where the hover spot is
+let eyeView = false;
+const hasEye = D.actions.some(a => a.eye);
+function applyEye() {
+  if (!eyeView) return;
+  const act = D.actions[Math.min(ai, N - 1)];
+  if (!act.eye) return;
+  camera.fov = 70; camera.updateProjectionMatrix();
+  camera.position.set(...act.eye); controls.target.set(...act.aim); controls.update();
+}
+function setEye(v) {
+  eyeView = v && hasEye; $('beye').classList.toggle('on', eyeView);
+  if (eyeView) applyEye(); else { camera.fov = 32; camera.updateProjectionMatrix(); resetCam(); }
+  showNext();
+}
+
+// ---------------------------------------------------------------- stepping
+const stepOf = new Array(N + 1).fill(0);
+D.steps.forEach((s, i) => { for (let j = s.a; j < s.a + s.n; j++) stepOf[j] = i; });
+stepOf[N] = D.steps.length - 1;
+let anim = null;
+function setState(act, dir) { for (const [k, o, n] of act.df) state[k] = dir > 0 ? n : o; }
+function next() {
+  if (anim) finishAnim();
+  ANIM = timer ? Math.min(450, secs * 350) : 260;     // slower slide while playing
+  if (ai >= N) return;
+  const act = D.actions[ai];
+  slide(act.a !== 'b' ? act.mv : [], () => { setState(act, 1); ai++; sync(); refresh(); });
+}
+function slide(mv, then) {      // animate the moving chains one cell, then run then()
+  if (!mv.length) return then();
+  const movers = [];
+  for (const [path, d] of mv) for (const q of path) { const m = blocks.get(q); if (m) movers.push([m, DIRS[d]]); }
+  clearHL(); anim = {t0: performance.now(), movers, then};
+}
+function finishAnim() {
+  const a = anim; anim = null;
+  for (const [m] of a.movers) m.position.set(...D.cells[m.userData.k]);
+  a.then();
+}
+function prev() { if (anim) finishAnim(); if (ai === 0) return; ai--; setState(D.actions[ai], -1); sync(); refresh(); }
+function jump(t) {
+  if (anim) finishAnim();
+  t = Math.max(0, Math.min(N, t));
+  while (ai < t) setState(D.actions[ai++], 1);
+  while (ai > t) setState(D.actions[--ai], -1);
+  sync(); refresh();
+}
+function nextStep() { const s = stepOf[Math.min(ai, N - 1)]; const st = D.steps[s]; jump(ai < st.a + st.n ? st.a + st.n : ai + 1); }
+function prevStep() { const s = stepOf[Math.min(ai, N)]; const st = D.steps[s]; jump(ai > st.a ? st.a : (s > 0 ? D.steps[s - 1].a : 0)); }
+
+// ---------------------------------------------------------------- side panel
+const list = $('list'), rows = [];
+const HOVER = /^(Hover |Stay where you are)/;
+let lastPart = -1;
+D.steps.forEach((s, i) => {
+  if (s.p !== lastPart) { lastPart = s.p; list.append(Object.assign(document.createElement('div'), {className: 'pt', textContent: 'Part ' + (s.p + 1) + ': ' + D.parts[s.p]})); }
+  const r = document.createElement('div'); r.className = 'st';
+  r.append(Object.assign(document.createElement('span'), {className: 'tx', textContent: (i + 1) + '. ' + (s.t.find(t => !HOVER.test(t)) || s.t[0])}));
+  r.title = s.t.join('\n');
+  r.onclick = () => practice ? pBegin(s.a) : jump(s.a); list.append(r); rows.push(r);
+});
+function esc(t) { return t.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+let curRow = -1;
+function markRows(s, done) {
+  rows.forEach((r, i) => { r.classList.toggle('cur', i === s && !done); r.classList.toggle('done', i < s || done); });
+  if (s !== curRow && s >= 0) { curRow = s; rows[s]?.scrollIntoView({block: 'nearest'}); }
+}
+function refresh() {
+  if (practice) return practiceView();
+  const done = ai >= N, s = stepOf[Math.min(ai, N - 1)], st = D.steps[s];
+  $('barin').style.width = (100 * ai / N) + '%';
+  $('part').textContent = done ? 'Finished' : 'Part ' + (st.p + 1) + ' of ' + D.parts.length + ': ' + D.parts[st.p];
+  if (done) {
+    $('stepno').textContent = 'Done - ' + D.sub;
+    $('steptext').innerHTML = '<div>The red is in place. Press Home or Shift+&larr; to go back.</div>';
+    $('next').textContent = ''; $('next').style.display = 'none';
+  } else {
+    const within = ai - st.a;
+    $('stepno').textContent = 'Step ' + (s + 1) + ' of ' + D.steps.length + (st.n > 1 ? '   (action ' + (within + 1) + ' of ' + st.n + ')' : '');
+    $('steptext').innerHTML = st.t.map(t => '<div class="' + (t.startsWith('(exact') ? 'ex' : t.startsWith('->') ? 'res' : HOVER.test(t) ? 'hv' : '') + '">' + esc(t) + '</div>').join('');
+    const act = D.actions[ai];
+    $('next').style.display = ''; $('next').className = act.a === 'b' ? 'b' : '';
+    $('next').textContent = 'Next (' + (ai + 1) + ' of ' + N + '): ' + act.d;
+  }
+  markRows(s, done);
+  showNext(); applyEye();
+}
+
+// ---------------------------------------------------------------- controls
+// play speed: seconds per click (kept between visits)
+let timer = null, secs = parseFloat(localStorage.getItem('cwSpeed') || '1.3');
+$('spd').value = secs;
+const showSpd = () => { $('spdv').textContent = secs.toFixed(1) + ' s'; };
+$('spd').oninput = () => { secs = +$('spd').value; localStorage.setItem('cwSpeed', secs); showSpd(); };
+showSpd();
+function tick() { if (!timer) return; if (ai >= N) { play(); return; } next(); timer = setTimeout(tick, secs * 1000); }
+function play() {
+  if (timer) { clearTimeout(timer); timer = null; $('bplay').textContent = 'Play'; $('bplay').classList.remove('on'); return; }
+  $('bplay').textContent = 'Pause'; $('bplay').classList.add('on');
+  timer = setTimeout(tick, 0);
+}
+function setFocus(v) { focusOn = v; $('bfocus').classList.toggle('on', v); applyVis(); }
+function setWalls(v) { wallsOn = v; wallMesh.visible = v; $('bwalls').classList.toggle('on', v); }
+$('bnext').onclick = () => practice ? redo() : next(); $('bprev').onclick = () => practice ? undo() : prev(); $('bplay').onclick = play;
+$('bfocus').onclick = () => setFocus(!focusOn); $('bwalls').onclick = () => setWalls(!wallsOn); $('bcam').onclick = () => eyeView ? setEye(false) : resetCam();
+if (hasEye) { $('beye').style.display = ''; $('beye').onclick = () => setEye(!eyeView); }
+setFocus(focusOn); setWalls(wallsOn);
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  if (practice && !(e.ctrlKey || e.metaKey || e.altKey)) {
+    if (k === 'ArrowRight' || k === 'd') redo();
+    else if (k === 'ArrowLeft' || k === 'a') undo();
+    else if (k === 'k') check(false);
+    else if (k === 'h') check(true);
+    else if (k === 'u') backToRoute();
+    else if (k === 'r') restart();
+    else if (k === 'm') exportMoves();
+    else if (k === 'p') setPractice(false);
+    else if (k === 'f') setFocus(!focusOn);
+    else if (k === 'w') setWalls(!wallsOn);
+    else if (k === 'c') resetCam();
+    else return;
+    e.preventDefault(); return;
+  }
+  if (practice) {     // Ctrl+Z / Ctrl+Y
+    if (e.ctrlKey && k === 'z') undo(); else if (e.ctrlKey && k === 'y') redo(); else return;
+    e.preventDefault(); return;
+  }
+  if (e.key === 'ArrowRight' || e.key === 'd') { e.shiftKey ? nextStep() : next(); }
+  else if (e.key === 'ArrowLeft' || e.key === 'a') { e.shiftKey ? prevStep() : prev(); }
+  else if (e.key === ' ') play();
+  else if (e.key === 'Home') jump(0);
+  else if (e.key === 'End') jump(N);
+  else if (e.key === 'f' || e.key === 'F') setFocus(!focusOn);
+  else if (e.key === 'w' || e.key === 'W') setWalls(!wallsOn);
+  else if (e.key === 'c' || e.key === 'C') { eyeView ? setEye(false) : resetCam(); }
+  else if ((e.key === 'e' || e.key === 'E') && hasEye) setEye(!eyeView);
+  else if (e.key === 'p' || e.key === 'P') { if (eyeView) setEye(false); setPractice(true); }
+  else return;
+  e.preventDefault();
+});
+
+// hover: what is this block?
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2(), tip = $('tip');
+renderer.domElement.addEventListener('mousemove', e => {
+  const r = renderer.domElement.getBoundingClientRect();
+  mouse.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(mouse, camera);
+  const hit = ray.intersectObjects(pickables.filter(m => m.visible && (m.material.opacity > 0.1)), false)[0];
+  if (!hit) { tip.style.display = 'none'; return; }
+  const u = hit.object.userData;
+  tip.textContent = u.fixed ? u.fixed : D.names[u.k] + ' - ' + D.pal[u.v].n;
+  tip.style.display = 'block'; tip.style.left = (e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 10) + 'px';
+});
+renderer.domElement.addEventListener('mouseleave', () => tip.style.display = 'none');
+
+// ---------------------------------------------------------------- game rules (the same as cw.py)
+const NBR = D.nb, NC = D.cells.length, WATER = 100, POWDER = 64, RED_C = 13, CY = D.cells.map(c => c[1]);
+const Z1 = new Uint32Array(NC * 128), Z2 = new Uint32Array(NC * 128);
+{ let s = 0x9e3779b9; const r = () => { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return s >>> 0; };
+  for (let i = 0; i < Z1.length; i++) { Z1[i] = r(); Z2[i] = r(); } }
+let H1 = 0, H2 = 0;                                  // hash of the state being changed by put()
+const hkey = () => (H1 >>> 0) * 2097152 + (H2 >>> 11);
+function rehash(st) { H1 = 0; H2 = 0; for (let k = 0; k < NC; k++) if (st[k]) { H1 ^= Z1[k * 128 + st[k]]; H2 ^= Z2[k * 128 + st[k]]; } return hkey(); }
+function put(st, k, v) {
+  const o = st[k]; if (o === v) return;
+  if (o) { H1 ^= Z1[k * 128 + o]; H2 ^= Z2[k * 128 + o]; }
+  if (v) { H1 ^= Z1[k * 128 + v]; H2 ^= Z2[k * 128 + v]; }
+  st[k] = v;
+}
+function set(st, k, v, undo) { if (st[k] !== v) { undo.push(k, st[k]); put(st, k, v); } }
+function revert(st, undo, mark) { for (let i = undo.length - 2; i >= mark; i -= 2) put(st, undo[i], undo[i + 1]); undo.length = mark; }
+function moving(st, x) {             // chains that slide toward x when x is clicked: [[cells from x outward], dir]
+  const v = st[x], out = [];
+  if (!(v & 1) || v >= POWDER) return out;
+  const glass = v - 1;
+  for (let d = 0; d < 6; d++) {
+    const path = [x]; let p = NBR[x][d];
+    while (p >= 0 && st[p] === glass) { path.push(p); p = NBR[p][d]; }
+    if (p >= 0 && st[p] === v) { path.push(p); const t = NBR[x][d ^ 1]; if (t >= 0 && st[t] === 0) out.push([path, d ^ 1]); }
+  }
+  return out;
+}
+function settle(st, undo, quick) {   // concrete powder falls; into water it becomes concrete
+  // quick (Alt+click): only the lowest powder of a falling stack falls; the rest waits for the next click
+  const pw = [], left = new Set();
+  for (let k = 0; k < NC; k++) if (st[k] >= POWDER && st[k] < WATER) pw.push(k);
+  pw.sort((a, b) => CY[a] - CY[b]);
+  for (const k of pw) {
+    let b = NBR[k][3];
+    if (b < 0 || (st[b] !== 0 && st[b] !== WATER)) continue;
+    if (quick && left.has(b)) continue;
+    let v = st[k], p = k; set(st, k, 0, undo); left.add(k);
+    for (;;) {
+      b = NBR[p][3];
+      if (b >= 0 && st[b] === 0) { p = b; continue; }
+      if (b >= 0 && st[b] === WATER) { p = b; v = ((v - POWDER) / 2 + 1) * 2 + 1; }
+      break;
+    }
+    set(st, p, v, undo);
+  }
+}
+function act(st, a, x, undo, mv) {   // do click/bamboo a on x in place (changes logged in undo); false if nothing happens
+  if (a === 'b') { const v = st[x]; if (!v || (v & 1) || v >= POWDER) return false; set(st, x, v | 1, undo); return true; }
+  mv = mv || moving(st, x);
+  if (!mv.length) return false;
+  const w = new Map();
+  for (const [p, d] of mv) for (const q of p) {
+    const t = NBR[q][d], old = w.get(t);
+    if (old !== undefined && old !== st[q]) {
+      if (D.collide === 'refuse') return false;
+      if (!(old & 1) && (st[q] & 1)) continue;      // glass already moving in beats concrete
+    }
+    w.set(t, st[q]);
+  }
+  const ch = new Map();
+  for (const [p] of mv) for (const q of p) ch.set(q, 0);
+  for (const [t, v] of w) ch.set(t, v);
+  for (const [k, v] of ch) set(st, k, v, undo);
+  if (D.powder) settle(st, undo, a === 'q');
+  return true;
+}
+const won = st => D.lamps.length ? D.lamps.every(g => g.some(t => st[t] === RED_C)) : D.targets.some(t => st[t] === RED_C);
+
+// the solution route: every position along it, looked up by hash
+const route = [Uint8Array.from(D.init)];
+for (const a of D.actions) { const s = Uint8Array.from(route[route.length - 1]); for (const [k, , n] of a.df) s[k] = n; route.push(s); }
+const onRoute = new Map(); route.forEach((s, i) => onRoute.set(rehash(s), i));     // later index wins
+const routeBamboo = [...new Set(D.actions.filter(a => a.a === 'b').map(a => a.x))];
+
+// Search from st for the fewest clicks back onto the route (or to a win).  Iterative deepening with a
+// transposition table; stops at maxNodes / maxMs.  -> {path, ri, win, depth searched}
+function rejoin(start, bambooLeft, maxNodes = 400000, maxMs = 1800) {
+  const st = Uint8Array.from(start), undo = [], path = [], tt = new Map(), t0 = performance.now();
+  let nodes = 0, best = null, depth = 0;
+  const STOP = {};
+  function dfs(rem, bl) {
+    const key = hkey();
+    if (path.length) {
+      const ri = onRoute.get(key), w = won(st);
+      if (ri !== undefined || w) {
+        const r = w ? N + 1 : ri;
+        if (!best || r > best.r) best = {path: path.slice(), ri: w ? N : ri, win: w, r};
+        return;
+      }
+    }
+    if (!rem) return;
+    const seen = tt.get(key);
+    if (seen !== undefined && seen >= rem) return;
+    tt.set(key, rem);
+    if (++nodes > maxNodes || ((nodes & 2047) === 0 && performance.now() - t0 > maxMs)) throw STOP;
+    for (let x = 0; x < NC; x++) {
+      const v = st[x];
+      if (!(v & 1) || v >= POWDER) continue;
+      const mark = undo.length;
+      if (!act(st, 'c', x, undo)) continue;
+      path.push(['c', x]); dfs(rem - 1, bl); path.pop(); revert(st, undo, mark);
+    }
+    if (bl > 0) for (const x of routeBamboo) {
+      const mark = undo.length;
+      if (!act(st, 'b', x, undo)) continue;
+      path.push(['b', x]); dfs(rem - 1, bl - 1); path.pop(); revert(st, undo, mark);
+    }
+  }
+  for (let L = 1; L <= 30; L++) {
+    tt.clear(); rehash(st);
+    try { dfs(L, bambooLeft); } catch (e) { if (e !== STOP) throw e; break; }
+    depth = L;
+    if (best) break;
+  }
+  return {best, depth, nodes, ms: performance.now() - t0};
+}
+
+// ---------------------------------------------------------------- practice sandbox
+// Play freely with the real rules.  Check (K) says whether you are still on the solution route, a few
+// clicks off it, or lost; Hint (H) shows the next click back toward it.  Undo / redo at will.
+let practice = false, hist = [], pos = 0, pT0 = 0, pDone = null, pChecks = 0, pHint = null, pMarks = [], pFrom = 0;
+const BEST = 'cwSandbox:' + D.title;
+const fx = new THREE.Group(); scene.add(fx);
+const fmt = ms => { const t = Math.floor(ms / 1000); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+const cnt = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+const clickNo = i => 'click ' + (i + 1) + ' of ' + N;
+function bestText() {
+  const b = JSON.parse(localStorage.getItem(BEST) || 'null');
+  return b ? 'Best full run: ' + fmt(b.t) + ' (' + cnt(b.m, 'move') + ', ' + cnt(b.c, 'check') + ')  ·  ' + cnt(b.n, 'win')
+           : 'No full runs yet - solve it from the start to record one.';
+}
+$('phelp').textContent = 'Click any block as you would in-game' + (D.bamboo ? ', Shift+click = bamboo' : '') +
+  '. Back/Next (or arrows, Ctrl+Z) = undo/redo. ' + (N ? 'K = check, H = hint, U = undo back to the route, ' : '') + 'R = restart, M = copy your moves (to paste to Claude).' + (D.powder ? ' Alt+click = quick click: powder stacked on falling powder waits for your next click, like clicking back fast in-game.' : '') + (N ? ' Click a step in the list to start from there.' : '');
+function say(t, cls = '') { $('pmsg').textContent = t; $('pmsg').className = cls; }
+function lastOn() { for (let j = pos; j >= 0; j--) if (hist[j].ri >= 0) return j; return -1; }
+function pBegin(i) {           // start the sandbox at route position i
+  if (anim) finishAnim();
+  state.set(route[i]); pFrom = i;
+  hist = [{st: Uint8Array.from(route[i]), ri: i, b: D.actions.slice(0, i).filter(a => a.a === 'b').length, mv: 0}]; pos = 0;
+  pT0 = 0; pDone = null; pChecks = 0; pHint = null; pMarks = []; say('');
+  sync(); refresh();
+}
+function setPractice(v) {
+  if (timer) play();
+  if (anim) finishAnim();
+  if (v === practice || (!v && !N)) return;      // no stored solution: the page is practice only
+  practice = v; document.body.classList.toggle('practice', v); $('bprac').classList.toggle('on', v);
+  $('bprev').innerHTML = v ? '&#8630; Undo' : '&#9664; Back'; $('bnext').innerHTML = v ? 'Redo &#8631;' : 'Next &#9654;';
+  if (v) return pBegin(ai >= N ? 0 : ai);
+  const j = lastOn(); ai = j >= 0 ? hist[j].ri : pFrom;     // back to the walkthrough where you left the route
+  state.set(route[ai]); sync(); refresh();
+}
+function restart() { pBegin(pFrom); $('pout').style.display = 'none'; }
+// M: your moves so far as plan text (the format cw.py reads), shown in a box and copied to the clipboard
+function exportMoves() {
+  const mv = hist.slice(1, pos + 1);
+  const lines = ['# ' + D.title + ' - ' + cnt(mv.length, 'move') + (pFrom ? ' (started after ' + pFrom + ' solution actions)' : '') +
+                 (won(state) ? ', solved' : ', not solved yet') + (pT0 ? ', ' + statText().split('  ')[0] : '')];
+  for (const h of mv) lines.push(h.a + ' ' + D.raw[h.x] + '   # ' + D.names[h.x] + (h.a === 'q' ? ' (quick)' : ''));
+  const txt = lines.join('\n') + '\n', box = $('pout');
+  box.value = txt; box.style.display = 'block'; box.focus(); box.select();
+  const ok = () => say('Copied ' + cnt(mv.length, 'move') + ' - paste them to Claude.', 'ok');
+  if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok, () => say('Press Ctrl+C to copy the box below.', 'dim'));
+  else { try { document.execCommand('copy'); ok(); } catch (e) { say('Press Ctrl+C to copy the box below.', 'dim'); } }
+}
+function show(j) { pos = j; state.set(hist[pos].st); pHint = null; pMarks = []; say(''); sync(); refresh(); }
+function undo() { if (anim) finishAnim(); if (pos > 0) show(pos - 1); }
+function redo() { if (anim) finishAnim(); if (pos < hist.length - 1) show(pos + 1); }
+function backToRoute() { const j = lastOn(); if (j >= 0 && j < pos) { show(j); say('Back on the route (' + hist[j].ri + ' of ' + N + ' solution clicks done).', 'ok'); } }
+function move(a, x) {
+  if (anim) finishAnim();
+  if (pDone) return;
+  const h = hist[pos];
+  if (a === 'b' && h.b >= D.bamboo) { flash(x, 0x888888); return say('No bamboo left (' + D.bamboo + ' in this level).', 'bad'); }
+  const st = Uint8Array.from(state), mv = a !== 'b' ? moving(st, x) : [];
+  if (!act(st, a, x, [], mv)) { flash(x, 0x888888); return say(a === 'b' ? 'Bamboo only works on glass.' : 'Nothing moves.', 'dim'); }
+  if (!pT0) pT0 = performance.now();
+  hist.length = pos + 1;
+  const ri = onRoute.get(rehash(st));
+  hist.push({st, ri: ri === undefined ? -1 : ri, b: h.b + (a === 'b'), mv: h.mv + 1, a, x}); pos++;
+  pHint = null; pMarks = []; say('');
+  slide(mv, () => {
+    state.set(st); sync();
+    if (won(st) && !pDone) finish();
+    refresh();
+  });
+}
+function finish() {
+  pDone = {t: performance.now() - pT0};
+  const moves = hist[pos].mv;
+  let msg = 'Solved in ' + fmt(pDone.t) + ' - ' + cnt(moves, 'move') + ', ' + cnt(pChecks, 'check') + '.';
+  if (pFrom === 0) {
+    const b = JSON.parse(localStorage.getItem(BEST) || 'null');
+    const better = !b || pDone.t < b.t;
+    localStorage.setItem(BEST, JSON.stringify(better ? {t: pDone.t, m: moves, c: pChecks, n: (b ? b.n : 0) + 1} : {...b, n: b.n + 1}));
+    if (better) msg += '  New best!';
+  } else msg += '  (started at ' + clickNo(pFrom) + ', not a full run)';
+  say(msg + '  R = again.', 'ok');
+}
+// K: where am I?   H: the same, plus the next click to make
+function check(hint) {
+  if (anim) finishAnim();
+  const h = hist[pos];
+  pChecks++; pHint = null; pMarks = [];
+  if (won(state)) { say('Solved!', 'ok'); return refresh(); }
+  if (!N) { say('No solution stored for this level yet, so there is nothing to check against.', 'dim'); return refresh(); }
+  if (h.ri >= 0) {
+    say('✔ On the solution route (' + h.ri + ' of ' + N + ' solution clicks done).', 'ok');
+    if (hint) pHint = D.actions[h.ri];
+    return refresh();
+  }
+  if (!h.chk) {
+    say('Checking...', 'dim'); refresh();
+    return setTimeout(() => { h.chk = rejoin(h.st, D.bamboo - h.b); if (hist[pos] === h) report(h, hint); }, 30);
+  }
+  report(h, hint);
+}
+function report(h, hint) {
+  const r = h.chk, b = r.best;
+  if (b) {
+    const d = b.path.length, j = lastOn(), left = j >= 0 ? hist[j].ri : -1;
+    say(b.win ? '✔ Off the solution route, but you can win from here in ' + cnt(d, 'click') + '.'
+              : '✔ Close: ' + cnt(d, 'click') + ' get' + (d === 1 ? 's' : '') + ' you back onto the route, '
+                + (b.ri < left ? 'but behind where you left it (' + b.ri + ' solution clicks done instead of ' + left + ').'
+                   : b.ri > left ? 'ahead of where you left it (' + b.ri + ' of ' + N + ' solution clicks done).'
+                   : 'where you left it.') + (hint ? '' : '  H shows how.'), b.ri < left ? '' : 'ok');
+    if (hint) { const [a, x] = b.path[0]; pHint = {a, x, mv: a === 'c' ? moving(state, x) : []}; }
+  } else {
+    // closest route position by number of differing cells; outline the differences
+    let bi = 0, bd = 1e9;
+    route.forEach((s, i) => { let d = 0; for (let k = 0; k < NC; k++) if (s[k] !== state[k]) d++; if (d <= bd) { bd = d; bi = i; } });
+    for (let k = 0; k < NC; k++) if (route[bi][k] !== state[k]) pMarks.push(k);
+    const j = lastOn();
+    say('✘ Off the route - no way back onto it within ' + cnt(r.depth, 'click') + '.' +
+        (j >= 0 ? '  You left it ' + cnt(pos - j, 'move') + ' ago (U = undo to there).' : '') +
+        '  Pink: ' + cnt(pMarks.length, 'cell') + ' different from the closest point on the route (' + bi + ' of ' + N + ' solution clicks done).', 'bad');
+  }
+  refresh();
+}
+function practiceView() {
+  const h = hist[pos], j = lastOn(), ri = j >= 0 ? hist[j].ri : pFrom;
+  $('barin').style.width = (N ? 100 * ri / N : 0) + '%';
+  $('part').textContent = 'Practice sandbox';
+  $('stepno').textContent = pDone ? 'Solved' : won(state) ? 'Solved' : 'Practice - play it your way';
+  $('pstat').textContent = statText();
+  $('pbest').textContent = bestText();
+  $('bret').style.display = N && j >= 0 && j < pos && h.ri < 0 ? 'inline-block' : 'none';
+  if (pHint) {
+    $('next').style.display = ''; $('next').className = pHint.a === 'b' ? 'b' : '';
+    $('next').textContent = (pHint.a === 'b' ? 'Bamboo ' : 'Click ') + D.names[pHint.x] + ' (' + D.pal[state[pHint.x]].n + ')';
+  } else $('next').style.display = 'none';
+  markRows(h.ri >= 0 && h.ri < N ? stepOf[h.ri] : -1, false);
+  showNext();
+}
+function statText() {
+  const h = hist[pos], t = pDone ? pDone.t : pT0 ? performance.now() - pT0 : 0;
+  return fmt(t) + '  ·  ' + cnt(h.mv, 'move') + (D.bamboo && D.bamboo < 999 ? '  ·  bamboo ' + h.b + '/' + D.bamboo : '') +
+         '  ·  ' + cnt(pChecks, 'check');
+}
+function flash(k, color) {
+  const e = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.16, 1.16, 1.16)),
+                                   new THREE.LineBasicMaterial({color, transparent: true, depthTest: false}));
+  const box = new THREE.Mesh(new THREE.BoxGeometry(1.08, 1.08, 1.08), new THREE.MeshBasicMaterial({color, transparent: true, opacity: 0.35, depthTest: false}));
+  e.add(box); e.position.set(...D.cells[k]); e.renderOrder = 1001; e.userData.t0 = performance.now(); fx.add(e);
+}
+function pick(e) {
+  const r = renderer.domElement.getBoundingClientRect();
+  mouse.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(mouse, camera); scene.updateMatrixWorld();     // blocks made since the last frame
+  // the ray goes through see-through blocks (glass, water) up to the first solid one
+  const seen = [];
+  for (const h of ray.intersectObjects(pickables.filter(m => m.visible && m.material.opacity > 0.1), false)) {
+    if (seen.length && seen[seen.length - 1] === h.object) continue;
+    seen.push(h.object); if (h.object.userData.fixed || h.object.material.opacity === 1) break;
+  }
+  const hits = seen.filter(o => !o.userData.fixed);
+  if (!hits.length) return;
+  if (e.shiftKey) { const g = hits.find(o => D.pal[o.userData.v].k === 'glass'); move('b', (g || hits[0]).userData.k); }
+  else move(e.altKey && D.powder ? 'q' : 'c', hits[hits.length - 1].userData.k);
+}
+let down = null;
+renderer.domElement.addEventListener('pointerdown', e => { down = e.button === 0 ? [e.clientX, e.clientY] : null; });
+renderer.domElement.addEventListener('pointerup', e => {
+  if (!practice || !down || e.button !== 0) return;
+  const moved = Math.hypot(e.clientX - down[0], e.clientY - down[1]); down = null;
+  if (moved < 6) pick(e);
+});
+$('bprac').onclick = () => setPractice(!practice); $('bhint').onclick = () => check(true); $('bchk').onclick = () => check(false);
+$('brst').onclick = restart; $('bret').onclick = backToRoute; $('bexp').onclick = exportMoves;
+
+// ---------------------------------------------------------------- loop
+sync(); if (N) refresh(); else setPractice(true);    // no stored solution: open straight into practice
+const h0 = parseInt(location.hash.slice(1)); if (h0 > 0) jump(h0);     // page.html#12 opens after 12 actions
+addEventListener('hashchange', () => { const h = parseInt(location.hash.slice(1)); if (h >= 0 && !practice) jump(h); });
+renderer.setAnimationLoop(now => {
+  if (anim) {
+    const t = Math.min(1, (now - anim.t0) / ANIM), e = t * t * (3 - 2 * t);
+    for (const [m, dv] of anim.movers) { const c = D.cells[m.userData.k]; m.position.set(c[0] + dv[0]*e, c[1] + dv[1]*e, c[2] + dv[2]*e); }
+    if (t >= 1) finishAnim();
+  }
+  const pulse = 0.22 + 0.16 * Math.sin(now / 180);
+  for (const g of glow) g.material.opacity = pulse;
+  for (const f of [...fx.children]) { const t = (now - f.userData.t0) / 700; if (t >= 1) fx.remove(f); else { f.material.opacity = 1 - t; f.children[0].material.opacity = 0.35 * (1 - t); } }
+  if (practice && pT0 && !pDone) { const txt = statText(); if ($('pstat').textContent !== txt) $('pstat').textContent = txt; }
+  controls.update(); renderer.render(scene, camera);
+});
+</script>
+<script>setTimeout(() => { if (!document.querySelector('#view canvas')) document.getElementById('err').style.display = 'block'; }, 4000);</script>
+</body></html>

@@ -1,0 +1,426 @@
+Red 2 - speedrun walkthrough
+19 clicks and 0 bamboo (of 0).
+
+How to read it
+  You look down from above.  Layer 1 is the top layer (nearest you); bigger numbers are deeper.
+  In the pictures the front is at the top: "forward" = toward the front, "back" = away from it,
+  "up" = toward you (a smaller layer number), "down" = deeper.
+  Landmarks: "the only X on this layer" means nothing else on that layer has that colour and size,
+  so you can spot it at a glance.  Distances are counted in blocks from the landmark.
+  Pictures show each layer the step touches, BEFORE and AFTER.  In BEFORE:
+    [bl] = use bamboo on it    (BL) = click it    {Y } = the landmark named in the text
+  Lowercase = glass, UPPERCASE = concrete, *r = powder, ~ = water, . = empty, LMP = lamp.
+  "Click N times" = keep clicking the same end of the chain as it moves, N clicks in all.
+  A chain moves toward the end you click; where several chains end on one block, one click moves
+  them all.
+
+==============================================================================
+PART 1: Plan
+==============================================================================
+STEP 1   (1 click)   bamboo used: 0 of 0   lamps lit: 17 of 23
+  Click the red block where 2 red chains meet on layer 4, part of the only clump of 7 red concrete
+    on that layer.
+      (exact: layer 4, row 5, column 4)
+    -> 2 chains move at once: one left, one up (toward you).
+  Layer 3
+    BEFORE                            AFTER
+          1   2   3   4   5   6             1   2   3   4   5   6
+          #  LMP  #  LMP  #  LMP            #  LMP  #  LMP  #  LMP
+       2  .   R   .   .   .   .          2  .   R   .   .   .   .
+       3  .   .   .   .   .   .          3  .   .   .   .   .   .
+       4  .   .   .   R   .   .          4  .   .   .   R   .   .
+       5  R   .   .   .   .   R          5  R   .   .   R   .   R
+  Layer 4
+    BEFORE                            AFTER
+          1   2   3   4   5   6             1   2   3   4   5   6
+          #  LMP  #  LMP  #  LMP            #  LMP  #  LMP  #  LMP
+       2  .   R   .   R   R   R          2  .   R   .   R   R   R
+       3  .   .   .   R   .   .          3  .   .   .   R   .   .
+       4  .   .   .   R   .   .          4  .   .   .   R   .   .
+       5  R   .   .  (R)  R   .          5  R   .   R   R   .   .
+  Layer 5
+    BEFORE                            AFTER
+          1   2   3   4   5   6             1   2   3   4   5   6
+          #  LMP  #   #   #  LMP            #  LMP  #   #   #  LMP
+       2  .   R   .   .   .   R          2  .   R   .   .   .   R
+       3  .   .   .   .   .   .          3  .   .   .   .   .   .
+       4  .   .   .   .   .   .          4  .   .   .   .   .   .
+       5  R   .   .   R   .   .          5  R   .   .   .   .   .
+
+STEP 2   (1 click)   bamboo used: 0 of 0   lamps lit: 17 of 23
+  Click the front end of the red pair running front-to-back on layer 3, part of the only red
+    concrete pair running front-to-back on that layer.
+      (exact: layer 3, row 4, column 4)
+    -> the pair moves 1 forward (toward the front).
+  Layer 3
+    BEFORE                            AFTER
+          1   2   3   4   5   6             1   2   3   4   5   6
+          #  LMP  #  LMP  #  LMP            #  LMP  #  LMP  #  LMP
+       2  .   R   .   .   .   .          2  .   R   .   .   .   .
+       3  .   .   .   .   .   .          3  .   .   .   R   .   .
+       4  .   .   .  (R)  .   .          4  .   .   .   R   .   .
+       5  R   .   .   R   .   R          5  R   .   .   .   .   R
+
+STEP 3   (1 click)   bamboo used: 0 of 0   lamps lit: 18 of 23
+  Click the same red end you clicked in the last step, again.
+    -> 2 chains move at once: one up (toward you), one forward (toward the front).
+  Layer 2
+    BEFORE                            AFTER
+          1   2   3   4   5   6             1   2   3   4   5   6
+          #  LMP LMP LMP LMP LMP            #  LMP LMP LMP LMP LMP
+       2  .   R   .   .   .   .          2  .   R   .   .   .   .
+       3  .   .   .   .   .   .          3  .   .   .   R   .   .
+       4  .   .   R   R   .   .          4  .   .   R   R   .   .
+       5  R   .   R   .   .   R          5  R   .   R   .   .   R
+  Layer 3
+    BEFORE                            AFTER
+          1   2   3   4   5   6             1   2   3   4   5   6
+          #  LMP  #  LMP  #  LMP            #  LMP  #  LMP  #  LMP
+       2  .   R   .   .   .   .          2  .   R   .   R   .   .
+       3  .   .   .  (R)  .   .          3  .   .   .   R   .   .
+       4  .   .   .   R   .   .          4  .   .   .   .   .   .
+       5  R   .   .   .   .   R          5  R   .   .   .   .   R
+  Layer 4
+    BEFORE                            AFTER
+          1   2   3   4   5   6             1   2   3   4   5   6
+          #  LMP  #  LMP  #  LMP            #  LMP  #  LMP  #  LMP
+       2  .   R   .   R   R   R          2  .   R   .   R   R   R
+       3  .   .   .   R   .   .          3  .   .   .   .   .   .
+       4  .   .   .   R   .   .          4  .   .   .   R   .   .
+       5  R   .   R   R   .   .          5  R   .   R   R   .   .
+
+STEP 4   (1 click)   bamboo used: 0 of 0   lamps lit: 19 of 23
+  Click the red block where 2 red chains meet on layer 2, part of the only clump of 4 red concrete
+    on that layer.
+      (exact: layer 2, row 3, column 4)
+    -> 2 chains move at once: one up (toward you), one forward (toward the front).
+  Layer 1
+    BEFORE                            AFTER
+          1   2   3   4   5   6             1   2   3   4   5   6
+          #  LMP LMP LMP LMP LMP            #  LMP LMP LMP LMP LMP
+       2  .   R   R   R   R   R          2  .   R   R   R   R   R
+       3  .   .   .   .   .   R          3  .   .   .   R   .   R
+       4  .   .   .   .   .   R          4  .   .   .   .   .   R
+       5  R   .   .   .   .   R          5  R   .   .   .   .   R
+  Layer 2
+    BEFORE                            AFTER
+          1   2   3   4   5   6             1   2   3   4   5   6
+          #  LMP LMP LMP LMP LMP            #  LMP LMP LMP LMP LMP
+       2  .   R   .   .   .   .          2  .   R   .   R   .   .
+       3  .   .   .  (R)  .   .          3  .   .   .   R   .   .
+       4  .   .   R   R   .   .          4  .   .   R   .   .   .
+       5  R   .   R   .   .   R          5  R   .   R   .   .   R
+  Layer 3
+    BEFORE                            AFTER
+          1   2   3   4   5   6             1   2   3   4   5   6
+          #  LMP  #  LMP  #  LMP            #  LMP  #  LMP  #  LMP
+       2  .   R   .   R   .   .          2  .   R   .   R   .   .
+       3  .   .   .   R   .   .          3  .   .   .   .   .   .
+       4  .   .   .   .   .   .          4  .   .   .   .   .   .
+       5  R   .   .   .   .   R          5  R   .   .   .   .   R
+
+STEP 5   (2 clicks)   bamboo used: 0 of 0   lamps lit: 19 of 23
+  Click 2x: the top end of the red pair standing upright on layer 4, in the front row, the right
+    end.
+      (exact: layer 4, row 2, column 6)
+    -> the pair moves 2 up (toward you).
+  Layer 2
+    BEFORE                            AFTER
+          1   2   3   4   5   6             1   2   3   4   5   6
+          #  LMP LMP LMP LMP LMP            #  LMP LMP LMP LMP LMP
+       2  .   R   .   R   .   .          2  .   R   .   R   .   R
+       3  .   .   .   R   .   .          3  .   .   .   R   .   .
+       4  .   .   R   .   .   .          4  .   .   R   .   .   .
+       5  R   .   R   .   .   R          5  R   .   R   .   .   R
+  Layer 3
+    BEFORE                            AFTER
+          1   2   3   4   5   6             1   2   3   4   5   6
+          #  LMP  #  LMP  #  LMP            #  LMP  #  LMP  #  LMP
+       2  .   R   .   R   .   .          2  .   R   .   R   .   R
+       3  .   .   .   .   .   .          3  .   .   .   .   .   .
+       4  .   .   .   .   .   .          4  .   .   .   .   .   .
+       5  R   .   .   .   .   R          5  R   .   .   .   .   R
+  Layer 4
+    BEFORE                            AFTER
+          1   2   3   4   5   6             1   2   3   4   5   6
+          #  LMP  #  LMP  #  LMP            #  LMP  #  LMP  #  LMP
+       2  .   R   .   R   R  (R)         2  .   R   .   R   R   .
+       3  .   .   .   .   .   .          3  .   .   .   .   .   .
+       4  .   .   .   R   .   .          4  .   .   .   R   .   .
+       5  R   .   R   R   .   .          5  R   .   R   R   .   .
+  Layer 5
+    BEFORE                            AFTER
+          1   2   3   4   5   6             1   2   3   4   5   6
+          #  LMP  #   #   #  LMP            #  LMP  #   #   #  LMP
+       2  .   R   .   .   .   R          2  .   R   .   .   .   .
+       3  .   .   .   .   .   .          3  .   .   .   .   .   .
+       4  .   .   .   .   .   .          4  .   .   .   .   .   .
+       5  R   .   .   .   .   .          5  R   .   .   .   .   .
+
+STEP 6   (1 click)   bamboo used: 0 of 0   lamps lit: 19 of 23
+  Click the right end of the red pair running left-right on layer 4, part of the only red concrete
+    pair running left-right on that layer.
+      (exact: layer 4, row 2, column 5)
+    -> the pair moves 1 right.
+  Layer 4
+    BEFORE                            AFTER
+          1   2   3   4   5   6             1   2   3   4   5   6
+          #  LMP  #  LMP  #  LMP            #  LMP  #  LMP  #  LMP
+       2  .   R   .   R  (R)  .          2  .   R   .   .   R   R
+       3  .   .   .   .   .   .          3  .   .   .   .   .   .
+       4  .   .   .   R   .   .          4  .   .   .   R   .   .
+       5  R   .   R   R   .   .          5  R   .   R   R   .   .
+
+STEP 7   (1 click)   bamboo used: 0 of 0   lamps lit: 19 of 23
+  Click the same red end you clicked in the last step, again.
+    -> the pair moves 1 down (deeper).
+  Layer 3
+    BEFORE                            AFTER
+          1   2   3   4   5   6             1   2   3   4   5   6
+          #  LMP  #  LMP  #  LMP            #  LMP  #  LMP  #  LMP
+       2  .   R   .   R   .   R          2  .   R   .   R   .   .
+       3  .   .   .   .   .   .          3  .   .   .   .   .   .
+       4  .   .   .   .   .   .          4  .   .   .   .   .   .
+       5  R   .   .   .   .   R          5  R   .   .   .   .   R
+  Layer 4
+    BEFORE                            AFTER
+          1   2   3   4   5   6             1   2   3   4   5   6
+          #  LMP  #  LMP  #  LMP            #  LMP  #  LMP  #  LMP
+       2  .   R   .   .   R  (R)         2  .   R   .   .   R   R
+       3  .   .   .   .   .   .          3  .   .   .   .   .   .
+       4  .   .   .   R   .   .          4  .   .   .   R   .   .
+       5  R   .   R   R   .   .          5  R   .   R   R   .   .
+  Layer 5
+    BEFORE                            AFTER
+          1   2   3   4   5   6             1   2   3   4   5   6
+          #  LMP  #   #   #  LMP            #  LMP  #   #   #  LMP
+       2  .   R   .   .   .   .          2  .   R   .   .   .   R
+       3  .   .   .   .   .   .          3  .   .   .   .   .   .
+       4  .   .   .   .   .   .          4  .   .   .   .   .   .
+       5  R   .   .   .   .   .          5  R   .   .   .   .   .
+
+STEP 8   (1 click)   bamboo used: 0 of 0   lamps lit: 19 of 23
+  Click the bottom end of the red pair standing upright on layer 2, in the front row, the right end.
+      (exact: layer 2, row 2, column 6)
+    -> the pair moves 1 down (deeper).
+  Layer 1
+    BEFORE                            AFTER
+          1   2   3   4   5   6             1   2   3   4   5   6
+          #  LMP LMP LMP LMP LMP            #  LMP LMP LMP LMP LMP
+       2  .   R   R   R   R   R          2  .   R   R   R   R   .
+       3  .   .   .   R   .   R          3  .   .   .   R   .   R
+       4  .   .   .   .   .   R          4  .   .   .   .   .   R
+       5  R   .   .   .   .   R          5  R   .   .   .   .   R
+  Layer 2
+    BEFORE                            AFTER
+          1   2   3   4   5   6             1   2   3   4   5   6
+          #  LMP LMP LMP LMP LMP            #  LMP LMP LMP LMP LMP
+       2  .   R   .   R   .  (R)         2  .   R   .   R   .   R
+       3  .   .   .   R   .   .          3  .   .   .   R   .   .
+       4  .   .   R   .   .   .          4  .   .   R   .   .   .
+       5  R   .   R   .   .   R          5  R   .   R   .   .   R
+  Layer 3
+    BEFORE                            AFTER
+          1   2   3   4   5   6             1   2   3   4   5   6
+          #  LMP  #  LMP  #  LMP            #  LMP  #  LMP  #  LMP
+       2  .   R   .   R   .   .          2  .   R   .   R   .   R
+       3  .   .   .   .   .   .          3  .   .   .   .   .   .
+       4  .   .   .   .   .   .          4  .   .   .   .   .   .
+       5  R   .   .   .   .   R          5  R   .   .   .   .   R
+
+STEP 9   (2 clicks)   bamboo used: 0 of 0   lamps lit: 20 of 23
+  Click 2x: the front end of the red pair running front-to-back on layer 4, part of the only clump
+    of 3 red concrete on that layer.
+      (exact: layer 4, row 4, column 4)
+    -> the pair moves 2 forward (toward the front).
+  Layer 4
+    BEFORE                            AFTER
+          1   2   3   4   5   6             1   2   3   4   5   6
+          #  LMP  #  LMP  #  LMP            #  LMP  #  LMP  #  LMP
+       2  .   R   .   .   R   R          2  .   R   .   R   R   R
+       3  .   .   .   .   .   .          3  .   .   .   R   .   .
+       4  .   .   .  (R)  .   .          4  .   .   .   .   .   .
+       5  R   .   R   R   .   .          5  R   .   R   .   .   .
+
+STEP 10   (1 click)   bamboo used: 0 of 0   lamps lit: 20 of 23
+  Click the front end of the red pair running front-to-back on layer 2, in the 2nd row from the
+    back, 3rd block from the left.
+      (exact: layer 2, row 4, column 3)
+    -> the pair moves 1 forward (toward the front).
+  Layer 2
+    BEFORE                            AFTER
+          1   2   3   4   5   6             1   2   3   4   5   6
+          #  LMP LMP LMP LMP LMP            #  LMP LMP LMP LMP LMP
+       2  .   R   .   R   .   R          2  .   R   .   R   .   R
+       3  .   .   .   R   .   .          3  .   .   R   R   .   .
+       4  .   .  (R)  .   .   .          4  .   .   R   .   .   .
+       5  R   .   R   .   .   R          5  R   .   .   .   .   R
+
+STEP 11   (1 click)   bamboo used: 0 of 0   lamps lit: 21 of 23
+  Click the same red end you clicked in the last step, again.
+    -> 2 chains move at once: one left, one forward (toward the front).
+  Layer 2
+    BEFORE                            AFTER
+          1   2   3   4   5   6             1   2   3   4   5   6
+          #  LMP LMP LMP LMP LMP            #  LMP LMP LMP LMP LMP
+       2  .   R   .   R   .   R          2  .   R   R   R   .   R
+       3  .   .  (R)  R   .   .          3  .   R   R   .   .   .
+       4  .   .   R   .   .   .          4  .   .   .   .   .   .
+       5  R   .   .   .   .   R          5  R   .   .   .   .   R
+
+STEP 12   (1 click)   bamboo used: 0 of 0   lamps lit: 20 of 23
+  Click the bottom end of the red pair standing upright on layer 2, part of the only clump of 5 red
+    concrete on that layer.
+      (exact: layer 2, row 2, column 3)
+    -> the pair moves 1 down (deeper).
+  Layer 1
+    BEFORE                            AFTER
+          1   2   3   4   5   6             1   2   3   4   5   6
+          #  LMP LMP LMP LMP LMP            #  LMP LMP LMP LMP LMP
+       2  .   R   R   R   R   .          2  .   R   .   R   R   .
+       3  .   .   .   R   .   R          3  .   .   .   R   .   R
+       4  .   .   .   .   .   R          4  .   .   .   .   .   R
+       5  R   .   .   .   .   R          5  R   .   .   .   .   R
+  Layer 2
+    BEFORE                            AFTER
+          1   2   3   4   5   6             1   2   3   4   5   6
+          #  LMP LMP LMP LMP LMP            #  LMP LMP LMP LMP LMP
+       2  .   R  (R)  R   .   R          2  .   R   R   R   .   R
+       3  .   R   R   .   .   .          3  .   R   R   .   .   .
+       4  .   .   .   .   .   .          4  .   .   .   .   .   .
+       5  R   .   .   .   .   R          5  R   .   .   .   .   R
+  Layer 3
+    BEFORE                            AFTER
+          1   2   3   4   5   6             1   2   3   4   5   6
+          #  LMP  #  LMP  #  LMP            #  LMP  #  LMP  #  LMP
+       2  .   R   .   R   .   R          2  .   R   R   R   .   R
+       3  .   .   .   .   .   .          3  .   .   .   .   .   .
+       4  .   .   .   .   .   .          4  .   .   .   .   .   .
+       5  R   .   .   .   .   R          5  R   .   .   .   .   R
+
+STEP 13   (1 click)   bamboo used: 0 of 0   lamps lit: 20 of 23
+  Click the left end of the red pair running left-right on layer 1, in the front row, 3rd block from
+    the right.
+      (exact: layer 1, row 2, column 4)
+    -> the pair moves 1 left.
+  Layer 1
+    BEFORE                            AFTER
+          1   2   3   4   5   6             1   2   3   4   5   6
+          #  LMP LMP LMP LMP LMP            #  LMP LMP LMP LMP LMP
+       2  .   R   .  (R)  R   .          2  .   R   R   R   .   .
+       3  .   .   .   R   .   R          3  .   .   .   R   .   R
+       4  .   .   .   .   .   R          4  .   .   .   .   .   R
+       5  R   .   .   .   .   R          5  R   .   .   .   .   R
+
+STEP 14   (1 click)   bamboo used: 0 of 0   lamps lit: 20 of 23
+  Click the right end of the red pair running left-right on layer 3, part of the only line of 3 red
+    concrete running left-right on that layer.
+      (exact: layer 3, row 2, column 4)
+    -> the pair moves 1 right.
+  Layer 3
+    BEFORE                            AFTER
+          1   2   3   4   5   6             1   2   3   4   5   6
+          #  LMP  #  LMP  #  LMP            #  LMP  #  LMP  #  LMP
+       2  .   R   R  (R)  .   R          2  .   R   .   R   R   R
+       3  .   .   .   .   .   .          3  .   .   .   .   .   .
+       4  .   .   .   .   .   .          4  .   .   .   .   .   .
+       5  R   .   .   .   .   R          5  R   .   .   .   .   R
+
+STEP 15   (2 clicks)   bamboo used: 0 of 0   lamps lit: 22 of 23
+  Click 2x: the same red end you clicked in the last step, again.
+    -> the pair moves 2 up (toward you).
+  Layer 1
+    BEFORE                            AFTER
+          1   2   3   4   5   6             1   2   3   4   5   6
+          #  LMP LMP LMP LMP LMP            #  LMP LMP LMP LMP LMP
+       2  .   R   R   R   .   .          2  .   R   R   R   R   .
+       3  .   .   .   R   .   R          3  .   .   .   R   .   R
+       4  .   .   .   .   .   R          4  .   .   .   .   .   R
+       5  R   .   .   .   .   R          5  R   .   .   .   .   R
+  Layer 2
+    BEFORE                            AFTER
+          1   2   3   4   5   6             1   2   3   4   5   6
+          #  LMP LMP LMP LMP LMP            #  LMP LMP LMP LMP LMP
+       2  .   R   R   R   .   R          2  .   R   R   R   R   R
+       3  .   R   R   .   .   .          3  .   R   R   .   .   .
+       4  .   .   .   .   .   .          4  .   .   .   .   .   .
+       5  R   .   .   .   .   R          5  R   .   .   .   .   R
+  Layer 3
+    BEFORE                            AFTER
+          1   2   3   4   5   6             1   2   3   4   5   6
+          #  LMP  #  LMP  #  LMP            #  LMP  #  LMP  #  LMP
+       2  .   R   .   R  (R)  R          2  .   R   .   R   .   R
+       3  .   .   .   .   .   .          3  .   .   .   .   .   .
+       4  .   .   .   .   .   .          4  .   .   .   .   .   .
+       5  R   .   .   .   .   R          5  R   .   .   .   .   R
+  Layer 4
+    BEFORE                            AFTER
+          1   2   3   4   5   6             1   2   3   4   5   6
+          #  LMP  #  LMP  #  LMP            #  LMP  #  LMP  #  LMP
+       2  .   R   .   R   R   R          2  .   R   .   R   .   R
+       3  .   .   .   R   .   .          3  .   .   .   R   .   .
+       4  .   .   .   .   .   .          4  .   .   .   .   .   .
+       5  R   .   R   .   .   .          5  R   .   R   .   .   .
+
+STEP 16   (1 click)   bamboo used: 0 of 0   lamps lit: 23 of 23
+  Click the front end of the red pair running front-to-back on layer 1, part of the only line of 3
+    red concrete running front-to-back on that layer.
+      (exact: layer 1, row 3, column 6)
+    -> the pair moves 1 forward (toward the front).
+  Layer 1
+    BEFORE                            AFTER
+          1   2   3   4   5   6             1   2   3   4   5   6
+          #  LMP LMP LMP LMP LMP            #  LMP LMP LMP LMP LMP
+       2  .   R   R   R   R   .          2  .   R   R   R   R   R
+       3  .   .   .   R   .  (R)         3  .   .   .   R   .   R
+       4  .   .   .   .   .   R          4  .   .   .   .   .   .
+       5  R   .   .   .   .   R          5  R   .   .   .   .   R
+
+------------------------------------------------------------------------------
+END OF PART 1.  Bamboo used: 0 of 0.  Lamps lit: 23 of 23.
+
+==============================================================================
+FINISH - every lamp lit / goal reached.  Press check answer.
+==============================================================================
+  Layer 1
+          1   2   3   4   5   6
+          #  LMP LMP LMP LMP LMP
+       2  .   R   R   R   R   R
+       3  .   .   .   R   .   R
+       4  .   .   .   .   .   .
+       5  R   .   .   .   .   R
+  Layer 2
+          1   2   3   4   5   6
+          #  LMP LMP LMP LMP LMP
+       2  .   R   R   R   R   R
+       3  .   R   R   .   .   .
+       4  .   .   .   .   .   .
+       5  R   .   .   .   .   R
+  Layer 3
+          1   2   3   4   5   6
+          #  LMP  #  LMP  #  LMP
+       2  .   R   .   R   .   R
+       3  .   .   .   .   .   .
+       4  .   .   .   .   .   .
+       5  R   .   .   .   .   R
+  Layer 4
+          1   2   3   4   5   6
+          #  LMP  #  LMP  #  LMP
+       2  .   R   .   R   .   R
+       3  .   .   .   R   .   .
+       4  .   .   .   .   .   .
+       5  R   .   R   .   .   .
+  Layer 5
+          1   2   3   4   5   6
+          #  LMP  #   #   #  LMP
+       2  .   R   .   .   .   R
+       3  .   .   .   .   .   .
+       4  .   .   .   .   .   .
+       5  R   .   .   .   .   .
+  Layer 6
+          1   2   3   4   5   6
+          #  LMP LMP LMP LMP LMP
+       2  .   R   R   R   R   R
+       3  .   .   .   .   .   .
+       4  .   .   .   .   .   .
+       5  R   R   R   .   .   .

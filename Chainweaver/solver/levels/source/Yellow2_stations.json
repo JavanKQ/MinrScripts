@@ -1,0 +1,384 @@
+{
+"reach": 4.5,
+"flight": 194.0,
+"actions": [
+{
+"eye": [
+7,
+-7.8,
+9
+],
+"aim": [
+6.0,
+-6.5,
+9.0
+],
+"w": "Hover 4 blocks into the right face, eye 2 below the red, 1 toward the wall from the red",
+"same": false
+},
+{
+"eye": [
+7,
+-7.8,
+9
+],
+"aim": [
+7.0,
+-6.5,
+9.0
+],
+"w": "Hover 4 blocks into the right face, eye 2 below the red, 1 toward the wall from the red",
+"same": true
+},
+{
+"eye": [
+7,
+-6.8,
+7
+],
+"aim": [
+5.5,
+-7.0,
+8.0
+],
+"w": "Hover 4 blocks into the right face, eye 1 below the red, 3 toward the wall from the red",
+"same": false
+},
+{
+"eye": [
+7,
+-6.8,
+7
+],
+"aim": [
+5.5,
+-7.0,
+7.0
+],
+"w": "Hover 4 blocks into the right face, eye 1 below the red, 3 toward the wall from the red",
+"same": true
+},
+{
+"eye": [
+7,
+-4.8,
+7
+],
+"aim": [
+6.0,
+-5.5,
+8.0
+],
+"w": "Hover 4 blocks into the right face, eye 1 above the red, 3 toward the wall from the red",
+"same": false
+},
+{
+"eye": [
+7,
+-1.8,
+6
+],
+"aim": [
+3.0,
+-3.5,
+6.0
+],
+"w": "Hover 4 blocks into the right face, eye 4 above the red, 4 toward the wall from the red",
+"same": false
+},
+{
+"eye": [
+7,
+-0.8,
+6
+],
+"aim": [
+5.0,
+-4.5,
+5.0
+],
+"w": "Hover 4 blocks into the right face, eye 5 above the red, 4 toward the wall from the red",
+"same": false
+},
+{
+"eye": [
+7,
+0.2,
+6
+],
+"aim": [
+5.0,
+-3.5,
+6.0
+],
+"w": "Hover just above the cube, feet 1 block into it, 2 right of the red, 4 toward the wall from the red",
+"same": false
+},
+{
+"eye": [
+0,
+-3.8,
+6
+],
+"aim": [
+2.5,
+-6.0,
+6.0
+],
+"w": "Hover outside the left face, eye 2 above the red, 4 toward the wall from the red",
+"same": false
+},
+{
+"eye": [
+2,
+-3.8,
+1
+],
+"aim": [
+5.0,
+-5.0,
+2.5
+],
+"w": "Hover 2 blocks into the left face, eye 2 above the red, 9 toward the wall from the red",
+"same": false
+},
+{
+"eye": [
+1,
+-2.8,
+1
+],
+"aim": [
+4.5,
+-5.0,
+2.0
+],
+"w": "Hover 1 block into the left face, eye 3 above the red, 9 toward the wall from the red",
+"same": false
+},
+{
+"eye": [
+1,
+-2.8,
+1
+],
+"aim": [
+5.0,
+-4.5,
+1.0
+],
+"w": "Hover 1 block into the left face, eye 3 above the red, 9 toward the wall from the red",
+"same": true
+},
+{
+"eye": [
+2,
+-7.8,
+2
+],
+"aim": [
+5.0,
+-6.5,
+2.0
+],
+"w": "Hover 2 blocks into the left face, eye 2 below the red, 8 toward the wall from the red",
+"same": false
+},
+{
+"eye": [
+0,
+-7.8,
+2
+],
+"aim": [
+3.5,
+-6.0,
+3.0
+],
+"w": "Hover outside the left face, eye 2 below the red, 8 toward the wall from the red",
+"same": false
+},
+{
+"eye": [
+3,
+-1.8,
+1
+],
+"aim": [
+5.0,
+-4.5,
+2.0
+],
+"w": "Hover 3 blocks into the left face, eye 4 above the red, 9 toward the wall from the red",
+"same": false
+},
+{
+"eye": [
+3,
+-1.8,
+1
+],
+"aim": [
+5.0,
+-3.5,
+2.0
+],
+"w": "Hover 3 blocks into the left face, eye 4 above the red, 9 toward the wall from the red",
+"same": true
+},
+{
+"eye": [
+2,
+-1.8,
+1
+],
+"aim": [
+6.0,
+-3.5,
+1.0
+],
+"w": "Hover 2 blocks into the left face, eye 4 above the red, 9 toward the wall from the red",
+"same": false
+},
+{
+"eye": [
+2,
+-1.8,
+1
+],
+"aim": [
+5.0,
+-4.5,
+1.0
+],
+"w": "Hover 2 blocks into the left face, eye 4 above the red, 9 toward the wall from the red",
+"same": true
+},
+{
+"eye": [
+5,
+-10.8,
+9
+],
+"aim": [
+5.0,
+-6.5,
+10.0
+],
+"w": "Hover under the cube, in line with the red, 1 toward the wall from the red",
+"same": false
+},
+{
+"eye": [
+5,
+-10.8,
+9
+],
+"aim": [
+5.0,
+-6.5,
+9.0
+],
+"w": "Hover under the cube, in line with the red, in the red's row",
+"same": true
+},
+{
+"eye": [
+5,
+-5.8,
+4
+],
+"aim": [
+5.0,
+-6.0,
+7.5
+],
+"w": "Hover 5 blocks into the left face, eye level with the red, 4 toward the wall from the red",
+"same": false
+},
+{
+"eye": [
+5,
+-5.8,
+3
+],
+"aim": [
+5.0,
+-6.0,
+6.5
+],
+"w": "Hover 5 blocks into the left face, eye level with the red, 4 toward the wall from the red",
+"same": false
+},
+{
+"eye": [
+5,
+-5.8,
+3
+],
+"aim": [
+5.0,
+-6.0,
+5.5
+],
+"w": "Hover 5 blocks into the left face, eye level with the red, 3 toward the wall from the red",
+"same": true
+},
+{
+"eye": [
+5,
+-5.8,
+3
+],
+"aim": [
+5.0,
+-6.0,
+4.5
+],
+"w": "Hover 5 blocks into the left face, eye level with the red, 2 toward the wall from the red",
+"same": true
+},
+{
+"eye": [
+6,
+-6.8,
+3
+],
+"aim": [
+5.0,
+-6.0,
+3.5
+],
+"w": "Hover 5 blocks into the right face, eye 1 below the red, 1 toward the wall from the red",
+"same": false
+},
+{
+"eye": [
+7,
+-7.8,
+3
+],
+"aim": [
+5.5,
+-6.0,
+3.0
+],
+"w": "Hover 4 blocks into the right face, eye 2 below the red, in the red's row",
+"same": false
+},
+{
+"eye": [
+2,
+-9.8,
+2
+],
+"aim": [
+5.0,
+-6.5,
+2.0
+],
+"w": "Hover just under the cube, head 1 block up into it, 3 left of the red, in the red's row",
+"same": false
+}
+]
+}

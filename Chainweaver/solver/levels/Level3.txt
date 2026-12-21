@@ -1,0 +1,301 @@
+Level 3 - walkthrough (0 bamboo)
+
+How to read this: rows are counted from the top (row 1) and columns from the left
+(column 1), the same as the layout you typed in.  "(6 clicks)" means click the end, then click it
+again where it moved to, 6 clicks in all.  A chain slides toward the end you click.  The [...]
+line under each step gives the exact cells (R<row>C<column>) if you need to check one.
+
+Pictures: each one is the board BEFORE the step, drawn the way you typed it (row numbers down
+the left, column numbers along the top).  Lowercase = glass, UPPERCASE = concrete, . = empty,
+# = wall, SEA = sea lantern.  [bl] = use bamboo on this block.  (BL) = click this block.
+
+PART 1: plan
+  1. Click the left end of the 2-long red chain lying left-right in row 1 (2 clicks): it slides 2 columns left.
+       [click R1C9 x2 (to R1C8)]
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   .   .   A   GR  .   .  (R)  R
+       2  #   #   .   R   A   GR  G   G   .   .
+       3  #   #   BK  BN  bn  BN  .   .   O   .
+       4 SEA  .   bk  Y   W   w   w   W   o   .
+       5  #   #   BK  y   L   L   BL  PK  O   .
+       6  #   #   .   Y   .   .   BL  pk  P   P
+       7  #   #   R   .   O   .   .   pk  .   .
+       8  #   #   .   .   O   .   .   PK  R   R
+
+  2. Click the top end of the 3-long orange chain running up-down in column 9 (2 clicks): it slides 2 rows up, all the way to the top.
+       [click R3C9 x2 (to R2C9)]
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   .   .   A   GR  R   R   .   .
+       2  #   #   .   R   A   GR  G   G   .   .
+       3  #   #   BK  BN  bn  BN  .   .  (O)  .
+       4 SEA  .   bk  Y   W   w   w   W   o   .
+       5  #   #   BK  y   L   L   BL  PK  O   .
+       6  #   #   .   Y   .   .   BL  pk  P   P
+       7  #   #   R   .   O   .   .   pk  .   .
+       8  #   #   .   .   O   .   .   PK  R   R
+
+  3. Click the right end of the 4-long white chain lying left-right in row 4 (2 clicks): it slides 2 columns right, all the way to the right edge.
+       [click R4C8 x2 (to R4C9)]
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   .   .   A   GR  R   R   O   .
+       2  #   #   .   R   A   GR  G   G   o   .
+       3  #   #   BK  BN  bn  BN  .   .   O   .
+       4 SEA  .   bk  Y   W   w   w  (W)  .   .
+       5  #   #   BK  y   L   L   BL  PK  .   .
+       6  #   #   .   Y   .   .   BL  pk  P   P
+       7  #   #   R   .   O   .   .   pk  .   .
+       8  #   #   .   .   O   .   .   PK  R   R
+
+  4. Click the bottom end of the 3-long black chain running up-down in column 3: it slides 1 row down.
+       [click R5C3]
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   .   .   A   GR  R   R   O   .
+       2  #   #   .   R   A   GR  G   G   o   .
+       3  #   #   BK  BN  bn  BN  .   .   O   .
+       4 SEA  .   bk  Y   .   .   W   w   w   W
+       5  #   #  (BK) y   L   L   BL  PK  .   .
+       6  #   #   .   Y   .   .   BL  pk  P   P
+       7  #   #   R   .   O   .   .   pk  .   .
+       8  #   #   .   .   O   .   .   PK  R   R
+
+  5. Click the left end of the 3-long brown chain lying left-right in row 3: it slides 1 column left, up against the wall.
+       [click R3C4]
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   .   .   A   GR  R   R   O   .
+       2  #   #   .   R   A   GR  G   G   o   .
+       3  #   #   .  (BN) bn  BN  .   .   O   .
+       4 SEA  .   BK  Y   .   .   W   w   w   W
+       5  #   #   bk  y   L   L   BL  PK  .   .
+       6  #   #   BK  Y   .   .   BL  pk  P   P
+       7  #   #   R   .   O   .   .   pk  .   .
+       8  #   #   .   .   O   .   .   PK  R   R
+
+  6. Click the bottom end of the 3-long yellow chain running up-down in column 4 (2 clicks): it slides 2 rows down, all the way to the bottom.
+       [click R6C4 x2 (to R7C4)]
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   .   .   A   GR  R   R   O   .
+       2  #   #   .   R   A   GR  G   G   o   .
+       3  #   #   BN  bn  BN  .   .   .   O   .
+       4 SEA  .   BK  Y   .   .   W   w   w   W
+       5  #   #   bk  y   L   L   BL  PK  .   .
+       6  #   #   BK (Y)  .   .   BL  pk  P   P
+       7  #   #   R   .   O   .   .   pk  .   .
+       8  #   #   .   .   O   .   .   PK  R   R
+
+  7. Click the left end of the 2-long lime chain lying left-right in row 5: it slides 1 column left.
+       [click R5C5]
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   .   .   A   GR  R   R   O   .
+       2  #   #   .   R   A   GR  G   G   o   .
+       3  #   #   BN  bn  BN  .   .   .   O   .
+       4 SEA  .   BK  .   .   .   W   w   w   W
+       5  #   #   bk  .  (L)  L   BL  PK  .   .
+       6  #   #   BK  Y   .   .   BL  pk  P   P
+       7  #   #   R   y   O   .   .   pk  .   .
+       8  #   #   .   Y   O   .   .   PK  R   R
+
+  8. Click the bottom end of the 2-long gray chain running up-down in column 6 (5 clicks): it slides 5 rows down.
+       [click R2C6 x5 (to R6C6)]
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   .   .   A   GR  R   R   O   .
+       2  #   #   .   R   A  (GR) G   G   o   .
+       3  #   #   BN  bn  BN  .   .   .   O   .
+       4 SEA  .   BK  .   .   .   W   w   w   W
+       5  #   #   bk  L   L   .   BL  PK  .   .
+       6  #   #   BK  Y   .   .   BL  pk  P   P
+       7  #   #   R   y   O   .   .   pk  .   .
+       8  #   #   .   Y   O   .   .   PK  R   R
+
+  9. Click the left end of the white chain you moved in step 3 (3 clicks): it slides 3 columns left.
+       [click R4C7 x3 (to R4C5)]
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   .   .   A   .   R   R   O   .
+       2  #   #   .   R   A   .   G   G   o   .
+       3  #   #   BN  bn  BN  .   .   .   O   .
+       4 SEA  .   BK  .   .   .  (W)  w   w   W
+       5  #   #   bk  L   L   .   BL  PK  .   .
+       6  #   #   BK  Y   .   GR  BL  pk  P   P
+       7  #   #   R   y   O   GR  .   pk  .   .
+       8  #   #   .   Y   O   .   .   PK  R   R
+
+ 10. Click the right end of the brown chain you moved in step 5 (3 clicks): it slides 3 columns right.
+       [click R3C5 x3 (to R3C7)]
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   .   .   A   .   R   R   O   .
+       2  #   #   .   R   A   .   G   G   o   .
+       3  #   #   BN  bn (BN) .   .   .   O   .
+       4 SEA  .   BK  W   w   w   W   .   .   .
+       5  #   #   bk  L   L   .   BL  PK  .   .
+       6  #   #   BK  Y   .   GR  BL  pk  P   P
+       7  #   #   R   y   O   GR  .   pk  .   .
+       8  #   #   .   Y   O   .   .   PK  R   R
+
+ 11. Click the bottom end of the 2-long aqua chain running up-down in column 5: it slides 1 row down.
+       [click R2C5]
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   .   .   A   .   R   R   O   .
+       2  #   #   .   R  (A)  .   G   G   o   .
+       3  #   #   .   .   .   BN  bn  BN  O   .
+       4 SEA  .   BK  W   w   w   W   .   .   .
+       5  #   #   bk  L   L   .   BL  PK  .   .
+       6  #   #   BK  Y   .   GR  BL  pk  P   P
+       7  #   #   R   y   O   GR  .   pk  .   .
+       8  #   #   .   Y   O   .   .   PK  R   R
+
+ 12. Click the left end of the red chain you moved in step 1 (3 clicks): it slides 3 columns left.
+       [click R1C7 x3 (to R1C5)]
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   .   .   .   .  (R)  R   O   .
+       2  #   #   .   R   A   .   G   G   o   .
+       3  #   #   .   .   A   BN  bn  BN  O   .
+       4 SEA  .   BK  W   w   w   W   .   .   .
+       5  #   #   bk  L   L   .   BL  PK  .   .
+       6  #   #   BK  Y   .   GR  BL  pk  P   P
+       7  #   #   R   y   O   GR  .   pk  .   .
+       8  #   #   .   Y   O   .   .   PK  R   R
+
+ 13. Click the top end of the 4-long pink chain running up-down in column 8: it slides 1 row up.
+       [click R5C8]
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   .   R   R   .   .   .   O   .
+       2  #   #   .   R   A   .   G   G   o   .
+       3  #   #   .   .   A   BN  bn  BN  O   .
+       4 SEA  .   BK  W   w   w   W   .   .   .
+       5  #   #   bk  L   L   .   BL (PK) .   .
+       6  #   #   BK  Y   .   GR  BL  pk  P   P
+       7  #   #   R   y   O   GR  .   pk  .   .
+       8  #   #   .   Y   O   .   .   PK  R   R
+
+ 14. Click the right end of the lime chain you moved in step 7: it slides 1 column right.
+       [click R5C5]
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   .   R   R   .   .   .   O   .
+       2  #   #   .   R   A   .   G   G   o   .
+       3  #   #   .   .   A   BN  bn  BN  O   .
+       4 SEA  .   BK  W   w   w   W   PK  .   .
+       5  #   #   bk  L  (L)  .   BL  pk  .   .
+       6  #   #   BK  Y   .   GR  BL  pk  P   P
+       7  #   #   R   y   O   GR  .   PK  .   .
+       8  #   #   .   Y   O   .   .   .   R   R
+
+ 15. Click the top end of the yellow chain you moved in step 6: it slides 1 row up.
+       [click R6C4]
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   .   R   R   .   .   .   O   .
+       2  #   #   .   R   A   .   G   G   o   .
+       3  #   #   .   .   A   BN  bn  BN  O   .
+       4 SEA  .   BK  W   w   w   W   PK  .   .
+       5  #   #   bk  .   L   L   BL  pk  .   .
+       6  #   #   BK (Y)  .   GR  BL  pk  P   P
+       7  #   #   R   y   O   GR  .   PK  .   .
+       8  #   #   .   Y   O   .   .   .   R   R
+
+ 16. Click the top end of the 2-long orange chain running up-down in column 5: it slides 1 row up.
+       [click R7C5]
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   .   R   R   .   .   .   O   .
+       2  #   #   .   R   A   .   G   G   o   .
+       3  #   #   .   .   A   BN  bn  BN  O   .
+       4 SEA  .   BK  W   w   w   W   PK  .   .
+       5  #   #   bk  Y   L   L   BL  pk  .   .
+       6  #   #   BK  y   .   GR  BL  pk  P   P
+       7  #   #   R   Y  (O)  GR  .   PK  .   .
+       8  #   #   .   .   O   .   .   .   R   R
+
+ 17. Click the left end of the 2-long red chain lying left-right in row 8 (6 clicks): it slides 6 columns left, up against the wall.
+       [click R8C9 x6 (to R8C4)]
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   .   R   R   .   .   .   O   .
+       2  #   #   .   R   A   .   G   G   o   .
+       3  #   #   .   .   A   BN  bn  BN  O   .
+       4 SEA  .   BK  W   w   w   W   PK  .   .
+       5  #   #   bk  Y   L   L   BL  pk  .   .
+       6  #   #   BK  y   O   GR  BL  pk  P   P
+       7  #   #   R   Y   O   GR  .   PK  .   .
+       8  #   #   .   .   .   .   .   .  (R)  R
+
+ 18. Click the bottom end of the pink chain you moved in step 13: it slides 1 row down, all the way to the bottom.
+       [click R7C8]
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   .   R   R   .   .   .   O   .
+       2  #   #   .   R   A   .   G   G   o   .
+       3  #   #   .   .   A   BN  bn  BN  O   .
+       4 SEA  .   BK  W   w   w   W   PK  .   .
+       5  #   #   bk  Y   L   L   BL  pk  .   .
+       6  #   #   BK  y   O   GR  BL  pk  P   P
+       7  #   #   R   Y   O   GR  .  (PK) .   .
+       8  #   #   R   R   .   .   .   .   .   .
+
+ 19. Click the right end of the white chain you moved in step 9: it slides 1 column right.
+       [click R4C7]
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   .   R   R   .   .   .   O   .
+       2  #   #   .   R   A   .   G   G   o   .
+       3  #   #   .   .   A   BN  bn  BN  O   .
+       4 SEA  .   BK  W   w   w  (W)  .   .   .
+       5  #   #   bk  Y   L   L   BL  PK  .   .
+       6  #   #   BK  y   O   GR  BL  pk  P   P
+       7  #   #   R   Y   O   GR  .   pk  .   .
+       8  #   #   R   R   .   .   .   PK  .   .
+
+ 20. Click the top end of the black chain you moved in step 4 (3 clicks): it slides 3 rows up, all the way to the top.
+       [click R4C3 x3 (to R2C3)]
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   .   R   R   .   .   .   O   .
+       2  #   #   .   R   A   .   G   G   o   .
+       3  #   #   .   .   A   BN  bn  BN  O   .
+       4 SEA  .  (BK) .   W   w   w   W   .   .
+       5  #   #   bk  Y   L   L   BL  PK  .   .
+       6  #   #   BK  y   O   GR  BL  pk  P   P
+       7  #   #   R   Y   O   GR  .   pk  .   .
+       8  #   #   R   R   .   .   .   PK  .   .
+
+ 21. Click the bottom end of the red chain you moved in step 12 (2 clicks): it slides 2 rows down.
+       [click R2C4 x2 (to R3C4)]
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   BK  R   R   .   .   .   O   .
+       2  #   #   bk (R)  A   .   G   G   o   .
+       3  #   #   BK  .   A   BN  bn  BN  O   .
+       4 SEA  .   .   .   W   w   w   W   .   .
+       5  #   #   .   Y   L   L   BL  PK  .   .
+       6  #   #   .   y   O   GR  BL  pk  P   P
+       7  #   #   R   Y   O   GR  .   pk  .   .
+       8  #   #   R   R   .   .   .   PK  .   .
+
+ 22. Click the top end of the red chain you moved in step 17 (3 clicks): it slides 3 rows up.
+       [click R7C3 x3 (to R5C3)]
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   BK  .   R   .   .   .   O   .
+       2  #   #   bk  .   A   .   G   G   o   .
+       3  #   #   BK  R   A   BN  bn  BN  O   .
+       4 SEA  .   .   R   W   w   w   W   .   .
+       5  #   #   .   Y   L   L   BL  PK  .   .
+       6  #   #   .   y   O   GR  BL  pk  P   P
+       7  #   #  (R)  Y   O   GR  .   pk  .   .
+       8  #   #   R   R   .   .   .   PK  .   .
+
+ 23. Click the left end of the same red chain: it slides 1 column left, all the way to the left edge.
+       [click R4C3]
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   BK  .   R   .   .   .   O   .
+       2  #   #   bk  .   A   .   G   G   o   .
+       3  #   #   BK  R   A   BN  bn  BN  O   .
+       4 SEA  .  (R)  R   W   w   w   W   .   .
+       5  #   #   R   Y   L   L   BL  PK  .   .
+       6  #   #   .   y   O   GR  BL  pk  P   P
+       7  #   #   .   Y   O   GR  .   pk  .   .
+       8  #   #   .   R   .   .   .   PK  .   .
+
+
+Result: WON, 0 bamboo of 0.
+
+FINAL BOARD - won
+          1   2   3   4   5   6   7   8   9   10
+       1  #   #   BK  .   R   .   .   .   O   .
+       2  #   #   bk  .   A   .   G   G   o   .
+       3  #   #   BK  R   A   BN  bn  BN  O   .
+       4 SEA  R   R   .   W   w   w   W   .   .
+       5  #   #   R   Y   L   L   BL  PK  .   .
+       6  #   #   .   y   O   GR  BL  pk  P   P
+       7  #   #   .   Y   O   GR  .   pk  .   .
+       8  #   #   .   R   .   .   .   PK  .   .

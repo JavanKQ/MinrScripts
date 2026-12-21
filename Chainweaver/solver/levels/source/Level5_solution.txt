@@ -1,0 +1,51 @@
+# Level 5 solution (2 bamboo, 42 clicks); reordered for speed (reorder.py): 44 -> 44 actions, 30 -> 26 switches between blocks
+# == Free the white glass to the left of the red pair
+c R5C9
+c R2C10
+c R2C9
+c R2C8
+c R3C8
+c R3C6
+# == Clear the white glass under the top red in column 6
+c R6C8
+c R5C9
+c R4C8
+c R7C8
+c R4C7
+c R4C8
+c R5C4
+c R4C4
+c R2C8
+# == Clear the bottom of column 6
+c R10C3
+c R9C4
+c R10C7
+c R9C7
+c R9C8
+c R5C5
+# == Open row 3 between the red pair and column 6
+c R5C4
+c R5C3
+c R4C4
+c R2C4
+c R3C5
+c R2C5
+c R5C2
+c R4C4
+c R3C5
+b R2C6
+# == Slide the red pair left under the top red
+c R3C10
+c R3C9
+c R3C8
+c R3C7
+# == Drop the red down column 6 into the sea lantern's gap
+c R3C6
+c R4C6
+c R5C6
+b R7C6
+c R7C6
+c R8C6
+c R9C6
+c R10C6
+c R11C6
