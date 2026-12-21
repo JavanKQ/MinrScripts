@@ -1,5 +1,5 @@
 name Level 16
-status unconfirmed
+status solved
 given Y3 L3 B3 O3
 board
 x..xxxxx

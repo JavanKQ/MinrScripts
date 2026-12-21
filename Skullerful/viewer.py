@@ -31,7 +31,7 @@ MD = os.path.join(HERE, "Skullerful.md")
 # (folder, name, number of levels in game, note shown on the index)
 SECTIONS = [
     ("Bee_Canyon", "Bee Canyon", 16, "Pure puzzle. All 16 levels solved in game (2026-12-21)."),
-    ("Ant_Hill", "Ant Hill", 16, "Pure puzzle."),
+    ("Ant_Hill", "Ant Hill", 16, "Pure puzzle. All 16 levels solved in game (2026-12-21)."),
     ("Caterpillar", "Caterpillar", 39, "Mainly puzzles, plus searching the map (Claude can only help with the puzzles)."),
 ]
 

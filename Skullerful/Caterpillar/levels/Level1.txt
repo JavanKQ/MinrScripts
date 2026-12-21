@@ -1,0 +1,12 @@
+name Level 1
+status unconfirmed
+given Y1 L1 O1 B1
+board
+...
+2x.
+..x
+solution
+Yv O< B<
+2  x  .
+L^ .  x
+note 4 solutions: one placement, and the orange can face any way.

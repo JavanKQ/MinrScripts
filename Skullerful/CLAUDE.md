@@ -7,8 +7,8 @@ The map has three sections, one folder each. Rules and colours carry over betwee
 | Section | Folder | Levels | Status |
 |---|---|---|---|
 | Bee Canyon | [Bee_Canyon/](Bee_Canyon/) | 16, pure puzzle | **All 16 solved in game** (2026-12-21) |
-| Ant Hill | [Ant_Hill/](Ant_Hill/) | 16, pure puzzle | Levels 1–15 solved in game; level 16 sent (2026-12-21) |
-| Caterpillar | `Caterpillar/` (create when started) | 39: mainly puzzles, plus searching the map, which Claude can't help with | Not started |
+| Ant Hill | [Ant_Hill/](Ant_Hill/) | 16, pure puzzle | **All 16 solved in game** (2026-12-21) |
+| Caterpillar | [Caterpillar/](Caterpillar/) | 39: mainly puzzles, plus searching the map, which Claude can't help with | Started 2026-12-21: level 1 sent |
 
 | File | What |
 |---|---|

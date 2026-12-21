@@ -327,7 +327,7 @@ Ov L< B^ O> M
 
 ### Ant Hill
 
-Pure puzzle.
+Pure puzzle. All 16 levels solved in game (2026-12-21).
 
 #### Level 1 (solved in game)
 ```
@@ -589,7 +589,7 @@ x  x  x  x  .  .
 x  x  x  x  1  .
 ```
 
-#### Level 16 (not yet confirmed in game)
+#### Level 16 (solved in game)
 ```
 x..xxxxx
 .4.xxxxx
@@ -613,4 +613,18 @@ x  x  x  x  x  x  .  .
 
 ### Caterpillar
 
-Mainly puzzles, plus searching the map (Claude can only help with the puzzles). No levels yet.
+Mainly puzzles, plus searching the map (Claude can only help with the puzzles).
+
+#### Level 1 (not yet confirmed in game)
+```
+...
+2x.
+..x
+Given: 1 yellow, 1 lime, 1 orange, 1 blue
+```
+4 solutions: one placement, and the orange can face any way.
+```
+Yv O< B<
+2  x  .
+L^ .  x
+```
