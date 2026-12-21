@@ -12,7 +12,9 @@ Level file (<Section>/levels/LevelN.txt):
     given Y3 L2                   # colour letter + count
     board
     ##.1                          # . empty  # wall (raised block)  x flat but unplayable  M magnet  digit = number
-                                  # A adhesive head (see adjacency())
+                                  # A adhesive head (see adjacency()); A0 = adhesive head with number 0
+                                  # A row may be written as squares split by spaces (needed once any square
+                                  # is longer than one character, like A0): `A0 . . .`
     #.M.
     solution                      # written by --save; same grid, skulls as colour + direction
     #  #  .  1
@@ -78,6 +80,23 @@ ADHESIVE_REACH = "sides"
 _ADJ_CACHE = {}
 
 
+def is_adhesive(ch):
+    """An adhesive head, with or without a number on it (`A`, `A0`)."""
+    return ch[:1] == "A"
+
+
+def number_of(ch):
+    """The number a square carries (`3`, or `A0` for an adhesive head with a 0), else None."""
+    t = ch[1:] if ch[:1] == "A" else ch
+    return int(t) if t.isdigit() else None
+
+
+def board_text(grid):
+    """The board's rows as text: squares run together, or split by spaces if any square is longer than one character."""
+    sep = " " if any(len(ch) > 1 for row in grid for ch in row) else ""
+    return [sep.join(row) for row in grid]
+
+
 def adhesive_groups(grid):
     """[(heads, squares around them)] for each group of touching adhesive heads."""
     H, W = len(grid), len(grid[0])
@@ -88,7 +107,7 @@ def adhesive_groups(grid):
     seen = set()
     for r in range(H):
         for c in range(W):
-            if grid[r][c] != "A" or (r, c) in seen:
+            if not is_adhesive(grid[r][c]) or (r, c) in seen:
                 continue
             group, todo = set(), [(r, c)]
             while todo:  # heads stick to heads they touch on a side
@@ -96,10 +115,10 @@ def adhesive_groups(grid):
                 if q in group:
                     continue
                 group.add(q)
-                todo += [n for n in neighbours(*q) if inside(n) and grid[n[0]][n[1]] == "A"]
+                todo += [n for n in neighbours(*q) if inside(n) and is_adhesive(grid[n[0]][n[1]])]
             seen |= group
             touch = {(q[0] + dr, q[1] + dc) for q in group for dr, dc in around}
-            out.append((sorted(group), sorted(q for q in touch if inside(q) and grid[q[0]][q[1]] != "A")))
+            out.append((sorted(group), sorted(q for q in touch if inside(q) and not is_adhesive(grid[q[0]][q[1]]))))
     return out
 
 
@@ -144,11 +163,11 @@ def valid(grid, skulls):
                             if skulls[cell][1] != OPP[d]:
                                 return False
                             break
-            elif ch.isdigit():
+            elif number_of(ch) is not None:
                 # Rule 5: exactly that many skulls face the number (any distance).
                 facing = sum(1 for d in DIRS for cell in ray(grid, r, c, d)
                              if cell in skulls and skulls[cell][1] == OPP[d])
-                if facing != int(ch):
+                if facing != number_of(ch):
                     return False
     return True
 
@@ -160,7 +179,7 @@ def solve(grid, given, limit=None):
     few left), and the numbers together must still be reachable by the skulls left to place (`enough`)."""
     H, W = len(grid), len(grid[0])
     spots = [(r, c) for r in range(H) for c in range(W) if grid[r][c] == "."]
-    pieces = [(r, c) for r in range(H) for c in range(W) if grid[r][c] == "M" or grid[r][c].isdigit()]
+    pieces = [(r, c) for r in range(H) for c in range(W) if grid[r][c] == "M" or number_of(grid[r][c]) is not None]
     total = sum(given.values())
     rays = {(p, d): list(ray(grid, *p, d)) for p in spots + pieces for d in DIRS}
     adj = adjacency(grid)
@@ -216,9 +235,9 @@ def solve(grid, given, limit=None):
                     und += 1
                 elif s and s[1] == OPP[d]:
                     sure += 1
-        return sure <= int(ch) <= sure + und
+        return sure <= number_of(ch) <= sure + und
 
-    numbers = [q for q in pieces if grid[q[0]][q[1]].isdigit()]
+    numbers = [q for q in pieces if number_of(grid[q[0]][q[1]]) is not None]
     # The most numbers one skull can face at once (numbers that share a line with it, ahead of it).
     per_skull = max([sum(1 for cell in rays[(p, d)] if cell in numbers) for p in spots for d in DIRS] or [0])
 
@@ -229,7 +248,7 @@ def solve(grid, given, limit=None):
             sure = sum(1 for d in DIRS for cell in rays[(q, d)]
                        if state.get(cell, EMPTY) and state.get(cell, EMPTY) is not UNDECIDED
                        and state[cell][1] == OPP[d])
-            need += max(0, int(grid[q[0]][q[1]]) - sure)
+            need += max(0, number_of(grid[q[0]][q[1]]) - sure)
         return need <= (total - placed) * per_skull
 
     left = dict(given)
@@ -295,7 +314,7 @@ def load(path):
         elif line.strip() in ("board", "solution"):
             section = line.strip()
         elif section == "board":
-            lv["board"].append(list(line.strip()))
+            lv["board"].append(line.split() if len(line.split()) > 1 else list(line.strip()))
         elif section == "solution":
             sol_rows.append(line.split())
         else:
@@ -309,6 +328,8 @@ def load(path):
             if len(row) != len(lv["board"][0]):
                 raise ValueError("%s: solution row %d has %d cells" % (path, r + 1, len(row)))
             for c, tok in enumerate(row):
+                if tok == lv["board"][r][c]:
+                    continue
                 if len(tok) == 2:
                     if lv["board"][r][c] != "." or tok[0] not in COLOURS or tok[1] not in DIRS:
                         raise ValueError("%s: bad skull %r at row %d col %d" % (path, tok, r + 1, c + 1))
@@ -321,7 +342,7 @@ def load(path):
 
 
 def show(grid, skulls):
-    return "\n".join(" ".join(skulls[(r, c)][0] + skulls[(r, c)][1] if (r, c) in skulls else ch + " "
+    return "\n".join(" ".join(skulls[(r, c)][0] + skulls[(r, c)][1] if (r, c) in skulls else ch.ljust(2)
                               for c, ch in enumerate(row)).rstrip()
                      for r, row in enumerate(grid))
 

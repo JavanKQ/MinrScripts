@@ -72,7 +72,7 @@ def write_level(lv, prev, nxt, sec):
     sol = sorted([r, c, col, d] for (r, c), (col, d) in (lv["solution"] or {}).items())
     data = {
         "name": lv["name"], "section": sec[1], "file": sec[0] + "/" + page_file(lv), "status": lv["status"] if sol else "unsolved",
-        "board": ["".join(r) for r in lv["board"]], "given": lv["given"], "solution": sol,
+        "board": lv["board"], "given": lv["given"], "solution": sol,
         "notes": lv["notes"], "colours": colour_table(), "wallsBlock": solver.WALLS_BLOCK_SIGHT,
         "adj": {"%d,%d" % k: sorted(v) for k, v in solver.adjacency(lv["board"]).items()},
         "glue": [{"heads": [list(q) for q in g], "touch": [list(q) for q in t]}
@@ -91,8 +91,9 @@ def mini_board(lv):
     cells = []
     for row in lv["board"]:
         for ch in row:
-            cls = {"#": "w", "x": "x", "M": "m", ".": "e", "A": "a"}.get(ch, "n")
-            inner = "M" if ch == "M" else (ch if ch.isdigit() else "")
+            cls = "a" if solver.is_adhesive(ch) else {"#": "w", "x": "x", "M": "m", ".": "e"}.get(ch, "n")
+            n = solver.number_of(ch)
+            inner = "M" if ch == "M" else ("" if n is None else str(n))
             cells.append('<i class="%s">%s</i>' % (cls, inner))
     return '<div class="mini" style="grid-template-columns:repeat(%d,22px)">%s</div>' % (
         len(lv["board"][0]), "".join(cells))
@@ -151,7 +152,7 @@ def md_levels(levels):
     for lv in levels:
         st = lv["status"] if lv["solution"] else "unsolved"
         out += ["#### %s (%s)" % (lv["name"], STATUS.get(st, "no answer yet")), "```"]
-        out += ["".join(r) for r in lv["board"]]
+        out += solver.board_text(lv["board"])
         out += ["Given: " + given_text(lv["given"]), "```"]
         out += [n for n in lv["notes"]]
         if lv["solution"]:
@@ -320,6 +321,7 @@ details ol,details ul{margin:6px 0;padding-left:20px}details li{margin:2px 0}det
 <div id="tip"></div>
 <script>
 const LV=__DATA__;
+const NUM=ch=>{const m=/^A?([0-9])$/.exec(ch);return m?+m[1]:null;},ADH=ch=>ch[0]==='A';
 const B=LV.board,H=B.length,W=B[0].length,COL=LV.colours,GIVEN=LV.given,SOL=LV.solution;
 const DIRS={'^':[-1,0],'>':[0,1],'v':[1,0],'<':[0,-1]},OPP={'^':'v','v':'^','<':'>','>':'<'},ORDER=['^','>','v','<'];
 const WORD={'^':'up','>':'right','v':'down','<':'left'},SIDE={'^':'above it','v':'below it','<':'to its left','>':'to its right'};
@@ -349,8 +351,8 @@ function analyse(S){
     if(ch==='M'){for(const d of ORDER)for(const [a,b] of ray(r,c,d)){const s=S.get(key(a,b));if(!s)continue;
         if(s.d!==OPP[d]){probs.push({t:`Magnet at ${where(r,c)}: the first skull ${SIDE[d]} (${cname(s.c)} at ${where(a,b)}) faces ${WORD[s.d]}; it must face ${WORD[OPP[d]]}, into the magnet`,cells:[key(r,c),key(a,b)],cls:'bad'});bad.add(key(r,c));bad.add(key(a,b));}
         break;}}
-    else if(/[0-9]/.test(ch)){const f=[];for(const d of ORDER)for(const [a,b] of ray(r,c,d)){const s=S.get(key(a,b));if(s&&s.d===OPP[d])f.push(key(a,b));}
-      if(f.length!==+ch){probs.push({t:`Number ${ch} at ${where(r,c)} is faced by ${f.length} skull${f.length===1?'':'s'} (needs exactly ${ch})`,cells:[key(r,c),...f],cls:'bad'});bad.add(key(r,c));}}
+    else if(NUM(ch)!==null){const n=NUM(ch),f=[];for(const d of ORDER)for(const [a,b] of ray(r,c,d)){const s=S.get(key(a,b));if(s&&s.d===OPP[d])f.push(key(a,b));}
+      if(f.length!==n){probs.push({t:`Number ${n} at ${where(r,c)} is faced by ${f.length} skull${f.length===1?'':'s'} (needs exactly ${n})`,cells:[key(r,c),...f],cls:'bad'});bad.add(key(r,c));}}
   }
   const todo=Object.entries(remaining(S)).filter(([l,n])=>n>0);
   if(todo.length)probs.push({t:'Still to place: '+todo.map(([l,n])=>`${n} ${cname(l)}`).join(', '),cells:[],cls:'todo'});
@@ -374,7 +376,7 @@ function build(){
   for(let c=0;c<W;c++){const e=document.createElement('div');e.className='lab';e.textContent=c+1;bd.appendChild(e);}
   for(let r=0;r<H;r++){const e=document.createElement('div');e.className='lab';e.textContent=r+1;bd.appendChild(e);
     for(let c=0;c<W;c++){const el=document.createElement('div'),ch=B[r][c],k=key(r,c);
-      el.className='cell '+(ch==='.'?'e':ch==='#'?'w':ch==='x'?'x':ch==='M'?'m':ch==='A'?'a':'n');el.style.fontSize=(sz*0.5)+'px';
+      el.className='cell '+(ch==='.'?'e':ch==='#'?'w':ch==='x'?'x':ch==='M'?'m':ADH(ch)?'a':'n');el.style.fontSize=(sz*0.5)+'px';
       el.onmouseenter=ev=>{hover=k;render();tip(ev);};el.onmousemove=tip;el.onmouseleave=()=>{if(hover===k){hover=null;render();}$('tip').style.display='none';};
       el.onclick=ev=>cellClick(r,c,ev);el.oncontextmenu=ev=>{ev.preventDefault();pickUp(k);};
       cellEl[k]=el;bd.appendChild(el);}}
@@ -389,20 +391,21 @@ function hoverInfo(M){
   if(ch==='M'){let lines=[];for(const d of ORDER){let first=null;for(const [a,b] of ray(r,c,d)){tint[key(a,b)]='#d63a3a33';const t=M.get(key(a,b));if(t&&!first){first=[a,b,t];}}
       if(first){const ok=first[2].d===OPP[d];lines.push(`${Cap(SIDE[d])}: ${cname(first[2].c)} faces ${WORD[first[2].d]} <span class="${ok?'ok':'bad'}">${ok?'✓':'✗ must face '+WORD[OPP[d]]}</span>`);tint[key(first[0],first[1])]='#d63a3a77';}}
     return {tint,text:`<b>Magnet</b>: the first skull in each direction must face it.`+(lines.length?'<br>'+lines.join('<br>'):'<br><span class="dim">No skulls in line yet</span>')};}
-  if(/[0-9]/.test(ch)){let f=0;for(const d of ORDER)for(const [a,b] of ray(r,c,d)){tint[key(a,b)]='#ffd86b22';const t=M.get(key(a,b));if(t&&t.d===OPP[d]){f++;tint[key(a,b)]='#ffd86b77';}}
-    return {tint,text:`<b>Number ${ch}</b>: faced by ${f}, needs exactly ${ch} <span class="${f==+ch?'ok':'bad'}">${f==+ch?'✓':'✗'}</span>`};}
+  if(NUM(ch)!==null){const n=NUM(ch);let f=0;if(ADH(ch))glueTint(r,c,tint);for(const d of ORDER)for(const [a,b] of ray(r,c,d)){tint[key(a,b)]='#ffd86b22';const t=M.get(key(a,b));if(t&&t.d===OPP[d]){f++;tint[key(a,b)]='#ffd86b77';}}
+    return {tint,text:`<b>${ADH(ch)?'Adhesive head with number':'Number'} ${n}</b>: faced by ${f}, needs exactly ${n} <span class="${f==n?'ok':'bad'}">${f==n?'✓':'✗'}</span>`+(ADH(ch)?'<br>Also <b>adhesive</b>: the squares around its group (purple) all count as next to each other.':'')};}
   if(ch==='.'&&mode==='practice'){const left=remaining(S)[sel]||0;return {tint,text:left>0?`Click to place ${an(sel).replace(cname(sel),'<b>'+cname(sel)+'</b>')} skull`:`No ${cname(sel)} skulls left`};}
   if(ch==='#')return {tint,text:'Wall'};
   if(ch==='x')return {tint,text:'Flat floor: no skull can go here, but skulls see across it'};
-  if(ch==='A'){const g=LV.glue.find(g=>g.heads.some(([a,b])=>a===r&&b===c));if(g){g.touch.forEach(([a,b])=>tint[key(a,b)]='#b06be055');g.heads.forEach(([a,b])=>tint[key(a,b)]='#ffffff22');}
+  if(ADH(ch)){glueTint(r,c,tint);
     return {tint,text:'<b>Adhesive</b>: every square around this group of adhesive heads counts as next to every other one (tinted).'};}
   return {tint,text:''};
 }
+function glueTint(r,c,tint){const g=LV.glue.find(g=>g.heads.some(([a,b])=>a===r&&b===c));if(g){g.touch.forEach(([a,b])=>{if(!tint[key(a,b)])tint[key(a,b)]='#b06be055';});g.heads.forEach(([a,b])=>tint[key(a,b)]='#ffffff22');}}
 function render(){
   const M=current(),A=analyse(M),full=mode==='practice'||step===SOL.length,hi=hoverInfo(M);
   document.body.classList.toggle('practice',mode==='practice');
   for(let r=0;r<H;r++)for(let c=0;c<W;c++){const k=key(r,c),el=cellEl[k],ch=B[r][c],s=M.get(k);
-    let inner=ch==='M'?MAGNET:/[0-9]/.test(ch)?`<span class="num">${ch}</span>`:'';
+    let inner=ch==='M'?MAGNET:NUM(ch)!==null?`<span class="num">${NUM(ch)}</span>`:'';
     if(s)inner=skullSVG(s.c,s.d);
     if(hi.tint[k])inner+=`<div class="tint" style="background:${hi.tint[k]}"></div>`;
     el.innerHTML=inner;
@@ -440,7 +443,7 @@ function tip(ev){const t=$('tip');if(!t.innerHTML){t.style.display='none';return
 function msg(t,cls){$('pmsg').className=cls||'';$('pmsg').innerHTML=t;}
 
 // ---------- practice ----------
-const STORE='skullerful:'+LV.file+':'+LV.board.join('/');
+const STORE='skullerful:'+LV.file+':'+LV.board.map(r=>r.join(' ')).join('/');
 function ser(m){return JSON.stringify([...m]);}
 function change(f){undo.push(ser(S));redo=[];f();flashK=null;save();render();}
 function save(){try{localStorage.setItem(STORE,ser(S));}catch(e){}}
@@ -467,7 +470,7 @@ function hint(){
   flashK=k0;msg('Hint: '+t+' <span class="dim">(Other answers can work too.)</span>','');render();
 }
 function copyBoard(){
-  const t=B.map((row,r)=>[...row].map((ch,c)=>{const s=S.get(key(r,c));return s?s.c+s.d:ch+' ';}).join(' ').trimEnd()).join('\n');
+  const t=B.map((row,r)=>[...row].map((ch,c)=>{const s=S.get(key(r,c));return s?s.c+s.d:ch.padEnd(2);}).join(' ').trimEnd()).join('\n');
   const o=$('copyout');o.style.display='block';o.value=LV.section+' '+LV.name+'\n'+t;o.select();
   (navigator.clipboard?navigator.clipboard.writeText(o.value):Promise.reject()).then(()=>msg('Board copied as text.','ok'),()=>{try{document.execCommand('copy');msg('Board copied as text.','ok');}catch(e){msg('Copy the text below.','dim');}});
 }
@@ -488,7 +491,7 @@ $('given').innerHTML=Object.entries(GIVEN).map(([l,n])=>`<span class="chip"><spa
 $('notes').innerHTML=LV.notes.map(esc).join('<br>');
 $('list').innerHTML=SOL.map(([r,c,l,d],i)=>`<div class="st"><span class="dot" style="background:${COL[l].hex}"></span>${i+1}. ${Cap(cname(l))}, ${where(r,c)}, facing ${WORD[d]}</div>`).join('');
 $('list').querySelectorAll('.st').forEach((e,i)=>e.onclick=()=>go(i+1));
-const used=new Set(Object.keys(GIVEN)),hasM=B.some(r=>r.includes('M')),hasN=B.some(r=>/[0-9]/.test(r));
+const used=new Set(Object.keys(GIVEN)),hasM=B.some(r=>r.includes('M')),hasN=B.some(r=>r.some(ch=>NUM(ch)!==null));
 $('rulesin').innerHTML='<ol>'+LV.rules.map(t=>`<li>${esc(t)}</li>`).join('')+'</ol><ul>'+
   Object.entries(COL).filter(([l])=>used.has(l)).map(([l,C])=>`<li><span class="dot" style="background:${C.hex}"></span> <b>${Cap(C.name)}</b>: ${esc(C.text)}.</li>`).join('')+
   '</ul><p>'+esc(LV.facing)+'</p>';

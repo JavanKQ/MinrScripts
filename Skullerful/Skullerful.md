@@ -6,7 +6,7 @@ The map has three sections: **Bee Canyon** (16 levels, all solved), **Ant Hill**
 ## Notation
 
 - Grids are written row by row, with north/"top" at the top. Rows and columns are counted from 1, starting at the top left.
-- Board: `.` empty square, `#` wall (a raised block), `x` flat floor where no skull can go (sight passes over it), `M` magnet, a digit is a number square, `A` adhesive head. Magnets, numbers and adhesive heads take up a square.
+- Board: `.` empty square, `#` wall (a raised block), `x` flat floor where no skull can go (sight passes over it), `M` magnet, a digit is a number square, `A` adhesive head, `A0` an adhesive head with a number on it (rows with one are written with spaces between squares). Magnets, numbers and adhesive heads take up a square.
 - Skulls: a colour letter followed by a direction: `^` up/north, `>` right/east, `v` down/south, `<` left/west.
 - Colours: `L` lime, `Y` yellow, `O` orange, `B` blue. The user may write lime as "g" (green).
 
@@ -26,6 +26,8 @@ Skulls face only north, east, south or west, never diagonally. Right-click place
 **"Facing" (confirmed by the user):** a skull faces *every* skull straight ahead of it, not only the first one. Magnets don't block the line. **Nothing blocks it:** not walls (`#`), not decorations such as coral fans or candles (`x`). Confirmed on level 15 (2026-12-21) with an answer that only works if a skull sees through a wall block and a coral fan. Only the board edge ends a line.
 
 **Adhesive heads (Caterpillar island 2, 2026-12-21):** some heads on the board have purple adhesive. Every square around an adhesive head (up, down, left, right) counts as *next to* every other square around it, so it links skulls on opposite sides for the yellow and orange rules. Adhesive heads that touch each other stick together into one group, linking every square around the whole group. Skulls can't go on them. Only squares sharing a side with a head count, not diagonals (the rule says "adjacent"). Assumed: adhesive doesn't affect sight, like magnets.
+
+**Numbered adhesive heads (Caterpillar island 3, 2026-12-21):** an adhesive head can carry a number (`A0`). It is both at once: it links the squares around it like any adhesive head, and exactly that many skulls must face it, like a number square.
 
 **Colours**
 | Colour | Rule |
@@ -791,7 +793,7 @@ O> Ov 2  .
 A  .  L^ x
 ```
 
-#### Level 12: Crown Jewels (not yet confirmed in game)
+#### Level 12: Crown Jewels (solved in game)
 ```
 xxA.A
 A.A.A
@@ -805,4 +807,16 @@ x  x  A  O< A
 A  O> A  .  A
 Y< A  .  A  O^
 x  A  .  A  Y>
+```
+
+#### Level 13: Seeing Seashells (not yet confirmed in game)
+```
+A0 . . .
+. . 0 .
+Given: 4 orange, 1 blue, 1 yellow
+```
+Island 3, level 1. New: an adhesive head can carry a number (A0 = adhesive head with a 0 on it). It links the squares around it like any adhesive head, and exactly that many skulls must face it.
+```
+A0 B> O> O^
+O< Ov 0  Y>
 ```

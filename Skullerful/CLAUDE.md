@@ -8,7 +8,7 @@ The map has three sections, one folder each. Rules and colours carry over betwee
 |---|---|---|---|
 | Bee Canyon | [Bee_Canyon/](Bee_Canyon/) | 16, pure puzzle | **All 16 solved in game** (2026-12-21) |
 | Ant Hill | [Ant_Hill/](Ant_Hill/) | 16, pure puzzle | **All 16 solved in game** (2026-12-21) |
-| Caterpillar | [Caterpillar/](Caterpillar/) | 39: mainly puzzles, plus searching the map, which Claude can't help with | Levels 1–4 solved in game (2026-12-21). Open world: puzzles can be played in any order and have names (given from level 5 on); levels 1–4 came in order |
+| Caterpillar | [Caterpillar/](Caterpillar/) | 39: mainly puzzles, plus searching the map, which Claude can't help with | Island 1 (levels 1–6) and island 2 (7–12) solved in game; island 3 started (2026-12-21). Open world: puzzles can be played in any order and have names (given from level 5 on); levels 1–4 came in order |
 
 | File | What |
 |---|---|
@@ -49,6 +49,7 @@ The map has three sections, one folder each. Rules and colours carry over betwee
 - **Sight passes through everything:** walls, decorations (coral fans, candles), magnets, numbers. Only the board edge ends a line. Confirmed on Bee Canyon 15 (2026-12-21), so `WALLS_BLOCK_SIGHT = False`. The solver still reports how many answers there would be if walls blocked; that's just a sanity check now.
 - The first three Bee Canyon levels the user sent were really levels 3, 4 and 5 (renumbered 2026-12-21).
 - **Adhesive heads** (`A`, Caterpillar island 2): every square around a group of touching adhesive heads counts as next to every other square around it. In code: `adjacency()` / `adhesive_groups()` in `solver.py` (used by `colour_ok()` and `solve()`), passed to the pages as `LV.adj` / `LV.glue`. Only squares sharing a side count, not diagonals: the user's rule says "adjacent", which in this game always means sharing a side (2026-12-21). `ADHESIVE_REACH = "all8"` is kept only as a fallback if that ever turns out wrong.
+- **Numbered adhesive heads** (`A0`, island 3): a square can now be more than one character, so a board row with one is written with spaces between squares (`A0 . . .`); `load()` splits it. Use `is_adhesive()` / `number_of()` in `solver.py` and `ADH()` / `NUM()` in the page script, never `== "A"` or `isdigit()` on a square.
 
 ## Caterpillar: the search parts
 

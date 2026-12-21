@@ -1,5 +1,5 @@
 name Level 12: Crown Jewels
-status unconfirmed
+status solved
 given Y2 O3
 board
 xxA.A
