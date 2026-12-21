@@ -1,6 +1,23 @@
 # Speedrun times
 
-## Personal best / world record: 18:26 (2026-12-14)
+## Personal best / world record: 17:25 (2026-12-14)
+
+Run straight after the 18:26, on the home PC, after about 10 attempts there.
+
+| Split | Time | Segment |
+|---|---|---|
+| Valley | 3:50 | 3:50 |
+| Enter Blue 2 | 5:10 | 1:20 |
+| Leave Blue 3 | 9:00 | 3:50 |
+| Enter Red 1 | 11:30 | 2:30 |
+| Leave Red 3 | 14:10 | 2:40 |
+| Finish (travel + The Heart) | 17:25 | 3:15 |
+
+The Heart is still the slowest to execute, but by less than before.
+
+- Previous PB / WR: 18:26 (beaten by 1:01)
+
+## 18:26 (2026-12-14)
 
 | Split | Time | Segment |
 |---|---|---|
@@ -18,5 +35,5 @@ A couple of misclicks, no routing mistakes.
 
 ## Estimates
 
-- TAS (perfect clicks, no server lag): about 15:00
-- Realistic human best: about 17:30
+- Sub-16: possible only with near-perfect play
+- TAS (perfect clicks, no server lag): probably under 10:00
