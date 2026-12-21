@@ -329,7 +329,7 @@ Ov L< B^ O> M
 
 Pure puzzle.
 
-#### Level 1 (not yet confirmed in game)
+#### Level 1 (solved in game)
 ```
 11.
 1..
@@ -341,6 +341,22 @@ Given: 2 yellow, 2 lime
 1  1  Y<
 1  L> L<
 .  Y> 1
+```
+
+#### Level 2 (not yet confirmed in game)
+```
+#..2
+....
+2...
+x1.x
+Given: 4 yellow, 1 lime
+```
+3 solutions.
+```
+#  Y> .  2
+.  Yv .  Y^
+2  .  Y< L<
+x  1  .  x
 ```
 
 ### Caterpillar
