@@ -411,7 +411,7 @@ The only solution.
 #  #  B^ Y^
 ```
 
-#### Level 6 (not yet confirmed in game)
+#### Level 6 (solved in game)
 ```
 ..x#
 .2..
@@ -425,6 +425,22 @@ L> L< x  #
 B> 2  Lv B<
 x  .  2  .
 x  x  L^ .
+```
+
+#### Level 7 (not yet confirmed in game)
+```
+.x.
+...
+...
+.x.
+Given: 2 yellow, 4 lime, 4 blue
+```
+96 solutions: every square is filled, the yellows (bottom corners) can face almost any way, and the limes/blues have 8 layouts.
+```
+L> x  L<
+B> Lv Bv
+B^ L^ B<
+Y< x  Y>
 ```
 
 ### Caterpillar

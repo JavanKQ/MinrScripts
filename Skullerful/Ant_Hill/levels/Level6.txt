@@ -1,5 +1,5 @@
 name Level 6
-status unconfirmed
+status solved
 given L4 B2
 board
 ..x#

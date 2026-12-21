@@ -1,0 +1,14 @@
+name Level 7
+status unconfirmed
+given Y2 L4 B4
+board
+.x.
+...
+...
+.x.
+solution
+L> x  L<
+B> Lv Bv
+B^ L^ B<
+Y< x  Y>
+note 96 solutions: every square is filled, the yellows (bottom corners) can face almost any way, and the limes/blues have 8 layouts.
