@@ -6,7 +6,7 @@ The map has three sections: **Bee Canyon** (16 levels, all solved), **Ant Hill**
 ## Notation
 
 - Grids are written row by row, with north/"top" at the top. Rows and columns are counted from 1, starting at the top left.
-- Board: `.` empty square, `#` wall (a raised block), `x` flat floor where no skull can go (sight passes over it), `M` magnet, a digit is a number square. Magnets and numbers take up a square.
+- Board: `.` empty square, `#` wall (a raised block), `x` flat floor where no skull can go (sight passes over it), `M` magnet, a digit is a number square, `A` adhesive head. Magnets, numbers and adhesive heads take up a square.
 - Skulls: a colour letter followed by a direction: `^` up/north, `>` right/east, `v` down/south, `<` left/west.
 - Colours: `L` lime, `Y` yellow, `O` orange, `B` blue. The user may write lime as "g" (green).
 
@@ -24,6 +24,8 @@ Rules carry over from level to level: every rule and colour learned so far appli
 Skulls face only north, east, south or west, never diagonally. Right-click places or picks up a skull.
 
 **"Facing" (confirmed by the user):** a skull faces *every* skull straight ahead of it, not only the first one. Magnets don't block the line. **Nothing blocks it:** not walls (`#`), not decorations such as coral fans or candles (`x`). Confirmed on level 15 (2026-12-21) with an answer that only works if a skull sees through a wall block and a coral fan. Only the board edge ends a line.
+
+**Adhesive heads (Caterpillar island 2, 2026-12-21):** some heads on the board have purple adhesive. Every square around an adhesive head (up, down, left, right) counts as *next to* every other square around it, so it links skulls on opposite sides for the yellow and orange rules. Adhesive heads that touch each other stick together into one group, linking every square around the whole group. Skulls can't go on them. Unconfirmed details: whether diagonal squares count as "around" (no answer has depended on it yet; the solver's `ADHESIVE_REACH` switches it) and whether adhesive affects sight (assumed not, like magnets).
 
 **Colours**
 | Colour | Rule |
@@ -710,15 +712,15 @@ B> O> L^ 2
 #### Level 7: Island 2, Level 1 (not yet confirmed in game)
 ```
 ...
-xxx
+AAA
 ...
 .x.
 Given: 2 yellow, 2 orange
 ```
-288 solutions: no numbers or magnets, only the colour rules. First level on island 2.
+144 solutions. First level with adhesive heads (A): the oranges at 3,1 and 3,3 both touch the adhesive row, so they count as next to each other. The user first sent the board with x where the adhesive heads are.
 ```
 .  .  .
-x  x  x
-O< O> Y<
-Y> x  .
+A  A  A
+O< .  O>
+Y< x  Y>
 ```

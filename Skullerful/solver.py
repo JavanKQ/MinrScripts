@@ -12,6 +12,7 @@ Level file (<Section>/levels/LevelN.txt):
     given Y3 L2                   # colour letter + count
     board
     ##.1                          # . empty  # wall (raised block)  x flat but unplayable  M magnet  digit = number
+                                  # A adhesive head (see adjacency())
     #.M.
     solution                      # written by --save; same grid, skulls as colour + direction
     #  #  .  1
@@ -70,12 +71,59 @@ def neighbours(r, c):
         yield r + dr, c + dc
 
 
+# Adhesive heads ('A', Caterpillar island 2): a group of touching adhesive heads makes every square
+# around the group "next to" every other square around it. ADHESIVE_REACH says which squares count as
+# around a head: "sides" (up/down/left/right) or "all8" (diagonals too).
+ADHESIVE_REACH = "sides"
+_ADJ_CACHE = {}
+
+
+def adhesive_groups(grid):
+    """[(heads, squares around them)] for each group of touching adhesive heads."""
+    H, W = len(grid), len(grid[0])
+    inside = lambda q: 0 <= q[0] < H and 0 <= q[1] < W
+    out = []
+    around = [(dr, dc) for dr in (-1, 0, 1) for dc in (-1, 0, 1) if (dr or dc)] if ADHESIVE_REACH == "all8" \
+        else list(DIRS.values())
+    seen = set()
+    for r in range(H):
+        for c in range(W):
+            if grid[r][c] != "A" or (r, c) in seen:
+                continue
+            group, todo = set(), [(r, c)]
+            while todo:  # heads stick to heads they touch on a side
+                q = todo.pop()
+                if q in group:
+                    continue
+                group.add(q)
+                todo += [n for n in neighbours(*q) if inside(n) and grid[n[0]][n[1]] == "A"]
+            seen |= group
+            touch = {(q[0] + dr, q[1] + dc) for q in group for dr, dc in around}
+            out.append((sorted(group), sorted(q for q in touch if inside(q) and grid[q[0]][q[1]] != "A")))
+    return out
+
+
+def adjacency(grid):
+    """For every square, the set of squares that count as next to it (sides, plus adhesive links)."""
+    key = (ADHESIVE_REACH, tuple(map(tuple, grid)))
+    if key in _ADJ_CACHE:
+        return _ADJ_CACHE[key]
+    H, W = len(grid), len(grid[0])
+    adj = {(r, c): {q for q in neighbours(r, c) if 0 <= q[0] < H and 0 <= q[1] < W}
+           for r in range(H) for c in range(W)}
+    for _, touch in adhesive_groups(grid):
+        for q in touch:
+            adj[q] |= set(touch) - {q}
+    _ADJ_CACHE[key] = adj
+    return adj
+
+
 def colour_ok(grid, skulls, pos, d):
     _, _, kind, n = COLOURS[skulls[pos][0]]
     if kind == "faces":
         return sum(cell in skulls for cell in ray(grid, *pos, d)) == n
     if kind == "next":
-        return sum(cell in skulls for cell in neighbours(*pos)) == n
+        return sum(cell in skulls for cell in adjacency(grid)[pos]) == n
     raise ValueError("unknown rule kind " + kind)
 
 
@@ -115,11 +163,13 @@ def solve(grid, given, limit=None):
     pieces = [(r, c) for r in range(H) for c in range(W) if grid[r][c] == "M" or grid[r][c].isdigit()]
     total = sum(given.values())
     rays = {(p, d): list(ray(grid, *p, d)) for p in spots + pieces for d in DIRS}
-    near = {p: [n for n in neighbours(*p) if 0 <= n[0] < H and 0 <= n[1] < W] for p in spots}
+    adj = adjacency(grid)
+    near = {p: sorted(adj[p]) for p in spots}
     UNDECIDED, EMPTY = None, ""
     state = {p: UNDECIDED for p in spots}  # squares that aren't spots never hold a skull
-    # What to re-check after deciding a square: skulls and pieces in its row or column.
-    related = {p: [q for q in spots + pieces if q[0] == p[0] or q[1] == p[1]] for p in spots}
+    # What to re-check after deciding a square: skulls and pieces in its row or column, and skulls
+    # next to it (through adhesive heads that can be anywhere).
+    related = {p: [q for q in spots + pieces if q[0] == p[0] or q[1] == p[1] or q in adj[p]] for p in spots}
 
     def count(cells):  # (skulls for sure, squares still undecided)
         sure = und = 0

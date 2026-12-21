@@ -41,6 +41,8 @@ MAIN_RULES = [
     "Two skulls of the same colour can't face the same direction.",
     "Magnet: in each of the 4 directions, the first skull must face the magnet.",
     "Number: exactly that many skulls face it (from any distance, straight ahead of them).",
+    "Adhesive (purple, from Caterpillar island 2): every square around a group of touching adhesive heads "
+    "counts as next to every other square around that group.",
 ]
 FACING_NOTE = ("A skull faces every square straight ahead of it, to the edge of the board: all skulls on "
                "that line count, not just the first. Magnets and numbers don't block the line. "
@@ -72,6 +74,9 @@ def write_level(lv, prev, nxt, sec):
         "name": lv["name"], "section": sec[1], "file": sec[0] + "/" + page_file(lv), "status": lv["status"] if sol else "unsolved",
         "board": ["".join(r) for r in lv["board"]], "given": lv["given"], "solution": sol,
         "notes": lv["notes"], "colours": colour_table(), "wallsBlock": solver.WALLS_BLOCK_SIGHT,
+        "adj": {"%d,%d" % k: sorted(v) for k, v in solver.adjacency(lv["board"]).items()},
+        "glue": [{"heads": [list(q) for q in g], "touch": [list(q) for q in t]}
+                 for g, t in solver.adhesive_groups(lv["board"])],
         "rules": MAIN_RULES, "facing": FACING_NOTE,
         "prev": page_file(prev) if prev else None, "next": page_file(nxt) if nxt else None,
         "prevName": prev["name"] if prev else "", "nextName": nxt["name"] if nxt else "",
@@ -86,7 +91,7 @@ def mini_board(lv):
     cells = []
     for row in lv["board"]:
         for ch in row:
-            cls = {"#": "w", "x": "x", "M": "m", ".": "e"}.get(ch, "n")
+            cls = {"#": "w", "x": "x", "M": "m", ".": "e", "A": "a"}.get(ch, "n")
             inner = "M" if ch == "M" else (ch if ch.isdigit() else "")
             cells.append('<i class="%s">%s</i>' % (cls, inner))
     return '<div class="mini" style="grid-template-columns:repeat(%d,22px)">%s</div>' % (
@@ -198,7 +203,7 @@ h2{margin:0;font-size:17px}
 .mini{display:grid;gap:3px;margin-bottom:10px}
 .mini i{width:22px;height:22px;border-radius:4px;font:700 12px/22px system-ui;text-align:center;font-style:normal}
 .mini .e{background:#2a2f3a}.mini .w{background:repeating-linear-gradient(45deg,#0c0d10 0 4px,#1a1c22 4px 8px)}
-.mini .x{background:#16181d}.mini .m{background:#2a2f3a;color:#e04848}.mini .n{background:#2b2a22;color:#ffd86b}
+.mini .x{background:#16181d}.mini .a{background:#6a2d8f}.mini .m{background:#2a2f3a;color:#e04848}.mini .n{background:#2b2a22;color:#ffd86b}
 .given{display:flex;gap:6px;flex-wrap:wrap;font-size:12.5px;color:#aab}
 .chip{display:inline-flex;align-items:center;gap:5px;padding:1px 8px 1px 4px;border-radius:12px;background:#262b36}
 .dot{width:12px;height:12px;border-radius:3px;display:inline-block;vertical-align:-1px}
@@ -270,6 +275,7 @@ details ol,details ul{margin:6px 0;padding-left:20px}details li{margin:2px 0}det
 .practice .cell.e{cursor:pointer}.practice .cell.e:hover{background:#323846}
 .cell.w{background:repeating-linear-gradient(45deg,#0c0d10 0 6px,#17191e 6px 12px)}
 .cell.x{background:radial-gradient(#2a2f3a 1.5px,transparent 2px) 0 0/12px 12px,#16181d;box-shadow:inset 0 0 0 1px #262a33}
+.cell.a{background:radial-gradient(circle at 40% 35%,#c58bf0,#7b34a8 55%,#4a1d6a);box-shadow:inset 0 0 0 1px #9b59c9}
 .cell.m{background:#262a33;box-shadow:inset 0 0 0 1px #3a4150}
 .cell.n{background:#2b2a22;box-shadow:inset 0 0 0 1px #5a5236}
 .num{font-weight:800;color:#ffd86b}
@@ -323,7 +329,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 // ---------- rules (same as solver.py) ----------
 function ray(r,c,d){const o=[],[dr,dc]=DIRS[d];r+=dr;c+=dc;while(r>=0&&r<H&&c>=0&&c<W){if(B[r][c]==='#'&&LV.wallsBlock)break;o.push([r,c]);r+=dr;c+=dc;}return o;}
-function nbrs(r,c){return ORDER.map(d=>[r+DIRS[d][0],c+DIRS[d][1]]).filter(([a,b])=>a>=0&&a<H&&b>=0&&b<W);}
+function nbrs(r,c){return LV.adj[key(r,c)]||[];}  // sides, plus squares linked by adhesive heads
 function colourCells(r,c,s){const k=COL[s.c].kind;if(k==='faces')return ray(r,c,s.d);if(k==='next')return nbrs(r,c);return null;}
 function colourCount(r,c,s,S){const cs=colourCells(r,c,s);return cs===null?null:cs.filter(([a,b])=>S.has(key(a,b))).length;}
 function colourProblem(r,c,s,S){
@@ -368,7 +374,7 @@ function build(){
   for(let c=0;c<W;c++){const e=document.createElement('div');e.className='lab';e.textContent=c+1;bd.appendChild(e);}
   for(let r=0;r<H;r++){const e=document.createElement('div');e.className='lab';e.textContent=r+1;bd.appendChild(e);
     for(let c=0;c<W;c++){const el=document.createElement('div'),ch=B[r][c],k=key(r,c);
-      el.className='cell '+(ch==='.'?'e':ch==='#'?'w':ch==='x'?'x':ch==='M'?'m':'n');el.style.fontSize=(sz*0.5)+'px';
+      el.className='cell '+(ch==='.'?'e':ch==='#'?'w':ch==='x'?'x':ch==='M'?'m':ch==='A'?'a':'n');el.style.fontSize=(sz*0.5)+'px';
       el.onmouseenter=ev=>{hover=k;render();tip(ev);};el.onmousemove=tip;el.onmouseleave=()=>{if(hover===k){hover=null;render();}$('tip').style.display='none';};
       el.onclick=ev=>cellClick(r,c,ev);el.oncontextmenu=ev=>{ev.preventDefault();pickUp(k);};
       cellEl[k]=el;bd.appendChild(el);}}
@@ -388,6 +394,8 @@ function hoverInfo(M){
   if(ch==='.'&&mode==='practice'){const left=remaining(S)[sel]||0;return {tint,text:left>0?`Click to place ${an(sel).replace(cname(sel),'<b>'+cname(sel)+'</b>')} skull`:`No ${cname(sel)} skulls left`};}
   if(ch==='#')return {tint,text:'Wall'};
   if(ch==='x')return {tint,text:'Flat floor: no skull can go here, but skulls see across it'};
+  if(ch==='A'){const g=LV.glue.find(g=>g.heads.some(([a,b])=>a===r&&b===c));if(g){g.touch.forEach(([a,b])=>tint[key(a,b)]='#b06be055');g.heads.forEach(([a,b])=>tint[key(a,b)]='#ffffff22');}
+    return {tint,text:'<b>Adhesive</b>: every square around this group of adhesive heads counts as next to every other one (tinted).'};}
   return {tint,text:''};
 }
 function render(){

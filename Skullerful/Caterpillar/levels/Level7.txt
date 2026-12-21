@@ -3,12 +3,12 @@ status unconfirmed
 given Y2 O2
 board
 ...
-xxx
+AAA
 ...
 .x.
 solution
 .  .  .
-x  x  x
-O< O> Y<
-Y> x  .
-note 288 solutions: no numbers or magnets, only the colour rules. First level on island 2.
+A  A  A
+O< .  O>
+Y< x  Y>
+note 144 solutions. First level with adhesive heads (A): the oranges at 3,1 and 3,3 both touch the adhesive row, so they count as next to each other. The user first sent the board with x where the adhesive heads are.
