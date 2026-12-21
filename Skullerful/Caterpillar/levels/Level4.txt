@@ -1,0 +1,14 @@
+name Level 4
+status solved
+given L2 O4
+board
+xMx.x
+..x.0
+x....
+x..Mx
+solution
+x  M  x  .  x
+.  .  x  Lv 0
+x  O^ L< Ov .
+x  O< O> M  x
+note 2 solutions: the lime at 3,3 can face left or right. The user first read the number at 2,5 as a 5 (impossible: only 4 squares can face it); it is a 0.

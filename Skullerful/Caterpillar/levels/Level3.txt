@@ -1,5 +1,5 @@
 name Level 3
-status unconfirmed
+status solved
 given L2 B3
 board
 x.x.

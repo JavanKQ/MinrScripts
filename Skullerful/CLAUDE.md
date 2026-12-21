@@ -8,7 +8,7 @@ The map has three sections, one folder each. Rules and colours carry over betwee
 |---|---|---|---|
 | Bee Canyon | [Bee_Canyon/](Bee_Canyon/) | 16, pure puzzle | **All 16 solved in game** (2026-12-21) |
 | Ant Hill | [Ant_Hill/](Ant_Hill/) | 16, pure puzzle | **All 16 solved in game** (2026-12-21) |
-| Caterpillar | [Caterpillar/](Caterpillar/) | 39: mainly puzzles, plus searching the map, which Claude can't help with | Levels 1–2 solved in game; level 3 sent (2026-12-21) |
+| Caterpillar | [Caterpillar/](Caterpillar/) | 39: mainly puzzles, plus searching the map, which Claude can't help with | Levels 1–4 solved in game (2026-12-21). Open world: puzzles can be played in any order and have names (given from level 5 on); levels 1–4 came in order |
 
 | File | What |
 |---|---|
@@ -25,6 +25,7 @@ The map has three sections, one folder each. Rules and colours carry over betwee
 2. **Check the input.** The user has corrected their own input more than once: the colour name, the layout, the skull count, the level number, a missing row, and row widths (`load()` refuses uneven rows, so ask). If the solver finds nothing, or many more answers than usual, ask before guessing.
    - The user wrote "green"/"g" when they meant **lime**, and once a lowercase `m` for a magnet. Digits in parentheses, like `(1)(1)`, are just ordinary number squares written apart so they don't read as `11`.
    - "Magenta" was renamed **orange** (same rule).
+   - A number the user reads as `5` may be a `0` (Caterpillar 4). If a number can't be reached by that many squares, say so and ask.
    - Squares a skull can't go on: `#` (raised block) or `x` (flat floor or decoration). Both are treated the same now that sight passes through everything.
 3. **New colour:** add it to `COLOURS` in `solver.py` (name, display colour, rule kind, number), and to the colour table in `Skullerful.md`. Rule kinds so far: `faces N` (lime 1, blue 2) and `next N` (yellow 1, orange 2). A new *kind* of rule needs code in `colour_ok()` and in `ok()` inside `solve()` in `solver.py`, AND in `colourCells()` in `viewer.py`'s page script. **New board piece** (like magnets or numbers): add it to `valid()` and `ok()` in `solver.py`, to `analyse()` and `hoverInfo()` in the page script, and to the cell drawing.
 4. Write `<Section>/levels/LevelN.txt` (`name Level N`, `status unconfirmed`, `given`, `board`). A new section needs its folder and its `levels/` folder; it's already in `SECTIONS`. Then, from the repo root:

@@ -643,7 +643,7 @@ M  .  Y< .
 x  Y^ O> M
 ```
 
-#### Level 3 (not yet confirmed in game)
+#### Level 3 (solved in game)
 ```
 x.x.
 ...1
@@ -657,4 +657,20 @@ x  .  x  .
 B> L< B< 1
 x  L^ .  .
 .  B^ x  x
+```
+
+#### Level 4 (solved in game)
+```
+xMx.x
+..x.0
+x....
+x..Mx
+Given: 2 lime, 4 orange
+```
+2 solutions: the lime at 3,3 can face left or right. The user first read the number at 2,5 as a 5 (impossible: only 4 squares can face it); it is a 0.
+```
+x  M  x  .  x
+.  .  x  Lv 0
+x  O^ L< Ov .
+x  O< O> M  x
 ```
