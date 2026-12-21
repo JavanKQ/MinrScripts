@@ -1,29 +1,58 @@
-"""Brute-force solver for Skullerful puzzles (zero.minr.org map).
+"""Brute-force solver for Skullerful puzzles (zero.minr.org map). Rules are in Skullerful.md.
 
-Usage:  py Skullerful/solver.py          (solves the LEVEL below)
-Edit LEVEL / GIVEN, run, read the solutions. Rules are in Skullerful.md.
+Usage (from the repo root):
+    py Skullerful/solver.py Skullerful/levels/Level4.txt            # list the solutions
+    py Skullerful/solver.py Skullerful/levels/Level4.txt --save 1   # write solution 1 into the level file
+    py Skullerful/solver.py Skullerful/levels/Level4.txt --check    # check the saved solution
+Then run  py Skullerful/viewer.py  to rebuild the viewer pages and the solutions in Skullerful.md.
 
-Grid characters:
-  .  empty square a skull can go on
-  #  wall
-  M  magnet
-  0-9 number (that many skulls must face it)
-Skull colours: L lime, Y yellow, O orange (add new ones in COLOUR_RULES).
-Directions: ^ up(north) > right v down < left.
+Level file (levels/LevelN.txt):
+    name Level 4
+    status unconfirmed            # or: solved (once it worked in game)
+    given Y3 L2                   # colour letter + count
+    board
+    ##.1                          # . empty  # wall  M magnet  digit = number square
+    #.M.
+    solution                      # written by --save; same grid, skulls as colour + direction
+    #  #  .  1
+    #  Y> M  .
+    note Anything worth remembering about the level.
+
+Skull directions: ^ up(north) > right v down < left. Colours are in COLOURS below.
 """
 import itertools
+import os
+import re
 import sys
 
 DIRS = {"^": (-1, 0), ">": (0, 1), "v": (1, 0), "<": (0, -1)}
 OPP = {"^": "v", "v": "^", "<": ">", ">": "<"}
+DIR_WORDS = {"^": "up", ">": "right", "v": "down", "<": "left"}
 
-# Unknowns, kept as switches so we can see whether an answer depends on them.
+# Each colour: name, display colour, rule kind, number. The viewer reads this table too, so a new
+# colour whose rule is one of these kinds only needs a line here. A new KIND of rule needs code in
+# colour_ok() below AND in colourProblem() in viewer.py.
+#   faces N : exactly N skulls anywhere straight ahead of it
+#   next  N : exactly N skulls orthogonally next to it
+COLOURS = {
+    "L": ("lime", "#80c71f", "faces", 1),
+    "Y": ("yellow", "#fed83d", "next", 1),
+    "O": ("orange", "#f9801d", "next", 2),
+}
+RULE_TEXT = {"faces": "faces exactly {n} skull{s}", "next": "is next to exactly {n} skull{s}"}
+
+# Unknown so far: do walls block a skull's line of sight? The answers so far never depended on it;
+# the solver reports both so we notice when one does.
 WALLS_BLOCK_SIGHT = True
 
 
+def rule_text(letter):
+    name, _, kind, n = COLOURS[letter]
+    return RULE_TEXT[kind].format(n=n, s="" if n == 1 else "s")
+
+
 def ray(grid, r, c, d):
-    """Cells straight ahead of (r, c) in direction d, stopping at the board edge
-    (and at walls if WALLS_BLOCK_SIGHT)."""
+    """Cells straight ahead of (r, c) in direction d, to the board edge (or a wall if they block)."""
     dr, dc = DIRS[d]
     r, c = r + dr, c + dc
     while 0 <= r < len(grid) and 0 <= c < len(grid[0]):
@@ -33,36 +62,31 @@ def ray(grid, r, c, d):
         r, c = r + dr, c + dc
 
 
-def skulls_seen(grid, skulls, r, c, d):
-    return sum(1 for cell in ray(grid, r, c, d) if cell in skulls)
-
-
 def neighbours(r, c):
     for dr, dc in DIRS.values():
         yield r + dr, c + dc
 
 
-# Per-colour rules: f(grid, skulls, (r, c), direction) -> bool
-COLOUR_RULES = {
-    "L": lambda g, s, pos, d: skulls_seen(g, s, *pos, d) == 1,      # faces exactly one skull
-    "Y": lambda g, s, pos, d: sum(n in s for n in neighbours(*pos)) == 1,  # next to exactly one skull
-    "O": lambda g, s, pos, d: sum(n in s for n in neighbours(*pos)) == 2,  # orange: next to exactly two skulls
-}
+def colour_ok(grid, skulls, pos, d):
+    _, _, kind, n = COLOURS[skulls[pos][0]]
+    if kind == "faces":
+        return sum(cell in skulls for cell in ray(grid, *pos, d)) == n
+    if kind == "next":
+        return sum(cell in skulls for cell in neighbours(*pos)) == n
+    raise ValueError("unknown rule kind " + kind)
 
 
 def valid(grid, skulls):
-    # Rule 3: same colour, same direction not allowed.
-    seen = set(skulls.values())
-    if len(seen) != len(skulls):
+    # Rule 3: two skulls of one colour never face the same way.
+    if len(set(skulls.values())) != len(skulls):
         return False
-    # Colour rules.
-    for pos, (col, d) in skulls.items():
-        if not COLOUR_RULES[col](grid, skulls, pos, d):
+    for pos, (_, d) in skulls.items():
+        if not colour_ok(grid, skulls, pos, d):
             return False
     for r, row in enumerate(grid):
         for c, ch in enumerate(row):
             if ch == "M":
-                # Rule 4: first skull in each direction faces the magnet.
+                # Rule 4: the first skull in each direction faces the magnet.
                 for d in DIRS:
                     for cell in ray(grid, r, c, d):
                         if cell in skulls:
@@ -70,12 +94,9 @@ def valid(grid, skulls):
                                 return False
                             break
             elif ch.isdigit():
-                # Number: exactly that many skulls face it (any distance).
-                facing = 0
-                for d in DIRS:
-                    for cell in ray(grid, r, c, d):
-                        if cell in skulls and skulls[cell][1] == OPP[d]:
-                            facing += 1
+                # Rule 5: exactly that many skulls face the number (any distance).
+                facing = sum(1 for d in DIRS for cell in ray(grid, r, c, d)
+                             if cell in skulls and skulls[cell][1] == OPP[d])
                 if facing != int(ch):
                     return False
     return True
@@ -86,14 +107,8 @@ def solve(grid, given):
     pieces = [col for col, n in given.items() for _ in range(n)]
     sols = []
     for cells in itertools.permutations(spots, len(pieces)):
-        # Skip duplicate orderings of same-colour skulls.
-        ok = True
-        for i in range(len(pieces) - 1):
-            if pieces[i] == pieces[i + 1] and cells[i] > cells[i + 1]:
-                ok = False
-                break
-        if not ok:
-            continue
+        if any(pieces[i] == pieces[i + 1] and cells[i] > cells[i + 1] for i in range(len(pieces) - 1)):
+            continue  # same-colour skulls in another order: already tried
         for dirs in itertools.product(DIRS, repeat=len(pieces)):
             skulls = {cells[i]: (pieces[i], dirs[i]) for i in range(len(pieces))}
             if valid(grid, skulls):
@@ -101,29 +116,112 @@ def solve(grid, given):
     return sols
 
 
+# ---------- level files ----------
+
+def load(path):
+    lv = {"path": path, "name": os.path.splitext(os.path.basename(path))[0], "status": "unconfirmed",
+          "given": {}, "board": [], "solution": None, "notes": []}
+    section = None
+    sol_rows = []
+    for raw in open(path, encoding="utf-8"):
+        line = raw.rstrip()
+        if not line.strip():
+            continue
+        word = line.split()[0]
+        if word in ("name", "status", "given", "note"):
+            rest = line[len(word):].strip()
+            if word == "name":
+                lv["name"] = rest
+            elif word == "status":
+                lv["status"] = rest
+            elif word == "note":
+                lv["notes"].append(rest)
+            else:
+                for tok in rest.split():
+                    m = re.fullmatch(r"([A-Z])(\d+)", tok)
+                    if not m or m.group(1) not in COLOURS:
+                        raise ValueError("%s: bad given %r (colours: %s)" % (path, tok, " ".join(COLOURS)))
+                    lv["given"][m.group(1)] = int(m.group(2))
+            section = None
+        elif line.strip() in ("board", "solution"):
+            section = line.strip()
+        elif section == "board":
+            lv["board"].append(list(line.strip()))
+        elif section == "solution":
+            sol_rows.append(line.split())
+        else:
+            raise ValueError("%s: line outside a section: %r" % (path, line))
+    widths = {len(r) for r in lv["board"]}
+    if len(widths) != 1:
+        raise ValueError("%s: board rows have different widths %s" % (path, sorted(widths)))
+    if sol_rows:
+        skulls = {}
+        for r, row in enumerate(sol_rows):
+            if len(row) != len(lv["board"][0]):
+                raise ValueError("%s: solution row %d has %d cells" % (path, r + 1, len(row)))
+            for c, tok in enumerate(row):
+                if len(tok) == 2:
+                    if lv["board"][r][c] != "." or tok[0] not in COLOURS or tok[1] not in DIRS:
+                        raise ValueError("%s: bad skull %r at row %d col %d" % (path, tok, r + 1, c + 1))
+                    skulls[(r, c)] = (tok[0], tok[1])
+                elif tok != lv["board"][r][c]:
+                    raise ValueError("%s: solution row %d col %d is %r, board says %r"
+                                     % (path, r + 1, c + 1, tok, lv["board"][r][c]))
+        lv["solution"] = skulls
+    return lv
+
+
 def show(grid, skulls):
-    out = []
-    for r, row in enumerate(grid):
-        line = []
-        for c, ch in enumerate(row):
-            line.append(skulls[(r, c)][0] + skulls[(r, c)][1] if (r, c) in skulls else ch + " ")
-        out.append(" ".join(line))
-    return "\n".join(out)
+    return "\n".join(" ".join(skulls[(r, c)][0] + skulls[(r, c)][1] if (r, c) in skulls else ch + " "
+                              for c, ch in enumerate(row)).rstrip()
+                     for r, row in enumerate(grid))
 
 
-LEVEL = """
-#M..
-....
-#.M#
-#.##
-"""
-GIVEN = {"Y": 1, "L": 1, "O": 4}
+def save_solution(lv, skulls):
+    lines = open(lv["path"], encoding="utf-8").read().splitlines()
+    if "solution" in lines:  # drop the old solution block
+        i = lines.index("solution")
+        j = i + 1
+        while j < len(lines) and lines[j].strip() and lines[j].split()[0] not in ("name", "status", "given", "note", "board"):
+            j += 1
+        del lines[i:j]
+    i = lines.index("board") + 1 + len(lv["board"])
+    lines[i:i] = ["solution"] + show(lv["board"], skulls).splitlines()
+    open(lv["path"], "w", encoding="utf-8").write("\n".join(lines) + "\n")
 
-if __name__ == "__main__":
-    grid = [list(line) for line in LEVEL.strip().splitlines()]
+
+def main():
+    global WALLS_BLOCK_SIGHT
+    args = sys.argv[1:]
+    if not args:
+        print(__doc__)
+        return
+    lv = load(args[0])
+    grid, given = lv["board"], lv["given"]
+    if "--check" in args:
+        if not lv["solution"]:
+            print("no saved solution")
+            return
+        for block in (True, False):
+            WALLS_BLOCK_SIGHT = block
+            print("walls block sight=%s: saved solution %s" % (block, "OK" if valid(grid, lv["solution"]) else "FAILS"))
+        return
+    found = {}
     for block in (True, False):
         WALLS_BLOCK_SIGHT = block
-        sols = solve(grid, GIVEN)
-        print(f"walls block sight={block}: {len(sols)} solution(s)")
-        for s in sols[:int(sys.argv[1]) if len(sys.argv) > 1 else 10]:
-            print(show(grid, s), "\n")
+        found[block] = solve(grid, given)
+    WALLS_BLOCK_SIGHT = True
+    same = found[True] == found[False]
+    print("%d solution(s)%s" % (len(found[True]), "" if same else
+          " with walls blocking sight, %d without: THE ANSWER DEPENDS ON WALLS" % len(found[False])))
+    shown = int(args[args.index("--show") + 1]) if "--show" in args else 10
+    for i, s in enumerate(found[True][:shown], 1):
+        print("\n%d)\n%s" % (i, show(grid, s)))
+    if "--save" in args:
+        k = int(args[args.index("--save") + 1])
+        save_solution(lv, found[True][k - 1])
+        print("\nsaved solution %d into %s" % (k, lv["path"]))
+
+
+if __name__ == "__main__":
+    main()

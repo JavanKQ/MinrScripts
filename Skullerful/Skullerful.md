@@ -1,7 +1,7 @@
 # Skullerful: rules and solutions
 
 Skullerful is a puzzle map the user is **playing** (not building). This file keeps every rule and every level's solution.
-The solver is [solver.py](solver.py): put a level in `LEVEL` / `GIVEN`, then run `py Skullerful/solver.py`.
+Each level lives in [levels/](levels/) (`LevelN.txt`); the Solutions section below is generated from those files by [viewer.py](viewer.py), which also builds the viewer ([viewer/index.html](viewer/index.html)). See [CLAUDE.md](CLAUDE.md) for the workflow.
 
 ## Notation
 
@@ -34,6 +34,8 @@ Skulls face only north, east, south or west, never diagonally. Right-click place
 
 ## Solutions
 
+Generated from `levels/*.txt` by `viewer.py`: edit the level files, not this section.
+
 ### Level 1 (solved in game)
 ```
 ..#
@@ -42,7 +44,7 @@ M..
 ..#
 Given: 4 lime
 ```
-Solution (the only one):
+The only solution.
 ```
 Lv .  #
 M  .  .
@@ -58,7 +60,7 @@ L^ .  #
 .M##
 Given: 3 yellow, 2 lime
 ```
-There are 4 solutions; this is the one given to the user:
+4 solutions; this is the one used in game. First level with yellow and a number.
 ```
 #  #  .  1
 #  .  M  Y<
@@ -74,7 +76,7 @@ Y> M  #  #
 #.##
 Given: 1 yellow, 1 lime, 4 orange
 ```
-Only one way to place them (the yellow can face any direction):
+Only one placement; the yellow can face any direction. First level with orange (first called magenta).
 ```
 #  M  O< L<
 .  O^ Ov .

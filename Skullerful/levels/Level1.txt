@@ -1,0 +1,14 @@
+name Level 1
+status solved
+given L4
+board
+..#
+M..
+...
+..#
+solution
+Lv .  #
+M  .  .
+.  L> L<
+L^ .  #
+note The only solution.

@@ -1,9 +1,14 @@
 # Skullerful (a map the user plays)
 
-Skullerful is someone else's skull-placing puzzle map on Minr. The user is **playing** it, not building it, so there are no MSC scripts here. The user gives the rules and each level's layout; Claude gives back a solution.
+Skullerful is someone else's skull-placing puzzle map on Minr. The user is **playing** it, not building it, so there are no MSC scripts here. The user gives the rules and each level's layout, and Claude gives back a solution.
 
-- [Skullerful.md](Skullerful.md): every rule learned so far and every level's solution. This is the record: add each new rule and level there.
-- [solver.py](solver.py): brute-force solver. Put the level in `LEVEL` and the skulls in `GIVEN` at the bottom, add any new colour to `COLOUR_RULES`, then run `py Skullerful/solver.py` from the repo root. It lists all solutions twice, once with walls blocking sight and once without; so far the answers have never depended on that.
+| File | What |
+|---|---|
+| [Skullerful.md](Skullerful.md) | Every rule learned so far (written by hand) and every level's solution (the Solutions section is **generated**, don't edit it) |
+| [levels/](levels/) | One file per level (`LevelN.txt`): board, given skulls, status, saved solution, notes. **This is the source of truth.** Format: see the top of `solver.py` |
+| [solver.py](solver.py) | Brute-force solver + the rules in Python, and the colour table `COLOURS` |
+| [viewer.py](viewer.py) | Builds `viewer/LevelN.html` + `viewer/index.html` and the Solutions section of `Skullerful.md` |
+| [viewer/](viewer/) | The generated pages (committed). Open `viewer/index.html`; no internet needed |
 
 ## Working on a level
 
@@ -11,13 +16,25 @@ Skullerful is someone else's skull-placing puzzle map on Minr. The user is **pla
 2. **Check the input.** The user has corrected their own input more than once: the colour name, the layout, and the skull count. If the solver finds nothing, or finds many answers, ask before guessing.
    - The user wrote "green"/"g" when they meant **lime**.
    - "Magenta" was renamed **orange** (same rule).
-3. Run the solver and check the chosen answer by hand against every rule. Then reply with:
+3. **New colour:** add it to `COLOURS` in `solver.py` (name, display colour, rule kind, number), and to the colour table in `Skullerful.md`. Rule kinds so far: `faces N` (lime) and `next N` (yellow, orange). A new *kind* of rule needs code in `colour_ok()` in `solver.py` AND in `colourCells()` in `viewer.py`'s page script. **New board piece** (like magnets or numbers): add it to `valid()` in `solver.py`, to `analyse()` and `hoverInfo()` in the page script, and to the cell drawing.
+4. Write `levels/LevelN.txt` (`name`, `status unconfirmed`, `given`, `board`), then from the repo root:
+   ```
+   py Skullerful/solver.py Skullerful/levels/LevelN.txt            # lists every solution
+   py Skullerful/solver.py Skullerful/levels/LevelN.txt --save 1   # saves solution 1 into the file
+   py Skullerful/viewer.py                                          # rebuilds pages + Skullerful.md
+   ```
+   Add a `note` line (how many solutions, what's new in the level). `viewer.py` refuses to build if a saved solution breaks a rule.
+5. Check the chosen answer by hand against every rule. Then reply with:
    - the grid in the solver's notation (row 1 at the top, columns counted from the left, starting at 1);
    - a table: square, skull, direction;
    - a short check of each rule.
    If there are several solutions, give one and say how many exist.
-4. Save the level and answer in `Skullerful.md` marked "(not yet confirmed in game)". Once the user says it worked, change it to "(solved in game)". Commit and push after each change.
+6. Once the user says it worked, set `status solved` and rerun `viewer.py`. Commit and push after each change.
 
-## Status (2026-12-20)
+## The viewer
+
+Each level page has an **Answer** mode (step through the saved solution) and a **Practice** mode (place skulls yourself, with every rule checked live and broken ones outlined in red, plus Hint, Undo and Copy board). Hovering a skull, magnet or number shows what it looks at. The page checks rules in JavaScript (a copy of `solver.py`'s rules). When the rules change, re-test that the two agree. On 2026-12-21 they agreed on about 9,000 random boards across levels 1–3. The test drove headless Chrome (`chrome.exe --headless=new --user-data-dir=<temp> --dump-dom`; Edge printed nothing while the user's Edge was open). The page also shows a red banner if its rules reject the saved answer.
+
+## Status (2026-12-21)
 
 Levels 1–3 solved in game. Colours so far: lime, yellow, orange. Board pieces so far: magnets and numbers.

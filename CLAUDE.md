@@ -8,8 +8,9 @@ MSC 2.0 scripts for maps on zero.minr.org (Minecraft). See [References.md](Refer
 
 | Folder | Map | Status |
 |---|---|---|
+| [Chainweaver/](Chainweaver/) | Someone else's chain-sliding puzzle map the user *played*: solver, walkthroughs, 3D step-through viewer, speedrun times | All levels beaten; speedrunning (PB 17:25). Moved in from its own repo with history (2026-12-21). See `Chainweaver/CLAUDE.md`. |
 | [Ocean_Monument/](Ocean_Monument/) | Ocean temple puzzle (namespace `puzzle1`) | On the main map, in playtesting prep. **Reference material:** its scripts are tested on the server, so check them for working patterns before writing something new (see "Proven patterns" below). Don't change it while working on another map. |
-| [Skullerful/](Skullerful/) | Someone else's puzzle map the user is *playing*: rules, solutions per level and a brute-force solver | Levels 1–3 solved (2026-12-20). See `Skullerful/CLAUDE.md`; rules and solutions in `Skullerful/Skullerful.md`. |
+| [Skullerful/](Skullerful/) | Someone else's puzzle map the user is *playing*: rules, solutions per level and a brute-force solver | Levels 1–3 solved (2026-12-20). Viewer with answer + practice mode per level: `Skullerful/viewer/index.html`. See `Skullerful/CLAUDE.md`. |
 | [Vanta/](Vanta/) | "Vanta" (was "Black"): parkour + maze + puzzle in one map, each harder than black (namespace `vanta`) | Design stage (started 2026-12-14). Nothing built or scripted yet; a maze generator exists in `Vanta/tools/maze/`. |
 
 New maps get a new folder next to it (e.g. `Sky_Tower/`), with its own `CLAUDE.md`, test copies, `MainMap/` copies and tools as needed. Use a new namespace per map so variables never collide.
