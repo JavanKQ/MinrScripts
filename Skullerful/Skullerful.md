@@ -934,7 +934,7 @@ O> B^ O^ .
 x  .  .  M
 ```
 
-#### Level 20: Cloudy Prospects (not yet confirmed in game)
+#### Level 20: Cloudy Prospects (solved in game)
 ```
 x x x . . x
 x x . AM . .
@@ -952,7 +952,7 @@ B> .  .  O^ .  B<
 x  .  Y> x  M  x
 ```
 
-#### Level 21: Forgotten Faraday (not yet confirmed in game)
+#### Level 21: Forgotten Faraday (solved in game)
 ```
 . . . . .
 . AM . M .

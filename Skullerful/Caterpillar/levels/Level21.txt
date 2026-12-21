@@ -1,5 +1,5 @@
 name Level 21: Forgotten Faraday
-status unconfirmed
+status solved
 given O4 L4 B4
 note Island 4. First level with adhesive magnets (AM): a magnet that is also an adhesive head.
 board
