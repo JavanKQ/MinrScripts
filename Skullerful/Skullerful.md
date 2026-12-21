@@ -202,7 +202,7 @@ The only solution. First 7x7 board, and first with two numbers.
 #  #  #  x  x  L^ .
 ```
 
-### Level 11 (not yet confirmed in game)
+### Level 11 (solved in game)
 ```
 xM..x
 .....
@@ -218,4 +218,24 @@ B> .  Bv B< .
 .  .  M  .  .
 .  .  O^ O> M
 x  M  O< Ov x
+```
+
+### Level 12 (not yet confirmed in game)
+```
+x..3..
+1....M
+..xx..
+..Mx2.
+x....x
+x#..#x
+Given: 2 lime, 3 orange, 3 blue
+```
+2 solutions: the lime facing up can sit at 5,4 or 6,4. First level with three numbers.
+```
+x  B> L> 3  Bv .
+1  .  Ov O< O> M
+.  .  x  x  .  .
+.  .  M  x  2  .
+x  .  .  L^ B^ x
+x  #  .  .  #  x
 ```
