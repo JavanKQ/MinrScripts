@@ -461,7 +461,7 @@ x  x  .  .
 .  B^ .  L<
 ```
 
-#### Level 9 (not yet confirmed in game)
+#### Level 9 (solved in game)
 ```
 ...#
 ....
@@ -473,6 +473,24 @@ Given: 1 yellow, 1 lime, 4 orange
 Lv .  .  #
 Ov O> O^ .
 4  x  O< Y<
+```
+
+#### Level 10 (not yet confirmed in game)
+```
+#1.xx
+x...1
+..4.#
+1x..#
+xx.1#
+Given: 4 blue, 4 orange
+```
+The only solution.
+```
+#  1  .  x  x
+x  O> Bv .  1
+B> O^ 4  B< #
+1  x  O< Ov #
+x  x  B^ 1  #
 ```
 
 ### Caterpillar

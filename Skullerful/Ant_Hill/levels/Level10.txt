@@ -1,0 +1,16 @@
+name Level 10
+status unconfirmed
+given B4 O4
+board
+#1.xx
+x...1
+..4.#
+1x..#
+xx.1#
+solution
+#  1  .  x  x
+x  O> Bv .  1
+B> O^ 4  B< #
+1  x  O< Ov #
+x  x  B^ 1  #
+note The only solution.
