@@ -1,0 +1,20 @@
+name Level 15
+status unconfirmed
+given Y4 O4 B4
+board
+x#x..x##
+xM.....x
+x..xx.Mx
+M.xxxx..
+..x#xx..
+x.2xxM.x
+xxx..xxx
+solution
+x  #  x  Bv O> x  #  #
+x  M  .  O< B> Ov Yv x
+x  .  .  x  x  .  M  x
+M  .  x  x  x  x  .  .
+.  Y^ x  #  x  x  O^ B<
+x  Y> 2  x  x  M  Y< x
+x  x  x  B^ .  x  x  x
+note 6 solutions, all needing walls NOT to block sight (with walls blocking there are none, unless the coral fan at 3,4 blocked and the one at 6,5 did not). The coral fans are written x. 5,4 is a wall block (#).

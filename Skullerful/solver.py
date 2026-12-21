@@ -43,9 +43,10 @@ COLOURS = {
 RULE_TEXT = {"faces": "faces exactly {n} skull{s}", "next": "is next to exactly {n} skull{s}"}
 
 # 'x' squares are flat floor where no skull can go: sight always passes over them, like magnets.
-# Unknown so far: do walls (raised blocks, '#') block a skull's line of sight? The answers so far never depended on it;
-# the solver reports both so we notice when one does.
-WALLS_BLOCK_SIGHT = True
+# Walls ('#', raised blocks such as a wall block) do NOT block sight: level 15 only has answers that way
+# (if walls blocked, its two coral fans would have to behave differently). Levels 1-14 work either way.
+# The solver still tries both and warns when they differ, until this is confirmed in game.
+WALLS_BLOCK_SIGHT = False
 
 
 def rule_text(letter):
@@ -264,20 +265,22 @@ def main():
             WALLS_BLOCK_SIGHT = block
             print("walls block sight=%s: saved solution %s" % (block, "OK" if valid(grid, lv["solution"]) else "FAILS"))
         return
+    default = WALLS_BLOCK_SIGHT
     found = {}
-    for block in (True, False):
+    for block in (default, not default):
         WALLS_BLOCK_SIGHT = block
         found[block] = solve(grid, given)
-    WALLS_BLOCK_SIGHT = True
+    WALLS_BLOCK_SIGHT = default
     same = found[True] == found[False]
-    print("%d solution(s)%s" % (len(found[True]), "" if same else
-          " with walls blocking sight, %d without: THE ANSWER DEPENDS ON WALLS" % len(found[False])))
+    print("%d solution(s)%s" % (len(found[default]), "" if same else
+          " with walls %s sight, %d if they %s: THE ANSWER DEPENDS ON WALLS"
+          % ("blocking" if default else "NOT blocking", len(found[not default]), "don't" if default else "do")))
     shown = int(args[args.index("--show") + 1]) if "--show" in args else 10
-    for i, s in enumerate(found[True][:shown], 1):
+    for i, s in enumerate(found[default][:shown], 1):
         print("\n%d)\n%s" % (i, show(grid, s)))
     if "--save" in args:
         k = int(args[args.index("--save") + 1])
-        save_solution(lv, found[True][k - 1])
+        save_solution(lv, found[default][k - 1])
         print("\nsaved solution %d into %s" % (k, lv["path"]))
 
 
