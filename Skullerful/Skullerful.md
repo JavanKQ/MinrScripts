@@ -24,7 +24,7 @@ Rules carry over from level to level: every rule and colour learned so far appli
 
 Skulls face only north, east, south or west, never diagonally. Right-click places or picks up a skull.
 
-**"Facing" (confirmed by the user):** a skull faces *every* skull straight ahead of it, not only the first one. Magnets don't block the line. Walls (`#`) don't seem to block it either: level 15 (2026-12-21) only has answers if sight passes through walls, so the solver and viewer now assume that. Levels 1–14 work either way. The solver still tries both and warns when they differ.
+**"Facing" (confirmed by the user):** a skull faces *every* skull straight ahead of it, not only the first one. Magnets don't block the line. Not yet known whether walls (`#`) block it; the solver tries both and warns when they differ. Decorations such as coral fans and candles are written `x` (flat); level 15's answer was picked to work whether walls block or not, as long as coral fans don't.
 
 **Colours**
 | Colour | Rule |
@@ -288,16 +288,18 @@ x..xx.Mx
 M.xxxx..
 ..x#xx..
 x.2xxM.x
+x..M...x
 xxx..xxx
 Given: 4 yellow, 4 orange, 4 blue
 ```
-6 solutions, all needing walls NOT to block sight (with walls blocking there are none, unless the coral fan at 3,4 blocked and the one at 6,5 did not). The coral fans are written x. 5,4 is a wall block (#).
+18 solutions with walls see-through. 3,4 and 6,5 are coral fans (written x), 5,4 is a wall block (#). This answer works if walls are see-through, or if walls block but the coral fans do not; it fails only if both block (then 8 other answers exist). The user first sent it without row 7 (x..M...x).
 ```
-x  #  x  Bv O> x  #  #
-x  M  .  O< B> Ov Yv x
+x  #  x  Yv Bv x  #  #
+x  M  .  .  Y< .  .  x
 x  .  .  x  x  .  M  x
 M  .  x  x  x  x  .  .
-.  Y^ x  #  x  x  O^ B<
-x  Y> 2  x  x  M  Y< x
-x  x  x  B^ .  x  x  x
+.  Y^ x  #  x  x  O^ Y>
+x  O> 2  x  x  M  O< x
+x  Ov B> M  B< .  B^ x
+x  x  x  .  .  x  x  x
 ```

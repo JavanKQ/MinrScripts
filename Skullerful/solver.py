@@ -43,10 +43,9 @@ COLOURS = {
 RULE_TEXT = {"faces": "faces exactly {n} skull{s}", "next": "is next to exactly {n} skull{s}"}
 
 # 'x' squares are flat floor where no skull can go: sight always passes over them, like magnets.
-# Walls ('#', raised blocks such as a wall block) do NOT block sight: level 15 only has answers that way
-# (if walls blocked, its two coral fans would have to behave differently). Levels 1-14 work either way.
-# The solver still tries both and warns when they differ, until this is confirmed in game.
-WALLS_BLOCK_SIGHT = False
+# Unknown so far: do walls ('#', raised blocks such as a wall block) block a skull's line of sight?
+# No confirmed answer has depended on it; the solver tries both and warns when they differ.
+WALLS_BLOCK_SIGHT = True
 
 
 def rule_text(letter):
@@ -106,71 +105,94 @@ def valid(grid, skulls):
 
 
 def solve(grid, given):
-    """Every solution. First picks WHICH squares hold skulls: that alone decides how many skulls each
-    one faces or is next to (so which colours and directions it can have) and which skull is first in
-    line from each magnet (so that skull's direction). Then it fills in colours and directions."""
-    spots = [(r, c) for r, row in enumerate(grid) for c, ch in enumerate(row) if ch == "."]
+    """Every solution. Goes through the empty squares in reading order, giving each one "no skull" or
+    a colour + direction, and backs out as soon as any rule can no longer be met: a skull, number or
+    magnet is checked against the squares decided so far (too many already, or too few left)."""
+    H, W = len(grid), len(grid[0])
+    spots = [(r, c) for r in range(H) for c in range(W) if grid[r][c] == "."]
+    pieces = [(r, c) for r in range(H) for c in range(W) if grid[r][c] == "M" or grid[r][c].isdigit()]
     total = sum(given.values())
-    magnets = [(r, c) for r, row in enumerate(grid) for c, ch in enumerate(row) if ch == "M"]
-    rays = {(pos, d): list(ray(grid, *pos, d)) for pos in spots + magnets for d in DIRS}
-    sols = []
-    for filled in itertools.combinations(spots, total):
-        occ = set(filled)
-        forced = {}
-        ok = True
-        for m in magnets:  # rule 4
+    rays = {(p, d): list(ray(grid, *p, d)) for p in spots + pieces for d in DIRS}
+    near = {p: [n for n in neighbours(*p) if 0 <= n[0] < H and 0 <= n[1] < W] for p in spots}
+    UNDECIDED, EMPTY = None, ""
+    state = {p: UNDECIDED for p in spots}  # squares that aren't spots never hold a skull
+    # What to re-check after deciding a square: skulls and pieces in its row or column.
+    related = {p: [q for q in spots + pieces if q[0] == p[0] or q[1] == p[1]] for p in spots}
+
+    def count(cells):  # (skulls for sure, squares still undecided)
+        sure = und = 0
+        for q in cells:
+            s = state.get(q, EMPTY)
+            if s is UNDECIDED:
+                und += 1
+            elif s:
+                sure += 1
+        return sure, und
+
+    def ok(q):
+        ch = grid[q[0]][q[1]]
+        if ch == ".":
+            s = state[q]
+            if not s:
+                return True
+            col, d = s
+            _, _, kind, n = COLOURS[col]
+            if kind == "faces":
+                sure, und = count(rays[(q, d)])
+            elif kind == "next":
+                sure, und = count(near[q])
+            else:
+                raise ValueError("unknown rule kind " + kind)
+            return sure <= n <= sure + und
+        if ch == "M":  # rule 4: the first skull in each direction faces the magnet
             for d in DIRS:
-                first = next((cell for cell in rays[(m, d)] if cell in occ), None)
-                if first is not None:
-                    if forced.setdefault(first, OPP[d]) != OPP[d]:
-                        ok = False
-        if not ok:
-            continue
-        options = []
-        for pos in filled:
-            dirs = [forced[pos]] if pos in forced else list(DIRS)
-            near = sum(n in occ for n in neighbours(*pos))
-            opts = []
-            for col, (_, _, kind, n) in COLOURS.items():
-                if col not in given:
-                    continue
-                for d in dirs:
-                    if kind == "faces":
-                        if sum(cell in occ for cell in rays[(pos, d)]) == n:
-                            opts.append((col, d))
-                    elif kind == "next":
-                        if near == n:
-                            opts.append((col, d))
-                    else:
-                        raise ValueError("unknown rule kind " + kind)
-            if not opts:
-                ok = False
-                break
-            options.append(opts)
-        if not ok:
-            continue
-        order = sorted(range(total), key=lambda i: len(options[i]))  # most constrained first
-        left = dict(given)
-        used = set()  # (colour, direction) pairs: rule 3
-        skulls = {}
+                for cell in rays[(q, d)]:
+                    s = state.get(cell, EMPTY)
+                    if s is UNDECIDED:
+                        break
+                    if s:
+                        if s[1] != OPP[d]:
+                            return False
+                        break
+            return True
+        # rule 5: a number is faced by exactly that many skulls
+        sure = und = 0
+        for d in DIRS:
+            for cell in rays[(q, d)]:
+                s = state.get(cell, EMPTY)
+                if s is UNDECIDED:
+                    und += 1
+                elif s and s[1] == OPP[d]:
+                    sure += 1
+        return sure <= int(ch) <= sure + und
 
-        def fill(k):
-            if k == total:
-                if valid(grid, skulls):
-                    sols.append(dict(skulls))
-                return
-            i = order[k]
-            for col, d in options[i]:
-                if left[col] and (col, d) not in used:
-                    left[col] -= 1
-                    used.add((col, d))
-                    skulls[filled[i]] = (col, d)
-                    fill(k + 1)
-                    del skulls[filled[i]]
-                    used.discard((col, d))
-                    left[col] += 1
+    left = dict(given)
+    used = set()  # (colour, direction) pairs already placed: rule 3
+    sols = []
 
-        fill(0)
+    def go(i, placed):
+        if total - placed > len(spots) - i:
+            return
+        if i == len(spots):
+            skulls = {p: s for p, s in state.items() if s}
+            if valid(grid, skulls):
+                sols.append(skulls)
+            return
+        p = spots[i]
+        choices = [EMPTY] + [(col, d) for col in given if left[col] for d in DIRS if (col, d) not in used]
+        for s in choices:
+            state[p] = s
+            if s:
+                left[s[0]] -= 1
+                used.add(s)
+            if all(ok(q) for q in related[p]):
+                go(i + 1, placed + (1 if s else 0))
+            if s:
+                left[s[0]] += 1
+                used.discard(s)
+        state[p] = UNDECIDED
+
+    go(0, 0)
     sols.sort(key=lambda s: sorted(s.items()))
     return sols
 

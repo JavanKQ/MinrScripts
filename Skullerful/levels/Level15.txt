@@ -8,13 +8,15 @@ x..xx.Mx
 M.xxxx..
 ..x#xx..
 x.2xxM.x
+x..M...x
 xxx..xxx
 solution
-x  #  x  Bv O> x  #  #
-x  M  .  O< B> Ov Yv x
+x  #  x  Yv Bv x  #  #
+x  M  .  .  Y< .  .  x
 x  .  .  x  x  .  M  x
 M  .  x  x  x  x  .  .
-.  Y^ x  #  x  x  O^ B<
-x  Y> 2  x  x  M  Y< x
-x  x  x  B^ .  x  x  x
-note 6 solutions, all needing walls NOT to block sight (with walls blocking there are none, unless the coral fan at 3,4 blocked and the one at 6,5 did not). The coral fans are written x. 5,4 is a wall block (#).
+.  Y^ x  #  x  x  O^ Y>
+x  O> 2  x  x  M  O< x
+x  Ov B> M  B< .  B^ x
+x  x  x  .  .  x  x  x
+note 18 solutions with walls see-through. 3,4 and 6,5 are coral fans (written x), 5,4 is a wall block (#). This answer works if walls are see-through, or if walls block but the coral fans do not; it fails only if both block (then 8 other answers exist). The user first sent it without row 7 (x..M...x).
