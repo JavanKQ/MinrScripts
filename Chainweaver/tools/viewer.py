@@ -5,8 +5,8 @@ bamboo next, outlines the chains that will move with an arrow for the direction,
 move.  The walkthrough's own wording is shown beside it (parsed from levels/<Name>.txt).
 
 Usage:
-    .venv/Scripts/python viewer.py --all                       # every level -> levels/viewer/*.html
-    .venv/Scripts/python viewer.py LEVEL PLAN WALKTHROUGH OUT   # one level
+    py Chainweaver/tools/viewer.py --all                       # every level -> Chainweaver/viewer/*.html
+    py Chainweaver/tools/viewer.py LEVEL PLAN WALKTHROUGH OUT   # one level (WALKTHROUGH may be missing)
 
 In the page: Right/Left = next/previous click, Shift+Right/Left = next/previous step, Space = play,
 F = focus (fade blocks far from the action), W = walls, C = reset camera, drag = rotate,
@@ -185,14 +185,14 @@ def build(level, plan_path, walk_path):
                         'd': desc})
         st = new
     won = cw.won(lv, st)
-    sp = level[:-4] + '_stations.json'          # where to hover for each action (stations.py)
+    sp = level[:-4] + '_stations.json'          # where to hover for each action (made by stations.py, no longer kept)
     if os.path.exists(sp):
         sts = json.load(open(sp))['actions']
         if len(sts) == len(actions):
             for ac, t in zip(actions, sts):
                 ac['eye'] = t['eye']; ac['aim'] = t.get('aim', list(lv.coord[ac['x']]))
         else:
-            print('  note: %s does not match the plan - rerun stations.py' % sp)
+            print('  note: %s does not match the plan - stations.py is gone; delete the file or recreate it from git history' % sp)
 
     steps = []
     parsed = parse_walkthrough(walk_path)
@@ -252,7 +252,7 @@ def write(data, out):
 def main(argv):
     if argv and argv[0] == '--all':
         here = os.path.dirname(os.path.abspath(__file__))
-        outdir = os.path.join(here, 'levels', 'viewer')
+        outdir = os.path.join(here, '..', 'viewer')
         rows = []
         for plan in sorted(glob.glob(os.path.join(here, 'levels', 'source', '*_solution.txt'))):
             name = os.path.basename(plan)[:-len('_solution.txt')]
@@ -263,11 +263,11 @@ def main(argv):
             data = build(level, plan, walk)
             write(data, os.path.join(outdir, name + '.html'))
             rows.append((data['title'], name, data['sub'], 'cube' if data['cube'] else data['view']))
-            print('written levels/viewer/%s.html  (%s)' % (name, data['sub']))
+            print('written viewer/%s.html  (%s)' % (name, data['sub']))
         links = '\n'.join('<li><a href="%s.html">%s</a> <span>%s - %s</span></li>' % (n, t, s, 'flat' if k == 'flat' else '3D')
                           for t, n, s, k in rows)
         open(os.path.join(outdir, 'index.html'), 'w', encoding='utf-8').write(INDEX.replace('/*LINKS*/', links))
-        print('written levels/viewer/index.html')
+        print('written viewer/index.html')
         return
     if len(argv) != 4:
         sys.exit(__doc__)

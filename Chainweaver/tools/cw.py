@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Chainweaver solver toolkit (stdlib only).
 
-Rules implemented: see ../Instructions.md.  Every search here is bounded by
+Rules implemented: see ../Rules.md.  Every search here is bounded by
 Limits (states / seconds / memory) and stops cleanly instead of exhausting RAM.
 
 State = bytes, one byte per cell:  0 = empty, else (color+1)*2 + concrete.

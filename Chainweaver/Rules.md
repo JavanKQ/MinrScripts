@@ -1,3 +1,7 @@
+# Chainweaver rules
+
+The rules of the Chainweaver map as confirmed in game, then what later levels added, then strategy lessons. Useful when designing puzzles of this kind.
+
 Bamboo:
 Clicking a stained glass block with bamboo in hand will change the block into that color concrete, consuming a bamboo. Resetting the puzzle will refresh your bamboo.
 Puzzle Info:
@@ -56,4 +60,27 @@ Grid Notation (for sending layouts)
   - Both grids are the same width and their columns line up: column N of the intersection is column N in both grids.
 - Cells may sit outside the main rectangle (for example, the sea lantern may be past the wall with an empty cell between it and the grid). Note these explicitly.
 
-Future levels will introduce new rules/blocks. Add them here as they are confirmed.
+## Rules learned along the way (later levels)
+
+- Clicking a concrete end moves **every** chain ending there one step toward it, as long as
+  the cell beyond is empty. Two- and three-chain clicks both work in-game (Red 1 used
+  three-chain clicks).
+- When two of those chains move into the same cell, they still all move at once and one of them
+  takes the cell (Level 2: a red pair sliding left onto the top of the red column R r r R - the pair
+  moves on, leaving a red behind, the column moves up, and the cell gets the column's glass).
+  `tools/cw.py`'s `COLLIDE` sets this; which chain wins in other layouts is a guess.
+- Reach rule: you can only click or bamboo a block that has an empty neighbour inside the map.
+  The map edge doesn't count.
+- Powder (The Heart) falls straight down until something is under it, and becomes concrete when
+  it lands in water, using the water up. Before falling it is a fixed obstacle. A whole stack
+  falls together. Water blocks chains. Nothing else has gravity.
+
+## Strategy lessons from The Heart
+
+- Look for a hub: a cell from which lanes run to several lamps. In The Heart, layer 8's centre
+  fed all four wall lamps and the floor shaft.
+- Re-use pieces. A red pair can visit one area, make a boxed-in glass reachable, help light a
+  lamp and then walk away to do another job. The trick that saved the bamboo was double-corner
+  pieces that move diagonally across the level.
+- When a route is stuck, change the route. Proving each part of a wrong route is cheapest in
+  its own area doesn't help. Decide the order of the lamps first, then solve each step.
