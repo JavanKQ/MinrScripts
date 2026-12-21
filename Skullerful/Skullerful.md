@@ -985,7 +985,7 @@ Y> x  AM .
 x  Y^ L^ x
 ```
 
-#### Level 23: Gemerald Geode (not yet confirmed in game)
+#### Level 23: Gemerald Geode (solved in game)
 ```
 . . . AM
 A0 . . .
@@ -999,4 +999,20 @@ O< O^ O> AM
 A0 .  Yv .
 Ov Y> .  Y^
 x  .  AM Y<
+```
+
+#### Level 24 (not yet confirmed in game)
+```
+. . . x
+. . . .
+. AM . .
+. . . x
+Given: 4 orange, 3 blue, 1 lime
+```
+Island 4. Sent without a name. 212 solutions.
+```
+B> Bv O< x
+O> Lv Ov .
+.  AM .  .
+B^ O^ .  x
 ```

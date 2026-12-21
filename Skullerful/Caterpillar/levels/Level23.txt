@@ -1,5 +1,5 @@
 name Level 23: Gemerald Geode
-status unconfirmed
+status solved
 given Y4 O4
 board
 . . . AM
