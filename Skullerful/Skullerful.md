@@ -891,7 +891,7 @@ A  B> Ov L^ .
 A  A  .  Y> M
 ```
 
-#### Level 18: Painting Prowess (not yet confirmed in game)
+#### Level 18: Painting Prowess (solved in game)
 ```
 x x A . x
 x . A1 . .

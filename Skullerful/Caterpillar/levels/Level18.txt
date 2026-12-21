@@ -1,5 +1,5 @@
 name Level 18: Painting Prowess
-status unconfirmed
+status solved
 given L4 O1 B1
 board
 x x A . x
