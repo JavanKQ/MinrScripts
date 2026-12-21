@@ -111,3 +111,19 @@ Only one placement; the yellow can face any direction. First level with orange (
 #  O> M  #
 #  Y^ #  #
 ```
+
+### Level 6 (not yet confirmed in game)
+```
+M...
+#.M.
+#...
+###M
+Given: 3 lime, 4 orange
+```
+2 solutions; they differ in whether 2,2 and 3,3 hold the lime or the orange.
+```
+M  O< Lv .
+#  L> M  L<
+#  O> O^ Ov
+#  #  #  M
+```

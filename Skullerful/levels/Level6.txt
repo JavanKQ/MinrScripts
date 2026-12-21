@@ -1,0 +1,14 @@
+name Level 6
+status unconfirmed
+given L3 O4
+board
+M...
+#.M.
+#...
+###M
+solution
+M  O< Lv .
+#  L> M  L<
+#  O> O^ Ov
+#  #  #  M
+note 2 solutions; they differ in whether 2,2 and 3,3 hold the lime or the orange.
