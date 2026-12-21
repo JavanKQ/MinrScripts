@@ -1,5 +1,5 @@
 name Level 16: One Flow
-status unconfirmed
+status solved
 given O4 B2
 board
 . . .

@@ -855,7 +855,7 @@ A  .  .  O< A
 O> O^ A2 B^ .
 ```
 
-#### Level 16: One Flow (not yet confirmed in game)
+#### Level 16: One Flow (solved in game)
 ```
 . . .
 . A1 1
@@ -871,4 +871,22 @@ Given: 4 orange, 2 blue
 Ov A1 Bv
 A1 1  O>
 O< O^ B^
+```
+
+#### Level 17: Sentinel Spires (not yet confirmed in game)
+```
+M . . A A
+. . . . A
+A1 . 2 . A1
+A . . . .
+A A . . M
+Given: 2 yellow, 4 orange, 2 lime, 2 blue
+```
+253 solutions (none would work if adhesive reached diagonals). Two adhesive groups: the four heads top right (1,4 1,5 2,5 A1 at 3,5) and the four bottom left (A1 at 3,1, 4,1, 5,1, 5,2).
+```
+M  Y< Bv A  A
+O^ .  Lv .  A
+A1 O< 2  O> A1
+A  B> Ov L^ .
+A  A  .  Y> M
 ```
