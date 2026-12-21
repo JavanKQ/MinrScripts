@@ -11,7 +11,8 @@
 #   notes (which Room 4 needs). After typing "forget" in chat to
 #   confirm, the player gets a NEW song and Room 1 becomes
 #   unsolved, so they re-solve Room 1 (all 5 attempts) and can
-#   note the positions this time. Room 3 stays solved (its
+#   note the positions this time (and get new colour-mode
+#   switches, visual_toggles = 0, as with every new song). Room 3 stays solved (its
 #   answer never changes). Any Room 4 melody progress is cleared.
 #   If the player is on a team, they leave it: their online
 #   teammates are told right away and keep their own song.
@@ -90,6 +91,7 @@
 @done
 @var answer = notes.join(",")
 @var r1_wrong = 0
+@var visual_toggles = 0
 @var solved = false
 @var solved4 = false
 @var inst_started_at = 0L

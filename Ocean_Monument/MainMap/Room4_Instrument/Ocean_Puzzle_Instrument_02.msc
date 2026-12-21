@@ -41,7 +41,12 @@
 #     (Main map: the ceiling above the course, 11441 170 10988 to
 #     11446 171 10993, opens with it and closes with it, refilled with
 #     waxed oxidized cut copper and a sea lantern block at 11443-11444
-#     170-171 10990-10991; anyone inside is lifted onto 11442 171 10989.)
+#     170-171 10990-10991; anyone still inside didn't make it and is
+#     sent back down to stand at 11445 161 10992.)
+#     While the course rises, the procession is played back, one voice
+#     every 0.5s, to the player and online teammates (each at their own
+#     position; colour-mode players hear nothing). A coloured note also
+#     rises from each voice's PLAY button in turn, for everyone.
 #     Completing it leads to the Finish script (11), which
 #     clears all progress and the team.
 #   Only players who solved Rooms 1 and 3 can perform.
@@ -176,9 +181,11 @@
 @return
 @fi
 @player &3Oracle: &bThe ancient instrument sings, and the deep sings with it...
-@player &3Oracle: &bA path falls into being, like raindrops upon still water... Make haste, before it fades.
+@player &3Oracle: &bNot here, seeker. Return to the hall you crossed to reach me: there, a path falls into being like raindrops upon still water.
+@player &3Oracle: &bMake haste, before it fades.
 # --- Mark the melody as played (Finish checks this), for online teammates too ---
 @var solved4 = true
+@define String listeners = player.getUniqueId()
 @if team != ""
 @define String me = player.getUniqueId()
 @define Player p = player
@@ -188,7 +195,8 @@
 @if p != null
 @if team[p] == team && p.isOnline()
 @var solved4[p] = true
-@var p.sendMessage("§3Oracle: §b{{player.getName()}} has awakened the ancient instrument... a path falls into being like raindrops. Make haste!")
+@var listeners = listeners + "," + id
+@var p.sendMessage("§3Oracle: §b{{player.getName()}} has awakened the ancient instrument... in the hall before it, a path falls into being like raindrops. Make haste!")
 @fi
 @fi
 @fi
@@ -206,14 +214,47 @@
 @for String c in course.split(";")
 @bypass /setblock {{c}}
 @done
-@delay 20s
+# --- Play the procession back: one voice every 0.5s (10 ticks), to the
+# player and online teammates, each at their own position (colour mode:
+# no sound). A coloured note rises from each PLAY button, for everyone.
+@define String buttons = "11475 162 10990;11475 162 10994;11475 162 10986;11474 161 10991;11474 161 10989;11474 161 10995;11474 161 10987;11475 162 10992;11475 162 10988;11474 161 10993"
+@define String[] spots = buttons.split(";")
+@define String[] hues = String["0.000000", "0.041667", "0.083333", "0.125000", "0.166667", "0.208333", "0.250000", "0.291667", "0.333333", "0.375000", "0.416667", "0.458333", "0.500000", "0.541667", "0.583333", "0.625000", "0.666667", "0.708333", "0.750000", "0.791667", "0.833333", "0.875000", "0.916667", "0.958333", "1.000000"]
+@define String[] bxyz = String[]
+@define Int v = 0
+@define Int pitch = 0
+@define Player r = player
+@for String s in order.split(",")
+@var v = Int(s) - 1
+@var pitch = Int(notes[v])
+@if buttons != ""
+@var bxyz = spots[v].split(" ")
+@fi
+@for String id in listeners.split(",")
+@var r = Player(id)
+@if r != null
+@if r.isOnline()
+@if !visual_mode[r]
+@bypass /playsound minecraft:block.note_block.chime record {{r.getName()}} {{r.getX()}} {{r.getY()}} {{r.getZ()}} 1 {{pitches[pitch]}}
+@fi
+@if buttons != ""
+@bypass /particle minecraft:note {{bxyz[0]}}.5 {{bxyz[1]}}.4 {{bxyz[2]}}.5 {{hues[pitch]}} 0 0 1 0 force {{r.getName()}}
+@bypass /particle minecraft:note {{bxyz[0]}}.5 {{bxyz[1]}}.8 {{bxyz[2]}}.5 {{hues[pitch]}} 0 0 1 0 force {{r.getName()}}
+@fi
+@fi
+@fi
+@done
+@delay 10
+@done
+# (the procession took 100 ticks of the 20 seconds)
+@delay 300
 @if parkour_close_at <= closeAt
 @define String[] xyz = course.split(";")
 @for String c in course.split(";")
 @var xyz = c.split(" ")
 @bypass /setblock {{xyz[0]}} {{xyz[1]}} {{xyz[2]}} air
 @done
-# Close the hatch: lift anyone inside it onto the floor first
+# Close the hatch: anyone still inside it didn't make it out; send them back down
 @define Double hx = 0.0D
 @define Double hy = 0.0D
 @define Double hz = 0.0D
@@ -222,7 +263,8 @@
 @var hy = q.getY()
 @var hz = q.getZ()
 @if hx > 11440.7D && hx < 11447.3D && hy > 168.2D && hy < 172.0D && hz > 10987.7D && hz < 10994.3D
-@bypass /tp {{q.getName()}} 11442.5 172 10989.5
+@bypass /tp {{q.getName()}} 11445.5 161 10992.5
+@var q.sendMessage("§3Oracle: §bThe path fades beneath you, seeker... you were so close to the top. Sing the melody once more, and climb again.")
 @fi
 @done
 @bypass /fill 11441 170 10988 11446 171 10993 minecraft:waxed_oxidized_cut_copper

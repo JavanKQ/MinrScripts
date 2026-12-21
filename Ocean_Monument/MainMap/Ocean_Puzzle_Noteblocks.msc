@@ -27,6 +27,10 @@
 #   another team are dropped from the team first (no attempts
 #   used, no credit), and the rest are told who left.
 #   10 second cooldown between submissions.
+#   A new song also brings new colour-mode switches
+#   (visual_toggles = 0, for the whole team). The submitter is
+#   marked (entrance_ready_at = -1) so the Entrance doesn't write
+#   yet another song when they drop back in (2026-12-21).
 #
 # Requires (run once, before importing any Ocean Puzzle script):
 #   /namespace define puzzle1
@@ -276,6 +280,9 @@
 @var song = notes.join(",")
 @var answer = song
 @var r1_wrong = 0
+@var visual_toggles = 0
+# The Entrance skips its new song for this player's next drop (this one is already new)
+@var entrance_ready_at = -1L
 @player &3Oracle: &bA fifth false offering... The elders' patience is spent. The sea reclaims you.
 @else
 @if wrong == 1
@@ -302,6 +309,15 @@
 @fi
 @return
 @fi
+# Teammates' message, in singular where it fits
+@define String stray = "one note strays"
+@if wrong > 1
+@var stray = String(wrong) + " of the notes stray"
+@fi
+@define String forgive = "The elders will forgive one more. Never another."
+@if left > 1
+@var forgive = "The elders will forgive " + String(left) + " more."
+@fi
 @for String id in stay.split(",")
 @if id != me
 @var p = Player(id)
@@ -309,10 +325,11 @@
 @var r1_wrong[p] = r1_wrong
 @if left <= 0
 @var answer[p] = song
+@var visual_toggles[p] = 0
 # Teammates never die; they lose the song at once (so nobody keeps the old one with fresh attempts)
 @var p.sendMessage("§3Oracle: §b{{player.getName()}} made a fifth false offering, and the sea reclaims them... The elders' song is rewritten for you all.")
 @else
-@var p.sendMessage("§3Oracle: §b{{player.getName()}}'s offering was false... {{wrong}} of the notes stray. The elders will forgive {{left}} more.")
+@var p.sendMessage("§3Oracle: §b{{player.getName()}}'s offering was false... {{stray}}. {{forgive}}")
 @for Int j in list::range(0, 10)
 @if marks[j] == "1"
 @bypass /particle minecraft:happy_villager 11476.5 163.5 {{10968 + j}}.5 0.25 0.2 0.25 0 12 force {{p.getName()}}

@@ -22,6 +22,11 @@
 #   song and a message. Teammates who are offline or have
 #   joined another team are dropped from the team first, and
 #   the rest are told who left.
+#   A new song also brings new colour-mode switches
+#   (visual_toggles = 0, teammates too; 2026-12-21).
+#   After a 5th wrong submit, Submit has already written the new
+#   song and marked the player (entrance_ready_at = -1), so their
+#   next drop here writes nothing (once).
 #
 # Placement note:
 #   Must be on the checkpoint side of the one-way drop, where
@@ -37,6 +42,11 @@
 @fi
 # Falling between two bound blocks fires twice; ignore repeats for 5 s
 @define Long enteredAt = system::currentTimeMillis()
+# Back from a 5th wrong submit: Submit already gave the team a new song
+@if entrance_ready_at == -1L
+@var entrance_ready_at = enteredAt + 5000L
+@return
+@fi
 @if entrance_ready_at > enteredAt
 @return
 @fi
@@ -50,6 +60,7 @@
 @define String song = notes.join(",")
 @var answer = song
 @var r1_wrong = 0
+@var visual_toggles = 0
 @player &3Oracle: &bThe tides shift... the elders' song is sung anew.
 # --- Team check: drop teammates who are offline or on another team ---
 @define String me = player.getUniqueId()
@@ -106,6 +117,7 @@
 @if p != null
 @var answer[p] = song
 @var r1_wrong[p] = 0
+@var visual_toggles[p] = 0
 @var p.sendMessage("§3Oracle: §b{{player.getName()}} was claimed by the deep... the elders have composed a new song for you all.")
 @fi
 @fi

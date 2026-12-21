@@ -48,6 +48,7 @@ The tables below list every bind, for reference or for importing by hand.
 /variable define puzzle1 relative Long entrance_ready_at = 0L
 /variable define puzzle1 relative Boolean visual_mode = false
 /variable define puzzle1 relative Int visual_toggles = 0
+/variable define puzzle1 relative Long hearing_ready_at = 0L
 /variable define puzzle1 relative Boolean solved4 = false
 /variable define puzzle1 relative Boolean finished = false
 /variable define puzzle1 relative Long door_ready_at = 0L

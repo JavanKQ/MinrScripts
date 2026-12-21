@@ -195,6 +195,10 @@ PARKOUR_MATERIAL = "minecraft:sea_lantern"
 # Ceiling hatch opened with the course and closed with it (main map only)
 PARKOUR_HATCH_OPEN = ""
 PARKOUR_HATCH_CLOSE = ""
+# What the Oracle says on a correct melody (test: the course is in Room 4)
+SUCCESS_LINES = ("@player &3Oracle: &bThe ancient instrument sings, and the deep sings with it...\n"
+                 "@player &3Oracle: &bA path falls into being, like raindrops upon still water... Make haste, before it fades.\n")
+TEAM_SUCCESS = "has awakened the ancient instrument... a path falls into being like raindrops. Make haste!"
 # Seconds a player must wait between clicks on any door head.
 DOOR_COOLDOWN = 5
 # ---- MAIN MAP settings (py tools/gen_room_scripts.py main -> MainMap/) ----
@@ -220,17 +224,26 @@ MAIN = {
     # 2026-12-20: the ceiling above the course (the elders' room floor)
     # opens with the course and closes with it: air while open, then
     # waxed oxidized cut copper with a sea lantern block in the middle.
-    # Anyone in the hatch at closing is lifted to stand on 11442 171 10989.
+    # Anyone still in the hatch at closing didn't make it: they're sent
+    # back down to stand at 11445 161 10992 (feet; 2026-12-21, user), and
+    # told they were close.
+    # 2026-12-21 (user-approved lines): the course is in the hall before
+    # Room 4, so the Oracle sends players back out of the room.
+    "SUCCESS_LINES": ("@player &3Oracle: &bThe ancient instrument sings, and the deep sings with it...\n"
+                      "@player &3Oracle: &bNot here, seeker. Return to the hall you crossed to reach me: there, a path falls into being like raindrops upon still water.\n"
+                      "@player &3Oracle: &bMake haste, before it fades.\n"),
+    "TEAM_SUCCESS": "has awakened the ancient instrument... in the hall before it, a path falls into being like raindrops. Make haste!",
     "PARKOUR_HATCH_OPEN": (
         "# Open the ceiling hatch into the elders' resting place (before the panes)\n"
         "@bypass /fill 11441 170 10988 11446 171 10993 minecraft:air\n"),
     "PARKOUR_HATCH_CLOSE": (
-        "# Close the hatch: lift anyone inside it onto the floor first\n"
+        "# Close the hatch: anyone still inside it didn't make it out; send them back down\n"
         "@define Double hx = 0.0D\n@define Double hy = 0.0D\n@define Double hz = 0.0D\n"
         "@for Player q in Region(11440, 168, 10987, 11447, 172, 10994, block.getWorld()).getPlayersInside()\n"
         "@var hx = q.getX()\n@var hy = q.getY()\n@var hz = q.getZ()\n"
         "@if hx > 11440.7D && hx < 11447.3D && hy > 168.2D && hy < 172.0D && hz > 10987.7D && hz < 10994.3D\n"
-        "@bypass /tp {{q.getName()}} 11442.5 172 10989.5\n"
+        "@bypass /tp {{q.getName()}} 11445.5 161 10992.5\n"
+        "@var q.sendMessage(\"§3Oracle: §bThe path fades beneath you, seeker... you were so close to the top. Sing the melody once more, and climb again.\")\n"
         "@fi\n@done\n"
         "@bypass /fill 11441 170 10988 11446 171 10993 minecraft:waxed_oxidized_cut_copper\n"
         "@bypass /fill 11443 170 10990 11444 171 10991 minecraft:sea_lantern\n"),
@@ -493,7 +506,12 @@ INSTRUMENT = """# ==============================================================
 #     (Main map: the ceiling above the course, 11441 170 10988 to
 #     11446 171 10993, opens with it and closes with it, refilled with
 #     waxed oxidized cut copper and a sea lantern block at 11443-11444
-#     170-171 10990-10991; anyone inside is lifted onto 11442 171 10989.)
+#     170-171 10990-10991; anyone still inside didn't make it and is
+#     sent back down to stand at 11445 161 10992.)
+#     While the course rises, the procession is played back, one voice
+#     every 0.5s, to the player and online teammates (each at their own
+#     position; colour-mode players hear nothing). A coloured note also
+#     rises from each voice's PLAY button in turn, for everyone.
 #     Completing it leads to the Finish script (11), which
 #     clears all progress and the team.
 #   Only players who solved Rooms 1 and 3 can perform.
@@ -627,10 +645,9 @@ INSTRUMENT = """# ==============================================================
 @fi
 @return
 @fi
-@player &3Oracle: &bThe ancient instrument sings, and the deep sings with it...
-@player &3Oracle: &bA path falls into being, like raindrops upon still water... Make haste, before it fades.
-# --- Mark the melody as played (Finish checks this), for online teammates too ---
+@SUCCESS@# --- Mark the melody as played (Finish checks this), for online teammates too ---
 @var solved4 = true
+@define String listeners = player.getUniqueId()
 @if team != ""
 @define String me = player.getUniqueId()
 @define Player p = player
@@ -640,7 +657,8 @@ INSTRUMENT = """# ==============================================================
 @if p != null
 @if team[p] == team && p.isOnline()
 @var solved4[p] = true
-@var p.sendMessage("§3Oracle: §b{{player.getName()}} has awakened the ancient instrument... a path falls into being like raindrops. Make haste!")
+@var listeners = listeners + "," + id
+@var p.sendMessage("§3Oracle: §b{{player.getName()}} @TEAMSUCCESS@")
 @fi
 @fi
 @fi
@@ -656,7 +674,40 @@ INSTRUMENT = """# ==============================================================
 @HATCH_OPEN@@for String c in course.split(";")
 @bypass /setblock {{c}}
 @done
-@delay @PSECS@s
+# --- Play the procession back: one voice every 0.5s (10 ticks), to the
+# player and online teammates, each at their own position (colour mode:
+# no sound). A coloured note rises from each PLAY button, for everyone.
+@define String buttons = "@BUTTONS@"
+@define String[] spots = buttons.split(";")
+@define String[] hues = @COLORS@
+@define String[] bxyz = String[]
+@define Int v = 0
+@define Int pitch = 0
+@define Player r = player
+@for String s in order.split(",")
+@var v = Int(s) - 1
+@var pitch = Int(notes[v])
+@if buttons != ""
+@var bxyz = spots[v].split(" ")
+@fi
+@for String id in listeners.split(",")
+@var r = Player(id)
+@if r != null
+@if r.isOnline()
+@if !visual_mode[r]
+@bypass /playsound minecraft:block.note_block.chime record {{r.getName()}} {{r.getX()}} {{r.getY()}} {{r.getZ()}} 1 {{pitches[pitch]}}
+@fi
+@if buttons != ""
+@bypass /particle minecraft:note {{bxyz[0]}}.5 {{bxyz[1]}}.4 {{bxyz[2]}}.5 {{hues[pitch]}} 0 0 1 0 force {{r.getName()}}
+@bypass /particle minecraft:note {{bxyz[0]}}.5 {{bxyz[1]}}.8 {{bxyz[2]}}.5 {{hues[pitch]}} 0 0 1 0 force {{r.getName()}}
+@fi
+@fi
+@fi
+@done
+@delay 10
+@done
+# (the procession took 100 ticks of the @PSECS@ seconds)
+@delay @PREST@
 @if parkour_close_at <= closeAt
 @define String[] xyz = course.split(";")
 @for String c in course.split(";")
@@ -953,6 +1004,8 @@ if len(sys.argv) > 1 and sys.argv[1] == "main":
     PARKOUR_MATERIAL = MAIN["PARKOUR_MATERIAL"]
     PARKOUR_HATCH_OPEN = MAIN["PARKOUR_HATCH_OPEN"]
     PARKOUR_HATCH_CLOSE = MAIN["PARKOUR_HATCH_CLOSE"]
+    SUCCESS_LINES = MAIN["SUCCESS_LINES"]
+    TEAM_SUCCESS = MAIN["TEAM_SUCCESS"]
     DOOR_CORNERS = MAIN["DOOR_CORNERS"]
     DOOR_MATERIAL = MAIN["DOOR_MATERIAL"]
     DOOR_SPAN = MAIN["DOOR_SPAN"]
@@ -972,6 +1025,8 @@ def fill_inst(t):
     return (t.replace("@ORDINALS@", ORDINALS).replace("@SECS@", str(INST_SECONDS))
             .replace("@MS@", str(INST_SECONDS * 1000)).replace("@PSECS@", str(PARKOUR_SECONDS))
             .replace("@HATCH_OPEN@", PARKOUR_HATCH_OPEN).replace("@HATCH_CLOSE@", PARKOUR_HATCH_CLOSE).replace("@PITCHES@", PITCHES).replace("@UNTUNED@", UNTUNED).replace("@COLORS@", COLORS)
+            .replace("@SUCCESS@", SUCCESS_LINES).replace("@TEAMSUCCESS@", TEAM_SUCCESS)
+            .replace("@BUTTONS@", ";".join(INSTRUMENT_PLAY)).replace("@PREST@", str(PARKOUR_SECONDS * 20 - 100))
             .replace("@PMS@", str(PARKOUR_SECONDS * 1000)).replace("@COURSE@", ";".join(
                 b if len(b.split()) == 4 else b + " " + PARKOUR_MATERIAL for b in PARKOUR_BLOCKS)))
 

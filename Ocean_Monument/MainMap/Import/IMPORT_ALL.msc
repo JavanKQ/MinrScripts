@@ -30,6 +30,7 @@
 @command /variable define puzzle1 relative Long entrance_ready_at = 0L
 @command /variable define puzzle1 relative Boolean visual_mode = false
 @command /variable define puzzle1 relative Int visual_toggles = 0
+@command /variable define puzzle1 relative Long hearing_ready_at = 0L
 @command /variable define puzzle1 relative Boolean solved4 = false
 @command /variable define puzzle1 relative Boolean finished = false
 @command /variable define puzzle1 relative Long door_ready_at = 0L
@@ -161,17 +162,17 @@
 @command /s i w 11446 147 10992 Theta https://paste.minr.org/ozasohaneq
 # --- Entry ---
 # Ocean_Puzzle_Reset.msc
-@command /s i w 11443 147 10988 Theta https://paste.minr.org/pukebiduje
-@command /s i w 11443 147 10989 Theta https://paste.minr.org/pukebiduje
+@command /s i w 11443 147 10988 Theta https://paste.minr.org/xejeceyabi
+@command /s i w 11443 147 10989 Theta https://paste.minr.org/xejeceyabi
 # Maze/Maze_End.msc
 @command /s i i 11443 150 10988 Theta https://paste.minr.org/fivefuyelo
 # Ocean_Puzzle_Entrance.msc
-@command /s i w 11441 162 10975 Theta https://paste.minr.org/zoqixutoro
-@command /s i w 11442 162 10975 Theta https://paste.minr.org/zoqixutoro
-@command /s i w 11443 162 10975 Theta https://paste.minr.org/zoqixutoro
-@command /s i w 11444 162 10975 Theta https://paste.minr.org/zoqixutoro
-@command /s i w 11445 162 10975 Theta https://paste.minr.org/zoqixutoro
-@command /s i w 11446 162 10975 Theta https://paste.minr.org/zoqixutoro
+@command /s i w 11441 162 10975 Theta https://paste.minr.org/kahicexeho
+@command /s i w 11442 162 10975 Theta https://paste.minr.org/kahicexeho
+@command /s i w 11443 162 10975 Theta https://paste.minr.org/kahicexeho
+@command /s i w 11444 162 10975 Theta https://paste.minr.org/kahicexeho
+@command /s i w 11445 162 10975 Theta https://paste.minr.org/kahicexeho
+@command /s i w 11446 162 10975 Theta https://paste.minr.org/kahicexeho
 # --- Room 1 ---
 # Room1_Buttons/Ocean_Puzzle_Room1_Play_01.msc
 @command /s i i 11476 162 10968 Theta https://paste.minr.org/fofazokecu
@@ -214,7 +215,7 @@
 # Room1_Buttons/Ocean_Puzzle_Room1_Tune_10.msc
 @command /s i i 11476 163 10977 Theta https://paste.minr.org/ilubecalal
 # Ocean_Puzzle_Noteblocks.msc
-@command /s i i 11474 163 10978 Theta https://paste.minr.org/wewomataxi
+@command /s i i 11474 163 10978 Theta https://paste.minr.org/febovuvune
 # Ocean_Puzzle_Stairway.msc
 @command /s i i 11440 161 10975 Theta https://paste.minr.org/karoxurupa
 # Instructions/Ocean_Puzzle_Instructions_Room1.msc
@@ -222,9 +223,9 @@
 # Ocean_Puzzle_TeamConduit.msc
 @command /s i i 11460 161 10979 Theta https://paste.minr.org/uzezenekus
 # Ocean_Puzzle_Hearing.msc
-@command /s i i 11460 161 10966 Theta https://paste.minr.org/etaforosux
+@command /s i i 11460 161 10966 Theta https://paste.minr.org/koxinekuma
 # Ocean_Puzzle_Forget.msc
-@command /s i i 11444 161 10999 Theta https://paste.minr.org/vilafeqifu
+@command /s i i 11444 161 10999 Theta https://paste.minr.org/ecituqijih
 # --- Room 2 ---
 # Room2_Symbols/Ocean_Puzzle_Symbol_01.msc
 @command /s i i 11424 161 10977 Theta https://paste.minr.org/akobikimer
@@ -298,25 +299,25 @@
 @command /s i w 11459 236 11104 Theta https://paste.minr.org/ufiracazel
 # --- Room 4 ---
 # Room4_Instrument/Ocean_Puzzle_Instrument_01.msc
-@command /s i i 11475 162 10990 Theta https://paste.minr.org/dohulixiko
+@command /s i i 11475 162 10990 Theta https://paste.minr.org/dofopetine
 # Room4_Instrument/Ocean_Puzzle_Instrument_02.msc
-@command /s i i 11475 162 10994 Theta https://paste.minr.org/suwihatowi
+@command /s i i 11475 162 10994 Theta https://paste.minr.org/ixuvuvenav
 # Room4_Instrument/Ocean_Puzzle_Instrument_03.msc
-@command /s i i 11475 162 10986 Theta https://paste.minr.org/tanakihuwu
+@command /s i i 11475 162 10986 Theta https://paste.minr.org/meligociti
 # Room4_Instrument/Ocean_Puzzle_Instrument_04.msc
-@command /s i i 11474 161 10991 Theta https://paste.minr.org/hiziwepagu
+@command /s i i 11474 161 10991 Theta https://paste.minr.org/xanapepagi
 # Room4_Instrument/Ocean_Puzzle_Instrument_05.msc
-@command /s i i 11474 161 10989 Theta https://paste.minr.org/keqazasafe
+@command /s i i 11474 161 10989 Theta https://paste.minr.org/macilaguxu
 # Room4_Instrument/Ocean_Puzzle_Instrument_06.msc
-@command /s i i 11474 161 10995 Theta https://paste.minr.org/origukudod
+@command /s i i 11474 161 10995 Theta https://paste.minr.org/kikalawiva
 # Room4_Instrument/Ocean_Puzzle_Instrument_07.msc
-@command /s i i 11474 161 10987 Theta https://paste.minr.org/fokuhicere
+@command /s i i 11474 161 10987 Theta https://paste.minr.org/risizesutu
 # Room4_Instrument/Ocean_Puzzle_Instrument_08.msc
-@command /s i i 11475 162 10992 Theta https://paste.minr.org/cunoyonuvo
+@command /s i i 11475 162 10992 Theta https://paste.minr.org/otapedatoz
 # Room4_Instrument/Ocean_Puzzle_Instrument_09.msc
-@command /s i i 11475 162 10988 Theta https://paste.minr.org/alewubufuk
+@command /s i i 11475 162 10988 Theta https://paste.minr.org/hojahelebe
 # Room4_Instrument/Ocean_Puzzle_Instrument_10.msc
-@command /s i i 11474 161 10993 Theta https://paste.minr.org/ocuvapukal
+@command /s i i 11474 161 10993 Theta https://paste.minr.org/vekigihina
 # Room4_Instrument/Ocean_Puzzle_Instrument_Tune_01.msc
 @command /s i i 11476 162 10990 Theta https://paste.minr.org/liqazokupi
 # Room4_Instrument/Ocean_Puzzle_Instrument_Tune_02.msc

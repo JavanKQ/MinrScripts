@@ -13,18 +13,24 @@
 #   for colours. In colour mode (visual_mode), every puzzle chime
 #   (Room 2 symbols, Room 1 and Room 4 PLAY and TUNE buttons) shows
 #   three note particles in that pitch's colour (the colours a note
-#   block shows) in front of the player, seen only by them, and
+#   block shows) beside the clicked button/head, seen only by them, and
 #   plays NO sound for them. So nobody gets both inputs.
 #   The player types "yes" in chat to confirm (20 seconds).
-#   Each player can switch at most twice in total (visual_toggles),
-#   e.g. on, and back off if it was a mistake; then it's locked.
-#   Reset doesn't clear either (it's about the player, not the run).
+#   Each player can switch at most twice per song (visual_toggles),
+#   e.g. on, and back off if it was a mistake; then it's locked
+#   until the elders give them a new song (Entrance, a 5th wrong
+#   submit, Forget: each sets visual_toggles back to 0; 2026-12-21).
+#   The mode itself (visual_mode) is never cleared, so it carries
+#   over to the next song and the next run.
+#   A second click while the prompt is open is ignored
+#   (hearing_ready_at), so two prompts can't stack and flip twice.
 #   Known gap: a team shares a song, so a team mixing both modes
 #   has both inputs between them (allowed, to keep co-op open).
 #
 # Requires: puzzle1 namespace, including:
 #   /variable define puzzle1 relative Boolean visual_mode = false
 #   /variable define puzzle1 relative Int visual_toggles = 0
+#   /variable define puzzle1 relative Long hearing_ready_at = 0L
 #
 # Map coordinates used inside this script: none
 #
@@ -32,27 +38,34 @@
 #   Room 4 Instrument voices and Tune 1-10 (all check visual_mode)
 # ==============================================================
 @using puzzle1
+# A prompt is already open for this player: ignore the click
+@define Long clickedAt = system::currentTimeMillis()
+@if hearing_ready_at > clickedAt
+@return
+@fi
 @if visual_toggles >= 2
 @if visual_mode
-@player &7&o[Note] Colour mode is on for you. You've used both switches, so it can't be changed again.
+@player &7&o[Note] Colour mode is on for you. You've used both switches, so it can't be changed again until the elders give you a new song.
 @else
-@player &7&o[Note] Sound mode is on for you. You've used both switches, so it can't be changed again.
+@player &7&o[Note] Sound mode is on for you. You've used both switches, so it can't be changed again until the elders give you a new song.
 @fi
 @return
 @fi
+@var hearing_ready_at = clickedAt + 21000L
 @define String word = ""
 @if visual_mode
 @player &7&o[Note] Colour mode is on: the puzzle's chimes show as coloured notes instead of sound.
 @player &7&o[Note] Switch back to hearing the chimes? This is your last switch. Type "yes" in chat to confirm.
 @else
-@player &7&o[Note] Deaf or hard of hearing? Colour mode swaps every puzzle chime for a coloured note in front of you (the colours a note block shows for each pitch). You won't hear the chimes while it's on, and only you see the colours.
+@player &7&o[Note] Deaf or hard of hearing? Colour mode swaps every puzzle chime for a coloured note beside the button or head you click (the colours a note block shows for each pitch). You won't hear the chimes while it's on, and only you see the colours.
 @if visual_toggles == 0
-@player &7&o[Note] You can switch twice in total. Type "yes" in chat to turn colour mode on.
+@player &7&o[Note] You can switch twice for each song the elders give you. Type "yes" in chat to turn colour mode on.
 @else
 @player &7&o[Note] This is your last switch. Type "yes" in chat to turn colour mode on.
 @fi
 @fi
 @prompt 20s word §7§o[Note] Nothing changed.
+@var hearing_ready_at = 0L
 @if word.trim().toLowerCase() != "yes"
 @player &7&o[Note] Nothing changed.
 @return
@@ -60,7 +73,7 @@
 @var visual_mode = !visual_mode
 @var visual_toggles = visual_toggles + 1
 @if visual_mode
-@player &7&o[Note] Colour mode is on. Each chime now shows as a coloured note in front of you.
+@player &7&o[Note] Colour mode is on. Each chime now shows as a coloured note beside what you click.
 @else
 @player &7&o[Note] Sound mode is on. The chimes play again.
 @fi
