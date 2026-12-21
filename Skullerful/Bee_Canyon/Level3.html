@@ -89,7 +89,7 @@ details ol,details ul{margin:6px 0;padding-left:20px}details li{margin:2px 0}det
 <div id="tip"></div>
 <script>
 const LV={"name": "Level 3", "section": "Bee Canyon", "file": "Bee_Canyon/Level3.html", "status": "solved", "board": [[".", ".", "#"], ["M", ".", "."], [".", ".", "."], [".", ".", "#"]], "given": {"L": 4}, "solution": [[0, 0, "L", "v"], [2, 1, "L", ">"], [2, 2, "L", "<"], [3, 0, "L", "^"]], "notes": ["The only solution."], "colours": {"L": {"name": "lime", "hex": "#80c71f", "kind": "faces", "n": 1, "text": "faces exactly 1 skull"}, "Y": {"name": "yellow", "hex": "#fed83d", "kind": "next", "n": 1, "text": "is next to exactly 1 skull"}, "O": {"name": "orange", "hex": "#f9801d", "kind": "next", "n": 2, "text": "is next to exactly 2 skulls"}, "B": {"name": "blue", "hex": "#3c6fe0", "kind": "faces", "n": 2, "text": "faces exactly 2 skulls"}}, "wallsBlock": false, "adj": {"0,0": [[0, 1], [1, 0]], "0,1": [[0, 0], [0, 2], [1, 1]], "0,2": [[0, 1], [1, 2]], "1,0": [[0, 0], [1, 1], [2, 0]], "1,1": [[0, 1], [1, 0], [1, 2], [2, 1]], "1,2": [[0, 2], [1, 1], [2, 2]], "2,0": [[1, 0], [2, 1], [3, 0]], "2,1": [[1, 1], [2, 0], [2, 2], [3, 1]], "2,2": [[1, 2], [2, 1], [3, 2]], "3,0": [[2, 0], [3, 1]], "3,1": [[2, 1], [3, 0], [3, 2]], "3,2": [[2, 2], [3, 1]]}, "glue": [], "rules": ["Place every skull you're given.", "Every skull meets its colour's rule.", "Two skulls of the same colour can't face the same direction.", "Magnet: in each of the 4 directions, the first skull must face the magnet.", "Number: exactly that many skulls face it (from any distance, straight ahead of them).", "Adhesive (purple, from Caterpillar island 2): every square around a group of touching adhesive heads counts as next to every other square around that group."], "facing": "A skull faces every square straight ahead of it, to the edge of the board: all skulls on that line count, not just the first. Magnets and numbers don't block the line. Nothing blocks it: not walls, not decorations (confirmed on Bee Canyon level 15).", "prev": "Level2.html", "next": "Level4.html", "prevName": "Level 2", "nextName": "Level 4"};
-const NUM=ch=>{const m=/^A?([0-9])$/.exec(ch);return m?+m[1]:null;},ADH=ch=>ch[0]==='A';
+const NUM=ch=>{const m=/^A?([0-9])$/.exec(ch);return m?+m[1]:null;},ADH=ch=>ch[0]==='A',MAG=ch=>ch==='M'||ch==='AM';
 const B=LV.board,H=B.length,W=B[0].length,COL=LV.colours,GIVEN=LV.given,SOL=LV.solution;
 const DIRS={'^':[-1,0],'>':[0,1],'v':[1,0],'<':[0,-1]},OPP={'^':'v','v':'^','<':'>','>':'<'},ORDER=['^','>','v','<'];
 const WORD={'^':'up','>':'right','v':'down','<':'left'},SIDE={'^':'above it','v':'below it','<':'to its left','>':'to its right'};
@@ -116,7 +116,7 @@ function analyse(S){
   for(const ks of Object.values(g))if(ks.length>1){const s=S.get(ks[0]);
     probs.push({t:`${ks.length} ${cname(s.c)} skulls face ${WORD[s.d]} (${ks.map(k=>where(...unkey(k))).join(' and ')}): one colour can't face the same way twice`,cells:ks,cls:'bad'});ks.forEach(k=>bad.add(k));}
   for(let r=0;r<H;r++)for(let c=0;c<W;c++){const ch=B[r][c];
-    if(ch==='M'){for(const d of ORDER)for(const [a,b] of ray(r,c,d)){const s=S.get(key(a,b));if(!s)continue;
+    if(MAG(ch)){for(const d of ORDER)for(const [a,b] of ray(r,c,d)){const s=S.get(key(a,b));if(!s)continue;
         if(s.d!==OPP[d]){probs.push({t:`Magnet at ${where(r,c)}: the first skull ${SIDE[d]} (${cname(s.c)} at ${where(a,b)}) faces ${WORD[s.d]}; it must face ${WORD[OPP[d]]}, into the magnet`,cells:[key(r,c),key(a,b)],cls:'bad'});bad.add(key(r,c));bad.add(key(a,b));}
         break;}}
     else if(NUM(ch)!==null){const n=NUM(ch),f=[];for(const d of ORDER)for(const [a,b] of ray(r,c,d)){const s=S.get(key(a,b));if(s&&s.d===OPP[d])f.push(key(a,b));}
@@ -156,9 +156,9 @@ function hoverInfo(M){
   if(s){const C=COL[s.c],cs=colourCells(r,c,s)||[];cs.forEach(([a,b])=>tint[key(a,b)]=C.hex+'55');
     const n=colourCount(r,c,s,M),ok=n===C.n;
     return {tint,text:`<b>${Cap(C.name)}</b>, facing ${WORD[s.d]}<br>${C.kind==='faces'?'Faces':'Next to'} ${n} skull${n===1?'':'s'}, needs exactly ${C.n} <span class="${ok?'ok':'bad'}">${ok?'✓':'✗'}</span>`+(mode==='practice'?'<br><span class="dim">click = turn, right-click = pick up, arrows = face</span>':'')};}
-  if(ch==='M'){let lines=[];for(const d of ORDER){let first=null;for(const [a,b] of ray(r,c,d)){tint[key(a,b)]='#d63a3a33';const t=M.get(key(a,b));if(t&&!first){first=[a,b,t];}}
+  if(MAG(ch)){let lines=[];if(ADH(ch))glueTint(r,c,tint);for(const d of ORDER){let first=null;for(const [a,b] of ray(r,c,d)){tint[key(a,b)]='#d63a3a33';const t=M.get(key(a,b));if(t&&!first){first=[a,b,t];}}
       if(first){const ok=first[2].d===OPP[d];lines.push(`${Cap(SIDE[d])}: ${cname(first[2].c)} faces ${WORD[first[2].d]} <span class="${ok?'ok':'bad'}">${ok?'✓':'✗ must face '+WORD[OPP[d]]}</span>`);tint[key(first[0],first[1])]='#d63a3a77';}}
-    return {tint,text:`<b>Magnet</b>: the first skull in each direction must face it.`+(lines.length?'<br>'+lines.join('<br>'):'<br><span class="dim">No skulls in line yet</span>')};}
+    return {tint,text:`<b>${ADH(ch)?'Adhesive magnet':'Magnet'}</b>: the first skull in each direction must face it.`+(ADH(ch)?' Also adhesive: the squares around its group (purple) all count as next to each other.':'')+(lines.length?'<br>'+lines.join('<br>'):'<br><span class="dim">No skulls in line yet</span>')};}
   if(NUM(ch)!==null){const n=NUM(ch);let f=0;if(ADH(ch))glueTint(r,c,tint);for(const d of ORDER)for(const [a,b] of ray(r,c,d)){tint[key(a,b)]='#ffd86b22';const t=M.get(key(a,b));if(t&&t.d===OPP[d]){f++;tint[key(a,b)]='#ffd86b77';}}
     return {tint,text:`<b>${ADH(ch)?'Adhesive head with number':'Number'} ${n}</b>: faced by ${f}, needs exactly ${n} <span class="${f==n?'ok':'bad'}">${f==n?'✓':'✗'}</span>`+(ADH(ch)?'<br>Also <b>adhesive</b>: the squares around its group (purple) all count as next to each other.':'')};}
   if(ch==='.'&&mode==='practice'){const left=remaining(S)[sel]||0;return {tint,text:left>0?`Click to place ${an(sel).replace(cname(sel),'<b>'+cname(sel)+'</b>')} skull`:`No ${cname(sel)} skulls left`};}
@@ -173,7 +173,7 @@ function render(){
   const M=current(),A=analyse(M),full=mode==='practice'||step===SOL.length,hi=hoverInfo(M);
   document.body.classList.toggle('practice',mode==='practice');
   for(let r=0;r<H;r++)for(let c=0;c<W;c++){const k=key(r,c),el=cellEl[k],ch=B[r][c],s=M.get(k);
-    let inner=ch==='M'?MAGNET:NUM(ch)!==null?`<span class="num">${NUM(ch)}</span>`:'';
+    let inner=MAG(ch)?MAGNET:NUM(ch)!==null?`<span class="num">${NUM(ch)}</span>`:'';
     if(s)inner=skullSVG(s.c,s.d);
     if(hi.tint[k])inner+=`<div class="tint" style="background:${hi.tint[k]}"></div>`;
     el.innerHTML=inner;
@@ -259,7 +259,7 @@ $('given').innerHTML=Object.entries(GIVEN).map(([l,n])=>`<span class="chip"><spa
 $('notes').innerHTML=LV.notes.map(esc).join('<br>');
 $('list').innerHTML=SOL.map(([r,c,l,d],i)=>`<div class="st"><span class="dot" style="background:${COL[l].hex}"></span>${i+1}. ${Cap(cname(l))}, ${where(r,c)}, facing ${WORD[d]}</div>`).join('');
 $('list').querySelectorAll('.st').forEach((e,i)=>e.onclick=()=>go(i+1));
-const used=new Set(Object.keys(GIVEN)),hasM=B.some(r=>r.includes('M')),hasN=B.some(r=>r.some(ch=>NUM(ch)!==null));
+const used=new Set(Object.keys(GIVEN)),hasM=B.some(r=>r.some(MAG)),hasN=B.some(r=>r.some(ch=>NUM(ch)!==null));
 $('rulesin').innerHTML='<ol>'+LV.rules.map(t=>`<li>${esc(t)}</li>`).join('')+'</ol><ul>'+
   Object.entries(COL).filter(([l])=>used.has(l)).map(([l,C])=>`<li><span class="dot" style="background:${C.hex}"></span> <b>${Cap(C.name)}</b>: ${esc(C.text)}.</li>`).join('')+
   '</ul><p>'+esc(LV.facing)+'</p>';

@@ -6,7 +6,7 @@ The map has three sections: **Bee Canyon** (16 levels, all solved), **Ant Hill**
 ## Notation
 
 - Grids are written row by row, with north/"top" at the top. Rows and columns are counted from 1, starting at the top left.
-- Board: `.` empty square, `#` wall (a raised block), `x` flat floor where no skull can go (sight passes over it), `M` magnet, a digit is a number square, `A` adhesive head, `A0` an adhesive head with a number on it (rows with one are written with spaces between squares). Magnets, numbers and adhesive heads take up a square.
+- Board: `.` empty square, `#` wall (a raised block), `x` flat floor where no skull can go (sight passes over it), `M` magnet, a digit is a number square, `A` adhesive head, `A0` an adhesive head with a number on it, `AM` an adhesive magnet (rows with one are written with spaces between squares). Magnets, numbers and adhesive heads take up a square.
 - Skulls: a colour letter followed by a direction: `^` up/north, `>` right/east, `v` down/south, `<` left/west.
 - Colours: `L` lime, `Y` yellow, `O` orange, `B` blue. The user may write lime as "g" (green).
 
@@ -28,6 +28,8 @@ Skulls face only north, east, south or west, never diagonally. Right-click place
 **Adhesive heads (Caterpillar island 2, 2026-12-21):** some heads on the board have purple adhesive. Every square around an adhesive head (up, down, left, right) counts as *next to* every other square around it, so it links skulls on opposite sides for the yellow and orange rules. Adhesive heads that touch each other stick together into one group, linking every square around the whole group. Skulls can't go on them. Only squares sharing a side with a head count: the map defines adjacent as one block horizontally or vertically, never diagonally. Assumed: adhesive doesn't affect sight, like magnets.
 
 **Numbered adhesive heads (Caterpillar island 3, 2026-12-21):** an adhesive head can carry a number (`A0`). It is both at once: it links the squares around it like any adhesive head, and exactly that many skulls must face it, like a number square.
+
+**Adhesive magnets (Caterpillar island 4, 2026-12-21):** some magnets are also adhesive (`AM`) and look different from plain magnets. They follow the magnet rule and link the squares around them like any adhesive head.
 
 **Colours**
 | Colour | Rule |
@@ -934,20 +936,35 @@ x  .  .  M
 
 #### Level 20: Cloudy Prospects (not yet confirmed in game)
 ```
-xxx..x
-xx.M..
-......
-.M...x
-x..xMx
+x x x . . x
+x x . AM . .
+. . . . . .
+. M . . . x
+x . . x M x
 Given: 4 blue, 2 yellow, 2 orange
 ```
-16 solutions, every one with a yellow or orange beside a magnet, so this level depends on magnets not counting as neighbours (they never have: 17 accepted levels rely on it). If magnets counted there would be 14 different answers instead, e.g. row 1 Bv at 1,4 / Yv at 1,5, Y> at 2,3, B> at 3,1, O^ at 3,4, B< at 3,6, O< at 4,3, B^ at 4,4.
-Looks bugged in game (2026-12-21). The saved answer (correct by the rules of every earlier level) was refused with one orange "has 3 next to it". The magnets-count answer (row 1 Bv 1,4 Yv 1,5; Y> 2,3; B> 3,1; O^ 3,4; B< 3,6; O< 4,3; B^ 4,4) was refused with "a yellow has 2", "an orange has 1", "an orange has 3". No reading tested (magnets counting, diagonals, x squares counting, in any combination) gives those messages. Handsaw (level 19) showed the same kind of miscount.
-The user filed a bug report (2026-12-21) and skipped it for now; if the map gets fixed, try the saved answer again.
+Island 4. The magnet at 2,4 is an adhesive magnet (AM); first sent as a plain magnet, which made the game's counts look like a bug (a report was filed before this was found). The game's messages for the two refused answers match AM at 2,4 exactly. 6 solutions with only 2,4 adhesive; the saved one is one of 3 that also work if the magnets at 4,2 and 5,5 turn out adhesive too.
 ```
-x  x  x  Bv Y< x
-x  x  .  M  .  .
-.  .  B> O^ .  B<
-.  M  O< B^ Yv x
-x  .  .  x  M  x
+x  x  x  Bv Yv x
+x  x  .  AM .  .
+B> .  .  O^ .  B<
+.  M  O< B^ .  x
+x  .  Y> x  M  x
+```
+
+#### Level 21: Forgotten Faraday (not yet confirmed in game)
+```
+. . . . .
+. AM . M .
+. M . AM .
+. . . . .
+Given: 4 orange, 4 lime, 4 blue
+```
+Island 4. First level with adhesive magnets (AM): a magnet that is also an adhesive head.
+40 solutions.
+```
+Bv Lv B> Ov O>
+L> AM .  M  L<
+.  M  .  AM O<
+B^ L^ B< O^ .
 ```

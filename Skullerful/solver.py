@@ -12,7 +12,7 @@ Level file (<Section>/levels/LevelN.txt):
     given Y3 L2                   # colour letter + count
     board
     ##.1                          # . empty  # wall (raised block)  x flat but unplayable  M magnet  digit = number
-                                  # A adhesive head (see adjacency()); A0 = adhesive head with number 0
+                                  # A adhesive head (see adjacency()); A0 = adhesive head with number 0; AM = adhesive magnet
                                   # A row may be written as squares split by spaces (needed once any square
                                   # is longer than one character, like A0): `A0 . . .`
     #.M.
@@ -84,6 +84,11 @@ def is_adhesive(ch):
     return ch[:1] == "A"
 
 
+def is_magnet(ch):
+    """A magnet, plain (`M`) or adhesive (`AM`)."""
+    return ch in ("M", "AM")
+
+
 def number_of(ch):
     """The number a square carries (`3`, or `A0` for an adhesive head with a 0), else None."""
     t = ch[1:] if ch[:1] == "A" else ch
@@ -153,7 +158,7 @@ def valid(grid, skulls):
             return False
     for r, row in enumerate(grid):
         for c, ch in enumerate(row):
-            if ch == "M":
+            if is_magnet(ch):
                 # Rule 4: the first skull in each direction faces the magnet.
                 for d in DIRS:
                     for cell in ray(grid, r, c, d):
@@ -177,7 +182,7 @@ def solve(grid, given, limit=None):
     few left), and the numbers together must still be reachable by the skulls left to place (`enough`)."""
     H, W = len(grid), len(grid[0])
     spots = [(r, c) for r in range(H) for c in range(W) if grid[r][c] == "."]
-    pieces = [(r, c) for r in range(H) for c in range(W) if grid[r][c] == "M" or number_of(grid[r][c]) is not None]
+    pieces = [(r, c) for r in range(H) for c in range(W) if is_magnet(grid[r][c]) or number_of(grid[r][c]) is not None]
     total = sum(given.values())
     rays = {(p, d): list(ray(grid, *p, d)) for p in spots + pieces for d in DIRS}
     adj = adjacency(grid)
@@ -213,7 +218,7 @@ def solve(grid, given, limit=None):
             else:
                 raise ValueError("unknown rule kind " + kind)
             return sure <= n <= sure + und
-        if ch == "M":  # rule 4: the first skull in each direction faces the magnet
+        if is_magnet(ch):  # rule 4: the first skull in each direction faces the magnet
             for d in DIRS:
                 for cell in rays[(q, d)]:
                     s = state.get(cell, EMPTY)
