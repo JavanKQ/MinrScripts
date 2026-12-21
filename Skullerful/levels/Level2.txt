@@ -1,14 +1,14 @@
 name Level 2
-status solved
-given Y3 L2
+status unconfirmed
+given Y4
 board
-##.1
+##..
+1...
 #.M.
-....
-.M##
+###.
 solution
-#  #  .  1
-#  .  M  Y<
-Lv Yv .  L^
-Y> M  #  #
-note 4 solutions; this is the one used in game. First level with yellow and a number.
+#  #  Yv Y^
+1  Y< .  .
+#  Y> M  .
+#  #  #  .
+note 5 solutions (two placements; the top-right yellows can swap directions). First level with a number.

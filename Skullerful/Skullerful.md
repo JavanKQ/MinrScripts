@@ -36,7 +36,35 @@ Skulls face only north, east, south or west, never diagonally. Right-click place
 
 Generated from `levels/*.txt` by `viewer.py`: edit the level files, not this section.
 
-### Level 1 (solved in game)
+### Level 1 (not yet confirmed in game)
+```
+..M#
+#...
+Given: 2 yellow, 2 lime
+```
+The only solution. First level: yellow and lime.
+```
+L> Y> M  #
+#  .  Y^ L<
+```
+
+### Level 2 (not yet confirmed in game)
+```
+##..
+1...
+#.M.
+###.
+Given: 4 yellow
+```
+5 solutions (two placements; the top-right yellows can swap directions). First level with a number.
+```
+#  #  Yv Y^
+1  Y< .  .
+#  Y> M  .
+#  #  #  .
+```
+
+### Level 3 (solved in game)
 ```
 ..#
 M..
@@ -52,7 +80,7 @@ M  .  .
 L^ .  #
 ```
 
-### Level 2 (solved in game)
+### Level 4 (solved in game)
 ```
 ##.1
 #.M.
@@ -60,7 +88,7 @@ L^ .  #
 .M##
 Given: 3 yellow, 2 lime
 ```
-4 solutions; this is the one used in game. First level with yellow and a number.
+4 solutions; this is the one used in game.
 ```
 #  #  .  1
 #  .  M  Y<
@@ -68,7 +96,7 @@ Lv Yv .  L^
 Y> M  #  #
 ```
 
-### Level 3 (solved in game)
+### Level 5 (solved in game)
 ```
 #M..
 ....

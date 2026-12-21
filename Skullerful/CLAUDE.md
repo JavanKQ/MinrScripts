@@ -13,7 +13,7 @@ Skullerful is someone else's skull-placing puzzle map on Minr. The user is **pla
 ## Working on a level
 
 1. **Rules carry over from level to level.** A new level only adds rules or colours.
-2. **Check the input.** The user has corrected their own input more than once: the colour name, the layout, and the skull count. If the solver finds nothing, or finds many answers, ask before guessing.
+2. **Check the input.** The user has corrected their own input more than once: the colour name, the layout, the skull count, and the level number. If the solver finds nothing, or finds many answers, ask before guessing.
    - The user wrote "green"/"g" when they meant **lime**.
    - "Magenta" was renamed **orange** (same rule).
 3. **New colour:** add it to `COLOURS` in `solver.py` (name, display colour, rule kind, number), and to the colour table in `Skullerful.md`. Rule kinds so far: `faces N` (lime) and `next N` (yellow, orange). A new *kind* of rule needs code in `colour_ok()` in `solver.py` AND in `colourCells()` in `viewer.py`'s page script. **New board piece** (like magnets or numbers): add it to `valid()` in `solver.py`, to `analyse()` and `hoverInfo()` in the page script, and to the cell drawing.
@@ -33,8 +33,8 @@ Skullerful is someone else's skull-placing puzzle map on Minr. The user is **pla
 
 ## The viewer
 
-Each level page has an **Answer** mode (step through the saved solution) and a **Practice** mode (place skulls yourself, with every rule checked live and broken ones outlined in red, plus Hint, Undo and Copy board). Hovering a skull, magnet or number shows what it looks at. The page checks rules in JavaScript (a copy of `solver.py`'s rules). When the rules change, re-test that the two agree. On 2026-12-21 they agreed on about 9,000 random boards across levels 1–3. The test drove headless Chrome (`chrome.exe --headless=new --user-data-dir=<temp> --dump-dom`; Edge printed nothing while the user's Edge was open). The page also shows a red banner if its rules reject the saved answer.
+Each level page has an **Answer** mode (step through the saved solution) and a **Practice** mode (place skulls yourself, with every rule checked live and broken ones outlined in red, plus Hint, Undo and Copy board). Hovering a skull, magnet or number shows what it looks at. The page checks rules in JavaScript (a copy of `solver.py`'s rules). When the rules change, re-test that the two agree. On 2026-12-21 they agreed on about 9,000 random boards across what are now levels 3–5. The test drove headless Chrome (`chrome.exe --headless=new --user-data-dir=<temp> --dump-dom`; Edge printed nothing while the user's Edge was open). The page also shows a red banner if its rules reject the saved answer.
 
 ## Status (2026-12-21)
 
-Levels 1–3 solved in game. Colours so far: lime, yellow, orange. Board pieces so far: magnets and numbers.
+Levels 3–5 solved in game; levels 1–2 solved, waiting for the user to confirm. The first three levels the user sent turned out to be levels 3, 4 and 5 (renumbered 2026-12-21); the real levels 1 and 2 came later. Practice saves in the browser are keyed by file name AND board, so a renumbered level never loads another level's practice board. Colours so far: lime, yellow, orange. Board pieces so far: magnets and numbers.

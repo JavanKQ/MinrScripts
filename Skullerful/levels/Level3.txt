@@ -1,14 +1,14 @@
 name Level 3
 status solved
-given Y1 L1 O4
+given L4
 board
-#M..
-....
-#.M#
-#.##
+..#
+M..
+...
+..#
 solution
-#  M  O< L<
-.  O^ Ov .
-#  O> M  #
-#  Y^ #  #
-note Only one placement; the yellow can face any direction. First level with orange (first called magenta).
+Lv .  #
+M  .  .
+.  L> L<
+L^ .  #
+note The only solution.

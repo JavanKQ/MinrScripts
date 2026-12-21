@@ -1,14 +1,10 @@
 name Level 1
-status solved
-given L4
+status unconfirmed
+given Y2 L2
 board
-..#
-M..
-...
-..#
+..M#
+#...
 solution
-Lv .  #
-M  .  .
-.  L> L<
-L^ .  #
-note The only solution.
+L> Y> M  #
+#  .  Y^ L<
+note The only solution. First level: yellow and lime.

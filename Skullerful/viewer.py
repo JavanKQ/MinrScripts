@@ -390,7 +390,7 @@ function tip(ev){const t=$('tip');if(!t.innerHTML){t.style.display='none';return
 function msg(t,cls){$('pmsg').className=cls||'';$('pmsg').innerHTML=t;}
 
 // ---------- practice ----------
-const STORE='skullerful:'+LV.file;
+const STORE='skullerful:'+LV.file+':'+LV.board.join('/');
 function ser(m){return JSON.stringify([...m]);}
 function change(f){undo.push(ser(S));redo=[];f();flashK=null;save();render();}
 function save(){try{localStorage.setItem(STORE,ser(S));}catch(e){}}
