@@ -1,5 +1,5 @@
 name Level 14
-status unconfirmed
+status solved
 given Y1 L2 B2 O3
 board
 xx..xx
@@ -15,4 +15,4 @@ x  Ov O> .  2  x
 1  .  #  #  O< .
 x  1  .  .  B^ x
 x  x  .  .  x  x
-note The only solution. The # squares are full blocks (the user called this out); there is no answer unless sight passes through them, and the blue at 3,6 and lime at 3,5 look through them. Row 5 was sent one square short (x1...); x1...x was assumed, and every fill with the 1 at 5,2 gives this same answer.
+note The only solution. The # squares are full blocks (the user called this out); there is no answer unless sight passes through them, and the blue at 3,6 and lime at 3,5 look through them. Row 5 was sent one square short (x1...); the user confirmed x1...x.

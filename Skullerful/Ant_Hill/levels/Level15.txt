@@ -1,0 +1,22 @@
+name Level 15
+status unconfirmed
+given Y3 L3 B3 O4
+board
+.3xxxx
+..xxxx
+..2.xx
+5...xx
+xx.2..
+xx....
+xxxx..
+xxxx1.
+solution
+Bv 3  x  x  x  x
+Lv O^ x  x  x  x
+Ov L^ 2  B< x  x
+5  B^ L< O< x  x
+x  x  O> 2  Y< .
+x  x  Y^ .  Yv .
+x  x  x  x  .  .
+x  x  x  x  1  .
+note 3 solutions; the top-left block of 9 skulls is the same in all of them, only the yellows and one blue on the right move.

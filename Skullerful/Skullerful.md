@@ -545,7 +545,7 @@ x  .  O^ O> 1
 x  x  Y^ .  .
 ```
 
-#### Level 14 (not yet confirmed in game)
+#### Level 14 (solved in game)
 ```
 xx..xx
 x...2x
@@ -555,7 +555,7 @@ x1...x
 xx..xx
 Given: 1 yellow, 2 lime, 2 blue, 3 orange
 ```
-The only solution. The # squares are full blocks (the user called this out); there is no answer unless sight passes through them, and the blue at 3,6 and lime at 3,5 look through them. Row 5 was sent one square short (x1...); x1...x was assumed, and every fill with the 1 at 5,2 gives this same answer.
+The only solution. The # squares are full blocks (the user called this out); there is no answer unless sight passes through them, and the blue at 3,6 and lime at 3,5 look through them. Row 5 was sent one square short (x1...); the user confirmed x1...x.
 ```
 x  x  Lv .  x  x
 x  Ov O> .  2  x
@@ -563,6 +563,30 @@ x  Ov O> .  2  x
 1  .  #  #  O< .
 x  1  .  .  B^ x
 x  x  .  .  x  x
+```
+
+#### Level 15 (not yet confirmed in game)
+```
+.3xxxx
+..xxxx
+..2.xx
+5...xx
+xx.2..
+xx....
+xxxx..
+xxxx1.
+Given: 3 yellow, 3 lime, 3 blue, 4 orange
+```
+3 solutions; the top-left block of 9 skulls is the same in all of them, only the yellows and one blue on the right move.
+```
+Bv 3  x  x  x  x
+Lv O^ x  x  x  x
+Ov L^ 2  B< x  x
+5  B^ L< O< x  x
+x  x  O> 2  Y< .
+x  x  Y^ .  Yv .
+x  x  x  x  .  .
+x  x  x  x  1  .
 ```
 
 ### Caterpillar
