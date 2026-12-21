@@ -509,7 +509,7 @@ x  Ov Y> 2  #
 x  3  .  Y< x
 ```
 
-#### Level 12 (not yet confirmed in game)
+#### Level 12 (solved in game)
 ```
 x...#
 .2...
@@ -525,6 +525,24 @@ x  Lv O> O^ #
 .  L> 2  .  O<
 .  2  .  2  Y<
 x  .  .  .  x
+```
+
+#### Level 13 (not yet confirmed in game)
+```
+...##
+1...#
+..5..
+x...1
+xx...
+Given: 1 yellow, 1 lime, 2 blue, 3 orange
+```
+22 solutions. First 5.
+```
+Lv .  .  #  #
+1  .  .  .  #
+B> .  5  O< B<
+x  .  O^ O> 1
+x  x  Y^ .  .
 ```
 
 ### Caterpillar

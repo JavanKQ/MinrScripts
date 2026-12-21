@@ -1,0 +1,16 @@
+name Level 13
+status unconfirmed
+given Y1 L1 B2 O3
+board
+...##
+1...#
+..5..
+x...1
+xx...
+solution
+Lv .  .  #  #
+1  .  .  .  #
+B> .  5  O< B<
+x  .  O^ O> 1
+x  x  Y^ .  .
+note 22 solutions. First 5.
