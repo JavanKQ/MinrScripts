@@ -1,0 +1,14 @@
+name Level 9
+status unconfirmed
+given L4 B4
+board
+x.Mxx
+....x
+.x...
+xx...
+solution
+x  .  M  x  x
+B> L> .  Bv x
+L^ x  .  Lv B<
+x  x  .  B^ L<
+note 4 solutions; the skulls always sit on the same 8 squares. First level with blue. The magnet has no skull in line, so it only keeps column 3 and row 1 clear.

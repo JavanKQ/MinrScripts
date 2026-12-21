@@ -1,5 +1,5 @@
 name Level 8
-status unconfirmed
+status solved
 given Y1 L3 O4
 board
 xM.xx

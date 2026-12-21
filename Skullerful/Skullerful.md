@@ -9,7 +9,7 @@ Each level lives in [levels/](levels/) (`LevelN.txt`); the Solutions section bel
 - Board: `.` empty square, `#` wall (a raised block), `x` flat floor where no skull can go (sight passes over it), `M` magnet, a digit is a number square. Magnets and numbers take up a square.
 - Walls in levels 1–6 were written `#` before `x` existed (2026-12-21); none of those answers depend on whether they block sight.
 - Skulls: a colour letter followed by a direction: `^` up/north, `>` right/east, `v` down/south, `<` left/west.
-- Colours: `L` lime, `Y` yellow, `O` orange. The user may write lime as "g" (green).
+- Colours: `L` lime, `Y` yellow, `O` orange, `B` blue. The user may write lime as "g" (green).
 
 ## Rules
 
@@ -32,6 +32,7 @@ Skulls face only north, east, south or west, never diagonally. Right-click place
 | Lime | Faces exactly one skull. |
 | Yellow | Next to (orthogonally adjacent to) exactly one skull. |
 | Orange | Next to exactly two skulls. |
+| Blue | Faces exactly two skulls. |
 
 ## Solutions
 
@@ -147,7 +148,7 @@ L> .  3  L<
 #  .  M  #
 ```
 
-### Level 8 (not yet confirmed in game)
+### Level 8 (solved in game)
 ```
 xM.xx
 #....
@@ -161,4 +162,20 @@ x  M  .  x  x
 #  O^ Ov L> Lv
 M  Y< .  O> M
 x  x  M  O< L^
+```
+
+### Level 9 (not yet confirmed in game)
+```
+x.Mxx
+....x
+.x...
+xx...
+Given: 4 lime, 4 blue
+```
+4 solutions; the skulls always sit on the same 8 squares. First level with blue. The magnet has no skull in line, so it only keeps column 3 and row 1 clear.
+```
+x  .  M  x  x
+B> L> .  Bv x
+L^ x  .  Lv B<
+x  x  .  B^ L<
 ```
