@@ -1,0 +1,12 @@
+name Level 2
+status unconfirmed
+given Y4 O1
+board
+..1x
+M...
+x..M
+solution
+Yv Y> 1  x
+M  .  Y< .
+x  Y^ O> M
+note The only solution.

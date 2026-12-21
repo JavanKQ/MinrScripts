@@ -1,5 +1,5 @@
 name Level 1
-status unconfirmed
+status solved
 given Y1 L1 O1 B1
 board
 ...

@@ -615,7 +615,7 @@ x  x  x  x  x  x  .  .
 
 Mainly puzzles, plus searching the map (Claude can only help with the puzzles).
 
-#### Level 1 (not yet confirmed in game)
+#### Level 1 (solved in game)
 ```
 ...
 2x.
@@ -627,4 +627,18 @@ Given: 1 yellow, 1 lime, 1 orange, 1 blue
 Yv O< B<
 2  x  .
 L^ .  x
+```
+
+#### Level 2 (not yet confirmed in game)
+```
+..1x
+M...
+x..M
+Given: 4 yellow, 1 orange
+```
+The only solution.
+```
+Yv Y> 1  x
+M  .  Y< .
+x  Y^ O> M
 ```
