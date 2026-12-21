@@ -20,3 +20,4 @@ x  O> 2  x  x  M  O< x
 x  Ov B> M  B< .  B^ x
 x  x  x  .  .  x  x  x
 note 18 solutions with walls see-through. 3,4 and 6,5 are coral fans (written x), 5,4 is a wall block (#). This answer works if walls are see-through, or if walls block but the coral fans do not; it fails only if both block (then 8 other answers exist). The user first sent it without row 7 (x..M...x).
+note Sight test sent to the user (2026-12-21): a test answer that works only if walls AND coral fans are both see-through (blues at 5,8 and 1,5 look through the wall 5,4 and the coral 6,5); then this saved answer (works if coral fans are see-through, walls either way); then a backup for blocking coral fans: Y^ 3,2  Yv 3,3  Bv 5,2  Y< 8,5 in place of this answer's Yv 1,4  Bv 1,5  Y< 2,5  Y^ 5,2. Record which one worked.
