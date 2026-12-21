@@ -1,0 +1,16 @@
+name Level 9: Opposition
+status unconfirmed
+given Y2 O3 L2
+board
+x...xxxx
+.2..xAxx
+AAAAAAAA
+xxAx..3.
+xxxx...x
+solution
+x  Yv L< .  x  x  x  x
+O> 2  .  .  x  A  x  x
+A  A  A  A  A  A  A  A
+x  x  A  x  .  L> 3  O<
+x  x  x  x  .  O^ Y^ x
+note 2 solutions: the orange at 5,6 can face up or down. All the adhesive heads form one group, linking the oranges at 2,1 and 4,8 across the board.

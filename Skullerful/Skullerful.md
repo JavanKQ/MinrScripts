@@ -725,7 +725,7 @@ O< .  O>
 Y< x  Y>
 ```
 
-#### Level 8: Controlling the Center (not yet confirmed in game)
+#### Level 8: Controlling the Center (solved in game)
 ```
 x...
 .AA.
@@ -739,4 +739,22 @@ x  .  O< O>
 .  A  A  O^
 .  A  A  .
 L> .  .  B^
+```
+
+#### Level 9: Opposition (not yet confirmed in game)
+```
+x...xxxx
+.2..xAxx
+AAAAAAAA
+xxAx..3.
+xxxx...x
+Given: 2 yellow, 3 orange, 2 lime
+```
+2 solutions: the orange at 5,6 can face up or down. All the adhesive heads form one group, linking the oranges at 2,1 and 4,8 across the board.
+```
+x  Yv L< .  x  x  x  x
+O> 2  .  .  x  A  x  x
+A  A  A  A  A  A  A  A
+x  x  A  x  .  L> 3  O<
+x  x  x  x  .  O^ Y^ x
 ```
