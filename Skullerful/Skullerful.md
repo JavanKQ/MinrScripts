@@ -24,7 +24,7 @@ Rules carry over from level to level: every rule and colour learned so far appli
 
 Skulls face only north, east, south or west, never diagonally. Right-click places or picks up a skull.
 
-**"Facing" (confirmed by the user):** a skull faces *every* skull straight ahead of it, not only the first one. Magnets don't block the line. Not yet known whether walls (`#`) block it; the solver tries both and warns when they differ. Decorations such as coral fans and candles are written `x` (flat); level 15's answer was picked to work whether walls block or not, as long as coral fans don't.
+**"Facing" (confirmed by the user):** a skull faces *every* skull straight ahead of it, not only the first one. Magnets don't block the line. **Nothing blocks it:** not walls (`#`), not decorations such as coral fans or candles (`x`). Confirmed on level 15 (2026-12-21) with an answer that only works if a skull sees through a wall block and a coral fan. Only the board edge ends a line.
 
 **Colours**
 | Colour | Rule |
@@ -280,7 +280,7 @@ M  Y< x  x  Y^ .
 .  M  x  x  x  x
 ```
 
-### Level 15 (not yet confirmed in game)
+### Level 15 (solved in game)
 ```
 x#x..x##
 xM.....x
@@ -292,15 +292,14 @@ x..M...x
 xxx..xxx
 Given: 4 yellow, 4 orange, 4 blue
 ```
-18 solutions with walls see-through. 3,4 and 6,5 are coral fans (written x), 5,4 is a wall block (#). This answer works if walls are see-through, or if walls block but the coral fans do not; it fails only if both block (then 8 other answers exist). The user first sent it without row 7 (x..M...x).
-Sight test sent to the user (2026-12-21): a test answer that works only if walls AND coral fans are both see-through (blues at 5,8 and 1,5 look through the wall 5,4 and the coral 6,5); then this saved answer (works if coral fans are see-through, walls either way); then a backup for blocking coral fans: Y^ 3,2  Yv 3,3  Bv 5,2  Y< 8,5 in place of this answer's Yv 1,4  Bv 1,5  Y< 2,5  Y^ 5,2. Record which one worked.
+18 solutions. This one was sent as a sight test and worked in game (2026-12-21): the blue at 5,8 sees through the wall at 5,4 and the blue at 1,5 sees through the coral fan at 6,5, so walls and decorations do NOT block sight. 3,4 and 6,5 are coral fans (x), 5,4 is a wall block (#). The user first sent the level without row 7 (x..M...x).
 ```
 x  #  x  Yv Bv x  #  #
-x  M  .  .  Y< .  .  x
+x  M  .  .  .  .  .  x
 x  .  .  x  x  .  M  x
 M  .  x  x  x  x  .  .
-.  Y^ x  #  x  x  O^ Y>
+.  Y^ x  #  x  x  O^ B<
 x  O> 2  x  x  M  O< x
-x  Ov B> M  B< .  B^ x
-x  x  x  .  .  x  x  x
+x  Ov B> M  Y< .  B^ x
+x  x  x  .  Y> x  x  x
 ```

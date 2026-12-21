@@ -43,9 +43,10 @@ COLOURS = {
 RULE_TEXT = {"faces": "faces exactly {n} skull{s}", "next": "is next to exactly {n} skull{s}"}
 
 # 'x' squares are flat floor where no skull can go: sight always passes over them, like magnets.
-# Unknown so far: do walls ('#', raised blocks such as a wall block) block a skull's line of sight?
-# No confirmed answer has depended on it; the solver tries both and warns when they differ.
-WALLS_BLOCK_SIGHT = True
+# Walls ('#', raised blocks such as a wall block) do NOT block sight: confirmed in game on level 15
+# (2026-12-21) with an answer that only works if a skull sees through a wall and a coral fan.
+# The solver still reports how many answers there would be if they did, as a sanity check.
+WALLS_BLOCK_SIGHT = False
 
 
 def rule_text(letter):
