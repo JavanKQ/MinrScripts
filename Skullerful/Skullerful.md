@@ -164,7 +164,7 @@ M  Y< .  O> M
 x  x  M  O< L^
 ```
 
-### Level 9 (not yet confirmed in game)
+### Level 9 (solved in game)
 ```
 x.Mxx
 ....x
@@ -178,4 +178,26 @@ x  .  M  x  x
 B> L> .  Bv x
 L^ x  .  Lv B<
 x  x  .  B^ L<
+```
+
+### Level 10 (not yet confirmed in game)
+```
+..xx###
+...xx##
+#3...x#
+#x.M.x#
+#x...3x
+###x...
+###xx..
+Given: 4 lime, 4 orange, 4 blue
+```
+The only solution. First 7x7 board, and first with two numbers.
+```
+.  Lv x  x  #  #  #
+.  L> Bv x  x  #  #
+#  3  O< Ov B< x  #
+#  x  .  M  .  x  #
+#  x  B> O^ O> 3  x
+#  #  #  x  B^ L< .
+#  #  #  x  x  L^ .
 ```

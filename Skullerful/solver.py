@@ -104,36 +104,72 @@ def valid(grid, skulls):
     return True
 
 
-def placements(spots, given):
-    """Every way to put the given skulls on the spots: a dict cell -> colour."""
-    cols = list(given.items())
-
-    def place(i, free, done):
-        if i == len(cols):
-            yield dict(done)
-            return
-        col, n = cols[i]
-        for cells in itertools.combinations(free, n):
-            rest = [s for s in free if s not in cells]
-            yield from place(i + 1, rest, done + [(c, col) for c in cells])
-
-    yield from place(0, spots, [])
-
-
 def solve(grid, given):
+    """Every solution. First picks WHICH squares hold skulls: that alone decides how many skulls each
+    one faces or is next to (so which colours and directions it can have) and which skull is first in
+    line from each magnet (so that skull's direction). Then it fills in colours and directions."""
     spots = [(r, c) for r, row in enumerate(grid) for c, ch in enumerate(row) if ch == "."]
+    total = sum(given.values())
+    magnets = [(r, c) for r, row in enumerate(grid) for c, ch in enumerate(row) if ch == "M"]
+    rays = {(pos, d): list(ray(grid, *pos, d)) for pos in spots + magnets for d in DIRS}
     sols = []
-    for where in placements(spots, given):
-        # "next" rules depend only on where skulls are, so test them before trying directions.
-        if any(COLOURS[col][2] == "next" and sum(n in where for n in neighbours(*pos)) != COLOURS[col][3]
-               for pos, col in where.items()):
+    for filled in itertools.combinations(spots, total):
+        occ = set(filled)
+        forced = {}
+        ok = True
+        for m in magnets:  # rule 4
+            for d in DIRS:
+                first = next((cell for cell in rays[(m, d)] if cell in occ), None)
+                if first is not None:
+                    if forced.setdefault(first, OPP[d]) != OPP[d]:
+                        ok = False
+        if not ok:
             continue
-        groups = [[pos for pos in where if where[pos] == col] for col in given]
-        # Rule 3: within a colour every skull faces a different way, so try permutations only.
-        for dirsets in itertools.product(*[itertools.permutations(DIRS, len(g)) for g in groups]):
-            skulls = {pos: (where[pos], d) for g, ds in zip(groups, dirsets) for pos, d in zip(g, ds)}
-            if valid(grid, skulls):
-                sols.append(skulls)
+        options = []
+        for pos in filled:
+            dirs = [forced[pos]] if pos in forced else list(DIRS)
+            near = sum(n in occ for n in neighbours(*pos))
+            opts = []
+            for col, (_, _, kind, n) in COLOURS.items():
+                if col not in given:
+                    continue
+                for d in dirs:
+                    if kind == "faces":
+                        if sum(cell in occ for cell in rays[(pos, d)]) == n:
+                            opts.append((col, d))
+                    elif kind == "next":
+                        if near == n:
+                            opts.append((col, d))
+                    else:
+                        raise ValueError("unknown rule kind " + kind)
+            if not opts:
+                ok = False
+                break
+            options.append(opts)
+        if not ok:
+            continue
+        order = sorted(range(total), key=lambda i: len(options[i]))  # most constrained first
+        left = dict(given)
+        used = set()  # (colour, direction) pairs: rule 3
+        skulls = {}
+
+        def fill(k):
+            if k == total:
+                if valid(grid, skulls):
+                    sols.append(dict(skulls))
+                return
+            i = order[k]
+            for col, d in options[i]:
+                if left[col] and (col, d) not in used:
+                    left[col] -= 1
+                    used.add((col, d))
+                    skulls[filled[i]] = (col, d)
+                    fill(k + 1)
+                    del skulls[filled[i]]
+                    used.discard((col, d))
+                    left[col] += 1
+
+        fill(0)
     sols.sort(key=lambda s: sorted(s.items()))
     return sols
 

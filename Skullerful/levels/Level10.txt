@@ -1,0 +1,20 @@
+name Level 10
+status unconfirmed
+given L4 O4 B4
+board
+..xx###
+...xx##
+#3...x#
+#x.M.x#
+#x...3x
+###x...
+###xx..
+solution
+.  Lv x  x  #  #  #
+.  L> Bv x  x  #  #
+#  3  O< Ov B< x  #
+#  x  .  M  .  x  #
+#  x  B> O^ O> 3  x
+#  #  #  x  B^ L< .
+#  #  #  x  x  L^ .
+note The only solution. First 7x7 board, and first with two numbers.
