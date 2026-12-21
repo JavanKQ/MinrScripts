@@ -220,7 +220,7 @@ B> .  Bv B< .
 x  M  O< Ov x
 ```
 
-### Level 12 (not yet confirmed in game)
+### Level 12 (solved in game)
 ```
 x..3..
 1....M
@@ -238,4 +238,24 @@ x  B> L> 3  Bv .
 .  .  M  x  2  .
 x  .  .  L^ B^ x
 x  #  .  .  #  x
+```
+
+### Level 13 (not yet confirmed in game)
+```
+2.xx#
+...#x
+.M..x
+x..M.
+##..M
+##x..
+Given: 3 yellow, 2 lime, 3 orange, 1 blue
+```
+10 solutions. The user first sent rows 4-5 with an extra x at the end (6 wide); fixed 2026-12-21.
+```
+2  Y< x  x  #
+O^ Lv O< #  x
+B> M  L< Yv x
+x  Y^ O> M  .
+#  #  .  .  M
+#  #  x  .  .
 ```
