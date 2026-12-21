@@ -1,0 +1,16 @@
+name Level 18: Painting Prowess
+status unconfirmed
+given L4 O1 B1
+board
+x x A . x
+x . A1 . .
+. . A0 . .
+. . A1 . x
+x . A x x
+solution
+x  x  A  Bv x
+x  .  A1 L> L<
+Lv .  A0 .  .
+L^ .  A1 O< x
+x  .  A  x  x
+note 48 solutions; all of them also work if adhesive reached diagonals. The five heads down column 3 form one group linking every square on both sides of it.

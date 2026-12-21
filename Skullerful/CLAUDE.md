@@ -8,7 +8,7 @@ The map has three sections, one folder each. Rules and colours carry over betwee
 |---|---|---|---|
 | Bee Canyon | [Bee_Canyon/](Bee_Canyon/) | 16, pure puzzle | **All 16 solved in game** (2026-12-21) |
 | Ant Hill | [Ant_Hill/](Ant_Hill/) | 16, pure puzzle | **All 16 solved in game** (2026-12-21) |
-| Caterpillar | [Caterpillar/](Caterpillar/) | 39: mainly puzzles, plus searching the map, which Claude can't help with | Island 1 (levels 1–6) and island 2 (7–12) solved in game; island 3: levels 13–16 solved, **Level 17 "Sentinel Spires" answered but not yet confirmed** (2026-12-21; when the user says it worked, set it `status solved`). 16 of 39 done, 17 pending. Open world: puzzles can be played in any order and have names (given from level 5 on); levels 1–4 came in order |
+| Caterpillar | [Caterpillar/](Caterpillar/) | 39: mainly puzzles, plus searching the map, which Claude can't help with | Island 1 (levels 1–6) and island 2 (7–12) solved in game; island 3: levels 13–17 solved, **Level 18 "Painting Prowess" answered but not yet confirmed** (2026-12-21; when the user says it worked, set it `status solved`). 17 of 39 done, 18 pending. Open world: puzzles can be played in any order and have names (given from level 5 on); levels 1–4 came in order |
 
 | File | What |
 |---|---|

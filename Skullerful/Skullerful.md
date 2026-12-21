@@ -873,7 +873,7 @@ A1 1  O>
 O< O^ B^
 ```
 
-#### Level 17: Sentinel Spires (not yet confirmed in game)
+#### Level 17: Sentinel Spires (solved in game)
 ```
 M . . A A
 . . . . A
@@ -889,4 +889,22 @@ O^ .  Lv .  A
 A1 O< 2  O> A1
 A  B> Ov L^ .
 A  A  .  Y> M
+```
+
+#### Level 18: Painting Prowess (not yet confirmed in game)
+```
+x x A . x
+x . A1 . .
+. . A0 . .
+. . A1 . x
+x . A x x
+Given: 4 lime, 1 orange, 1 blue
+```
+48 solutions; all of them also work if adhesive reached diagonals. The five heads down column 3 form one group linking every square on both sides of it.
+```
+x  x  A  Bv x
+x  .  A1 L> L<
+Lv .  A0 .  .
+L^ .  A1 O< x
+x  .  A  x  x
 ```
