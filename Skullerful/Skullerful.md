@@ -674,3 +674,19 @@ x  M  x  .  x
 x  O^ L< Ov .
 x  O< O> M  x
 ```
+
+#### Level 5: Fungal Five (not yet confirmed in game)
+```
+x..x
+.x5.
+....
+x..x
+Given: 4 yellow, 2 orange, 3 blue
+```
+6 solutions, one placement: the orange at 3,4 can face left, right or down, and the yellows at 1,2 and 4,2 can swap up/down. The user first sent row 3 as all blocked; it is all open.
+```
+x  Y^ Bv x
+Y> x  5  Y<
+B> .  O^ O<
+x  Yv B^ x
+```

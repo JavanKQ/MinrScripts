@@ -1,0 +1,14 @@
+name Level 5: Fungal Five
+status unconfirmed
+given Y4 O2 B3
+board
+x..x
+.x5.
+....
+x..x
+solution
+x  Y^ Bv x
+Y> x  5  Y<
+B> .  O^ O<
+x  Yv B^ x
+note 6 solutions, one placement: the orange at 3,4 can face left, right or down, and the yellows at 1,2 and 4,2 can swap up/down. The user first sent row 3 as all blocked; it is all open.
