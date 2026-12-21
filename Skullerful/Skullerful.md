@@ -939,16 +939,16 @@ x  .  .  M
 x x x . . x
 x x . AM . .
 . . . . . .
-. M . . . x
+. AM . . . x
 x . . x M x
 Given: 4 blue, 2 yellow, 2 orange
 ```
-Island 4. The magnet at 2,4 is an adhesive magnet (AM); first sent as a plain magnet, which made the game's counts look like a bug (a report was filed before this was found). The game's messages for the two refused answers match AM at 2,4 exactly. 6 solutions with only 2,4 adhesive; the saved one is one of 3 that also work if the magnets at 4,2 and 5,5 turn out adhesive too.
+Island 4. The magnets at 2,4 and 4,2 are adhesive magnets (AM); 5,5 is plain. First sent with all three as plain magnets, which made the game's counts look like a bug (a report was filed before this was found). The game's messages for the two refused answers match AM at 2,4. 9 solutions.
 ```
 x  x  x  Bv Yv x
 x  x  .  AM .  .
 B> .  .  O^ .  B<
-.  M  O< B^ .  x
+.  AM O< B^ .  x
 x  .  Y> x  M  x
 ```
 
