@@ -675,7 +675,7 @@ x  O^ L< Ov .
 x  O< O> M  x
 ```
 
-#### Level 5: Fungal Five (not yet confirmed in game)
+#### Level 5: Fungal Five (solved in game)
 ```
 x..x
 .x5.
@@ -689,4 +689,20 @@ x  Y^ Bv x
 Y> x  5  Y<
 B> .  O^ O<
 x  Yv B^ x
+```
+
+#### Level 6: Woodpecker Outdoors (not yet confirmed in game)
+```
+.x2x
+....
+2.x.
+...2
+Given: 2 blue, 2 lime, 2 orange, 1 yellow
+```
+10 solutions.
+```
+Bv x  2  x
+Lv O< Y^ .
+2  .  x  .
+B> O> L^ 2
 ```

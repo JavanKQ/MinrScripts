@@ -1,0 +1,14 @@
+name Level 6: Woodpecker Outdoors
+status unconfirmed
+given B2 L2 O2 Y1
+board
+.x2x
+....
+2.x.
+...2
+solution
+Bv x  2  x
+Lv O< Y^ .
+2  .  x  .
+B> O> L^ 2
+note 10 solutions.
