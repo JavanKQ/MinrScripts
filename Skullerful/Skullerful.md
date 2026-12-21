@@ -359,7 +359,7 @@ Given: 4 yellow, 1 lime
 x  1  .  x
 ```
 
-#### Level 3 (not yet confirmed in game)
+#### Level 3 (solved in game)
 ```
 #...x
 ...3.
@@ -375,6 +375,24 @@ Yv Y> .  3  .
 2  .  x  Y^ Y<
 .  .  .  x  x
 x  .  .  x  x
+```
+
+#### Level 4 (not yet confirmed in game)
+```
+#1xx
+....
+x.4.
+....
+1.xx
+Given: 2 yellow, 4 lime
+```
+2 solutions: the yellow that faces the bottom 1 sits at 4,1 (facing down) or 5,2 (facing left).
+```
+#  1  x  x
+.  .  Lv .
+x  L> 4  L<
+Yv L^ Y^ .
+1  .  x  x
 ```
 
 ### Caterpillar

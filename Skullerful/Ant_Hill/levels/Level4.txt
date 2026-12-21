@@ -1,0 +1,16 @@
+name Level 4
+status unconfirmed
+given Y2 L4
+board
+#1xx
+....
+x.4.
+....
+1.xx
+solution
+#  1  x  x
+.  .  Lv .
+x  L> 4  L<
+Yv L^ Y^ .
+1  .  x  x
+note 2 solutions: the yellow that faces the bottom 1 sits at 4,1 (facing down) or 5,2 (facing left).
