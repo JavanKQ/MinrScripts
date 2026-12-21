@@ -1,0 +1,20 @@
+name Level 16
+status unconfirmed
+given Y3 L3 B3 O3
+board
+x..xxxxx
+.4.xxxxx
+......xx
+...4...x
+xx....4.
+xxx.....
+xxxxxx..
+solution
+x  Bv .  x  x  x  x  x
+L> 4  L< x  x  x  x  x
+.  Y^ .  .  .  .  x  x
+.  Y> .  4  O< B< Yv x
+x  x  B> O^ O> .  4  .
+x  x  x  .  .  .  L^ .
+x  x  x  x  x  x  .  .
+note 2 solutions. Every skull must face one of the three 4s (12 facings needed, 12 skulls, and no line holds two numbers).

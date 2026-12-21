@@ -565,7 +565,7 @@ x  1  .  .  B^ x
 x  x  .  .  x  x
 ```
 
-#### Level 15 (not yet confirmed in game)
+#### Level 15 (solved in game)
 ```
 .3xxxx
 ..xxxx
@@ -587,6 +587,28 @@ x  x  O> 2  Y< .
 x  x  Y^ .  Yv .
 x  x  x  x  .  .
 x  x  x  x  1  .
+```
+
+#### Level 16 (not yet confirmed in game)
+```
+x..xxxxx
+.4.xxxxx
+......xx
+...4...x
+xx....4.
+xxx.....
+xxxxxx..
+Given: 3 yellow, 3 lime, 3 blue, 3 orange
+```
+2 solutions. Every skull must face one of the three 4s (12 facings needed, 12 skulls, and no line holds two numbers).
+```
+x  Bv .  x  x  x  x  x
+L> 4  L< x  x  x  x  x
+.  Y^ .  .  .  .  x  x
+.  Y> .  4  O< B< Yv x
+x  x  B> O^ O> .  4  .
+x  x  x  .  .  .  L^ .
+x  x  x  x  x  x  .  .
 ```
 
 ### Caterpillar

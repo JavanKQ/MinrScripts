@@ -7,7 +7,7 @@ The map has three sections, one folder each. Rules and colours carry over betwee
 | Section | Folder | Levels | Status |
 |---|---|---|---|
 | Bee Canyon | [Bee_Canyon/](Bee_Canyon/) | 16, pure puzzle | **All 16 solved in game** (2026-12-21) |
-| Ant Hill | [Ant_Hill/](Ant_Hill/) | 16, pure puzzle | Levels 1–14 solved in game; level 15 sent (2026-12-21) |
+| Ant Hill | [Ant_Hill/](Ant_Hill/) | 16, pure puzzle | Levels 1–15 solved in game; level 16 sent (2026-12-21) |
 | Caterpillar | `Caterpillar/` (create when started) | 39: mainly puzzles, plus searching the map, which Claude can't help with | Not started |
 
 | File | What |
@@ -50,7 +50,7 @@ The map has three sections, one folder each. Rules and colours carry over betwee
 
 ## The solver
 
-`solve()` decides squares one at a time in reading order: empty, or a colour + direction. It backs out as soon as a skull, number or magnet can no longer be satisfied, meaning too many skulls are already there or too few undecided squares are left. Bee Canyon 15 (12 skulls on 27 squares) takes about 2 s. It replaced two slower versions (brute force, then "pick the filled squares first"); all three gave the same answers on every level.
+`solve()` decides squares one at a time in reading order: empty, or a colour + direction. It backs out as soon as a skull, number or magnet can no longer be satisfied, meaning too many skulls are already there or too few undecided squares are left. It also backs out when the numbers together need more facings than the skulls still to place can give (`enough()`); without that, Ant Hill 16 (12 skulls on 30 squares, three 4s) ran for over 10 minutes, with it 0.5 s. Every level takes under a second except Ant Hill 12 (about 12 s, 110 answers). `solve(..., limit=N)` stops after N answers. Tried and dropped (no faster): deciding the most constrained square first, and deciding squares in line with numbers first. Earlier versions (brute force, then "pick the filled squares first") gave the same answers on every level.
 
 ## The viewer
 

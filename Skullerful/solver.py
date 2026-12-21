@@ -105,10 +105,11 @@ def valid(grid, skulls):
     return True
 
 
-def solve(grid, given):
-    """Every solution. Goes through the empty squares in reading order, giving each one "no skull" or
-    a colour + direction, and backs out as soon as any rule can no longer be met: a skull, number or
-    magnet is checked against the squares decided so far (too many already, or too few left)."""
+def solve(grid, given, limit=None):
+    """Every solution (or the first `limit`). Goes through the empty squares in reading order, giving
+    each one "no skull" or a colour + direction, and backs out as soon as any rule can no longer be met:
+    a skull, number or magnet is checked against the squares decided so far (too many already, or too
+    few left), and the numbers together must still be reachable by the skulls left to place (`enough`)."""
     H, W = len(grid), len(grid[0])
     spots = [(r, c) for r in range(H) for c in range(W) if grid[r][c] == "."]
     pieces = [(r, c) for r in range(H) for c in range(W) if grid[r][c] == "M" or grid[r][c].isdigit()]
@@ -167,12 +168,28 @@ def solve(grid, given):
                     sure += 1
         return sure <= int(ch) <= sure + und
 
+    numbers = [q for q in pieces if grid[q[0]][q[1]].isdigit()]
+    # The most numbers one skull can face at once (numbers that share a line with it, ahead of it).
+    per_skull = max([sum(1 for cell in rays[(p, d)] if cell in numbers) for p in spots for d in DIRS] or [0])
+
+    def enough(placed):
+        """Can the skulls still to place give every number the facings it still needs?"""
+        need = 0
+        for q in numbers:
+            sure = sum(1 for d in DIRS for cell in rays[(q, d)]
+                       if state.get(cell, EMPTY) and state.get(cell, EMPTY) is not UNDECIDED
+                       and state[cell][1] == OPP[d])
+            need += max(0, int(grid[q[0]][q[1]]) - sure)
+        return need <= (total - placed) * per_skull
+
     left = dict(given)
     used = set()  # (colour, direction) pairs already placed: rule 3
     sols = []
 
     def go(i, placed):
         if total - placed > len(spots) - i:
+            return
+        if limit and len(sols) >= limit:
             return
         if i == len(spots):
             skulls = {p: s for p, s in state.items() if s}
@@ -186,7 +203,7 @@ def solve(grid, given):
             if s:
                 left[s[0]] -= 1
                 used.add(s)
-            if all(ok(q) for q in related[p]):
+            if all(ok(q) for q in related[p]) and enough(placed + (1 if s else 0)):
                 go(i + 1, placed + (1 if s else 0))
             if s:
                 left[s[0]] += 1
