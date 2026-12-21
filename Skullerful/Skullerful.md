@@ -968,3 +968,19 @@ L> AM .  M  L<
 .  M  .  AM O<
 B^ L^ B< O^ .
 ```
+
+#### Level 22: Metallic Madness (not yet confirmed in game)
+```
+x . . x
+. M A .
+. x AM .
+x . . x
+Given: 3 yellow, 1 orange, 3 lime
+```
+Island 4. 2 solutions. The adhesive head at 2,3 and the adhesive magnet at 3,3 stick together into one group.
+```
+x  Yv Lv x
+L> M  A  O<
+Y> x  AM .
+x  Y^ L^ x
+```

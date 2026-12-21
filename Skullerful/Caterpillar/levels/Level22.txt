@@ -1,0 +1,14 @@
+name Level 22: Metallic Madness
+status unconfirmed
+given Y3 O1 L3
+board
+x . . x
+. M A .
+. x AM .
+x . . x
+solution
+x  Yv Lv x
+L> M  A  O<
+Y> x  AM .
+x  Y^ L^ x
+note Island 4. 2 solutions. The adhesive head at 2,3 and the adhesive magnet at 3,3 stick together into one group.
