@@ -942,6 +942,7 @@ x..xMx
 Given: 4 blue, 2 yellow, 2 orange
 ```
 16 solutions, every one with a yellow or orange beside a magnet, so this level depends on magnets not counting as neighbours (they never have: 17 accepted levels rely on it). If magnets counted there would be 14 different answers instead, e.g. row 1 Bv at 1,4 / Yv at 1,5, Y> at 2,3, B> at 3,1, O^ at 3,4, B< at 3,6, O< at 4,3, B^ at 4,4.
+Looks bugged in game (2026-12-21). The saved answer (correct by the rules of every earlier level) was refused with one orange "has 3 next to it". The magnets-count answer (row 1 Bv 1,4 Yv 1,5; Y> 2,3; B> 3,1; O^ 3,4; B< 3,6; O< 4,3; B^ 4,4) was refused with "a yellow has 2", "an orange has 1", "an orange has 3". No reading tested (magnets counting, diagonals, x squares counting, in any combination) gives those messages. Handsaw (level 19) showed the same kind of miscount.
 ```
 x  x  x  Bv Y< x
 x  x  .  M  .  .
