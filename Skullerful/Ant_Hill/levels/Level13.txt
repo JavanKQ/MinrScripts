@@ -1,5 +1,5 @@
 name Level 13
-status unconfirmed
+status solved
 given Y1 L1 B2 O3
 board
 ...##

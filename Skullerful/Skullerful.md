@@ -527,7 +527,7 @@ x  Lv O> O^ #
 x  .  .  .  x
 ```
 
-#### Level 13 (not yet confirmed in game)
+#### Level 13 (solved in game)
 ```
 ...##
 1...#
@@ -543,6 +543,26 @@ Lv .  .  #  #
 B> .  5  O< B<
 x  .  O^ O> 1
 x  x  Y^ .  .
+```
+
+#### Level 14 (not yet confirmed in game)
+```
+xx..xx
+x...2x
+3.##..
+1.##..
+x1...x
+xx..xx
+Given: 1 yellow, 2 lime, 2 blue, 3 orange
+```
+The only solution. The # squares are full blocks (the user called this out); there is no answer unless sight passes through them, and the blue at 3,6 and lime at 3,5 look through them. Row 5 was sent one square short (x1...); x1...x was assumed, and every fill with the 1 at 5,2 gives this same answer.
+```
+x  x  Lv .  x  x
+x  Ov O> .  2  x
+3  Y< #  #  L< B<
+1  .  #  #  O< .
+x  1  .  .  B^ x
+x  x  .  .  x  x
 ```
 
 ### Caterpillar
