@@ -240,7 +240,7 @@ x  .  .  L^ B^ x
 x  #  .  .  #  x
 ```
 
-### Level 13 (not yet confirmed in game)
+### Level 13 (solved in game)
 ```
 2.xx#
 ...#x
@@ -258,4 +258,24 @@ B> M  L< Yv x
 x  Y^ O> M  .
 #  #  .  .  M
 #  #  x  .  .
+```
+
+### Level 14 (not yet confirmed in game)
+```
+x.M..x
+....M.
+M.xx..
+..xx.M
+..xxxx
+.Mxxxx
+Given: 4 yellow, 1 lime, 2 blue
+```
+The only solution. 3,4 is a candle and 4,3 a coral fan (written x); whether they block sight is unknown, but this answer holds either way and is the only one that does. The user wrote the magnet at 2,5 as a lowercase m.
+```
+x  B> M  L< Bv x
+.  .  .  .  M  .
+M  Y< x  x  Y^ .
+.  Yv x  x  Y> M
+.  .  x  x  x  x
+.  M  x  x  x  x
 ```
