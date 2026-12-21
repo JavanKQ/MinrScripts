@@ -839,7 +839,7 @@ x  .  .  x  .
 x  x  .  .  A2
 ```
 
-#### Level 15: Tectonic Climax (not yet confirmed in game)
+#### Level 15: Tectonic Climax (solved in game)
 ```
 . x . A .
 . A3 . . .
@@ -853,4 +853,22 @@ Bv x  .  A  .
 B> A3 Ov B< .
 A  .  .  O< A
 O> O^ A2 B^ .
+```
+
+#### Level 16: One Flow (not yet confirmed in game)
+```
+. . .
+. A1 1
+. A1 .
+A1 1 .
+. . .
+Given: 4 orange, 2 blue
+```
+1 solution. Two separate adhesive groups: the A1 heads at 2,2 and 3,2 stick together, the A1 at 4,1 only touches them on a corner, so it stands alone.
+```
+.  .  .
+.  A1 1
+Ov A1 Bv
+A1 1  O>
+O< O^ B^
 ```

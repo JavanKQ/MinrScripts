@@ -1,5 +1,5 @@
 name Level 15: Tectonic Climax
-status unconfirmed
+status solved
 given O4 B4
 board
 . x . A .
