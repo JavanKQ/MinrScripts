@@ -1,5 +1,5 @@
 name Level 27: Obelisks Over the Ocean
-status unconfirmed
+status solved
 given R4 O4 Y2
 board
 . . . AM

@@ -1049,7 +1049,7 @@ A  A3 M  1
 .  O^ .  .
 ```
 
-#### Level 27: Obelisks Over the Ocean (not yet confirmed in game)
+#### Level 27: Obelisks Over the Ocean (solved in game)
 ```
 . . . AM
 AM . . .
@@ -1063,4 +1063,22 @@ Island 5. Only 1 solution.
 AM R< .  O^
 R^ Rv Ov R>
 Y> M  M  Y<
+```
+
+#### Level 28: Breezy Building (not yet confirmed in game)
+```
+. x . x .
+. A AM A2 .
+. . . . .
+. A2 AM A .
+. x . x .
+Given: 4 red, 2 lime, 2 blue
+```
+Island 5. 4 solutions. Two adhesive groups (rows 2 and 4), both touching row 3, so 3,2 3,3 3,4 belong to both.
+```
+Bv x  .  x  L<
+R> A  AM A2 .
+.  Rv .  R^ .
+.  A2 AM A  R<
+L> x  .  x  B^
 ```

@@ -1,0 +1,16 @@
+name Level 28: Breezy Building
+status unconfirmed
+given R4 L2 B2
+board
+. x . x .
+. A AM A2 .
+. . . . .
+. A2 AM A .
+. x . x .
+solution
+Bv x  .  x  L<
+R> A  AM A2 .
+.  Rv .  R^ .
+.  A2 AM A  R<
+L> x  .  x  B^
+note Island 5. 4 solutions. Two adhesive groups (rows 2 and 4), both touching row 3, so 3,2 3,3 3,4 belong to both.
