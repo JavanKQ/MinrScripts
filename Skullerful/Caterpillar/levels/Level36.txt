@@ -1,0 +1,18 @@
+name Level 36: Safe in Storage
+status unconfirmed
+given O4 R3 L2 B1
+board
+. . x x x x
+M x . . x x
+x M . . . .
+. . . . A A2
+x x . . A2 A
+x x x x . .
+solution
+Lv .  x  x  x  x
+M  x  .  .  x  x
+x  M  O< B> Rv Ov
+L^ O^ R> .  A  A2
+x  x  O> R< A2 A
+x  x  x  x  .  .
+note Island 6. Given was sent as "40" (4 orange). 43 solutions.

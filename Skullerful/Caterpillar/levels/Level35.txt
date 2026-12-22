@@ -1,5 +1,5 @@
 name Level 35: Sweet Cavity (second)
-status unconfirmed
+status solved
 given O4 Y3 R3 L2
 board
 . . . . .

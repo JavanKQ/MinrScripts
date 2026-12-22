@@ -1189,7 +1189,7 @@ x  B> O^ O> M
 1  B^ L< .  x
 ```
 
-#### Level 35: Sweet Cavity (second) (not yet confirmed in game)
+#### Level 35: Sweet Cavity (second) (solved in game)
 ```
 . . . . .
 . 2 A1 A .
@@ -1205,4 +1205,24 @@ O^ 2  A1 A  .
 R> A4 A3 3  Y<
 .  3  A  2  O<
 .  L^ .  Y^ Ov
+```
+
+#### Level 36: Safe in Storage (not yet confirmed in game)
+```
+. . x x x x
+M x . . x x
+x M . . . .
+. . . . A A2
+x x . . A2 A
+x x x x . .
+Given: 4 orange, 3 red, 2 lime, 1 blue
+```
+Island 6. Given was sent as "40" (4 orange). 43 solutions.
+```
+Lv .  x  x  x  x
+M  x  .  .  x  x
+x  M  O< B> Rv Ov
+L^ O^ R> .  A  A2
+x  x  O> R< A2 A
+x  x  x  x  .  .
 ```
