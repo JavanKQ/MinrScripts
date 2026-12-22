@@ -1271,7 +1271,7 @@ x  x  x  x  x  x  .  M  O<
 x  x  x  x  x  x  Y> L^ B<
 ```
 
-#### Level 39: Skydive (not yet confirmed in game)
+#### Level 39: Skydive (solved in game)
 ```
 A . . . . . A
 . M 4 . A x .

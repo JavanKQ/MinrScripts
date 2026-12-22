@@ -1,5 +1,5 @@
 name Level 39: Skydive
-status unconfirmed
+status solved
 given R4 O4 L4 Y2 B2
 board
 A . . . . . A
