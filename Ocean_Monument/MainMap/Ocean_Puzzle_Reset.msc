@@ -21,6 +21,8 @@
 #   Silent, every pass. The Oracle's end-of-maze lines and the gate
 #   are in Maze End (interact, 11443 150 10988) since 2026-12-12,
 #   so walking in and out of the trigger can't replay them.
+#   Also takes away the maze shrub's Speed (main map), so it
+#   doesn't carry into the puzzle rooms or the Room 4 parkour.
 #
 # Placement note:
 #   Partway down the one-way drop at the end of the maze, into
@@ -34,6 +36,7 @@
 #   Maze End (the Oracle's lines and the gate)
 # ==============================================================
 @using puzzle1
+@bypass /effect clear {{player.getName()}} minecraft:speed
 # --- Tell the rest of the team right away, and regroup them without this player ---
 @if team != ""
 @define String me = player.getUniqueId()
