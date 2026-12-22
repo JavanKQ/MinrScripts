@@ -1,5 +1,5 @@
 name Level 36: Safe in Storage
-status unconfirmed
+status solved
 given O4 R3 L2 B1
 board
 . . x x x x

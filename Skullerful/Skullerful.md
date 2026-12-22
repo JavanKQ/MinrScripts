@@ -1207,7 +1207,7 @@ R> A4 A3 3  Y<
 .  L^ .  Y^ Ov
 ```
 
-#### Level 36: Safe in Storage (not yet confirmed in game)
+#### Level 36: Safe in Storage (solved in game)
 ```
 . . x x x x
 M x . . x x
