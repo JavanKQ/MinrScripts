@@ -7,10 +7,11 @@
 # Import      : /s i i <paste URL>, then click the shrub
 #
 # What it does:
-#   A small joke. Clicking the shrub gives Speed III for 300 seconds
-#   (no particles): meant as the speedrun shortcut, so it outlasts
-#   any route through the maze and pays back the ~18 s detour; the
-#   Reset script at the maze exit takes it away. The first time, the shrub "speaks" and the
+#   A small joke. Clicking the shrub gives Speed II for 80 seconds
+#   (no particles). Tuned as a speedrun choice that's only just
+#   worth it: the detour costs ~18 s and the speed saves ~29 s,
+#   so about 10 s net on a perfect route. Reset at the maze exit
+#   takes away any speed that's left. The first time, the shrub "speaks" and the
 #   player reacts (once per player, like the intro story; cleared
 #   by Reset); later clicks get one rustle line and refresh the
 #   speed. At most one click every 2 seconds per player.
@@ -29,7 +30,7 @@
 @return
 @fi
 @var chime_ready_at = now + 2000L
-@bypass /effect give {{player.getName()}} minecraft:speed 300 2 true
+@bypass /effect give {{player.getName()}} minecraft:speed 80 1 true
 @bypass /playsound minecraft:block.azalea_leaves.break record {{player.getName()}} ~ ~ ~ 1 1
 @if story_seen.contains("[shrub]")
 @player &2The Shrub: &a*rustles approvingly*
