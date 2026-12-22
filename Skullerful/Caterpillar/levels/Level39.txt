@@ -1,0 +1,20 @@
+name Level 39: Skydive
+status unconfirmed
+given R4 O4 L4 Y2 B2
+board
+A . . . . . A
+. M 4 . A x .
+. A x . A4 AM .
+. . . A . . .
+. A4 M . A x .
+. AM x . AM 4 .
+x . . . . . x
+solution
+A  .  Lv .  Rv Ov A
+L> M  4  .  A  x  L<
+.  A  x  R> A4 AM R<
+.  .  .  A  .  .  .
+B> A4 M  O< A  x  B<
+O> AM x  .  AM 4  Y<
+x  R^ L^ .  O^ Y^ x
+note Temple 3 of 3, the last Caterpillar level. 4 solutions. Seven adhesive groups.

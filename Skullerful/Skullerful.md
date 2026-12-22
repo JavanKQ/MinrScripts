@@ -1245,7 +1245,7 @@ AM A  .  A  O<
 .  R> AM A  R<
 ```
 
-#### Level 38: Ray of Light (not yet confirmed in game)
+#### Level 38: Ray of Light (solved in game)
 ```
 . . M x x x x x x
 3 . . x x x x x x
@@ -1269,4 +1269,26 @@ x  x  x  A  Rv A  x  x  x
 x  x  x  x  x  M  Y< Lv Bv
 x  x  x  x  x  x  .  M  O<
 x  x  x  x  x  x  Y> L^ B<
+```
+
+#### Level 39: Skydive (not yet confirmed in game)
+```
+A . . . . . A
+. M 4 . A x .
+. A x . A4 AM .
+. . . A . . .
+. A4 M . A x .
+. AM x . AM 4 .
+x . . . . . x
+Given: 4 red, 4 orange, 4 lime, 2 yellow, 2 blue
+```
+Temple 3 of 3, the last Caterpillar level. 4 solutions. Seven adhesive groups.
+```
+A  .  Lv .  Rv Ov A
+L> M  4  .  A  x  L<
+.  A  x  R> A4 AM R<
+.  .  .  A  .  .  .
+B> A4 M  O< A  x  B<
+O> AM x  .  AM 4  Y<
+x  R^ L^ .  O^ Y^ x
 ```

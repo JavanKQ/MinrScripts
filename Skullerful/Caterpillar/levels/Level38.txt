@@ -1,5 +1,5 @@
 name Level 38: Ray of Light
-status unconfirmed
+status solved
 given Y4 L4 B4 O4 R4
 board
 . . M x x x x x x
