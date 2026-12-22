@@ -1139,16 +1139,16 @@ O^ A3 R< A  O<
 ```
 x . . 3 . . .
 x . . x . . .
-x A3 A 0 . 3 x
+x A3 A 0 x 3 x
 . . . A . . x
 . . . A3 . . x
 Given: 3 red, 3 orange, 3 yellow, 3 blue, 3 lime
 ```
-Island 6. Row 3 has a plain adhesive head at 3,3 next to a plain 0 at 3,4. Not all answers counted (the solver needs about a minute to find the first one; listing all ran over 10 minutes).
+Island 6. Row 3 has a plain adhesive head at 3,3 next to a plain 0 at 3,4; 3,5 is x (first sent as empty).
 ```
-x  .  .  3  O< R< B<
-x  Ov .  x  R^ Bv .
-x  A3 A  0  Y> 3  x
-Lv L^ R> A  .  Y^ x
-O> B^ L> A3 .  Y< x
+x  .  .  3  O< L< Y<
+x  Rv R^ x  O> Bv .
+x  A3 A  0  x  3  x
+.  L^ L> A  .  Y^ x
+Y> B^ B> A3 R< O^ x
 ```
