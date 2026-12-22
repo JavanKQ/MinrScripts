@@ -1,5 +1,5 @@
 name Level 32: Breaching the Basement
-status unconfirmed
+status solved
 given R3 O3 Y3 B3 L3
 board
 x . . 3 . . .

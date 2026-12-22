@@ -1135,7 +1135,7 @@ A  .  A  R^ A
 O^ A3 R< A  O<
 ```
 
-#### Level 32: Breaching the Basement (not yet confirmed in game)
+#### Level 32: Breaching the Basement (solved in game)
 ```
 x . . 3 . . .
 x . . x . . .
@@ -1151,4 +1151,22 @@ x  Rv R^ x  O> Bv .
 x  A3 A  0  x  3  x
 .  L^ L> A  .  Y^ x
 Y> B^ B> A3 R< O^ x
+```
+
+#### Level 33: Observation Deck (not yet confirmed in game)
+```
+. . . . .
+. . AM . A
+. . . . .
+A AM . . A
+A4 A . . .
+Given: 4 red, 4 orange, 4 yellow
+```
+Island 6. 8 solutions.
+```
+Yv Y> .  Y^ O>
+.  .  AM .  A
+Ov Rv R^ O^ R>
+A  AM R< .  A
+A4 A  .  Y< O<
 ```

@@ -1,0 +1,16 @@
+name Level 33: Observation Deck
+status unconfirmed
+given R4 O4 Y4
+board
+. . . . .
+. . AM . A
+. . . . .
+A AM . . A
+A4 A . . .
+solution
+Yv Y> .  Y^ O>
+.  .  AM .  A
+Ov Rv R^ O^ R>
+A  AM R< .  A
+A4 A  .  Y< O<
+note Island 6. 8 solutions.
