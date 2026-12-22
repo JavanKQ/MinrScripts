@@ -64,4 +64,6 @@ Between islands the user has to find and walk over artifacts (30 on island 1). C
 
 ## The viewer
 
+The index's little preview boards show each level's saved answer (a coloured square per skull with an arrow for its direction), added 2026-12-22 so the user can learn the answers for speedrunning. `mini_board()` in `viewer.py`.
+
 Each level page has an **Answer** mode (step through the saved solution) and a **Practice** mode (place skulls yourself, with every rule checked live and broken ones outlined in red, plus Hint, Undo and Copy board). Hovering a skull, magnet or number shows what it looks at. The page checks rules in JavaScript, a copy of `solver.py`'s rules. When the rules change, re-test that the two agree; on 2026-12-21 they agreed on about 9,000 random boards. The test drove headless Chrome (`chrome.exe --headless=new --user-data-dir=<temp> --dump-dom`; Edge printed nothing while the user's Edge was open). The page also shows a red banner if its rules reject the saved answer. Practice boards are saved in the browser, keyed by section, level and board.

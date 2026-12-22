@@ -87,16 +87,36 @@ def write_level(lv, prev, nxt, sec):
         f.write(text)
 
 
+ARROWS = {"^": "\u25b2", ">": "\u25b6", "v": "\u25bc", "<": "\u25c0"}
+
+
+def text_on(hx):
+    """Dark or white text, whichever reads better on this background colour."""
+    r, g, b = (int(hx[i:i + 2], 16) for i in (1, 3, 5))
+    return "#16181d" if 0.299 * r + 0.587 * g + 0.114 * b > 150 else "#fff"
+
+
 def mini_board(lv):
+    """The little board on the index card, with the saved answer drawn on it (a coloured square per
+    skull, an arrow for the way it faces), so the answers can be learnt at a glance."""
+    sol = lv["solution"] or {}
+    width = len(lv["board"][0])
+    size = max(18, min(28, 236 // width - 3))
     cells = []
-    for row in lv["board"]:
-        for ch in row:
+    for r, row in enumerate(lv["board"]):
+        for c, ch in enumerate(row):
+            if (r, c) in sol:
+                col, d = sol[(r, c)]
+                hx = solver.COLOURS[col][1]
+                cells.append('<i class="s" style="background:%s;color:%s" title="%s, facing %s">%s</i>'
+                             % (hx, text_on(hx), solver.COLOURS[col][0], {"^": "up", ">": "right", "v": "down", "<": "left"}[d], ARROWS[d]))
+                continue
             cls = "a" if solver.is_adhesive(ch) else {"#": "w", "x": "x", "M": "m", ".": "e"}.get(ch, "n")
             n = solver.number_of(ch)
             inner = "M" if solver.is_magnet(ch) else ("" if n is None else str(n))
             cells.append('<i class="%s">%s</i>' % (cls, inner))
-    return '<div class="mini" style="grid-template-columns:repeat(%d,22px)">%s</div>' % (
-        len(lv["board"][0]), "".join(cells))
+    return '<div class="mini" style="grid-template-columns:repeat(%d,%dpx);--sz:%dpx">%s</div>' % (
+        width, size, size, "".join(cells))
 
 
 def write_index(sections):
@@ -202,7 +222,8 @@ h2{margin:0;font-size:17px}
 .badge{font-size:11px;padding:1px 8px;border-radius:9px}
 .badge.solved{background:#1f4d2b;color:#9fd6a0}.badge.unconfirmed{background:#4d3f1f;color:#ffd98a}.badge.unsolved{background:#4d1f1f;color:#ffb0b0}
 .mini{display:grid;gap:3px;margin-bottom:10px}
-.mini i{width:22px;height:22px;border-radius:4px;font:700 12px/22px system-ui;text-align:center;font-style:normal}
+.mini i{width:var(--sz);height:var(--sz);border-radius:4px;font:700 calc(var(--sz)*0.5)/var(--sz) system-ui;text-align:center;font-style:normal}
+.mini .s{font-size:calc(var(--sz)*0.55);box-shadow:inset 0 0 0 1px #0004}
 .mini .e{background:#2a2f3a}.mini .w{background:repeating-linear-gradient(45deg,#0c0d10 0 4px,#1a1c22 4px 8px)}
 .mini .x{background:#16181d}.mini .a{background:#6a2d8f}.mini .m{background:#2a2f3a;color:#e04848}.mini .n{background:#2b2a22;color:#ffd86b}
 .given{display:flex;gap:6px;flex-wrap:wrap;font-size:12.5px;color:#aab}
