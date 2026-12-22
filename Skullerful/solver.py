@@ -42,6 +42,7 @@ COLOURS = {
     "Y": ("yellow", "#fed83d", "next", 1),
     "O": ("orange", "#f9801d", "next", 2),
     "B": ("blue", "#3c6fe0", "faces", 2),
+    "R": ("red", "#c83a32", "next", 3),
 }
 RULE_TEXT = {"faces": "faces exactly {n} skull{s}", "next": "is next to exactly {n} skull{s}"}
 

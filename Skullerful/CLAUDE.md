@@ -8,7 +8,7 @@ The map has three sections, one folder each. Rules and colours carry over betwee
 |---|---|---|---|
 | Bee Canyon | [Bee_Canyon/](Bee_Canyon/) | 16, pure puzzle | **All 16 solved in game** (2026-12-21) |
 | Ant Hill | [Ant_Hill/](Ant_Hill/) | 16, pure puzzle | **All 16 solved in game** (2026-12-21) |
-| Caterpillar | [Caterpillar/](Caterpillar/) | 39: mainly puzzles, plus searching the map, which Claude can't help with | Islands 1–3 all solved in game (2026-12-21): island 1 = levels 1–6, island 2 = 7–12, island 3 = 13–18. 18 of 39 done before island 4. Island 4 (levels 19–24) solved too (2026-12-21). **24 of 39 done; island 5 is next** (the next file is `Level25.txt`). Open world: puzzles can be played in any order and have names (given from level 5 on); levels 1–4 came in order |
+| Caterpillar | [Caterpillar/](Caterpillar/) | 39: mainly puzzles, plus searching the map, which Claude can't help with | Islands 1–3 all solved in game (2026-12-21): island 1 = levels 1–6, island 2 = 7–12, island 3 = 13–18. 18 of 39 done before island 4. Island 4 (levels 19–24) solved too (2026-12-21). 24 of 39 done. Island 5 started (2026-12-22): **level 25 "Exotic Architecture" answered, not yet confirmed**. Island 5 adds **red** (next to exactly 3). Open world: puzzles can be played in any order and have names (given from level 5 on); levels 1–4 came in order |
 
 | File | What |
 |---|---|
@@ -27,7 +27,7 @@ The map has three sections, one folder each. Rules and colours carry over betwee
    - "Magenta" was renamed **orange** (same rule).
    - A number the user reads as `5` may be a `0` (Caterpillar 4). If a number can't be reached by that many squares, say so and ask.
    - Squares a skull can't go on: `#` (raised block) or `x` (flat floor or decoration). Both are treated the same now that sight passes through everything.
-3. **New colour:** add it to `COLOURS` in `solver.py` (name, display colour, rule kind, number), and to the colour table in `Skullerful.md`. Rule kinds so far: `faces N` (lime 1, blue 2) and `next N` (yellow 1, orange 2). A new *kind* of rule needs code in `colour_ok()` and in `ok()` inside `solve()` in `solver.py`, AND in `colourCells()` in `viewer.py`'s page script. **New board piece** (like magnets or numbers): add it to `valid()` and `ok()` in `solver.py`, to `analyse()` and `hoverInfo()` in the page script, and to the cell drawing.
+3. **New colour:** add it to `COLOURS` in `solver.py` (name, display colour, rule kind, number), and to the colour table in `Skullerful.md`. Rule kinds so far: `faces N` (lime 1, blue 2) and `next N` (yellow 1, orange 2, red 3). A new *kind* of rule needs code in `colour_ok()` and in `ok()` inside `solve()` in `solver.py`, AND in `colourCells()` in `viewer.py`'s page script. **New board piece** (like magnets or numbers): add it to `valid()` and `ok()` in `solver.py`, to `analyse()` and `hoverInfo()` in the page script, and to the cell drawing.
 4. Write `<Section>/levels/LevelN.txt` (`name Level N`, `status unconfirmed`, `given`, `board`). A new section needs its folder and its `levels/` folder; it's already in `SECTIONS`. Then, from the repo root:
    ```
    py Skullerful/solver.py Skullerful/Ant_Hill/levels/Level1.txt            # lists every solution

@@ -8,7 +8,7 @@ The map has three sections: **Bee Canyon** (16 levels, all solved), **Ant Hill**
 - Grids are written row by row, with north/"top" at the top. Rows and columns are counted from 1, starting at the top left.
 - Board: `.` empty square, `#` wall (a raised block), `x` flat floor where no skull can go (sight passes over it), `M` magnet, a digit is a number square, `A` adhesive head, `A0` an adhesive head with a number on it, `AM` an adhesive magnet (rows with one are written with spaces between squares). Magnets, numbers and adhesive heads take up a square.
 - Skulls: a colour letter followed by a direction: `^` up/north, `>` right/east, `v` down/south, `<` left/west.
-- Colours: `L` lime, `Y` yellow, `O` orange, `B` blue. The user may write lime as "g" (green).
+- Colours: `L` lime, `Y` yellow, `O` orange, `B` blue, `R` red. The user may write lime as "g" (green).
 
 ## Rules
 
@@ -38,6 +38,7 @@ Skulls face only north, east, south or west, never diagonally. Right-click place
 | Yellow | Next to (orthogonally adjacent to) exactly one skull. |
 | Orange | Next to exactly two skulls. |
 | Blue | Faces exactly two skulls. |
+| Red | Next to exactly three skulls (Caterpillar island 5). |
 
 ## Solutions
 
@@ -1015,4 +1016,19 @@ B> Bv O< x
 O> Lv Ov .
 .  AM .  .
 B^ O^ .  x
+```
+
+#### Level 25: Exotic Architecture (not yet confirmed in game)
+```
+. . A A A
+. 1 . . A
+. . . . A3
+Given: 3 blue, 2 orange, 1 lime, 1 red
+```
+Island 5, level 1. New colour: red, next to exactly 3 skulls.
+13 solutions.
+```
+Bv .  A  A  A
+L> 1  O^ .  A
+B^ B> R> O> A3
 ```

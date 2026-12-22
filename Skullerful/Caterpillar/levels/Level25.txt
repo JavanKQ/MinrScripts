@@ -1,0 +1,13 @@
+name Level 25: Exotic Architecture
+status unconfirmed
+given B3 O2 L1 R1
+note Island 5, level 1. New colour: red, next to exactly 3 skulls.
+board
+. . A A A
+. 1 . . A
+. . . . A3
+solution
+Bv .  A  A  A
+L> 1  O^ .  A
+B^ B> R> O> A3
+note 13 solutions.
