@@ -1164,9 +1164,9 @@ Given: 4 red, 4 orange, 4 yellow
 ```
 Island 6. 8 solutions.
 ```
-Yv Y> .  Y^ O>
-.  .  AM .  A
-Ov Rv R^ O^ R>
-A  AM R< .  A
-A4 A  .  Y< O<
+Yv .  Ov O^ Y^
+O> .  AM .  A
+R> Rv R^ Y> .
+A  AM .  .  A
+A4 A  R< O< Y<
 ```
