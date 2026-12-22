@@ -1,0 +1,16 @@
+name Level 35: Sweet Cavity (second)
+status unconfirmed
+given O4 Y3 R3 L2
+board
+. . . . .
+. 2 A1 A .
+. A4 A3 3 .
+. 3 A 2 .
+. . . . .
+solution
+O> Lv Rv R< Y>
+O^ 2  A1 A  .
+R> A4 A3 3  Y<
+.  3  A  2  O<
+.  L^ .  Y^ Ov
+note Island 6. Sent with the same name as level 34 ("Sweet Cavity"); one of the two names may be a copy slip. 224 solutions. All five adhesive heads form one group.

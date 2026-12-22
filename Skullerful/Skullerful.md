@@ -1171,7 +1171,7 @@ A  AM .  .  A
 A4 A  R< O< Y<
 ```
 
-#### Level 34: Sweet Cavity (not yet confirmed in game)
+#### Level 34: Sweet Cavity (solved in game)
 ```
 x . . . M
 . . . . .
@@ -1187,4 +1187,22 @@ x  B> O^ O> M
 .  Lv R> AM .
 .  M  O< .  .
 1  B^ L< .  x
+```
+
+#### Level 35: Sweet Cavity (second) (not yet confirmed in game)
+```
+. . . . .
+. 2 A1 A .
+. A4 A3 3 .
+. 3 A 2 .
+. . . . .
+Given: 4 orange, 3 yellow, 3 red, 2 lime
+```
+Island 6. Sent with the same name as level 34 ("Sweet Cavity"); one of the two names may be a copy slip. 224 solutions. All five adhesive heads form one group.
+```
+O> Lv Rv R< Y>
+O^ 2  A1 A  .
+R> A4 A3 3  Y<
+.  3  A  2  O<
+.  L^ .  Y^ Ov
 ```

@@ -1,5 +1,5 @@
 name Level 34: Sweet Cavity
-status unconfirmed
+status solved
 given O4 R1 L2 B2
 board
 x . . . M
