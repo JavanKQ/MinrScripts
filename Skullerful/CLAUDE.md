@@ -55,7 +55,7 @@ The map has three sections, one folder each. Rules and colours carry over betwee
 
 ## Caterpillar: the search parts
 
-Between islands the user has to find and walk over artifacts: roughly 20, 64, 40, 55 and 35 on islands 1–5, about 200 in all (user's count, 2026-12-22; an earlier note said 30 on island 1). Claude can only help from screenshots (the user can paste them; Claude reads images).
+Between islands the user has to find and walk over artifacts: roughly 20, 64, 40, 55 and 35 on islands 1–5, about 200 in all (user's count, 2026-12-22; an earlier note said 30 on island 1). **They aren't required to move on**, only the puzzles are, so speedruns skip them. Claude can only help from screenshots (the user can paste them; Claude reads images).
 - **Island 1, the artifact in a 2-high side pocket 4 blocks down a shaft (no floor in front of it):** stepping off misses it, because at about 0.7 blocks per tick the 0.2-block window a standing player (1.8 tall) needs gets skipped. What worked (2026-12-21): stand on the rim above the pocket facing away from the pit, press S + jump together to hop backward off, then immediately hold W + shift all the way down. The jump shifts the fall's tick heights so one lands in the window, crouching (1.5 tall) widens the window to 0.5 blocks, and W keeps you against the wall. The user's toggle sprint was on; turn it off for drops like this.
 - Caterpillar levels have names; from island 2 on the user gives them as "Island N - Level M". Files stay numbered in the order sent (`LevelN.txt`) with the name in the `name` line.
 
