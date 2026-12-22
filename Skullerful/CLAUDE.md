@@ -8,7 +8,7 @@ The map has three sections, one folder each. Rules and colours carry over betwee
 |---|---|---|---|
 | Bee Canyon | [Bee_Canyon/](Bee_Canyon/) | 16, pure puzzle | **All 16 solved in game** (2026-12-21) |
 | Ant Hill | [Ant_Hill/](Ant_Hill/) | 16, pure puzzle | **All 16 solved in game** (2026-12-21) |
-| Caterpillar | [Caterpillar/](Caterpillar/) | 39: mainly puzzles, plus searching the map, which Claude can't help with | Islands 1–3 all solved in game (2026-12-21): island 1 = levels 1–6, island 2 = 7–12, island 3 = 13–18. 18 of 39 done before island 4. Island 4 (levels 19–24) solved too (2026-12-21). 24 of 39 done. Island 5 started (2026-12-22): **level 25 "Exotic Architecture" answered, not yet confirmed**. Island 5 adds **red** (next to exactly 3). Open world: puzzles can be played in any order and have names (given from level 5 on); levels 1–4 came in order |
+| Caterpillar | [Caterpillar/](Caterpillar/) | 39: mainly puzzles, plus searching the map, which Claude can't help with | Islands 1–3 all solved in game (2026-12-21): island 1 = levels 1–6, island 2 = 7–12, island 3 = 13–18. 18 of 39 done before island 4. Island 4 (levels 19–24) solved too (2026-12-21). 24 of 39 done. Island 5 started (2026-12-22): level 25 solved, **level 26 "Reclaiming the Future" answered, not yet confirmed**. Island 5 adds **red** (next to exactly 3). Open world: puzzles can be played in any order and have names (given from level 5 on); levels 1–4 came in order |
 
 | File | What |
 |---|---|

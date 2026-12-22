@@ -1018,7 +1018,7 @@ O> Lv Ov .
 B^ O^ .  x
 ```
 
-#### Level 25: Exotic Architecture (not yet confirmed in game)
+#### Level 25: Exotic Architecture (solved in game)
 ```
 . . A A A
 . 1 . . A
@@ -1031,4 +1031,20 @@ Island 5, level 1. New colour: red, next to exactly 3 skulls.
 Bv .  A  A  A
 L> 1  O^ .  A
 B^ B> R> O> A3
+```
+
+#### Level 26: Reclaiming the Future (not yet confirmed in game)
+```
+x . . .
+. . . .
+A A3 M 1
+. . . .
+Given: 3 orange, 2 lime, 1 blue, 1 red
+```
+Island 5. Row 3 was sent as "A A3 M1", read as A, A3, M, 1 (4 wide like the other rows). 10 solutions.
+```
+x  Bv Ov Lv
+O< Rv .  L^
+A  A3 M  1
+.  O^ .  .
 ```

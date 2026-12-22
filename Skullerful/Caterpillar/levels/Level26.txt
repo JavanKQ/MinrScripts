@@ -1,0 +1,14 @@
+name Level 26: Reclaiming the Future
+status unconfirmed
+given O3 L2 B1 R1
+board
+x . . .
+. . . .
+A A3 M 1
+. . . .
+solution
+x  Bv Ov Lv
+O< Rv .  L^
+A  A3 M  1
+.  O^ .  .
+note Island 5. Row 3 was sent as "A A3 M1", read as A, A3, M, 1 (4 wide like the other rows). 10 solutions.
