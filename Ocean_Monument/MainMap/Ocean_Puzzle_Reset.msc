@@ -21,6 +21,9 @@
 #   Silent, every pass. The Oracle's end-of-maze lines and the gate
 #   are in Maze End (interact, 11443 150 10988) since 2026-12-12,
 #   so walking in and out of the trigger can't replay them.
+#   Also sets every Room 1 and Room 4 button back to its 1st
+#   position (r1_tune, inst_tune; 2026-12-22), so a returning
+#   player starts clean.
 #   Also takes away the maze shrub's Speed (main map), so it
 #   doesn't carry into the puzzle rooms or the Room 4 parkour.
 #
@@ -83,6 +86,9 @@
 @var inst_started_at = 0L
 @var inst_seq = ""
 @var answer = ""
+# Button tuning back to the 1st position (Room 1 and Room 4)
+@var r1_tune = ""
+@var inst_tune = ""
 @var r1_wrong = 0
 @var entrance_ready_at = 0L
 @var team = ""
