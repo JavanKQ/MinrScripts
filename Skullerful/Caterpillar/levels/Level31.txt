@@ -1,5 +1,5 @@
 name Level 31: Preheating
-status unconfirmed
+status solved
 given R4 O4
 board
 . A . A2 .

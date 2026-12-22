@@ -1117,7 +1117,7 @@ R< R> .
 O< B^ Y<
 ```
 
-#### Level 31: Preheating (not yet confirmed in game)
+#### Level 31: Preheating (solved in game)
 ```
 . A . A2 .
 A1 . A . A
@@ -1133,4 +1133,22 @@ A1 Rv A  Ov A
 R> A  .  A3 .
 A  .  A  R^ A
 O^ A3 R< A  O<
+```
+
+#### Level 32: Breaching the Basement (not yet confirmed in game)
+```
+x . . 3 . . .
+x . . x . . .
+x A3 A 0 . 3 x
+. . . A . . x
+. . . A3 . . x
+Given: 3 red, 3 orange, 3 yellow, 3 blue, 3 lime
+```
+Island 6. Row 3 has a plain adhesive head at 3,3 next to a plain 0 at 3,4. Not all answers counted (the solver needs about a minute to find the first one; listing all ran over 10 minutes).
+```
+x  .  .  3  O< R< B<
+x  Ov .  x  R^ Bv .
+x  A3 A  0  Y> 3  x
+Lv L^ R> A  .  Y^ x
+O> B^ L> A3 .  Y< x
 ```
