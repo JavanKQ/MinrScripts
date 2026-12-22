@@ -1227,7 +1227,7 @@ x  x  O> R< A2 A
 x  x  x  x  .  .
 ```
 
-#### Level 37: Sunset Horizon (not yet confirmed in game)
+#### Level 37: Sunset Horizon (solved in game)
 ```
 . AM A . .
 . . . AM .
@@ -1243,4 +1243,30 @@ Temple 1 of 3 (after island 6). Only 1 solution. Four adhesive groups, each an a
 AM A  .  A  O<
 .  R^ Rv .  Ov
 .  R> AM A  R<
+```
+
+#### Level 38: Ray of Light (not yet confirmed in game)
+```
+. . M x x x x x x
+3 . . x x x x x x
+. . . AM x x x x x
+x x x . . 0 x x x
+x x x . . . x x x
+x x x A . A x x x
+x x x x x M . . .
+x x x x x x . M .
+x x x x x x . . .
+Given: 4 yellow, 4 lime, 4 blue, 4 orange, 4 red
+```
+Temple 2 of 3. 20 skulls on 21 open squares. 4 solutions.
+```
+Yv O> M  x  x  x  x  x  x
+3  R< O^ x  x  x  x  x  x
+Y^ B^ R> AM x  x  x  x  x
+x  x  x  R^ L< 0  x  x  x
+x  x  x  B> L> Ov x  x  x
+x  x  x  A  Rv A  x  x  x
+x  x  x  x  x  M  Y< Lv Bv
+x  x  x  x  x  x  .  M  O<
+x  x  x  x  x  x  Y> L^ B<
 ```

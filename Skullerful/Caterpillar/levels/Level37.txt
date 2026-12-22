@@ -1,5 +1,5 @@
 name Level 37: Sunset Horizon
-status unconfirmed
+status solved
 given R4 O4
 board
 . AM A . .
