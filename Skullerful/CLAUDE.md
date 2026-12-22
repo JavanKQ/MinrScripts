@@ -13,6 +13,7 @@ The map has three sections, one folder each. Rules and colours carry over betwee
 | File | What |
 |---|---|
 | [index.html](index.html) | **Open this.** Every level by section, each with an answer page and a practice board. Generated; no internet needed |
+| [SPEEDRUNS.md](SPEEDRUNS.md) | The user speedruns each section (each is its own map and leaderboard): top-3 times and the user's own times |
 | [Skullerful.md](Skullerful.md) | Every rule learned so far (written by hand) and every level's solution by section (the Solutions section is **generated**, don't edit it) |
 | `<Section>/levels/LevelN.txt` | One file per level: board, given skulls, status, saved solution, notes. **The source of truth.** Format: see the top of `solver.py` |
 | `<Section>/LevelN.html` | The generated level pages (committed) |
