@@ -1153,7 +1153,7 @@ x  A3 A  0  x  3  x
 Y> B^ B> A3 R< O^ x
 ```
 
-#### Level 33: Observation Deck (not yet confirmed in game)
+#### Level 33: Observation Deck (solved in game)
 ```
 . . . . .
 . . AM . A
@@ -1169,4 +1169,22 @@ O> .  AM .  A
 R> Rv R^ Y> .
 A  AM .  .  A
 A4 A  R< O< Y<
+```
+
+#### Level 34: Sweet Cavity (not yet confirmed in game)
+```
+x . . . M
+. . . . .
+. . . AM .
+. M . . .
+1 . . . x
+Given: 4 orange, 1 red, 2 lime, 2 blue
+```
+Island 6. 218 solutions.
+```
+x  B> O^ O> M
+.  .  .  Ov .
+.  Lv R> AM .
+.  M  O< .  .
+1  B^ L< .  x
 ```

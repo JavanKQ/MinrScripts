@@ -1,0 +1,16 @@
+name Level 34: Sweet Cavity
+status unconfirmed
+given O4 R1 L2 B2
+board
+x . . . M
+. . . . .
+. . . AM .
+. M . . .
+1 . . . x
+solution
+x  B> O^ O> M
+.  .  .  Ov .
+.  Lv R> AM .
+.  M  O< .  .
+1  B^ L< .  x
+note Island 6. 218 solutions.

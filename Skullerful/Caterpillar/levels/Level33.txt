@@ -1,5 +1,5 @@
 name Level 33: Observation Deck
-status unconfirmed
+status solved
 given R4 O4 Y4
 board
 . . . . .
