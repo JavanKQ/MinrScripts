@@ -1,5 +1,5 @@
 name Level 28: Breezy Building
-status unconfirmed
+status solved
 given R4 L2 B2
 board
 . x . x .

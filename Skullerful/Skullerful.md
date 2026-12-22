@@ -1065,7 +1065,7 @@ R^ Rv Ov R>
 Y> M  M  Y<
 ```
 
-#### Level 28: Breezy Building (not yet confirmed in game)
+#### Level 28: Breezy Building (solved in game)
 ```
 . x . x .
 . A AM A2 .
@@ -1081,4 +1081,24 @@ R> A  AM A2 .
 .  Rv .  R^ .
 .  A2 AM A  R<
 L> x  .  x  B^
+```
+
+#### Level 29: Dipole Donjon (not yet confirmed in game)
+```
+AAxxAA
+.AAAA.
+......
+......
+.xxxx.
+xxxxxx
+Given: 2 blue, 4 red
+```
+Island 5. Sent with uppercase X in rows 5-6, read as x (no skull). 96 solutions. All 8 adhesive heads form one group.
+```
+A  A  x  x  A  A
+R< A  A  A  A  R>
+B> .  .  .  R^ Rv
+.  .  .  .  .  B^
+.  x  x  x  x  .
+x  x  x  x  x  x
 ```

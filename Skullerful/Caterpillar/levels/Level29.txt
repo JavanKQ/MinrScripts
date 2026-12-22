@@ -1,0 +1,18 @@
+name Level 29: Dipole Donjon
+status unconfirmed
+given B2 R4
+board
+AAxxAA
+.AAAA.
+......
+......
+.xxxx.
+xxxxxx
+solution
+A  A  x  x  A  A
+R< A  A  A  A  R>
+B> .  .  .  R^ Rv
+.  .  .  .  .  B^
+.  x  x  x  x  .
+x  x  x  x  x  x
+note Island 5. Sent with uppercase X in rows 5-6, read as x (no skull). 96 solutions. All 8 adhesive heads form one group.
