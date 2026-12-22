@@ -12,10 +12,11 @@
 # Import      : /script import walk <paste URL>, then click the block
 #
 # What it does:
-#   Gives the player Slow Falling (no particles) for 20 s, so they
+#   Gives the player Slow Falling (no particles) for 15 s, so they
 #   drift down the ~100-block drop to the landing at y138 instead
-#   of plummeting. The fall takes about 13 s; the extra time is a
-#   margin, and Story 2 (the landing) clears the effect as soon as
+#   of plummeting. The fall takes about 13 s (timed on the test
+#   server, 2026-12-22); it's a straight drop, so the time doesn't
+#   vary. Story 2 (the landing) also clears the effect as soon as
 #   they land. Fires every time, not once per player.
 #
 # Requires: nothing (no variables)
@@ -25,4 +26,4 @@
 # Related scripts: Story 1 (edge of the drop), Story 2 (landing;
 #   clears the effect)
 # ==============================================================
-@bypass /effect give {{player.getName()}} minecraft:slow_falling 20 0 true
+@bypass /effect give {{player.getName()}} minecraft:slow_falling 15 0 true
