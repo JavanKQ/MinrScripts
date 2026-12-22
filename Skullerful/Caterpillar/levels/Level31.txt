@@ -1,0 +1,16 @@
+name Level 31: Preheating
+status unconfirmed
+given R4 O4
+board
+. A . A2 .
+A1 . A . A
+. A . A3 .
+A . A . A
+. A3 . A .
+solution
+O> A  .  A2 .
+A1 Rv A  Ov A
+R> A  .  A3 .
+A  .  A  R^ A
+O^ A3 R< A  O<
+note Island 6, level 1. Only 1 solution. The 12 adhesive heads sit in a checkerboard and none touch, so each links only its own sides.

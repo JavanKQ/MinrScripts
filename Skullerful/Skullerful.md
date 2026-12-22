@@ -1103,7 +1103,7 @@ B> .  .  .  R^ Rv
 x  x  x  x  x  x
 ```
 
-#### Level 30: Peaceful Petals (not yet confirmed in game)
+#### Level 30: Peaceful Petals (solved in game)
 ```
 ...
 ...
@@ -1115,4 +1115,22 @@ Island 5. A plain 3x3 with nothing on it: 3072 solutions.
 B> Bv B<
 R< R> .
 O< B^ Y<
+```
+
+#### Level 31: Preheating (not yet confirmed in game)
+```
+. A . A2 .
+A1 . A . A
+. A . A3 .
+A . A . A
+. A3 . A .
+Given: 4 red, 4 orange
+```
+Island 6, level 1. Only 1 solution. The 12 adhesive heads sit in a checkerboard and none touch, so each links only its own sides.
+```
+O> A  .  A2 .
+A1 Rv A  Ov A
+R> A  .  A3 .
+A  .  A  R^ A
+O^ A3 R< A  O<
 ```

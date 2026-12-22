@@ -1,5 +1,5 @@
 name Level 30: Peaceful Petals
-status unconfirmed
+status solved
 given B4 R2 O1 Y1
 board
 ...
