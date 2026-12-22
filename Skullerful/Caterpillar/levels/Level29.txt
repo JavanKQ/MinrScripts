@@ -1,5 +1,5 @@
 name Level 29: Dipole Donjon
-status unconfirmed
+status solved
 given B2 R4
 board
 AAxxAA

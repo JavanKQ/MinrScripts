@@ -1,0 +1,12 @@
+name Level 30: Peaceful Petals
+status unconfirmed
+given B4 R2 O1 Y1
+board
+...
+...
+...
+solution
+B> Bv B<
+R< R> .
+O< B^ Y<
+note Island 5. A plain 3x3 with nothing on it: 3072 solutions.

@@ -1083,7 +1083,7 @@ R> A  AM A2 .
 L> x  .  x  B^
 ```
 
-#### Level 29: Dipole Donjon (not yet confirmed in game)
+#### Level 29: Dipole Donjon (solved in game)
 ```
 AAxxAA
 .AAAA.
@@ -1101,4 +1101,18 @@ B> .  .  .  R^ Rv
 .  .  .  .  .  B^
 .  x  x  x  x  .
 x  x  x  x  x  x
+```
+
+#### Level 30: Peaceful Petals (not yet confirmed in game)
+```
+...
+...
+...
+Given: 4 blue, 2 red, 1 orange, 1 yellow
+```
+Island 5. A plain 3x3 with nothing on it: 3072 solutions.
+```
+B> Bv B<
+R< R> .
+O< B^ Y<
 ```
