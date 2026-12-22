@@ -1226,3 +1226,21 @@ L^ O^ R> .  A  A2
 x  x  O> R< A2 A
 x  x  x  x  .  .
 ```
+
+#### Level 37: Sunset Horizon (not yet confirmed in game)
+```
+. AM A . .
+. . . AM .
+AM A . A .
+. . . . .
+. . AM A .
+Given: 4 red, 4 orange
+```
+Temple 1 of 3 (after island 6). Only 1 solution. Four adhesive groups, each an adhesive magnet stuck to a plain head.
+```
+.  AM A  .  .
+.  O^ O> AM .
+AM A  .  A  O<
+.  R^ Rv .  Ov
+.  R> AM A  R<
+```
