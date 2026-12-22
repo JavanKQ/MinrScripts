@@ -1,6 +1,6 @@
-# Colour Cube (placeholder name)
+# Perspective
 
-Someone else's puzzle map the user is *playing* (started 2026-12-22). The real map name isn't recorded yet; rename this folder once it's known.
+"Perspective": someone else's puzzle map the user is *playing* (started 2026-12-22).
 
 ## Layout
 
