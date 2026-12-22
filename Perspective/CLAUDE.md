@@ -12,7 +12,7 @@ The rooms are the six faces of a cube, each a different colour. From the blue ro
 | Blue / water | north | Solved: **7809** |
 | Yellow | top | not yet |
 | Red | west | not yet |
-| Green | east | not yet |
+| Green (probably the flower garden) | east | Solved: **O R R P B G Y O R O Y O W** (button presses) |
 | Orange | south | not yet |
 
 The blue room's south wall is glass, and the other rooms can be seen through it.
@@ -40,6 +40,34 @@ Answers are typed in chat after clicking the room's submit block. Wrong guesses 
 - **Solution:** the prismarine pieces near each coral line up into a digit: Blue 7, Pink 8, Yellow 0, Red 9. The user worked these out; the yellow one was hard to read.
 - **Wrong guesses:** 4231 and 1324. These order the corals by position.
 
+### Room 3: flower garden (probably the green room): `O R R P B G Y O R O Y O W`
+
+- **Hint:** "We sometimes can become so absorbed in a new problem that we forget that which we learned before. So once again, we can't find the solution."
+- **Signs:**
+  - "R→R O→O etc. No diagonals."
+  - "R→O→Y→G→B→P→R (also works in reverse)"
+  - "W→R W→O W→Y W→G W→B W→P (also works in reverse)"
+  - "Using the fastest route, recreate the route by clicking each color of each flower in the path (From start-end)."
+  - A row of seven buttons, one per colour (R O Y G B P W), then "Click → to check result".
+- **Rules:** move between flowers that share a side. A move is allowed to the same colour, to a neighbouring colour on the loop R-O-Y-G-B-P-R, or to or from white. "Green" means the brown-green bushes. "Purple" means the pink alliums and lilacs.
+- **Setup:** a 9 × 9 flower floor inside a water ring. Start is a glowstone below the middle of the bottom row, End a glowstone above the middle of the top row. There are 6 holes in the floor, and a floating block with a flower hangs above each one. Three more floating flowers sit over holes outside the water ring: red on the left, blue and orange on the right. Those three are decoys.
+- **Solution:** each floating flower counts as filling the hole below it. That's the "learned before": perspective. Without them there is no route at all. With them there is exactly one shortest route, 13 flowers long. Press the buttons for **Orange, Red, Red, Purple, Blue, Green, Yellow, Orange, Red, Orange, Yellow, Orange, White**, then the check button. Worked out with `tools/flower_route.py`, which holds the grid as read from a screenshot.
+- **The grid.** End is at the top, Start at the bottom. Lowercase letters are the floating flowers.
+
+  ```
+  B R B O W B P P P
+  G b o y B P R Y R
+  B Y r P Y O O O R
+  G P O Y R O Y O G
+  Y R O G G B O Y B
+  Y B P B p Y P P R
+  G Y W O R B P Y O
+  B P B Y R P R y B
+  O W B W O W B B P
+  ```
+
 ## Patterns so far
 
-Both rooms use the same trick: blocks that look random only make sense from one viewpoint. Look for the viewpoint (a marked spot, stairs, end rods) before trying to decode anything.
+Every room so far uses the same idea: things that look random only make sense from one viewpoint, or once floating pieces are counted where they appear to be. Look for the viewpoint (a marked spot, stairs, end rods) before trying to decode anything. The hints build on each other ("we forget that which we learned before").
+
+For screenshots of a grid on the floor: the holes are exactly one block each, so line the grid up with them. Then check that flowers plus holes add up to a full grid.
