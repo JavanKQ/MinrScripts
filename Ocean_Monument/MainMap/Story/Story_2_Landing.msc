@@ -13,15 +13,18 @@
 # What it does:
 #   The player's thought on seeing the monument on the way down.
 #   Plays once per player (cleared by Reset, like Story 1).
+#   Every landing (not just the first) also clears the Slow Falling
+#   that Descent_SlowFall gives at the top of the drop.
 #
 # Requires: puzzle1 namespace, including:
 #   /variable define puzzle1 relative String story_seen = ""
 #
 # Map coordinates used inside this script: none
 #
-# Related scripts: Story 1-7, Ocean Puzzle Reset (4)
+# Related scripts: Story 1-7, Ocean Puzzle Reset (4), Descent_SlowFall
 # ==============================================================
 @using puzzle1
+@bypass /effect clear {{player.getName()}} minecraft:slow_falling
 @if story_seen.contains("[landing]")
 @return
 @fi

@@ -12,7 +12,7 @@ All scripts are MSC 2.0 in the namespace `puzzle1`. **Only use the files in this
 
 ## One-click import
 
-Every script is in one import script, `Import/IMPORT_ALL.msc`. It runs the setup commands below, then binds all 182 scripts in Theta (including the 5 testers' heads below). Import it on any spare block (`/s i i <link>`) and click the block once; it removes itself from the block when it's done (if it's ever still bound: `/script remove interact`, click the block). The link is given separately; it changes whenever a script changes. After the first import, changes come as small update imports (`Import/IMPORT_UPDATE.msc`).
+Every script is in one import script, `Import/IMPORT_ALL.msc`. It runs the setup commands below, then binds every script in Theta (including the 5 testers' heads below). Import it on any spare block (`/s i i <link>`) and click the block once; it removes itself from the block when it's done (if it's ever still bound: `/script remove interact`, click the block). The link is given separately; it changes whenever a script changes. After the first import, changes come as small update imports (`Import/IMPORT_UPDATE.msc`).
 
 **Testers' heads (included in the one-click import):** 5 heads that let the map team skip puzzle stages while testing. They only work for the names listed in each script; anyone else gets a note and nothing happens. **Remove them before release** (`/script remove interact` and click each): `11447 167 11001`, `11447 167 11002`, `11444 167 11003`, `11443 167 11003`, `11440 167 11002`.
 
@@ -73,6 +73,7 @@ The tables below list every bind, for reference or for importing by hand.
 |---|---|---|
 | `Story/Story_Start_Bottle.msc` | walk | Starting room, where players look at the boat in a glass bottle, 2 binds: `11443 240 11077` and `11444 240 11077` |
 | `Story/Story_1_Start.msc` | walk | Edge of the drop in the starting room, 2 binds: `11443 240 11070` and `11444 240 11070` |
+| `Story/Descent_SlowFall.msc` | walk | In the drop just below the starting room's edge, 4 binds: `11443 239 11068`, `11444 239 11068`, `11443 239 11069`, `11444 239 11069` |
 | `Story/Story_2_Landing.msc` | walk | Bottom of the drop, 4 binds: `11443 137 11068`, `11444 137 11068`, `11443 137 11069`, `11444 137 11069` |
 | `Story/Story_3_Tunnel_Hum.msc` | walk | Tunnel, 2 binds: `11443 137 11065` and `11444 137 11065` |
 | `Story/Story_4_Tunnel_Chime.msc` | walk | Tunnel, 14 binds (same paste): x `11443` and `11444`, y `137`, at z `11058`, `11051`, `11044`, `11037`, `11030`, `11023`, `11016` |
