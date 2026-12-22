@@ -1,5 +1,5 @@
 name Level 26: Reclaiming the Future
-status unconfirmed
+status solved
 given O3 L2 B1 R1
 board
 x . . .

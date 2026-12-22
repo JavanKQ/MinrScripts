@@ -1033,7 +1033,7 @@ L> 1  O^ .  A
 B^ B> R> O> A3
 ```
 
-#### Level 26: Reclaiming the Future (not yet confirmed in game)
+#### Level 26: Reclaiming the Future (solved in game)
 ```
 x . . .
 . . . .
@@ -1047,4 +1047,20 @@ x  Bv Ov Lv
 O< Rv .  L^
 A  A3 M  1
 .  O^ .  .
+```
+
+#### Level 27: Obelisks Over the Ocean (not yet confirmed in game)
+```
+. . . AM
+AM . . .
+. . . .
+. M M .
+Given: 4 red, 4 orange, 2 yellow
+```
+Island 5. Only 1 solution.
+```
+.  O< O> AM
+AM R< .  O^
+R^ Rv Ov R>
+Y> M  M  Y<
 ```

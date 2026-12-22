@@ -1,0 +1,14 @@
+name Level 27: Obelisks Over the Ocean
+status unconfirmed
+given R4 O4 Y2
+board
+. . . AM
+AM . . .
+. . . .
+. M M .
+solution
+.  O< O> AM
+AM R< .  O^
+R^ Rv Ov R>
+Y> M  M  Y<
+note Island 5. Only 1 solution.
