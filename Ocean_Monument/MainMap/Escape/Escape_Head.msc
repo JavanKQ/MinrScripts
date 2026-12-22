@@ -14,10 +14,13 @@
 #   and click this head again.
 #   - Start / restart: any click that doesn't finish a run clears
 #     both echoes and starts the 56 seconds again (so a botched run
-#     can be restarted at once). The first time (and again once the
-#     45s Oracle cooldown has passed) the Oracle gives the riddle
-#     first and the timer starts after its last line; otherwise one
-#     short line and the timer starts at once.
+#     can be restarted at once). The first time, the Oracle gives the
+#     4-line riddle and the timer starts after its last line. Every
+#     later start (2026-12-22, so retries aren't frustrating): a
+#     2-line reminder of the rules, both lines at once, and the timer
+#     starts immediately. Players who log off and come back get the
+#     reminder; re-joining the map plays the full riddle again (the
+#     drop and Reset clear story_seen).
 #   - Time runs out: 56 seconds after the start, if the run hasn't
 #     been finished or restarted, the Oracle says the tide has turned,
 #     the echoes are cleared, and the player (if online) is teleported
@@ -178,7 +181,7 @@
 @bypass /setblock 11441 167 10956 minecraft:warped_fence
 @bypass /setblock 11441 168 10956 minecraft:dark_prismarine
 @fi
-@if first || oracle_ready_at <= now
+@if first
 @var oracle_ready_at = now + 45000L
 # Clicks while the riddle is spoken do nothing (it lasts ~12s)
 @var door_ready_at = now + 14000L
@@ -192,7 +195,8 @@
 @delay 4s
 @player &3Oracle: &bShould you falter, touch me again and the tide begins anew. Go now... the tide is already turning.
 @else
-@player &3Oracle: &bThe echoes sleep again. Go now... the tide is already turning.
+@player &3Oracle: &bWake the two echoes, one where the sun sets and one where it rises, and return to me before fifty-six heartbeats have passed.
+@player &3Oracle: &bShould you falter, touch me again. Go now... the tide is already turning.
 @fi
 @define Long started = system::currentTimeMillis()
 @var escape_started_at = started

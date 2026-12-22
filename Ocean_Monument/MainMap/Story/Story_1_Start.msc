@@ -11,8 +11,8 @@
 #
 # What it does:
 #   The player's own thoughts (yellow name, white italic text)
-#   before they drop down to the monument. Plays once per player;
-#   the Reset script (Ocean Puzzle 4) clears this, so players who
+#   before they drop down to the monument. Plays once per visit:
+#   the slow-fall drop (Descent_SlowFall) clears it, so players who
 #   leave and re-join the map hear it again.
 #
 # Requires: puzzle1 namespace, including:

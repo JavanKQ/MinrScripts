@@ -14,8 +14,8 @@
 #   The player's own thoughts (yellow name, white italic text) on
 #   noticing the boat in a glass bottle, hinting that it may matter
 #   later (the way out at the very end is inside a glass bottle).
-#   Plays once per player; the Reset script (Ocean Puzzle 4) clears
-#   this, so players who leave and re-join the map see it again.
+#   Plays once per visit (tag [start_bottle], its own so the finish
+#   bottle's [bottle] can't hide it); the slow-fall drop clears it.
 #
 # Requires: puzzle1 namespace, including:
 #   /variable define puzzle1 relative String story_seen = ""
@@ -26,10 +26,10 @@
 #   Escape Head (its send-off mentions the glass vessel)
 # ==============================================================
 @using puzzle1
-@if story_seen.contains("[bottle]")
+@if story_seen.contains("[start_bottle]")
 @return
 @fi
-@var story_seen = story_seen + "[bottle]"
+@var story_seen = story_seen + "[start_bottle]"
 @player &e{{player.getName()}}: &f&oA little boat, sealed inside a glass bottle... strange thing to find all the way out here.
 @delay 4s
 @player &e{{player.getName()}}: &f&oSomething tells me I should remember it. It might come in handy later.

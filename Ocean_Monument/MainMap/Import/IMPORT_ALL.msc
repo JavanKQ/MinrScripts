@@ -50,16 +50,16 @@
 @command /variable define puzzle1 String escape_runners = ""
 # --- Story ---
 # Story/Story_Start_Bottle.msc
-@command /s i w 11443 240 11077 Theta https://paste.minr.org/viwebesoti
-@command /s i w 11444 240 11077 Theta https://paste.minr.org/viwebesoti
+@command /s i w 11443 240 11077 Theta https://paste.minr.org/likavonoqu
+@command /s i w 11444 240 11077 Theta https://paste.minr.org/likavonoqu
 # Story/Story_1_Start.msc
-@command /s i w 11443 240 11070 Theta https://paste.minr.org/eqeloputul
-@command /s i w 11444 240 11070 Theta https://paste.minr.org/eqeloputul
+@command /s i w 11443 240 11070 Theta https://paste.minr.org/nupojavari
+@command /s i w 11444 240 11070 Theta https://paste.minr.org/nupojavari
 # Story/Descent_SlowFall.msc
-@command /s i w 11443 239 11068 Theta https://paste.minr.org/cimuhuqame
-@command /s i w 11444 239 11068 Theta https://paste.minr.org/cimuhuqame
-@command /s i w 11443 239 11069 Theta https://paste.minr.org/cimuhuqame
-@command /s i w 11444 239 11069 Theta https://paste.minr.org/cimuhuqame
+@command /s i w 11443 239 11068 Theta https://paste.minr.org/adofizuwoq
+@command /s i w 11444 239 11068 Theta https://paste.minr.org/adofizuwoq
+@command /s i w 11443 239 11069 Theta https://paste.minr.org/adofizuwoq
+@command /s i w 11444 239 11069 Theta https://paste.minr.org/adofizuwoq
 # Story/Story_2_Landing.msc
 @command /s i w 11443 137 11068 Theta https://paste.minr.org/owomoquxek
 @command /s i w 11444 137 11068 Theta https://paste.minr.org/owomoquxek
@@ -294,7 +294,7 @@
 @command /s i w 11444 167 10964 Theta https://paste.minr.org/emuroqofuy
 # --- Escape maze ---
 # Escape/Escape_Head.msc
-@command /s i i 11444 168 10955 Theta https://paste.minr.org/meziqabojo
+@command /s i i 11444 168 10955 Theta https://paste.minr.org/amabazoban
 # Escape/Escape_Echo_1.msc
 @command /s i i 11410 168 10961 Theta https://paste.minr.org/iqihomoyuy
 # Escape/Escape_Echo_2.msc

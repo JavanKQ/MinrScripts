@@ -18,12 +18,21 @@
 #   server, 2026-12-22); it's a straight drop, so the time doesn't
 #   vary. Story 2 (the landing) also clears the effect as soon as
 #   they land. Fires every time, not once per player.
+#   It also clears story_seen (every once-only line the player has
+#   heard), so each visit to the map plays every line fresh, even
+#   for a player who quit partway through and came back much later
+#   (Reset at the maze exit was the only clear before, so lines
+#   heard before it stayed 'heard'). Nobody can climb back up, so
+#   the start room's lines (Story 1, the bottle) don't repeat.
 #
-# Requires: nothing (no variables)
+# Requires: puzzle1 namespace, including:
+#   /variable define puzzle1 relative String story_seen = ""
 #
 # Map coordinates used inside this script: none
 #
 # Related scripts: Story 1 (edge of the drop), Story 2 (landing;
 #   clears the effect)
 # ==============================================================
+@using puzzle1
+@var story_seen = ""
 @bypass /effect give {{player.getName()}} minecraft:slow_falling 15 0 true
