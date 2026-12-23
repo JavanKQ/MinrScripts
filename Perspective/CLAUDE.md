@@ -94,6 +94,7 @@ Answers are typed in chat after clicking the room's submit block. Wrong guesses 
   - 9087, 7809
   - well done, well done!, the end, finish psp, sullus, congratulations, perspective, end, end stone
   - possibly also could be, wrong, maybe (not confirmed)
+- **Floating name tags (found 2026-12-23):** far off behind the orange glass, faint name tags float at different distances. Zoomed in, each is a single capital letter, only **A** or **B**. One screenshot (spot not recorded) showed 13: 6 B's, mostly in the upper part, and 7 A's, mostly lower. Name tags always face the player, so only their positions relative to each other change as you move. Most likely they line up into a row or shape when seen from the plate. Leading idea: a **Baconian cipher** (each letter is a group of 5 A's and B's). 13 isn't a multiple of 5, so some tags may have been out of view.
 - **Ideas not yet checked:**
   - whether the plate runs a script when you face exactly north, east, south or west
   - the frames as a pattern of end stone and terracotta
