@@ -79,6 +79,26 @@ Answers are typed in chat after clicking the room's submit block. Wrong guesses 
   - lamp 4: Wet Sponge
 - **Wrong guesses:** none. The first guess worked.
 
+### Room 5: orange room: NOT SOLVED YET (stuck, 2026-12-23)
+
+- **Hint:** "Stand on the light and face the end. Then the answer shall be revealed." Also: "It's easy to get caught up in what we think the answer *should* be, that we completely ignore the possibility that we are wrong. We refuse to accept what the answer *could be*, so we fail. Until we accept there may be different solutions." Submit by clicking the lamp.
+- **Setup:**
+  - terracotta pillars with lanterns on top, and item frames holding **end stone** or **orange terracotta**
+  - one gold pressure plate (Light Weighted Pressure Plate), facing the glass
+  - two pillars with no lantern: one can be stood on, the other can't be reached
+  - the redstone lamp for submitting
+  - the map's End signs, seen through the orange glass in the middle of the cube, with the blue room behind them
+- **End signs:** "But still we learn. We may get it right away, or after the longest time. We improve. We find a better way. This may have been easy or hard for you, either way congratulations." / "Perspective", "The End" (upside down), "by: Sullus", "[Finish psp]", "Well done!" (upside down) / "Scripting: Rmanimal, TheHexer" / "Testing: pickles, Fire".
+- **Wrong guesses:**
+  - every number from 1 to 12
+  - 9087, 7809
+  - well done, well done!, the end, finish psp, sullus, congratulations, perspective, end, end stone
+  - possibly also could be, wrong, maybe (not confirmed)
+- **Ideas not yet checked:**
+  - whether the plate runs a script when you face exactly north, east, south or west
+  - the frames as a pattern of end stone and terracotta
+  - an earlier room's answer ("different solutions")
+
 ## Patterns so far
 
 Every room so far uses the same idea: things that look random only make sense from one viewpoint, or once floating pieces are counted where they appear to be. Look for the viewpoint (a marked spot, stairs, end rods) before trying to decode anything. The hints build on each other ("we forget that which we learned before").
