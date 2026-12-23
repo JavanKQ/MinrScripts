@@ -10,7 +10,7 @@ The rooms are the six faces of a cube, each a different colour. From the blue ro
 |---|---|---|
 | Pink / purple (first room) | below | Solved: **8012** |
 | Blue / water | north | Solved: **7809** |
-| Yellow | top | not yet |
+| Yellow | top | Solved: **bluepurpurbluewet** |
 | Red | west | not yet |
 | Green (probably the flower garden) | east | Solved: **O R R P B G Y O R O Y O W** (button presses) |
 | Orange | south | not yet |
@@ -65,6 +65,19 @@ Answers are typed in chat after clicking the room's submit block. Wrong guesses 
   B P B Y R P R y B
   O W B W O W B B P
   ```
+
+### Room 4: yellow room: `bluepurpurbluewet`
+
+- **Hint:** "Even after learning so much, and accomplishing things our previous self could not have done, still we find that we can only see the problem in front of us. We refuse to see outside of the box, and so we fail to solve the problem."
+- **Setup:** a yellow room with a yellow-glass box in the middle. The walls are covered in glowstone and arrow blocks, plus many single blocks (wools, ores, chests and so on). There are four numbered redstone lamps: 2, 3 and 4 are on the floor with the key, and 1 is elsewhere, up to the right. You submit by clicking a lamp and typing in chat.
+- **Key (on the floor):** "[Lime Wool] + [Jack o'Lantern] = Limejack", "[Yellow block] + [Red Wool] = Yelloured", "1 + 2 + 3 + 4 = ???". "Follow the arrows from each lamp to get that number's answer."
+- **Rule:** take the first word of each target block's name, join them in lamp order, all lowercase.
+- **Targets:**
+  - lamp 1: Blue Wool
+  - lamp 2: **Purpur**, a purpur brick in the ceiling of the purple room (the first room), seen "outside the box". No arrow next to lamp 2 leads to it; the user spotted it from the hint.
+  - lamp 3: Blue Wool (the same block as lamp 1)
+  - lamp 4: Wet Sponge
+- **Wrong guesses:** none. The first guess worked.
 
 ## Patterns so far
 
