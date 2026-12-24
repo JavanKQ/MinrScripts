@@ -95,6 +95,7 @@ Answers are typed in chat after clicking the room's submit block. Wrong guesses 
   - well done, well done!, the end, finish psp, sullus, congratulations, perspective, end, end stone
   - possibly also could be, wrong, maybe (not confirmed)
 - **Floating name tags (found 2026-12-23):** far off behind the orange glass, faint name tags float at different distances. Zoomed in, each is a single capital letter, only **A** or **B**. One screenshot (spot not recorded) showed 13: 6 B's, mostly in the upper part, and 7 A's, mostly lower. Name tags always face the player, so only their positions relative to each other change as you move. Most likely they line up into a row or shape when seen from the plate. Leading idea: a **Baconian cipher** (each letter is a group of 5 A's and B's). 13 isn't a multiple of 5, so some tags may have been out of view.
+- **From the plate, facing the End signs (screenshot 2026-12-23):** a lantern pillar right in front blocks the signs, and its item frame, holding **end stone**, sits exactly on the crosshair. Every other frame in view holds orange terracotta (3 on the near-left pillar, 4 on the near-right one). So "face the end" may mean the end-stone frame itself. A small sign by the lamp reads something like "…a hint / …r answer / …k lamp" (cut off). Other faint floating names on the right are just other players' name tags.
 - **Ideas not yet checked:**
   - whether the plate runs a script when you face exactly north, east, south or west
   - the frames as a pattern of end stone and terracotta
